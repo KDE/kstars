@@ -77,6 +77,11 @@ ADD_EXECUTABLE(test_ekos_filterwheel ${KSTARS_UI_EKOS_SRC} test_ekos_filterwheel
 TARGET_LINK_LIBRARIES(test_ekos_filterwheel ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosFilterWheel COMMAND test_ekos_filterwheel)
 
+ADD_EXECUTABLE(test_ekos_buildfilteroffsets ${KSTARS_UI_EKOS_SRC} test_ekos_buildfilteroffsets.cpp test_ekos_helper.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_buildfilteroffsets ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestEkosBuildFilterOffsets COMMAND test_ekos_buildfilteroffsets)
+SET_TESTS_PROPERTIES( TestEkosBuildFilterOffsets PROPERTIES LABELS "ui" TIMEOUT 600)
+
 ADD_EXECUTABLE(test_ekos_capture_count ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_capture_helper.cpp test_ekos_capture_count.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_capture_count ${KSTARS_UI_EKOS_LIBS})
 # Exculded as this is flakey: December 8, 2022
@@ -279,6 +284,7 @@ set_tests_properties(
     TestEkosFocus
     TestEkosCapture
     TestEkosFilterWheel
+    TestEkosBuildFilterOffsets
     TestEkosMeridianFlipState
     TestEkosScheduler
     TestEkosSchedulerOps
