@@ -45,7 +45,9 @@ namespace Ekos
 // AF run is requested on a filter then AF is always run on that filter so the lock filter policy is not honoured when
 // running AF from BFO.
 //
-// The user can interrupt processing by pressing stop. A confirm dialog then allows the user to stop BFO or resume.
+// The user can interrupt processing by pressing stop. Processing stops and the dialog stays open with the results so
+// far, which the user can save, discard with close, or continue with resume. Resume redoes an interrupted AF run.
+// A stop from EkosLive ends processing and closes the dialog.
 //
 // BFO can take a while to complete. For example if 5 AF runs are requested on 8 filters and AF takes, say 2 mins per
 // run, then BFO will take over an hour. During this time environmental conditions such as temperature and altitude
@@ -219,7 +221,13 @@ void BuildFilterOffsets::setupConnections()
 
     // Connections from FilterManager
     connect(m_filterManager, &FilterManager::autoFocusDone, this, &BuildFilterOffsets::autoFocusComplete);
-    connect(m_filterManager, &FilterManager::ready, this, &BuildFilterOffsets::buildTheOffsetsTaskComplete);
+    // FilterManager signals ready after every filter change, including those requested by Capture or Focus.
+    // Only a filter change requested by BFO itself completes a BFO task.
+    connect(m_filterManager, &FilterManager::ready, this, [this]()
+    {
+        if (m_inBuildOffsets && m_qItemInProgress.changeFilter)
+            buildTheOffsetsTaskComplete();
+    });
 
     // Connections internal to BuildFilterOffsets
     connect(this, &BuildFilterOffsets::ready, this, &BuildFilterOffsets::buildTheOffsetsTaskComplete);
@@ -243,14 +251,27 @@ void BuildFilterOffsets::setupGUIOnce()
 
     m_runButton = buildOffsetsButtonBox->addButton(i18n("Run"), QDialogButtonBox::ActionRole);
     m_stopButton = buildOffsetsButtonBox->addButton(i18n("Stop"), QDialogButtonBox::ActionRole);
+    m_resumeButton = buildOffsetsButtonBox->addButton(i18n("Resume"), QDialogButtonBox::ActionRole);
 
     // Set tooltips for the buttons
     m_runButton->setToolTip(i18n("Run Build Filter Offsets utility"));
     m_stopButton->setToolTip(i18n("Interrupt processing when utility is running"));
+    m_resumeButton->setToolTip(i18n("Continue processing where it was stopped"));
     buildOffsetsButtonBox->button(QDialogButtonBox::Save)->setToolTip(i18n("Save New Offsets"));
 
     connect(m_runButton, &QPushButton::clicked, this, &BuildFilterOffsets::buildTheOffsets);
-    connect(m_stopButton, &QPushButton::clicked, this, &BuildFilterOffsets::stopProcessing);
+    connect(m_stopButton, &QPushButton::clicked, this, [this]()
+    {
+        requestStop(false);
+    });
+    connect(m_resumeButton, &QPushButton::clicked, this, &BuildFilterOffsets::resumeProcessing);
+
+    // A stopped run cannot be resumed once the dialog has been closed
+    connect(this, &QDialog::finished, this, [this]()
+    {
+        if (!m_inBuildOffsets)
+            m_buildOffsetsQ.clear();
+    });
 
     // Setup the Adapt Focus checkbox - connect just once
     connect(buildOffsetsAdaptFocus, &QCheckBox::toggled, this, [&](bool checked)
@@ -357,8 +378,10 @@ void BuildFilterOffsets::setupBuildFilterOffsetsTable()
 void BuildFilterOffsets::setBuildFilterOffsetsButtons(const BFOButtonState state)
 {
     // In programmatic mode, buttons are not created
-    if (!m_runButton || !m_stopButton)
+    if (!m_runButton || !m_stopButton || !m_resumeButton)
         return;
+
+    m_resumeButton->setEnabled(state == BFO_STOPPED);
 
     switch (state)
     {
@@ -388,6 +411,13 @@ void BuildFilterOffsets::setBuildFilterOffsetsButtons(const BFOButtonState state
             m_stopButton->setEnabled(false);
             buildOffsetsButtonBox->button(QDialogButtonBox::Save)->setEnabled(false);
             buildOffsetsButtonBox->button(QDialogButtonBox::Close)->setEnabled(false);
+            break;
+
+        case BFO_STOPPED:
+            m_runButton->setEnabled(false);
+            m_stopButton->setEnabled(false);
+            buildOffsetsButtonBox->button(QDialogButtonBox::Save)->setEnabled(true);
+            buildOffsetsButtonBox->button(QDialogButtonBox::Close)->setEnabled(true);
             break;
 
         default:
@@ -515,43 +545,20 @@ void BuildFilterOffsets::buildTheOffsetsTaskComplete()
 {
     if (m_stopFlag)
     {
+        // The in-flight task has now finished or been aborted
         if (m_remoteStop)
         {
+            // EkosLive hit stop, so end processing and close the dialog
+            m_inBuildOffsets = false;
             m_stopFlag = m_abortAFPending = m_remoteStop = false;
+            m_buildOffsetsQ.clear();
             // Notify listeners that processing has stopped
             emit progressUpdated(0, 0, i18n("Stopped"));
             this->done(QDialog::Rejected);
-        }
-        // User hit the stop button, so see what they want to do
-        else if (KMessageBox::warningContinueCancel(KStars::Instance(),
-                 i18n("Are you sure you want to stop Build Filter Offsets?"), i18n("Stop Build Filter Offsets"),
-                 KStandardGuiItem::stop(), KStandardGuiItem::cancel(), "") == KMessageBox::Cancel)
-        {
-            // User wants to retry processing
-            m_stopFlag = false;
-            setBuildFilterOffsetsButtons(BFO_RUN);
-
-            if (m_abortAFPending)
-            {
-                // If the in-flight task was aborted then retry - don't take the next task off the Q
-                m_abortAFPending = false;
-                processQItem(m_qItemInProgress);
-            }
-            else
-            {
-                // No tasks were aborted so we can just start the next task in the queue
-                buildOffsetsProgressBar->setValue(buildOffsetsProgressBar->value() + 1);
-                runBuildOffsets();
-            }
         }
         else
-        {
-            // User wants to abort
-            m_stopFlag = m_abortAFPending = false;
-            // Notify listeners that processing has stopped
-            emit progressUpdated(0, 0, i18n("Stopped"));
-            this->done(QDialog::Rejected);
-        }
+            // User hit the stop button, so keep the dialog open for save, close or resume
+            stopBuildOffsets();
     }
     else if (m_problemFlag)
     {
@@ -568,10 +575,7 @@ void BuildFilterOffsets::buildTheOffsetsTaskComplete()
         else
         {
             // User wants to abort
-            m_problemFlag = false;
-            // Notify listeners that processing has stopped due to a problem
-            emit progressUpdated(0, 0, i18n("Stopped"));
-            this->done(QDialog::Rejected);
+            stopBuildOffsets();
         }
     }
     else
@@ -609,6 +613,7 @@ void BuildFilterOffsets::runBuildOffsets()
     if (m_buildOffsetsQ.isEmpty())
     {
         // All tasks have been actioned so allow the user to edit the results, save them or quit.
+        m_inBuildOffsets = false;
         setCellsEditable();
         setBuildFilterOffsetsButtons(BFO_SAVE);
         m_tableInEditMode = true;
@@ -663,7 +668,9 @@ void BuildFilterOffsets::autoFocusComplete(FocusState completionState, int posit
     }
     else
     {
-        // AF run was successful so load the solution results
+        // AF run was successful so load the solution results. If Stop was pressed the AF run completed before
+        // the abort took effect, so there is nothing to redo on resume.
+        m_abortAFPending = false;
         processAFcomplete(position, temperature, altitude);
 
         // Load the result into the table. The Model update will trigger further updates
@@ -884,8 +891,23 @@ void BuildFilterOffsets::setCellsEditable()
 
 void BuildFilterOffsets::stopProcessing()
 {
+    requestStop(true);
+}
+
+void BuildFilterOffsets::requestStop(const bool remote)
+{
+    if (!m_inBuildOffsets)
+        return;
+
+    if (m_stopFlag)
+    {
+        // Already stopping. A stop from EkosLive still closes the dialog once the in-flight task has finished.
+        m_remoteStop = m_remoteStop || remote;
+        return;
+    }
+
     m_stopFlag = true;
-    m_remoteStop = true;
+    m_remoteStop = remote;
     setBuildFilterOffsetsButtons(BFO_STOP);
 
     if (m_qItemInProgress.changeFilter)
@@ -900,6 +922,60 @@ void BuildFilterOffsets::stopProcessing()
         m_abortAFPending = true;
         Q_EMIT abortAutoFocus();
     }
+}
+
+// Stop processing early. The dialog stays open with the results so far for the user to save, close or resume.
+// The remaining tasks are kept for resume, but are only processed again after resume so that later filter
+// changes from Capture cannot restart BFO.
+void BuildFilterOffsets::stopBuildOffsets()
+{
+    // An aborted or failed task has no result yet, so redo it on resume
+    if (m_abortAFPending || m_problemFlag)
+        m_buildOffsetsQ.prepend(m_qItemInProgress);
+
+    m_inBuildOffsets = false;
+    m_stopFlag = m_problemFlag = m_abortAFPending = false;
+
+    setCellsEditable();
+    setBuildFilterOffsetsButtons(BFO_STOPPED);
+    m_tableInEditMode = true;
+    buildOffsetsStatusBar->showMessage(i18n("Processing stopped."));
+
+    // Notify listeners that processing has stopped
+    emit progressUpdated(0, 0, i18n("Stopped"));
+}
+
+void BuildFilterOffsets::resumeProcessing()
+{
+    if (m_inBuildOffsets || m_buildOffsetsQ.isEmpty())
+        return;
+
+    // The filter may have been changed while stopped (e.g. by Capture), so change back before the next AF run
+    if (!m_buildOffsetsQ.head().changeFilter)
+    {
+        buildOffsetsQItem qItem = m_buildOffsetsQ.head();
+        qItem.changeFilter = true;
+        m_buildOffsetsQ.prepend(qItem);
+        buildOffsetsProgressBar->setMaximum(buildOffsetsProgressBar->maximum() + 1);
+    }
+
+    setCellsNotEditable();
+    m_tableInEditMode = false;
+    setBuildFilterOffsetsButtons(BFO_RUN);
+    m_inBuildOffsets = true;
+
+    emit progressUpdated(buildOffsetsProgressBar->value(), buildOffsetsProgressBar->maximum(),
+                         i18n("Resuming Build Filter Offsets"));
+    runBuildOffsets();
+}
+
+void BuildFilterOffsets::setCellsNotEditable()
+{
+    // Undo setCellsEditable() for the AF run results and the new offset, as set up by buildTheOffsets()
+    QPointer<NotEditableDelegate> noEditDel = new NotEditableDelegate(buildOffsetsTableView);
+    for (int col = getColumn(BFO_AF_RUN_1); col < getColumn(BFO_AF_RUN_1) + getMaxRuns(); col++)
+        buildOffsetsTableView->setItemDelegateForColumn(col, noEditDel);
+    buildOffsetsTableView->setItemDelegateForColumn(getColumn(BFO_NEW_OFFSET), noEditDel);
 }
 
 // Callback when an item in the Model is changed
@@ -922,7 +998,7 @@ void BuildFilterOffsets::itemChanged(QStandardItem *item)
 // Callback when a row in the Model is changed
 void BuildFilterOffsets::refChanged(QModelIndex index)
 {
-    if (m_inBuildOffsets)
+    if (m_inBuildOffsets || m_tableInEditMode)
         return;
 
     const int row = index.row();

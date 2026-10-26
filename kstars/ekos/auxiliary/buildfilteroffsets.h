@@ -92,7 +92,7 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
     public Q_SLOTS:
         // Start the build process
         Q_INVOKABLE void buildTheOffsets();
-        // Stop in-flight processing
+        // Stop in-flight processing and close the dialog (used by EkosLive)
         Q_INVOKABLE void stopProcessing();
         // Persist the calculated filter offsets
         Q_INVOKABLE void saveTheOffsets();
@@ -101,6 +101,8 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
         void itemChanged(QStandardItem *item);
         void refChanged(QModelIndex index);
         void updateStatusBar(const QString &message);
+        // Resume processing after the user stopped it with the stop button
+        void resumeProcessing();
 
     private:
 
@@ -123,7 +125,8 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
             BFO_INIT,
             BFO_RUN,
             BFO_SAVE,
-            BFO_STOP
+            BFO_STOP,
+            BFO_STOPPED
         } BFOButtonState;
 
         // buildOffsetsQItem is used to queue items for processing
@@ -148,10 +151,16 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
         void setBuildFilterOffsetsButtons(const BFOButtonState state);
         // When all automated processing is  complete allow some cells to be editable
         void setCellsEditable();
+        // While automated processing is running the AF results and offsets are not editable
+        void setCellsNotEditable();
         // Function to call Autofocus to build the filter offsets
         void runBuildOffsets();
         // Function to process a filter change event
         void buildTheOffsetsTaskComplete();
+        // Function to request a stop, remote (EkosLive) or by the user with the stop button
+        void requestStop(const bool remote);
+        // Function to stop processing early, keeping the remaining tasks so that processing can be resumed
+        void stopBuildOffsets();
         // Resize the dialog
         void buildOffsetsDialogResize();
         // Calculate the average of the AF runs
@@ -191,6 +200,7 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
         int m_colIdx { 0 };
         QPushButton *m_runButton {nullptr};
         QPushButton *m_stopButton {nullptr};
+        QPushButton *m_resumeButton {nullptr};
         bool m_problemFlag { false };
         bool m_stopFlag { false };
         bool m_remoteStop { false };
