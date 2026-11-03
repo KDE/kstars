@@ -92,7 +92,8 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
     public Q_SLOTS:
         // Start the build process
         Q_INVOKABLE void buildTheOffsets();
-        // Stop in-flight processing and close the dialog (used by EkosLive)
+        // Stop in-flight processing and close the dialog (used by EkosLive). Does nothing when BFO is not
+        // processing, e.g. after the user pressed Stop; the dialog then stays open with the results so far.
         Q_INVOKABLE void stopProcessing();
         // Persist the calculated filter offsets
         Q_INVOKABLE void saveTheOffsets();
@@ -153,6 +154,7 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
         void setCellsEditable();
         // While automated processing is running the AF results and offsets are not editable
         void setCellsNotEditable();
+        bool hasAFResult(const int row) const;
         // Function to call Autofocus to build the filter offsets
         void runBuildOffsets();
         // Function to process a filter change event

@@ -976,6 +976,22 @@ void BuildFilterOffsets::setCellsNotEditable()
     for (int col = getColumn(BFO_AF_RUN_1); col < getColumn(BFO_AF_RUN_1) + getMaxRuns(); col++)
         buildOffsetsTableView->setItemDelegateForColumn(col, noEditDel);
     buildOffsetsTableView->setItemDelegateForColumn(getColumn(BFO_NEW_OFFSET), noEditDel);
+
+    // Remove the row delegates setCellsEditable() put on filters with zero AF runs
+    for (int row = 0; row < m_filters.count(); row++)
+        buildOffsetsTableView->setItemDelegateForRow(row, nullptr);
+}
+
+// Whether the filter has at least one AF result. Only then can an average and an offset be calculated.
+bool BuildFilterOffsets::hasAFResult(const int row) const
+{
+    for (int col = getColumn(BFO_AF_RUN_1); col < getColumn(BFO_AF_RUN_1) + getNumRuns(row); col++)
+    {
+        auto *item = m_BFOModel.item(row, col);
+        if (item && item->text().toInt() > 0)
+            return true;
+    }
+    return false;
 }
 
 // Callback when an item in the Model is changed
@@ -989,7 +1005,11 @@ void BuildFilterOffsets::itemChanged(QStandardItem *item)
     }
     else if ((item->column() >= getColumn(BFO_AF_RUN_1)) && (item->column() < getColumn(BFO_AVERAGE)))
     {
-        // One of the AF runs has changed so recalc the Average and Offset
+        // One of the AF runs has changed so recalc the Average and Offset. Skip filters without any AF result:
+        // setCellsEditable() also changes AF cells of filters that have not been processed (yet), and they must
+        // not get an offset calculated from an average of 0.
+        if (!hasAFResult(item->row()))
+            return;
         calculateAFAverage(item->row(), item->column());
         calculateOffset(item->row());
     }
@@ -1059,6 +1079,10 @@ void BuildFilterOffsets::calculateAFAverage(const int row, const int col)
 // 2. The updated row is another filter in which case just update its offset
 void BuildFilterOffsets::calculateOffset(const int row)
 {
+    // No AF result, no offset (see itemChanged())
+    if (!hasAFResult(row))
+        return;
+
     if (row == m_refFilter)
     {
         // The first filter has been changed so loop through the other filters and adjust the offsets
