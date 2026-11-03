@@ -60,13 +60,17 @@ class TestEkosBuildFilterOffsets : public QObject
         QStringList m_AFFilters;
         // Let the stand-in complete AF runs successfully instead of leaving them running until aborted
         bool m_CompleteAF { false };
+        // ... but only this many of them, later ones stay running until aborted
+        int m_CompleteAFLimit { 0 };
+        // Offsets BFO has calculated (and sent to EkosLive)
+        int m_OffsetsCalculated { 0 };
         // Closes message boxes nobody expects, so that a broken BFO cannot block the test
         QTimer m_DialogWatchdog;
         QStringList m_UnexpectedDialogs;
 
         /**
          * @brief Disconnect the real Focus module from the filter manager's AF requests.
-         * Focus reconnects whenever it refreshes its filter wheel, so do this right before running BFO.
+         * Focus reconnects whenever it refreshes its filter wheel, so the stand-in does this again on every request.
          */
         void replaceAutofocus();
 
@@ -75,7 +79,11 @@ class TestEkosBuildFilterOffsets : public QObject
          * The dialog is closed afterwards if the scenario left it open.
          */
         bool runInDialog(const std::function<bool()> &scenario);
-        /** @brief Start BFO with one AF run on Red and Green and press Stop during the first AF run. */
+        /**
+         * @brief Start BFO with 2 AF runs on Red (the reference filter) and Green and 1 on Blue, let the first three
+         * complete and press Stop during the second AF run on Green. So Red is done, Green is half done and Blue
+         * has not been reached. Blue has fewer runs than the table has columns, which matters for Stop.
+         */
         bool startAndStopDuringAutofocus();
         /** @brief Change the filter like Capture does and wait for the filter manager to signal ready. */
         bool changeFilter(const QString &filter);
@@ -83,6 +91,8 @@ class TestEkosBuildFilterOffsets : public QObject
         QPushButton *findButton(const QString &text) const;
         /** @brief Press Resume and wait until BFO has completed the remaining AF runs. */
         bool resumeAndComplete();
+        /** @brief The filter's row of the BFO table, as BFO reports it to EkosLive. */
+        QVariantMap filterData(const QString &filter);
         /** @brief Number of AF results BFO has recorded in the table for the filter. */
         int afResults(const QString &filter);
 
@@ -93,7 +103,10 @@ class TestEkosBuildFilterOffsets : public QObject
         void init();
         void cleanup();
 
-        /** @brief Stop during an AF run ends processing but keeps the dialog open with the results so far. */
+        /**
+         * @brief Stop during an AF run ends processing but keeps the dialog open with the results so far.
+         * Filters BFO has not reached get no offset and are not marked for saving.
+         */
         void testStopKeepsDialogOpen();
         /** @brief After Stop, a filter change (e.g. Capture starting a sequence) must not resume BFO. */
         void testStopIgnoresLaterFilterChange();

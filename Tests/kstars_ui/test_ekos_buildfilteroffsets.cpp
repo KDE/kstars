@@ -55,9 +55,10 @@ void TestEkosBuildFilterOffsets::initTestCase()
     });
     connect(m_FilterManager.get(), &Ekos::FilterManager::runAutoFocus, this, [this]()
     {
+        replaceAutofocus();
         m_AFRequests++;
         m_AFFilters << m_FilterManager->getFilterLabels().value(m_FilterManager->getFilterPosition() - 1);
-        if (m_CompleteAF)
+        if (m_CompleteAF && m_AFRequests <= m_CompleteAFLimit)
         {
             const int position = 50000 + 100 * m_AFRequests;
             QTimer::singleShot(200, this, [this, position]()
@@ -68,11 +69,17 @@ void TestEkosBuildFilterOffsets::initTestCase()
     });
     connect(m_FilterManager.get(), &Ekos::FilterManager::abortAutoFocus, this, [this]()
     {
+        replaceAutofocus();
         m_AFAborts++;
         QTimer::singleShot(100, this, [this]()
         {
             m_FilterManager->autoFocusComplete(Ekos::FOCUS_ABORTED, 0, 0, 0);
         });
+    });
+
+    connect(m_BFO, &Ekos::BuildFilterOffsets::offsetCalculated, this, [this]()
+    {
+        m_OffsetsCalculated++;
     });
 
     m_DialogWatchdog.setInterval(1000);
@@ -112,9 +119,10 @@ void TestEkosBuildFilterOffsets::init()
     // what happens when resuming without a filter change in between.
     replaceAutofocus();
     QVERIFY(changeFilter("Red"));
-    m_AFRequests = m_AFAborts = m_RealAFStarts = 0;
+    m_AFRequests = m_AFAborts = m_RealAFStarts = m_OffsetsCalculated = 0;
     m_AFFilters.clear();
     m_CompleteAF = false;
+    m_CompleteAFLimit = 0;
     m_UnexpectedDialogs.clear();
 }
 
@@ -159,17 +167,18 @@ bool TestEkosBuildFilterOffsets::startAndStopDuringAutofocus()
 {
     KTRY_VERIFY_WITH_TIMEOUT_SUB(m_BFO->isVisible(), 5000);
 
-    // One AF run on Red and Green only, so tasks are still queued when Stop is pressed
     for (const auto &filter : m_FilterManager->getFilterLabels())
-        m_BFO->setNumAFRuns(filter, (filter == "Red" || filter == "Green") ? 1 : 0);
+        m_BFO->setNumAFRuns(filter, filter == "Red" ? 2 : filter == "Green" ? 2 : filter == "Blue" ? 1 : 0);
 
     QPushButton *runButton = findButton(i18n("Run"));
     KVERIFY_SUB(runButton != nullptr && runButton->isEnabled());
+    // Both AF runs on Red and the first on Green complete, the second on Green keeps running
+    m_CompleteAF = true;
+    m_CompleteAFLimit = 3;
     replaceAutofocus();
     QTest::mouseClick(runButton, Qt::LeftButton);
-
-    // BFO changes to Red, then requests the first AF run
-    KTRY_VERIFY_WITH_TIMEOUT_SUB(m_AFRequests == 1, 30000);
+    KTRY_VERIFY_WITH_TIMEOUT_SUB(m_AFRequests == 4, 60000);
+    KVERIFY_SUB(afResults("Red") == 2 && afResults("Green") == 1 && afResults("Blue") == 0);
 
     QPushButton *stopButton = findButton(i18n("Stop"));
     KVERIFY_SUB(stopButton != nullptr && stopButton->isEnabled());
@@ -187,6 +196,7 @@ bool TestEkosBuildFilterOffsets::resumeAndComplete()
     KVERIFY_SUB(resumeButton != nullptr && resumeButton->isEnabled());
 
     m_CompleteAF = true;
+    m_CompleteAFLimit = 1000;
     replaceAutofocus();
     QTest::mouseClick(resumeButton, Qt::LeftButton);
     KTRY_VERIFY_WITH_TIMEOUT_SUB(m_BFO->getAllSettings()["status"].toString() == i18n("Processing complete."), 60000);
@@ -196,14 +206,20 @@ bool TestEkosBuildFilterOffsets::resumeAndComplete()
     return true;
 }
 
+QVariantMap TestEkosBuildFilterOffsets::filterData(const QString &filter)
+{
+    for (const auto &data : m_BFO->getAllSettings()["filters"].toList())
+        if (data.toMap()["filter"].toString() == filter)
+            return data.toMap();
+    return QVariantMap();
+}
+
 int TestEkosBuildFilterOffsets::afResults(const QString &filter)
 {
     int results = 0;
-    for (const auto &filterData : m_BFO->getAllSettings()["filters"].toList())
-        if (filterData.toMap()["filter"].toString() == filter)
-            for (const auto &afRun : filterData.toMap()["afRuns"].toList())
-                if (afRun.toInt() > 0)
-                    results++;
+    for (const auto &afRun : filterData(filter)["afRuns"].toList())
+        if (afRun.toInt() > 0)
+            results++;
     return results;
 }
 
@@ -234,6 +250,17 @@ void TestEkosBuildFilterOffsets::testStopKeepsDialogOpen()
         KVERIFY_SUB(m_BFO->buildOffsetsButtonBox->button(QDialogButtonBox::Save)->isEnabled());
         KVERIFY_SUB(m_BFO->buildOffsetsButtonBox->button(QDialogButtonBox::Close)->isEnabled());
         KVERIFY_SUB(findButton(i18n("Resume")) != nullptr && findButton(i18n("Resume"))->isEnabled());
+
+        // The results so far are untouched: Red is complete, Green has its first run and its offset from that
+        KVERIFY_SUB(afResults("Red") == 2 && afResults("Green") == 1 && afResults("Blue") == 0);
+        KVERIFY_SUB(filterData("Red")["save"].toInt() == 1 && filterData("Green")["save"].toInt() == 1);
+        // Blue was never measured, so it must not get an offset or be marked for saving, and Stop must not
+        // report any offset to EkosLive (one offset per completed AF run so far)
+        KVERIFY2_SUB(filterData("Blue")["newOffset"].toInt() == 0 && filterData("Blue")["save"].toInt() == 0,
+                     QString("Blue has offset %1, save %2 without an AF run").arg(filterData("Blue")["newOffset"].toInt())
+                     .arg(filterData("Blue")["save"].toInt()).toStdString().c_str());
+        KVERIFY2_SUB(m_OffsetsCalculated == 3, QString("%1 offsets calculated").arg(m_OffsetsCalculated)
+                     .toStdString().c_str());
         return true;
     }));
 }
@@ -246,12 +273,13 @@ void TestEkosBuildFilterOffsets::testStopIgnoresLaterFilterChange()
 
         // A capture sequence starting with a filter change must not resume BFO, whether the dialog is open or not
         KVERIFY_SUB(changeFilter("Blue"));
-        // Without the fix BFO takes the filter manager's ready signal as its own and moves on to Green.
+        // Without the fix BFO takes the filter manager's ready signal as its own and moves on to Blue.
         // Give it time to do so; there is no event to wait for when it correctly does nothing.
-        QTest::qWait(10000);
-        KVERIFY2_SUB(m_AFRequests == 1, QString("BFO requested %1 AF runs after Stop").arg(m_AFRequests - 1)
+        QTest::qWait(3000);
+        KVERIFY2_SUB(m_AFRequests == 4, QString("BFO requested %1 AF runs after Stop").arg(m_AFRequests - 4)
                      .toStdString().c_str());
-        KVERIFY_SUB(m_FilterManager->getFilterPosition() == m_FilterManager->getFilterLabels().indexOf("Blue") + 1);
+        KVERIFY2_SUB(m_FilterManager->getFilterPosition() == m_FilterManager->getFilterLabels().indexOf("Blue") + 1,
+                     "BFO changed the filter after Stop");
         return true;
     }));
 }
@@ -262,14 +290,15 @@ void TestEkosBuildFilterOffsets::testResumeAfterFilterChange()
     {
         KVERIFY_SUB(startAndStopDuringAutofocus());
         KVERIFY2_SUB(m_BFO->isVisible(), "Stop closed the Build Filter Offsets dialog");
-        KVERIFY_SUB(afResults("Red") == 0);
 
         // Someone else changes the filter while BFO is stopped
         KVERIFY_SUB(changeFilter("Blue"));
         KVERIFY_SUB(resumeAndComplete());
-        // BFO changes back to Red before redoing the aborted AF run
-        KVERIFY2_SUB(m_AFFilters == QStringList({"Red", "Red", "Green"}), m_AFFilters.join(", ").toStdString().c_str());
-        KVERIFY_SUB(afResults("Red") == 1 && afResults("Green") == 1);
+        // BFO changes back to Green before redoing the aborted AF run, then does Blue
+        KVERIFY2_SUB(m_AFFilters == QStringList({"Red", "Red", "Green", "Green", "Green", "Blue"}),
+                     m_AFFilters.join(", ").toStdString().c_str());
+        KVERIFY_SUB(afResults("Red") == 2 && afResults("Green") == 2 && afResults("Blue") == 1);
+        KVERIFY_SUB(filterData("Blue")["save"].toInt() == 1);
         return true;
     }));
 }
