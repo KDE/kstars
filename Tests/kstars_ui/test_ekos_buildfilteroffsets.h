@@ -91,6 +91,8 @@ class TestEkosBuildFilterOffsets : public QObject
         QPushButton *findButton(const QString &text) const;
         /** @brief Press Resume and wait until BFO has completed the remaining AF runs. */
         bool resumeAndComplete();
+        /** @brief Whether the user can edit the number of AF runs of the filter in the table. */
+        bool runsEditable(const QString &filter);
         /** @brief The filter's row of the BFO table, as BFO reports it to EkosLive. */
         QVariantMap filterData(const QString &filter);
         /** @brief Number of AF results BFO has recorded in the table for the filter. */
@@ -115,6 +117,11 @@ class TestEkosBuildFilterOffsets : public QObject
          * The filter was changed meanwhile, so BFO has to change back to the filter of the aborted AF run first.
          */
         void testResumeAfterFilterChange();
+        /**
+         * @brief After a run on the first filter only, saved and closed, BFO reopened offers all filters again:
+         * the number of AF runs of the other filters is editable and another filter can be the reference.
+         */
+        void testReopenAfterRunOnFirstFilterOnly();
 };
 
 #endif // HAVE_INDI

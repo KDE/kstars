@@ -21,6 +21,7 @@
 #include <QDialogButtonBox>
 #include <QLabel>
 #include <QSignalSpy>
+#include <QSpinBox>
 
 TestEkosBuildFilterOffsets::TestEkosBuildFilterOffsets(QObject *parent) : QObject(parent)
 {
@@ -206,6 +207,25 @@ bool TestEkosBuildFilterOffsets::resumeAndComplete()
     return true;
 }
 
+bool TestEkosBuildFilterOffsets::runsEditable(const QString &filter)
+{
+    auto view = m_BFO->buildOffsetsTableView;
+    const int row = m_FilterManager->getFilterLabels().indexOf(filter);
+    // Column 3 is "# Focus Runs". Open its editor like a double click does; the IntegerDelegate makes a spin box
+    const QModelIndex index = view->model()->index(row, 3);
+    view->edit(index);
+    QSpinBox *editor = nullptr;
+    for (auto spinBox : view->viewport()->findChildren<QSpinBox *>())
+        if (spinBox->isVisible())
+            editor = spinBox;
+    if (editor == nullptr)
+        return false;
+    // Close the editor again and let the view delete it before the next check
+    QTest::keyClick(editor, Qt::Key_Escape);
+    QTest::qWait(100);
+    return true;
+}
+
 QVariantMap TestEkosBuildFilterOffsets::filterData(const QString &filter)
 {
     for (const auto &data : m_BFO->getAllSettings()["filters"].toList())
@@ -299,6 +319,51 @@ void TestEkosBuildFilterOffsets::testResumeAfterFilterChange()
                      m_AFFilters.join(", ").toStdString().c_str());
         KVERIFY_SUB(afResults("Red") == 2 && afResults("Green") == 2 && afResults("Blue") == 1);
         KVERIFY_SUB(filterData("Blue")["save"].toInt() == 1);
+        return true;
+    }));
+}
+
+void TestEkosBuildFilterOffsets::testReopenAfterRunOnFirstFilterOnly()
+{
+    // First filter (Red, the reference) only, then save and close like the user does
+    QVERIFY(runInDialog([this]()
+    {
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(m_BFO->isVisible(), 5000);
+        for (const auto &filter : m_FilterManager->getFilterLabels())
+            m_BFO->setNumAFRuns(filter, filter == "Red" ? 1 : 0);
+        m_CompleteAF = true;
+        m_CompleteAFLimit = 1000;
+        replaceAutofocus();
+        QTest::mouseClick(findButton(i18n("Run")), Qt::LeftButton);
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(m_BFO->getAllSettings()["status"].toString() == i18n("Processing complete."), 30000);
+        KVERIFY_SUB(afResults("Red") == 1);
+        QTest::mouseClick(m_BFO->buildOffsetsButtonBox->button(QDialogButtonBox::Save), Qt::LeftButton);
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(!m_BFO->isVisible(), 5000);
+        return true;
+    }));
+
+    // Reopen: the other filters can be measured now, with one of them as the reference
+    QVERIFY(runInDialog([this]()
+    {
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(m_BFO->isVisible(), 5000);
+        KVERIFY2_SUB(runsEditable("Red"), "Number of AF runs of Red not editable after reopening");
+        KVERIFY2_SUB(runsEditable("Green"), "Number of AF runs of Green not editable after reopening");
+
+        // Double click on Green in the filter column makes it the reference filter
+        auto view = m_BFO->buildOffsetsTableView;
+        const QModelIndex green = view->model()->index(m_FilterManager->getFilterLabels().indexOf("Green"), 0);
+        // The view only reports a double click on the cell that was pressed before
+        QTest::mouseClick(view->viewport(), Qt::LeftButton, Qt::NoModifier, view->visualRect(green).center());
+        QTest::mouseDClick(view->viewport(), Qt::LeftButton, Qt::NoModifier, view->visualRect(green).center());
+        KVERIFY_SUB(m_BFO->getAllSettings()["refFilter"].toString() == "Green");
+
+        for (const auto &filter : m_FilterManager->getFilterLabels())
+            m_BFO->setNumAFRuns(filter, filter == "Green" ? 1 : 0);
+        m_AFFilters.clear();
+        replaceAutofocus();
+        QTest::mouseClick(findButton(i18n("Run")), Qt::LeftButton);
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(m_BFO->getAllSettings()["status"].toString() == i18n("Processing complete."), 30000);
+        KVERIFY2_SUB(m_AFFilters == QStringList({"Green"}), m_AFFilters.join(", ").toStdString().c_str());
         return true;
     }));
 }
