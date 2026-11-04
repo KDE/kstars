@@ -117,7 +117,9 @@ void BuildFilterOffsets::initialize()
     // Re-initialize state each time
     initBuildFilterOffsets();
 
-    // Reset the model - clear all data and reset to initial columns
+    // Reset the model - clear all data and reset to initial columns. The row delegates of a previous run
+    // would otherwise stay on the view and block editing the number of AF runs of those filters.
+    clearRowDelegates();
     m_BFOModel.clear();
 
     // Clear AF solutions from previous runs
@@ -976,9 +978,13 @@ void BuildFilterOffsets::setCellsNotEditable()
     for (int col = getColumn(BFO_AF_RUN_1); col < getColumn(BFO_AF_RUN_1) + getMaxRuns(); col++)
         buildOffsetsTableView->setItemDelegateForColumn(col, noEditDel);
     buildOffsetsTableView->setItemDelegateForColumn(getColumn(BFO_NEW_OFFSET), noEditDel);
+    clearRowDelegates();
+}
 
-    // Remove the row delegates setCellsEditable() put on filters with zero AF runs
-    for (int row = 0; row < m_filters.count(); row++)
+// Remove the row delegates setCellsEditable() puts on filters with zero AF runs
+void BuildFilterOffsets::clearRowDelegates()
+{
+    for (int row = 0; row < m_BFOModel.rowCount(); row++)
         buildOffsetsTableView->setItemDelegateForRow(row, nullptr);
 }
 

@@ -154,6 +154,7 @@ class BuildFilterOffsets : public QDialog, public Ui::buildOffsetsDialog
         void setCellsEditable();
         // While automated processing is running the AF results and offsets are not editable
         void setCellsNotEditable();
+        void clearRowDelegates();
         bool hasAFResult(const int row) const;
         // Function to call Autofocus to build the filter offsets
         void runBuildOffsets();
