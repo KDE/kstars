@@ -1328,6 +1328,11 @@ void KStars::slotOpenFITS()
 #ifdef HAVE_CFITSIO
     auto fv = createFITSViewer();
     fv->openFile();
+    // Cancelled, or nothing to open: don't leave the new, empty viewer window behind
+    // (unless something closed it meanwhile, e.g. EkosLive stopping the profile: with Qt 5 a second close()
+    // sends another close event, and the viewer would be removed twice from the list of viewers)
+    if (fv->empty() && fv->isVisible())
+        fv->close();
 #endif
 }
 
@@ -1355,6 +1360,11 @@ void KStars::slotBlink()
 #ifdef HAVE_CFITSIO
     auto fv = createFITSViewer();
     fv->blink();
+    // Cancelled, or no images in the folder: don't leave the new, empty viewer window behind
+    // (unless something closed it meanwhile, e.g. EkosLive stopping the profile: with Qt 5 a second close()
+    // sends another close event, and the viewer would be removed twice from the list of viewers)
+    if (fv->empty() && fv->isVisible())
+        fv->close();
 #endif
 }
 

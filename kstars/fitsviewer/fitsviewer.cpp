@@ -989,7 +989,7 @@ void FITSViewer::blink()
     if (m_BlinkBusy)
         return;
     m_BlinkBusy = true;
-    QFileDialog dialog(KStars::Instance(), i18nc("@title:window", "Blink Top Directory"));
+    QFileDialog dialog(this, i18nc("@title:window", "Blink Top Directory"));
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setDirectoryUrl(lastURL);
 
@@ -1138,7 +1138,7 @@ void FITSViewer::previousBlink()
 
 void FITSViewer::openFile()
 {
-    QFileDialog dialog(KStars::Instance(), i18nc("@title:window", "Open Image"));
+    QFileDialog dialog(this, i18nc("@title:window", "Open Image"));
     dialog.setFileMode(QFileDialog::ExistingFiles);
     dialog.setDirectoryUrl(lastURL);
     dialog.setNameFilter("Images (*.fits *.fits.fz *.fits.gz *.fit *.fts *.xisf *.xisf.gz "

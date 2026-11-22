@@ -1326,7 +1326,7 @@ void FITSTab::launchLiveStackWebcast()
 
 void FITSTab::selectLiveStack(QLineEdit *targetEdit, const QString &title)
 {
-    QFileDialog dialog(KStars::Instance(), i18nc("@title:window", "%1", title));
+    QFileDialog dialog(this, i18nc("@title:window", "%1", title));
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setDirectory(m_CurrentStackDir);
 
@@ -1575,11 +1575,11 @@ bool FITSTab::saveFile()
         QString selectedFilter;
 #ifdef Q_OS_MACOS //For some reason, the other code caused KStars to crash on MacOS
         currentURL =
-            QFileDialog::getSaveFileUrl(KStars::Instance(), i18nc("@title:window", "Save FITS"), currentDir,
+            QFileDialog::getSaveFileUrl(this, i18nc("@title:window", "Save FITS"), currentDir,
                                         "Images (*.fits *.fits.gz *.fit *.xisf *.jpg *.jpeg *.png)");
 #else
         currentURL =
-            QFileDialog::getSaveFileUrl(KStars::Instance(), i18nc("@title:window", "Save FITS"), currentDir,
+            QFileDialog::getSaveFileUrl(this, i18nc("@title:window", "Save FITS"), currentDir,
                                         "FITS (*.fits *.fits.gz *.fit);;XISF (*.xisf);;JPEG (*.jpg *.jpeg);;PNG (*.png)", &selectedFilter);
 #endif
         // if user presses cancel

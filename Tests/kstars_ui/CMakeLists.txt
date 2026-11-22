@@ -230,6 +230,12 @@ TARGET_LINK_LIBRARIES(test_artificial_horizon ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestArtificialHorizon COMMAND test_artificial_horizon)
 SET_TESTS_PROPERTIES( TestArtificialHorizon PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# FITS Viewer UI (file dialogs, side panels, blinking a directory); no INDI devices
+ADD_EXECUTABLE(test_fitsviewer ${KSTARS_UI_EKOS_SRC} test_fitsviewer.cpp)
+TARGET_LINK_LIBRARIES(test_fitsviewer ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestFITSViewer COMMAND test_fitsviewer)
+SET_TESTS_PROPERTIES( TestFITSViewer PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # JM 2021-10.16 PHD2 test often fails in CI so it is excluded now until it is fixed.
 #ADD_EXECUTABLE(test_ekos_guide ${KSTARS_UI_EKOS_SRC} test_ekos_guide.cpp)
 #TARGET_LINK_LIBRARIES(test_ekos_guide ${KSTARS_UI_EKOS_LIBS})
@@ -315,6 +321,7 @@ set_tests_properties(
     ${SCHEDULER_WEATHER_TEST_NAMES}
     ${TASKQUEUE_DOME_TEST_NAMES}
     TestArtificialHorizon
+    TestFITSViewer
     TestEkosMount
     TestCatalogDownload
     TestKStarsCloseWhileLoading
