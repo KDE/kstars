@@ -123,6 +123,13 @@ class FITSViewer : public KXmlGuiWindow
         void blinkDirectory(const QString &topDirPath);
         void nextBlink();
         void previousBlink();
+        /** @brief Shows or hides the Blink Files panel of the current blink tab. */
+        void showBlinkFiles(bool shown);
+        /**
+         * @brief Moves the image file of the current tab to the trash, after asking. A blink tab then shows
+         * the next image of its list, any other tab is closed.
+         */
+        void moveToTrash();
         void stack();
         void restack(const int tabUID);
         void stackCancelled(const int tabUID);
@@ -194,7 +201,18 @@ class FITSViewer : public KXmlGuiWindow
 
         void loadFiles();
         QList<QUrl> m_urls;
-        void changeBlink(bool increment);
+        // Steps the blink tab by steps images (wrapping around), after looking for new images.
+        void stepBlink(const QPointer<FITSTab> &tab, int steps);
+        // Loads the image at index of the blink list into the blink tab. Ignored while another image loads.
+        void showBlink(const QPointer<FITSTab> &tab, int index);
+        // Sets the "n/m filename" title of a blink tab.
+        void updateBlinkTitle(const QPointer<FITSTab> &tab);
+        // Connects the signals of a blink tab that stay connected while the tab is open.
+        void connectBlinkTab(const QPointer<FITSTab> &tab);
+        // Enables the blink and trash actions for the tab that is shown.
+        void updateFileActions(const QPointer<FITSTab> &tab);
+        // The image file "Move to Trash" would remove for the tab, or an empty string.
+        QString trashableFile(const QPointer<FITSTab> &tab) const;
         // Shared by blink() and blinkDirectory(); assumes m_BlinkBusy is already set.
         void loadBlinkDirectory(const QString &topDirPath);
         static bool m_BlinkBusy;

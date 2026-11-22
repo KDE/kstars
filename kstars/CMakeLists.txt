@@ -501,6 +501,7 @@ if (CFITSIO_FOUND)
         fitsviewer/bayerparameters.cpp
         fitsviewer/opsfits.cpp
         fitsviewer/fitsdirwatcher.cpp
+        fitsviewer/blinklist.cpp
         fitsviewer/fitsmemmonitor.cpp
         fitsviewer/fitsstackmonitor.cpp
         fitsviewer/qrcodegen.cpp

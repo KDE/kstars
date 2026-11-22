@@ -1,5 +1,5 @@
 <!DOCTYPE kpartgui SYSTEM "kpartgui.dtd">
-<kpartgui name="FITSViewer" version="5">
+<kpartgui name="FITSViewer" version="6">
 
 <MenuBar noMerge="1">
 <Menu name="file" noMerge="1"><text>&amp;File</text>
@@ -8,8 +8,10 @@
                 <Action name="live_stacker" />
                 <Action name="file_save"/>
                 <Action name="file_save_as"/>
+                <Action name="movetotrash"/>
                 <Separator/>
                 <Action name="fits_header"/>
+                <Action name="blink_files"/>
                 <Action name="fits_debayer"/>
                 <Separator/>
                 <Action name="file_close"/>

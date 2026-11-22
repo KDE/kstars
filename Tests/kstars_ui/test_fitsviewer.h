@@ -26,10 +26,12 @@
 class FITSTab;
 class FITSView;
 class FITSViewer;
+class QListWidget;
 class QTabWidget;
 
 /**
- * @brief UI tests for the FITS Viewer: its file dialogs and the side panels.
+ * @brief UI tests for the FITS Viewer: its file dialogs, the side panels, and File > Open/Blink Directory (stepping
+ * with the arrow keys, the Blink Files list, images added or removed while the tab is open, Move to Trash).
  *
  * No INDI devices are used. Each test starts with a blink tab of small FITS files written below the test HOME.
  */
@@ -48,8 +50,24 @@ class TestFITSViewer : public QObject
 
         /** @brief The file dialogs belong to the viewer window; a cancelled new viewer doesn't stay open. */
         void testFileDialogsBelongToViewer();
-        /** @brief FITS Header / Statistics close the tool box on a second click, another page switches it. */
+        /** @brief FITS Header / Statistics close the tool box on a second click; the Blink Files panel is separate. */
         void testSidePanelsToggle();
+        /** @brief The blink tab opens on the first image, with the view focused and the Blink Files list filled. */
+        void testOpenBlinkDirectory();
+        /** @brief Plain Left/Right step and wrap around; the old shortcuts still work; the tab stays connected. */
+        void testArrowKeysStep();
+        /** @brief Zoomed in, the arrow keys scroll the image; zoomed to fit, they step again. */
+        void testArrowKeysScrollWhenZoomed();
+        /** @brief Picking a file in the Blink Files list shows it. */
+        void testFileListSelects();
+        /** @brief Images added or removed while the tab is open; Next on the last image shows a new one. */
+        void testDirectoryChanges();
+        /** @brief Cancelling the question keeps the image. */
+        void testMoveToTrashCancel();
+        /** @brief Move to Trash removes the image and shows the next one. */
+        void testMoveToTrash();
+        /** @brief Trashing the last image closes the blink tab; a plain image tab closes as well. */
+        void testMoveToTrashClosesTab();
 
     private:
         bool writeImage(const QString &relativePath, int seed, bool recent = false);
@@ -57,9 +75,11 @@ class TestFITSViewer : public QObject
         QTabWidget *tabWidget() const;
         QPointer<FITSTab> blinkTab() const;
         QSharedPointer<FITSView> view() const;
+        QListWidget *blinkFiles() const;
         QString currentTitle() const;
         QAction *viewerAction(const QString &name) const;
         bool waitForTitle(const QString &title, int timeoutMs = 10000);
+        bool trashedCopyExists(const QString &fileName) const;
 
         QSharedPointer<FITSViewer> m_Viewer;
         std::unique_ptr<QTemporaryDir> m_Dir;

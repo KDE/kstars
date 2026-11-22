@@ -23,8 +23,12 @@
 #include "skymap.h"
 #include <KMessageBox>
 #include <QFileDialog>
+#include <QFileSystemWatcher>
 #include <QClipboard>
 #include <QIcon>
+#include <QSignalBlocker>
+
+#include <algorithm>
 
 #include <fits_debug.h>
 #include "fitscommon.h"
@@ -36,6 +40,10 @@
 constexpr int CAT_OBJ_SORT_ROLE = Qt::UserRole + 1;
 // Width of an opened side panel, as before for the tool box
 constexpr int SIDE_PANEL_WIDTH = 200;
+// A new blink image modified less than this long ago may still be being written: a later scan adds it.
+constexpr int BLINK_MIN_FILE_AGE_MS = 2000;
+// Delay from a change in a watched blink directory to the rescan.
+constexpr int BLINK_RESCAN_DELAY_MS = 1500;
 const auto TEXT_START = ki18n("Start");
 const auto TEXT_STOP = ki18n("Stop");
 const auto TEXT_STOPPING = ki18n("Stopping...");
@@ -117,6 +125,178 @@ void FITSTab::clearRecentFITS()
     connect(recentImages, &QListWidget::currentRowChanged, this, &FITSTab::selectRecentFITS);
 }
 
+void FITSTab::forgetRecentFile(const QString &filename)
+{
+    if (!recentImages)
+        return;
+
+    // Removing the current row must not load another image
+    const QSignalBlocker blocker(recentImages);
+    const QList<QListWidgetItem *> items = recentImages->findItems(filename, Qt::MatchExactly);
+    for (QListWidgetItem *item : items)
+        delete item;
+}
+
+void FITSTab::initBlink(const QString &topDir, const BlinkList::ScanResult &scan)
+{
+    m_BlinkTopDir = QDir(topDir).absolutePath();
+    m_Blink.setFiles(scan.files);
+    m_BlinkLastScan.start();
+
+    if (m_BlinkWatcher == nullptr)
+    {
+        // A change in a watched directory starts one rescan a little later, so a burst of changes
+        // (a whole sequence being copied, say) causes a single scan.
+        m_BlinkWatcher = new QFileSystemWatcher(this);
+        connect(m_BlinkWatcher, &QFileSystemWatcher::directoryChanged, this, [this]()
+        {
+            if (!m_BlinkRescanTimer.isActive())
+                m_BlinkRescanTimer.start(BLINK_RESCAN_DELAY_MS);
+        });
+        m_BlinkRescanTimer.setSingleShot(true);
+        connect(&m_BlinkRescanTimer, &QTimer::timeout, this, [this]()
+        {
+            rescanBlink();
+        });
+    }
+    watchBlinkDirs(scan.dirs);
+
+    // The panel exists already when the tab is set up again; setupBlinkPanel() then does nothing
+    setupBlinkPanel();
+    refreshBlinkPanel();
+}
+
+void FITSTab::setBlinkUpto(int index)
+{
+    m_Blink.setCurrent(index);
+    selectBlinkRow();
+}
+
+bool FITSTab::rescanBlink(qint64 ifOlderThanMs)
+{
+    if (!isBlinkTab())
+        return false;
+    if (ifOlderThanMs > 0 && m_BlinkLastScan.isValid() && m_BlinkLastScan.elapsed() < ifOlderThanMs)
+        return false;
+
+    const BlinkList::ScanResult scan = BlinkList::scanDirectory(m_BlinkTopDir, BLINK_MIN_FILE_AGE_MS);
+    m_BlinkLastScan.start();
+    watchBlinkDirs(scan.dirs);
+
+    // A new image that may still be being written is added by another scan once it is old enough
+    const bool newYoungFile = std::any_of(scan.youngFiles.cbegin(), scan.youngFiles.cend(),
+                                          [this](const QString & file)
+    {
+        return !m_Blink.files().contains(file);
+    });
+    if (newYoungFile && !m_BlinkRescanTimer.isActive())
+        m_BlinkRescanTimer.start(BLINK_MIN_FILE_AGE_MS);
+
+    if (!m_Blink.update(scan))
+        return false;
+
+    refreshBlinkPanel();
+    Q_EMIT blinkListChanged();
+    return true;
+}
+
+void FITSTab::removeCurrentBlink()
+{
+    m_Blink.removeCurrent();
+    refreshBlinkPanel();
+}
+
+void FITSTab::watchBlinkDirs(const QStringList &dirs)
+{
+    if (m_BlinkWatcher == nullptr)
+        return;
+
+    const QStringList watched = m_BlinkWatcher->directories();
+    QStringList added, removed;
+    for (const QString &dir : dirs)
+    {
+        if (!watched.contains(dir))
+            added.append(dir);
+    }
+    for (const QString &dir : watched)
+    {
+        if (!dirs.contains(dir))
+            removed.append(dir);
+    }
+    if (!removed.isEmpty())
+        m_BlinkWatcher->removePaths(removed);
+    if (!added.isEmpty())
+    {
+        // Without a watch (network share, inotify limit) new images still show up: the viewer rescans
+        // before it steps to another image.
+        const QStringList failed = m_BlinkWatcher->addPaths(added);
+        if (!failed.isEmpty())
+            qCDebug(KSTARS_FITS) << "Blink: cannot watch" << failed;
+    }
+}
+
+void FITSTab::setupBlinkPanel()
+{
+    if (!fitsSplitter || m_BlinkPanel || !isBlinkTab())
+        return;
+
+    // A panel of its own right of the image, shown when the tab opens, File > Blink File List hides and shows it.
+    // Not a page of the tool box, so it can stay open next to e.g. the FITS Header.
+    m_BlinkPanel = new QWidget();
+    QVBoxLayout *layout = new QVBoxLayout(m_BlinkPanel);
+    QLabel *topDirLabel = new QLabel(m_BlinkTopDir, m_BlinkPanel);
+    topDirLabel->setWordWrap(true);
+    topDirLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    layout->addWidget(topDirLabel);
+    m_BlinkFiles = new QListWidget(m_BlinkPanel);
+    m_BlinkFiles->setObjectName(QStringLiteral("blinkFiles"));
+    layout->addWidget(m_BlinkFiles);
+    m_BlinkPanel->hide();
+    fitsSplitter->addWidget(m_BlinkPanel);
+    // Dragging the handle can't make it disappear while the menu entry says it is shown
+    fitsSplitter->setCollapsible(fitsSplitter->indexOf(m_BlinkPanel), false);
+    // When the window is resized the image takes the change, the side panels keep their width
+    fitsSplitter->setStretchFactor(fitsSplitter->indexOf(m_View.get()), 1);
+
+    connect(m_BlinkFiles, &QListWidget::currentRowChanged, this, [this](int row)
+    {
+        if (row >= 0)
+            Q_EMIT blinkFileSelected(row);
+    });
+
+    m_View->setBlinkStepKeys(true);
+    connect(m_View.get(), &FITSView::blinkStepRequested, this, &FITSTab::blinkStepRequested);
+
+    refreshBlinkPanel();
+    setBlinkFilesShown(true);
+}
+
+void FITSTab::refreshBlinkPanel()
+{
+    if (!m_BlinkFiles)
+        return;
+
+    const QSignalBlocker blocker(m_BlinkFiles);
+    m_BlinkFiles->clear();
+    const QDir topDir(m_BlinkTopDir);
+    for (const QString &file : m_Blink.files())
+    {
+        QListWidgetItem *item = new QListWidgetItem(topDir.relativeFilePath(file), m_BlinkFiles);
+        item->setToolTip(file);
+    }
+    selectBlinkRow();
+}
+
+void FITSTab::selectBlinkRow()
+{
+    if (!m_BlinkFiles || m_Blink.isEmpty())
+        return;
+
+    const QSignalBlocker blocker(m_BlinkFiles);
+    m_BlinkFiles->setCurrentRow(m_Blink.current());
+    m_BlinkFiles->scrollToItem(m_BlinkFiles->currentItem());
+}
+
 bool FITSTab::setupView(FITSMode mode, FITSScale filter)
 {
     if (m_View.isNull())
@@ -196,6 +376,9 @@ bool FITSTab::setupView(FITSMode mode, FITSScale filter)
 
         //This code allows the fitsTools to start in a closed state
         fitsSplitter->setSizes(QList<int>() << 0 << m_View->width() );
+
+        // Blink tabs (initBlink() is called before the first image is loaded) also get the Blink Files panel
+        setupBlinkPanel();
 
         vlayout->addWidget(fitsSplitter);
 
@@ -1582,6 +1765,34 @@ void FITSTab::typeFilterItemChanged(QTreeWidgetItem *item, int column)
 void FITSTab::headerFITS()
 {
     toggleToolPage(fitsHeaderDialog);
+}
+
+bool FITSTab::isBlinkFilesShown() const
+{
+    return m_BlinkPanel && !m_BlinkPanel->isHidden();
+}
+
+void FITSTab::setBlinkFilesShown(bool shown)
+{
+    if (!m_BlinkPanel || !fitsSplitter || shown == isBlinkFilesShown())
+        return;
+
+    if (!shown)
+    {
+        m_BlinkPanel->hide();
+        return;
+    }
+
+    // The width for the panel comes from the image, the tool box keeps its width. Before the tab is laid out the
+    // sizes are only placeholders: the image, the only part that stretches, then gets the rest.
+    QList<int> sizes = fitsSplitter->sizes();
+    const int viewIndex = fitsSplitter->indexOf(m_View.get());
+    const int panelIndex = fitsSplitter->indexOf(m_BlinkPanel);
+    m_BlinkPanel->show();
+    sizes[panelIndex] = SIDE_PANEL_WIDTH;
+    sizes[viewIndex] = std::max(sizes.value(viewIndex) - SIDE_PANEL_WIDTH, SIDE_PANEL_WIDTH);
+    fitsSplitter->setSizes(sizes);
+    selectBlinkRow();
 }
 
 bool FITSTab::saveFile()

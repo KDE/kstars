@@ -84,3 +84,12 @@ and maximum pixel values for the loaded images.
 Tests CFA (Bayer matrix) debayering for FITS files that include a `BAYERPAT`
 keyword, verifying that the correct RGGB / BGGR / GRBG / GBRG patterns produce
 the expected colour-channel separation.
+
+### `testblinklist.cpp`
+
+Tests `BlinkList`, the file list of a FITS Viewer blink tab (Open/Blink Directory): which suffixes count as images,
+the natural sort order (`img_2` before `img_10`, the files of a directory before its sub-directories), the directory
+scan (hidden files and symbolic links skipped, recently modified files reported separately), keeping the shown image
+when the list is rescanned, removing the shown image and stepping with wrap-around. It needs no FITS files and no
+StellarSolver. The viewer side (arrow keys, file list, new images, Move to Trash) is covered by the UI test
+`Tests/kstars_ui/test_fitsviewer`.

@@ -40,6 +40,7 @@
 #include <QApplication>
 #include <QImageReader>
 #include <QGestureEvent>
+#include <QKeyEvent>
 #include <QMutexLocker>
 #include <QElapsedTimer>
 
@@ -2762,6 +2763,22 @@ void FITSView::wheelEvent(QWheelEvent *event)
     }
 
     Q_EMIT zoomRubberBand(getCurrentZoom() / ZOOM_DEFAULT);
+}
+
+void FITSView::keyPressEvent(QKeyEvent *event)
+{
+    // In a blink tab, plain Left/Right step to the previous/next image while the image fits the view
+    // horizontally (nothing to scroll). Zoomed in, they scroll the image as before.
+    const bool arrow = event->key() == Qt::Key_Left || event->key() == Qt::Key_Right;
+    const bool plain = (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier;
+    const bool fitsHorizontally = horizontalScrollBar()->maximum() <= horizontalScrollBar()->minimum();
+    if (m_BlinkStepKeys && arrow && plain && fitsHorizontally)
+    {
+        Q_EMIT blinkStepRequested(event->key() == Qt::Key_Right ? 1 : -1);
+        event->accept();
+        return;
+    }
+    QScrollArea::keyPressEvent(event);
 }
 
 /**

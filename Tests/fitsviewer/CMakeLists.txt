@@ -48,3 +48,8 @@ TARGET_LINK_LIBRARIES( testsolverbenchmark ${TEST_LIBRARIES})
 ADD_TEST( NAME SolverBenchmarkTest COMMAND testsolverbenchmark )
 SET_TESTS_PROPERTIES( SolverBenchmarkTest PROPERTIES LABELS "benchmark")
 endif()
+
+ADD_EXECUTABLE( testblinklist testblinklist.cpp )
+TARGET_LINK_LIBRARIES( testblinklist ${TEST_LIBRARIES})
+ADD_TEST( NAME BlinkListTest COMMAND testblinklist )
+SET_TESTS_PROPERTIES( BlinkListTest PROPERTIES LABELS "stable")

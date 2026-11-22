@@ -11,17 +11,24 @@
 #include "kstars_ui_tests.h"
 #include "kstars.h"
 #include "Options.h"
+#include "fitsviewer/fitscommon.h"
 #include "fitsviewer/fitstab.h"
 #include "fitsviewer/fitsview.h"
 #include "fitsviewer/fitsviewer.h"
 
 #include <KActionCollection>
+#include <KMessageBox>
+#include <KStandardAction>
 
 #include <QAction>
 #include <QApplication>
 #include <QDialog>
+#include <QDirIterator>
 #include <QElapsedTimer>
+#include <QListWidget>
+#include <QScrollBar>
 #include <QSplitter>
+#include <QStatusBar>
 #include <QTabWidget>
 #include <QTimer>
 #include <QToolBox>
@@ -33,9 +40,17 @@
 
 namespace
 {
-// Small enough to fit the view at 100 %
+// The "don't ask again" name of the Move to Trash question
+const QString TRASH_QUESTION = QStringLiteral("fits_viewer_move_to_trash");
+
+// Small enough to fit the view at 100 %, large enough to need a scroll bar when zoomed in
 constexpr long IMAGE_WIDTH = 400;
 constexpr long IMAGE_HEIGHT = 300;
+
+QString trashActionName()
+{
+    return QString(KStandardAction::name(KStandardAction::MoveToTrash));
+}
 
 // Runs an action while rejecting any dialog it opens. Returns true if a dialog was shown. If dialogParent is
 // given, it receives the parent of the (last) dialog. beforeReject runs while the dialog is still open.
@@ -91,6 +106,8 @@ void TestFITSViewer::cleanupTestCase()
 
 void TestFITSViewer::init()
 {
+    KMessageBox::enableMessage(TRASH_QUESTION);
+
     // Below the test HOME (not in the temporary directory, whose files the viewer treats as Ekos previews)
     m_Dir.reset(new QTemporaryDir(QDir::homePath() + "/blink-XXXXXX"));
     QVERIFY(m_Dir->isValid());
@@ -168,6 +185,12 @@ QSharedPointer<FITSView> TestFITSViewer::view() const
     return tab ? tab->getView() : QSharedPointer<FITSView>();
 }
 
+QListWidget *TestFITSViewer::blinkFiles() const
+{
+    QPointer<FITSTab> tab = blinkTab();
+    return tab ? tab->findChild<QListWidget *>("blinkFiles") : nullptr;
+}
+
 QString TestFITSViewer::currentTitle() const
 {
     QTabWidget *tabs = tabWidget();
@@ -193,6 +216,21 @@ bool TestFITSViewer::waitForTitle(const QString &title, int timeoutMs)
         QTest::qWait(50);
     }
     qWarning() << "Tab title is" << currentTitle() << "instead of" << title;
+    return false;
+}
+
+bool TestFITSViewer::trashedCopyExists(const QString &fileName) const
+{
+    // The trash is in the data directory of the test environment, next to the test HOME
+    const QString root = QFileInfo(QDir::homePath()).absolutePath();
+    QDirIterator it(root, QDir::Files | QDir::AllDirs | QDir::Hidden | QDir::NoDotAndDotDot,
+                    QDirIterator::Subdirectories);
+    while (it.hasNext())
+    {
+        const QString path = it.next();
+        if (it.fileInfo().isFile() && it.fileName() == fileName && path.contains("/Trash/files/"))
+            return true;
+    }
     return false;
 }
 
@@ -278,6 +316,246 @@ void TestFITSViewer::testSidePanelsToggle()
     viewerAction("image_stats")->trigger();
     QTRY_VERIFY_WITH_TIMEOUT(!toolBoxOpen(), 5000);
 
+    // The FITS Header and the Blink Files list (shown from the start) can be open at the same time, and close
+    // separately
+    QVERIFY(viewerAction("blink_files")->isChecked());
+    viewerAction("fits_header")->trigger();
+    QTRY_VERIFY_WITH_TIMEOUT(toolBoxOpen() && blinkFiles()->isVisible(), 5000);
+    QVERIFY(fitsView->width() > 0);
+    viewerAction("fits_header")->trigger();
+    QTRY_VERIFY_WITH_TIMEOUT(!toolBoxOpen(), 5000);
+    QVERIFY(blinkFiles()->isVisible());
+    viewerAction("blink_files")->trigger();
+    QTRY_VERIFY_WITH_TIMEOUT(!blinkFiles()->isVisible(), 5000);
+}
+
+void TestFITSViewer::testOpenBlinkDirectory()
+{
+    QSharedPointer<FITSView> fitsView = view();
+    QVERIFY(fitsView);
+    // The arrow keys work without clicking the image first
+    QCOMPARE(m_Viewer->focusWidget(), fitsView.get());
+
+    QListWidget *list = blinkFiles();
+    QVERIFY(list != nullptr);
+    QStringList shown;
+    for (int i = 0; i < list->count(); ++i)
+        shown << list->item(i)->text();
+    // Natural order, paths relative to the blink directory
+    const QStringList expected = { "img_1.fits", "img_2.fits", "img_10.fits", "sub/img_3.fits" };
+    QCOMPARE(shown, expected);
+    QCOMPARE(list->currentRow(), 0);
+
+    QVERIFY(viewerAction("next_blink")->isEnabled());
+    QVERIFY(viewerAction("previous_blink")->isEnabled());
+    QVERIFY(viewerAction(trashActionName())->isEnabled());
+
+    // The list is a panel of its own, not a page of the tool box, shown when the folder is opened
+    QAction *showList = viewerAction("blink_files");
+    QVERIFY(showList->isEnabled());
+    QVERIFY(showList->isCheckable());
+    QVERIFY(showList->isChecked());
+    QTRY_VERIFY_WITH_TIMEOUT(list->isVisible(), 5000);
+    for (QWidget *w = list; w != nullptr; w = w->parentWidget())
+        QVERIFY2(qobject_cast<QToolBox *>(w) == nullptr, "The Blink Files list is inside the tool box");
+    // A side panel, not half of the window (the viewer is 1000 pixels wide)
+    QWidget *panel = list->parentWidget();
+    QTRY_VERIFY_WITH_TIMEOUT(panel->width() >= 150 && panel->width() <= 260, 5000);
+    QVERIFY(fitsView->width() > 2 * panel->width());
+
+    // File > Blink File List hides it, and shows it again
+    showList->trigger();
+    QVERIFY(!showList->isChecked());
+    QTRY_VERIFY_WITH_TIMEOUT(!list->isVisible(), 5000);
+    showList->trigger();
+    QVERIFY(showList->isChecked());
+    QTRY_VERIFY_WITH_TIMEOUT(list->isVisible() && list->width() > 0, 5000);
+    // The current image stays selected
+    QCOMPARE(list->currentRow(), 0);
+}
+
+void TestFITSViewer::testArrowKeysStep()
+{
+    QSharedPointer<FITSView> fitsView = view();
+    QVERIFY(fitsView);
+    QCOMPARE(fitsView->horizontalScrollBar()->maximum(), 0);
+
+    const QStringList forward = { "2/4 img_2.fits", "3/4 img_10.fits", "4/4 img_3.fits", "1/4 img_1.fits" };
+    for (const QString &title : forward)
+    {
+        QTest::keyClick(fitsView.get(), Qt::Key_Right);
+        QVERIFY(waitForTitle(title));
+    }
+    QTest::keyClick(fitsView.get(), Qt::Key_Left);
+    QVERIFY(waitForTitle("4/4 img_3.fits"));
+    QCOMPARE(blinkFiles()->currentRow(), 3);
+
+    // An arrow key with a modifier doesn't step
+    QTest::keyClick(fitsView.get(), Qt::Key_Right, Qt::AltModifier);
+    QTest::qWait(1000);
+    QCOMPARE(currentTitle(), QString("4/4 img_3.fits"));
+
+    // The old shortcuts still work next to the arrow keys
+    QCOMPARE(viewerAction("next_blink")->shortcut(), QKeySequence(QKeySequence::SelectNextWord));
+    QCOMPARE(viewerAction("previous_blink")->shortcut(), QKeySequence(QKeySequence::SelectPreviousWord));
+    viewerAction("next_blink")->trigger();
+    QVERIFY(waitForTitle("1/4 img_1.fits"));
+    viewerAction("previous_blink")->trigger();
+    QVERIFY(waitForTitle("4/4 img_3.fits"));
+
+    // After stepping, the tab still reports to the viewer (the status bar used to stop updating)
+    Q_EMIT blinkTab()->newStatus(QStringLiteral("blink-probe"), FITS_MESSAGE);
+    QCOMPARE(m_Viewer->statusBar()->currentMessage(), QString("blink-probe"));
+}
+
+void TestFITSViewer::testArrowKeysScrollWhenZoomed()
+{
+    QSharedPointer<FITSView> fitsView = view();
+    QVERIFY(fitsView);
+    QScrollBar *bar = fitsView->horizontalScrollBar();
+
+    for (int i = 0; i < 20 && bar->maximum() <= bar->minimum(); ++i)
+    {
+        blinkTab()->ZoomIn();
+        QTest::qWait(100);
+    }
+    QTRY_VERIFY_WITH_TIMEOUT(bar->maximum() > bar->minimum(), 5000);
+
+    // Zoomed in: Right scrolls the image and stays on it
+    bar->setValue(bar->minimum());
+    QTest::keyClick(fitsView.get(), Qt::Key_Right);
+    QTRY_VERIFY_WITH_TIMEOUT(bar->value() > bar->minimum(), 2000);
+    QTest::qWait(1000);
+    QCOMPARE(currentTitle(), QString("1/4 img_1.fits"));
+    QCOMPARE(blinkTab()->blinkUpto(), 0);
+
+    // Zoomed to fit again: Right steps
+    fitsView->ZoomToFit();
+    QTRY_VERIFY_WITH_TIMEOUT(bar->maximum() <= bar->minimum(), 5000);
+    QTest::keyClick(fitsView.get(), Qt::Key_Right);
+    QVERIFY(waitForTitle("2/4 img_2.fits"));
+}
+
+void TestFITSViewer::testFileListSelects()
+{
+    QListWidget *list = blinkFiles();
+    QVERIFY(list != nullptr);
+
+    list->setCurrentRow(2);
+    QVERIFY(waitForTitle("3/4 img_10.fits"));
+    QCOMPARE(blinkTab()->blinkUpto(), 2);
+
+    // Stepping moves the list along
+    QTest::keyClick(view().get(), Qt::Key_Left);
+    QVERIFY(waitForTitle("2/4 img_2.fits"));
+    QCOMPARE(list->currentRow(), 1);
+}
+
+void TestFITSViewer::testDirectoryChanges()
+{
+    blinkFiles()->setCurrentRow(3);
+    QVERIFY(waitForTitle("4/4 img_3.fits"));
+
+    // Next on the last image looks for new images first (also where the directory watch doesn't work), so it shows
+    // a new image instead of wrapping around. Wait past the rescan throttle, then step before the watch reacts.
+    QTest::qWait(1200);
+    QVERIFY(writeImage("sub/img_4.fits", 4));
+    QTest::keyClick(view().get(), Qt::Key_Right);
+    QVERIFY(waitForTitle("5/5 img_4.fits"));
+
+    // A new image found by the directory watch: the shown image stays, its number changes
+    QVERIFY(writeImage("img_11.fits", 11));
+    QTRY_COMPARE_WITH_TIMEOUT(blinkTab()->blinkFilenames().size(), 6, 10000);
+    QVERIFY(waitForTitle("6/6 img_4.fits"));
+    QCOMPARE(blinkFiles()->count(), 6);
+    QCOMPARE(blinkFiles()->currentRow(), 5);
+
+    // A new image that may still be being written is added once it is a little older
+    QVERIFY(writeImage("img_12.fits", 12, true));
+    QTRY_COMPARE_WITH_TIMEOUT(blinkTab()->blinkFilenames().size(), 7, 15000);
+    QVERIFY(waitForTitle("7/7 img_4.fits"));
+
+    // The shown image is deleted outside KStars: the image that takes its place is shown
+    QVERIFY(QFile::remove(imagePath("sub/img_4.fits")));
+    QVERIFY(waitForTitle("6/6 img_3.fits"));
+    QCOMPARE(blinkFiles()->count(), 6);
+}
+
+void TestFITSViewer::testMoveToTrashCancel()
+{
+    QTest::keyClick(view().get(), Qt::Key_Right);
+    QVERIFY(waitForTitle("2/4 img_2.fits"));
+
+    // The question is asked, and Cancel keeps the image
+    QVERIFY(triggerRejectingDialogs(viewerAction(trashActionName())));
+    QVERIFY(QFile::exists(imagePath("img_2.fits")));
+    QTest::qWait(500);
+    QCOMPARE(currentTitle(), QString("2/4 img_2.fits"));
+    QCOMPARE(blinkTab()->blinkFilenames().size(), 4);
+}
+
+void TestFITSViewer::testMoveToTrash()
+{
+    KMessageBox::saveDontShowAgainContinue(TRASH_QUESTION);
+    QCOMPARE(viewerAction(trashActionName())->shortcut(), QKeySequence(Qt::Key_Delete));
+
+    QTest::keyClick(view().get(), Qt::Key_Right);
+    QVERIFY(waitForTitle("2/4 img_2.fits"));
+    const QString trashed = imagePath("img_2.fits");
+
+    QVERIFY(!triggerRejectingDialogs(viewerAction(trashActionName())));
+    QVERIFY(waitForTitle("2/3 img_10.fits"));
+    QVERIFY(!QFile::exists(trashed));
+    QVERIFY(trashedCopyExists("img_2.fits"));
+    QCOMPARE(blinkFiles()->count(), 3);
+    QCOMPARE(blinkFiles()->currentRow(), 1);
+
+    // Gone from Recent Images too, which still has the first image
+    bool recentListFound = false;
+    for (QListWidget *list : blinkTab()->findChildren<QListWidget *>())
+    {
+        if (list == blinkFiles())
+            continue;
+        QVERIFY(list->findItems(trashed, Qt::MatchExactly).isEmpty());
+        if (!list->findItems(imagePath("img_1.fits"), Qt::MatchExactly).isEmpty())
+            recentListFound = true;
+    }
+    QVERIFY(recentListFound);
+
+    // The last image of the list: the one before it is shown
+    QTest::keyClick(view().get(), Qt::Key_Right);
+    QVERIFY(waitForTitle("3/3 img_3.fits"));
+    QVERIFY(!triggerRejectingDialogs(viewerAction(trashActionName())));
+    QVERIFY(waitForTitle("2/2 img_10.fits"));
+    QVERIFY(!QFile::exists(imagePath("sub/img_3.fits")));
+}
+
+void TestFITSViewer::testMoveToTrashClosesTab()
+{
+    KMessageBox::saveDontShowAgainContinue(TRASH_QUESTION);
+
+    const QStringList titles = { "1/3 img_2.fits", "1/2 img_10.fits", "1/1 img_3.fits" };
+    for (const QString &title : titles)
+    {
+        QVERIFY(!triggerRejectingDialogs(viewerAction(trashActionName())));
+        QVERIFY(waitForTitle(title));
+    }
+    QVERIFY(!triggerRejectingDialogs(viewerAction(trashActionName())));
+    QTRY_VERIFY_WITH_TIMEOUT(m_Viewer->tabs().isEmpty(), 5000);
+    QVERIFY(!viewerAction(trashActionName())->isEnabled());
+    QVERIFY(!viewerAction("blink_files")->isEnabled());
+    QVERIFY(!viewerAction("next_blink")->isEnabled());
+
+    // A tab with a single image (not a blink tab) is closed as well
+    QVERIFY(writeImage("single.fits", 20));
+    m_Viewer->loadFile(QUrl::fromLocalFile(imagePath("single.fits")));
+    QTRY_COMPARE_WITH_TIMEOUT(m_Viewer->tabs().size(), 1, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(viewerAction(trashActionName())->isEnabled(), 5000);
+    QVERIFY(!viewerAction("blink_files")->isEnabled());
+    QVERIFY(!triggerRejectingDialogs(viewerAction(trashActionName())));
+    QTRY_VERIFY_WITH_TIMEOUT(m_Viewer->tabs().isEmpty(), 5000);
+    QVERIFY(!QFile::exists(imagePath("single.fits")));
+    QVERIFY(trashedCopyExists("single.fits"));
 }
 
 QTEST_KSTARS_MAIN(TestFITSViewer)

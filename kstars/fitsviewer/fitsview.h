@@ -40,6 +40,7 @@ class QAction;
 class QEvent;
 class QGestureEvent;
 class QImage;
+class QKeyEvent;
 class QLabel;
 class QPinchGesture;
 class QResizeEvent;
@@ -211,6 +212,16 @@ class FITSView : public QScrollArea
         CursorMode getCursorMode();
         void setCursorMode(CursorMode mode);
         void updateMouseCursor();
+
+        /**
+         * @brief Lets the plain Left and Right arrow keys step through the images of a blink tab.
+         * They only step while the image fits the view horizontally. When it is zoomed in, they scroll the
+         * image as before.
+         */
+        void setBlinkStepKeys(bool enabled)
+        {
+            m_BlinkStepKeys = enabled;
+        }
 
         // Zoom related
         void cleanUpZoom(QPoint viewCenter = QPoint());
@@ -392,6 +403,8 @@ class FITSView : public QScrollArea
         void pinchTriggered(QPinchGesture *gesture);
 
     protected:
+        void keyPressEvent(QKeyEvent *event) override;
+
         double average();
         double stddev();
         void calculateMaxPixel(double min, double max);
@@ -536,6 +549,8 @@ class FITSView : public QScrollArea
         int magnifyingGlassY { -1 };
         bool showMagnifyingGlass { false };
         bool m_Suspended {false};
+        // Plain Left/Right step through the blink images (see setBlinkStepKeys()).
+        bool m_BlinkStepKeys { false };
         // Schedule updated when we have changes that adds
         // information to the view (not just zoom)
         bool m_QueueUpdate {false};
@@ -590,6 +605,11 @@ class FITSView : public QScrollArea
          * @param filePath absolute path to the saved FITS file
          */
         void stackFrameSaved(int frameNumber, const QString &filePath);
+        /**
+         * @brief blinkStepRequested emitted when Left (-1) or Right (+1) was pressed to step through the blink
+         * images (only after setBlinkStepKeys(true)).
+         */
+        void blinkStepRequested(int steps);
 
         friend class FITSLabel;
 };
