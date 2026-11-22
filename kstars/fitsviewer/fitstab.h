@@ -200,6 +200,10 @@ class FITSTab : public QWidget
 
     private:
         bool setupView(FITSMode mode, FITSScale filter);
+        // Opens the tool box left of the image on page.
+        void openToolPage(QWidget *page);
+        // Opens the tool box on page, or closes it if it shows page already. Returns true if it opened.
+        bool toggleToolPage(QWidget *page);
         void processData();
         void imageSolved(bool success);
 

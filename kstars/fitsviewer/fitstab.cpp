@@ -34,6 +34,8 @@
 #include <KLocalizedString>
 
 constexpr int CAT_OBJ_SORT_ROLE = Qt::UserRole + 1;
+// Width of an opened side panel, as before for the tool box
+constexpr int SIDE_PANEL_WIDTH = 200;
 const auto TEXT_START = ki18n("Start");
 const auto TEXT_STOP = ki18n("Stop");
 const auto TEXT_STOPPING = ki18n("Stopping...");
@@ -437,12 +439,53 @@ void FITSTab::copyFITS()
 
 void FITSTab::histoFITS()
 {
-    if (fitsTools && m_HistogramEditor)
-        fitsTools->setCurrentWidget(m_HistogramEditor);
-    if(m_View->width() > 200)
-        fitsSplitter->setSizes(QList<int>() << 200 << m_View->width() - 200);
+    toggleToolPage(m_HistogramEditor);
+}
+
+bool FITSTab::toggleToolPage(QWidget *page)
+{
+    if (!fitsTools || !fitsSplitter || !page)
+        return false;
+
+    // Clicking the action of the page that is shown closes the panel again
+    const bool open = fitsSplitter->sizes().value(0) > 0;
+    if (open && fitsTools->currentWidget() == page)
+    {
+        QList<int> sizes = fitsSplitter->sizes();
+        const int viewIndex = fitsSplitter->indexOf(m_View.get());
+        sizes[viewIndex] += sizes[0];
+        sizes[0] = 0;
+        fitsSplitter->setSizes(sizes);
+        return false;
+    }
+
+    openToolPage(page);
+    return true;
+}
+
+void FITSTab::openToolPage(QWidget *page)
+{
+    if (!fitsTools || !fitsSplitter || !page)
+        return;
+
+    fitsTools->setCurrentWidget(page);
+
+    // Only the tool box and the image change, any other panel keeps its width
+    QList<int> sizes = fitsSplitter->sizes();
+    const int viewIndex = fitsSplitter->indexOf(m_View.get());
+    const int width = sizes.value(0) + sizes.value(viewIndex);
+    if (width > SIDE_PANEL_WIDTH)
+    {
+        sizes[0] = SIDE_PANEL_WIDTH;
+        sizes[viewIndex] = width - SIDE_PANEL_WIDTH;
+    }
     else
-        fitsSplitter->setSizes(QList<int>() << 50 << 50);
+    {
+        // Not laid out yet or very narrow: half each (the splitter scales the sizes)
+        sizes[0] = 50;
+        sizes[viewIndex] = 50;
+    }
+    fitsSplitter->setSizes(sizes);
 }
 
 void FITSTab::displayStats(bool roi)
@@ -498,13 +541,8 @@ void FITSTab::displayStats(bool roi)
 
 void FITSTab::statFITS()
 {
-    if (fitsTools && statWidget)
-        fitsTools->setCurrentWidget(statWidget);
-    if(m_View->width() > 200)
-        fitsSplitter->setSizes(QList<int>() << 200 << m_View->width() - 200);
-    else
-        fitsSplitter->setSizes(QList<int>() << 50 << 50);
-    displayStats(m_View->isSelectionRectShown());
+    if (toggleToolPage(statWidget))
+        displayStats(m_View->isSelectionRectShown());
 }
 
 void FITSTab::loadFITSHeader()
@@ -649,13 +687,7 @@ void FITSTab::queriedCatalogObjects()
 {
     // Show the Catalog Objects item (unless already shown)
     if (fitsTools->currentIndex() != m_CatalogObjectItem)
-    {
-        fitsTools->setCurrentIndex(m_CatalogObjectItem);
-        if(m_View->width() > 200)
-            fitsSplitter->setSizes(QList<int>() << 200 << m_View->width() - 200);
-        else
-            fitsSplitter->setSizes(QList<int>() << 50 << 50);
-    }
+        openToolPage(m_CatalogObjectWidget);
 
     m_CatalogObjectUI.status->setText(i18n("Simbad query in progress..."));
 }
@@ -1549,12 +1581,7 @@ void FITSTab::typeFilterItemChanged(QTreeWidgetItem *item, int column)
 
 void FITSTab::headerFITS()
 {
-    if (fitsTools && fitsHeaderDialog)
-        fitsTools->setCurrentWidget(fitsHeaderDialog);
-    if(m_View->width() > 200)
-        fitsSplitter->setSizes(QList<int>() << 200 << m_View->width() - 200);
-    else
-        fitsSplitter->setSizes(QList<int>() << 50 << 50);
+    toggleToolPage(fitsHeaderDialog);
 }
 
 bool FITSTab::saveFile()

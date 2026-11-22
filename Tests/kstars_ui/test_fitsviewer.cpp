@@ -11,6 +11,8 @@
 #include "kstars_ui_tests.h"
 #include "kstars.h"
 #include "Options.h"
+#include "fitsviewer/fitstab.h"
+#include "fitsviewer/fitsview.h"
 #include "fitsviewer/fitsviewer.h"
 
 #include <KActionCollection>
@@ -19,8 +21,10 @@
 #include <QApplication>
 #include <QDialog>
 #include <QElapsedTimer>
+#include <QSplitter>
 #include <QTabWidget>
 #include <QTimer>
+#include <QToolBox>
 
 #include <fitsio.h>
 
@@ -29,6 +33,7 @@
 
 namespace
 {
+// Small enough to fit the view at 100 %
 constexpr long IMAGE_WIDTH = 400;
 constexpr long IMAGE_HEIGHT = 300;
 
@@ -149,6 +154,20 @@ QTabWidget *TestFITSViewer::tabWidget() const
     return qobject_cast<QTabWidget *>(m_Viewer->centralWidget());
 }
 
+QPointer<FITSTab> TestFITSViewer::blinkTab() const
+{
+    QTabWidget *tabs = tabWidget();
+    if (tabs == nullptr || tabs->currentIndex() < 0 || tabs->currentIndex() >= m_Viewer->tabs().size())
+        return nullptr;
+    return m_Viewer->tabs().at(tabs->currentIndex());
+}
+
+QSharedPointer<FITSView> TestFITSViewer::view() const
+{
+    QPointer<FITSTab> tab = blinkTab();
+    return tab ? tab->getView() : QSharedPointer<FITSView>();
+}
+
 QString TestFITSViewer::currentTitle() const
 {
     QTabWidget *tabs = tabWidget();
@@ -223,6 +242,42 @@ void TestFITSViewer::testFileDialogsBelongToViewer()
     QCOMPARE(terminated, 1);
     QTRY_COMPARE_WITH_TIMEOUT(ks->getFITSViewers().size(), viewers, 5000);
     QVERIFY(ks->getFITSViewers().contains(m_Viewer));
+}
+
+void TestFITSViewer::testSidePanelsToggle()
+{
+    QSharedPointer<FITSView> fitsView = view();
+    QVERIFY(fitsView);
+    auto splitter = qobject_cast<QSplitter *>(fitsView->parentWidget());
+    QVERIFY(splitter != nullptr);
+    auto toolBox = blinkTab()->findChild<QToolBox *>();
+    QVERIFY(toolBox != nullptr);
+    auto toolBoxOpen = [splitter]()
+    {
+        return splitter->sizes().value(0) > 0;
+    };
+    auto shownPage = [toolBox]()
+    {
+        return toolBox->itemText(toolBox->currentIndex()).remove('&');
+    };
+    QVERIFY(!toolBoxOpen());
+
+    // File > FITS Header opens the tool box on the header, a second click closes it
+    viewerAction("fits_header")->trigger();
+    QTRY_VERIFY_WITH_TIMEOUT(toolBoxOpen(), 5000);
+    QCOMPARE(shownPage(), QString("FITS Header"));
+    viewerAction("fits_header")->trigger();
+    QTRY_VERIFY_WITH_TIMEOUT(!toolBoxOpen(), 5000);
+
+    // Another page while the tool box is open: it switches the page and stays open
+    viewerAction("fits_header")->trigger();
+    QTRY_VERIFY_WITH_TIMEOUT(toolBoxOpen(), 5000);
+    viewerAction("image_stats")->trigger();
+    QCOMPARE(shownPage(), QString("Statistics"));
+    QVERIFY(toolBoxOpen());
+    viewerAction("image_stats")->trigger();
+    QTRY_VERIFY_WITH_TIMEOUT(!toolBoxOpen(), 5000);
+
 }
 
 QTEST_KSTARS_MAIN(TestFITSViewer)

@@ -23,11 +23,13 @@
 
 #include <memory>
 
+class FITSTab;
+class FITSView;
 class FITSViewer;
 class QTabWidget;
 
 /**
- * @brief UI tests for the FITS Viewer: its file dialogs.
+ * @brief UI tests for the FITS Viewer: its file dialogs and the side panels.
  *
  * No INDI devices are used. Each test starts with a blink tab of small FITS files written below the test HOME.
  */
@@ -46,11 +48,15 @@ class TestFITSViewer : public QObject
 
         /** @brief The file dialogs belong to the viewer window; a cancelled new viewer doesn't stay open. */
         void testFileDialogsBelongToViewer();
+        /** @brief FITS Header / Statistics close the tool box on a second click, another page switches it. */
+        void testSidePanelsToggle();
 
     private:
         bool writeImage(const QString &relativePath, int seed, bool recent = false);
         QString imagePath(const QString &relativePath) const;
         QTabWidget *tabWidget() const;
+        QPointer<FITSTab> blinkTab() const;
+        QSharedPointer<FITSView> view() const;
         QString currentTitle() const;
         QAction *viewerAction(const QString &name) const;
         bool waitForTitle(const QString &title, int timeoutMs = 10000);
