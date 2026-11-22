@@ -181,6 +181,14 @@ class KStars : public KXmlGuiWindow
         //        void addFITSViewer(const QSharedPointer<FITSViewer> &fv);
         const QSharedPointer<FITSViewer> &genericFITSViewer();
         const QSharedPointer<FITSViewer> &createFITSViewer(const bool forceCreate = false);
+        /**
+         * @brief The viewer for images the user opens (file manager, File > Open, recent files, a drop, D-Bus).
+         * With "Single window open" (Options::singleWindowOpenedFITS()) they all go into one viewer, as new tabs;
+         * otherwise it is the viewer createFITSViewer() gives.
+         * @param toFront raise and activate the viewer, for images the user opened himself. Not for D-Bus: a script
+         * that opens a series of images would take the focus with each one.
+         */
+        QSharedPointer<FITSViewer> fitsViewerForOpenedImages(bool toFront = true);
         void clearAllViewers();
         const QList<QSharedPointer<FITSViewer >> &getFITSViewers() const
         {
@@ -536,6 +544,9 @@ class KStars : public KXmlGuiWindow
              * if the file is located at /home/john/m42.fits then the full URL is file:///home/john/m42.fits
              */
         Q_SCRIPTABLE Q_NOREPLY void openFITS(const QUrl &imageUrl);
+        /** Open a FITS image the user asked for (recent files, the command line, a second launch from a file
+             * manager), in front, or without taking the focus (toFront false), as over D-Bus. */
+        void openFITS(const QUrl &imageUrl, bool toFront);
 
         /** Open a batch of FITS/image files as tabs of a single FITS Viewer window
              * (e.g. from a multi-file drag & drop onto the sky map). */
@@ -995,7 +1006,8 @@ class KStars : public KXmlGuiWindow
         }
 
         /**
-         * @brief Open the files a second launch of KStars hands over, and raise the main window.
+         * @brief Open the files a second launch of KStars hands over in the FITS Viewer, which comes to the front.
+         * Without files, raise the main window.
          * @param urls files to open in the FITS viewer, may be empty.
          * @note While KStars is loading, the request waits until loading has finished.
          */

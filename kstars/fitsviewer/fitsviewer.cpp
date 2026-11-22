@@ -666,11 +666,11 @@ void FITSViewer::loadFiles()
 
     m_Tabs.push_back(tab);
 
-    connect(tab, &FITSTab::failed, this, [ this ](const QString & errorMessage)
+    connect(tab, &FITSTab::failed, this, [ this, tab ](const QString & errorMessage)
     {
         QApplication::restoreOverrideCursor();
         led.setColor(Qt::red);
-        m_Tabs.removeLast();
+        m_Tabs.removeOne(tab);
         Q_EMIT failed(errorMessage);
         if (m_Tabs.size() == 0)
         {
@@ -684,13 +684,13 @@ void FITSViewer::loadFiles()
 
     connect(tab, &FITSTab::loaded, this, [ = ]()
     {
-        if (addFITSCommon(m_Tabs.last(), imageName, FITS_NORMAL, ""))
+        if (addFITSCommon(tab, imageName, FITS_NORMAL, ""))
         {
             Q_EMIT loaded(fitsID++);
             Q_EMIT fileLoaded(imageName);
         }
         else
-            m_Tabs.removeLast();
+            m_Tabs.removeOne(tab);
 
         if (m_urls.size() > 0)
             loadFiles();
@@ -714,12 +714,14 @@ int FITSViewer::loadFile(const QUrl &imageName, FITSMode mode, FITSScale filter,
 
     m_Tabs.push_back(tab);
     const int id = fitsID;
+    // Several images can load at the same time (e.g. opened together from a file manager): the handlers below work
+    // on their own tab, not on the last one in m_Tabs
 
-    connect(tab, &FITSTab::failed, this, [ this ](const QString & errorMessage)
+    connect(tab, &FITSTab::failed, this, [ this, tab ](const QString & errorMessage)
     {
         QApplication::restoreOverrideCursor();
         led.setColor(Qt::red);
-        m_Tabs.removeLast();
+        m_Tabs.removeOne(tab);
         Q_EMIT failed(errorMessage);
         if (m_Tabs.size() == 0)
         {
@@ -730,13 +732,13 @@ int FITSViewer::loadFile(const QUrl &imageName, FITSMode mode, FITSScale filter,
 
     connect(tab, &FITSTab::loaded, this, [ = ]()
     {
-        if (addFITSCommon(m_Tabs.last(), imageName, mode, previewText))
+        if (addFITSCommon(tab, imageName, mode, previewText))
         {
             Q_EMIT loaded(fitsID++);
             Q_EMIT fileLoaded(imageName);
         }
         else
-            m_Tabs.removeLast();
+            m_Tabs.removeOne(tab);
     });
 
     tab->loadFile(imageName, mode, filter);

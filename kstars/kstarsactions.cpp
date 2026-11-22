@@ -1326,9 +1326,9 @@ void KStars::slotFind()
 void KStars::slotOpenFITS()
 {
 #ifdef HAVE_CFITSIO
-    auto fv = createFITSViewer();
+    auto fv = fitsViewerForOpenedImages();
     fv->openFile();
-    // Cancelled, or nothing to open: don't leave the new, empty viewer window behind
+    // Cancelled, or nothing to open: don't leave an empty viewer window behind
     // (unless something closed it meanwhile, e.g. EkosLive stopping the profile: with Qt 5 a second close()
     // sends another close event, and the viewer would be removed twice from the list of viewers)
     if (fv->empty() && fv->isVisible())
@@ -1339,7 +1339,7 @@ void KStars::slotOpenFITS()
 void KStars::slotOpenRecent(const QUrl &imageURL)
 {
 #ifdef HAVE_CFITSIO
-    openFITS(imageURL);
+    openFITS(imageURL, true);
 #else
     Q_UNUSED(imageURL);
 #endif
@@ -1358,9 +1358,9 @@ void KStars::addToRecentFiles(const QUrl &url)
 void KStars::slotBlink()
 {
 #ifdef HAVE_CFITSIO
-    auto fv = createFITSViewer();
+    auto fv = fitsViewerForOpenedImages();
     fv->blink();
-    // Cancelled, or no images in the folder: don't leave the new, empty viewer window behind
+    // Cancelled, or no images in the folder: don't leave an empty viewer window behind
     // (unless something closed it meanwhile, e.g. EkosLive stopping the profile: with Qt 5 a second close()
     // sends another close event, and the viewer would be removed twice from the list of viewers)
     if (fv->empty() && fv->isVisible())

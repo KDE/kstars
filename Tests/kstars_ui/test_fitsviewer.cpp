@@ -25,6 +25,7 @@
 #include <QDialog>
 #include <QDirIterator>
 #include <QElapsedTimer>
+#include <QGuiApplication>
 #include <QListWidget>
 #include <QScrollBar>
 #include <QSplitter>
@@ -247,7 +248,8 @@ void TestFITSViewer::testFileDialogsBelongToViewer()
     // The viewer with its blink tab stays open
     QCOMPARE(m_Viewer->tabs().size(), 1);
 
-    // From the KStars window: each opens a new viewer. Cancelled, that viewer doesn't stay behind empty.
+    // From the KStars window: each opens the viewer for opened images (new, as none is open). Cancelled, that viewer
+    // doesn't stay behind empty.
     KStars *ks = KStars::Instance();
     const int viewers = ks->getFITSViewers().size();
     for (const QString &name :
@@ -280,6 +282,86 @@ void TestFITSViewer::testFileDialogsBelongToViewer()
     QCOMPARE(terminated, 1);
     QTRY_COMPARE_WITH_TIMEOUT(ks->getFITSViewers().size(), viewers, 5000);
     QVERIFY(ks->getFITSViewers().contains(m_Viewer));
+}
+
+void TestFITSViewer::testOpenedImagesShareOneViewer()
+{
+    KStars *ks = KStars::Instance();
+    const bool singleWindowOpened = Options::singleWindowOpenedFITS();
+    const bool singleWindowCaptured = Options::singleWindowCapturedFITS();
+    QList<QSharedPointer<FITSViewer>> before = ks->getFITSViewers();
+    auto newViewers = [ks, &before]()
+    {
+        QList<QSharedPointer<FITSViewer>> viewers;
+        for (const auto &viewer : ks->getFITSViewers())
+            if (!before.contains(viewer))
+                viewers.append(viewer);
+        return viewers;
+    };
+    auto closeNewViewers = [&newViewers]()
+    {
+        for (const auto &viewer : newViewers())
+            viewer->close();
+    };
+    auto tabCount = [](const QSharedPointer<FITSViewer> &viewer)
+    {
+        return viewer ? viewer->tabs().size() : -1;
+    };
+
+    // "Single window open" (the default): images opened one after the other from a file manager (handed over by a
+    // second launch of KStars) and a drop of two images all end up as tabs of one new viewer, which comes to the front
+    Options::setSingleWindowOpenedFITS(true);
+    ks->openRequestedFiles({QUrl::fromLocalFile(imagePath("img_1.fits"))});
+    ks->openRequestedFiles({QUrl::fromLocalFile(imagePath("img_2.fits"))});
+    ks->openFITS(QList<QUrl>
+    {
+        QUrl::fromLocalFile(imagePath("img_10.fits")), QUrl::fromLocalFile(imagePath("sub/img_3.fits"))
+    });
+    QTRY_COMPARE_WITH_TIMEOUT(newViewers().size(), 1, 5000);
+    QSharedPointer<FITSViewer> opened = newViewers().first();
+    QTRY_COMPARE_WITH_TIMEOUT(tabCount(opened), 4, 10000);
+    QVERIFY(opened->isVisible());
+    QTRY_COMPARE_WITH_TIMEOUT(QGuiApplication::focusWindow(), opened->windowHandle(), 5000);
+    // The viewer that was open already is left alone
+    QCOMPARE(m_Viewer->tabs().size(), 1);
+
+    // A script that opens images over D-Bus adds them as tabs of that viewer, but doesn't take the focus each time
+    ks->activateWindow();
+    QTRY_COMPARE_WITH_TIMEOUT(QGuiApplication::focusWindow(), ks->windowHandle(), 5000);
+    ks->openFITS(QUrl::fromLocalFile(imagePath("img_1.fits")));
+    ks->openFITS(QUrl::fromLocalFile(imagePath("img_2.fits")));
+    QTRY_COMPARE_WITH_TIMEOUT(tabCount(opened), 6, 10000);
+    QCOMPARE(newViewers().size(), 1);
+    // A late activation would come with the window system's next events
+    QTest::qWait(500);
+    QCOMPARE(QGuiApplication::focusWindow(), ks->windowHandle());
+    closeNewViewers();
+    QTRY_VERIFY_WITH_TIMEOUT(newViewers().isEmpty(), 5000);
+
+    // With "Single window capture" as well, the captured images share that viewer: an image opened during an imaging
+    // session goes into the window of the captures
+    Options::setSingleWindowCapturedFITS(true);
+    QSharedPointer<FITSViewer> captures = ks->createFITSViewer();
+    QCOMPARE(newViewers().size(), 1);
+    ks->openFITS(QUrl::fromLocalFile(imagePath("img_1.fits")));
+    QTRY_COMPARE_WITH_TIMEOUT(tabCount(captures), 1, 10000);
+    QCOMPARE(newViewers().size(), 1);
+    closeNewViewers();
+    captures.clear();
+    QTRY_VERIFY_WITH_TIMEOUT(newViewers().isEmpty(), 5000);
+    Options::setSingleWindowCapturedFITS(false);
+
+    // Without "Single window open", each image gets a viewer of its own, as before
+    Options::setSingleWindowOpenedFITS(false);
+    ks->openFITS(QUrl::fromLocalFile(imagePath("img_1.fits")));
+    ks->openFITS(QUrl::fromLocalFile(imagePath("img_2.fits")));
+    QTRY_COMPARE_WITH_TIMEOUT(newViewers().size(), 2, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(tabCount(newViewers().value(0)) == 1 && tabCount(newViewers().value(1)) == 1, 10000);
+    closeNewViewers();
+    QTRY_VERIFY_WITH_TIMEOUT(newViewers().isEmpty(), 5000);
+
+    Options::setSingleWindowOpenedFITS(singleWindowOpened);
+    Options::setSingleWindowCapturedFITS(singleWindowCaptured);
 }
 
 void TestFITSViewer::testSidePanelsToggle()

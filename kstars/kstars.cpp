@@ -243,12 +243,18 @@ void KStars::openRequestedFiles(const QList<QUrl> &urls)
         return;
     }
 
-    for (const QUrl &url : urls)
-        openFITS(url);
-
+    // The files go to the FITS Viewer, which comes to the front. Only one window can take the focus the launcher
+    // passed on, so the main window is shown but only raised when there are no files.
     show();
-    raise();
-    activateWindow();
+    if (urls.isEmpty())
+    {
+        raise();
+        activateWindow();
+        return;
+    }
+
+    for (const QUrl &url : urls)
+        openFITS(url, true);
 }
 
 KStars *KStars::createInstance(bool doSplash, bool clockrun, const QString &startdate, const bool liveStacker)
@@ -750,6 +756,20 @@ const QSharedPointer<FITSViewer> &KStars::genericFITSViewer()
     }
 
     return m_GenericFITSViewer;
+}
+
+QSharedPointer<FITSViewer> KStars::fitsViewerForOpenedImages(bool toFront)
+{
+    QSharedPointer<FITSViewer> viewer = Options::singleWindowOpenedFITS() ? genericFITSViewer() : createFITSViewer();
+    // The viewer may have been hidden (View > FITS Viewer)
+    viewer->show();
+    // The user asked for an image: show the viewer in front, also when it was behind other windows
+    if (toFront)
+    {
+        viewer->raise();
+        viewer->activateWindow();
+    }
+    return viewer;
 }
 
 void KStars::clearAllViewers()

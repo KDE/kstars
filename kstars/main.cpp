@@ -444,8 +444,8 @@ int main(int argc, char *argv[])
     if (!dbusService.isRegistered())
         return 0;
 
-    // Opens the given FITS/image files and raises the main window. A launch while KStars is still
-    // loading must not show the unfinished window: KStars keeps the request until loading has finished.
+    // Opens the given FITS/image files in the FITS Viewer, or raises the main window without files. A launch while
+    // KStars is still loading must not show the unfinished window: KStars keeps the request until loading has finished.
     const auto openRequestedFiles = [](const QList<QUrl> &fileUrls)
     {
         KStars *ks = KStars::Instance();
@@ -491,7 +491,8 @@ int main(int argc, char *argv[])
         {
             const QUrl u = QUrl::fromUserInput(url, QDir::currentPath());
 
-            KStars::Instance()->openFITS(u);
+            // Files on the command line, e.g. from a file manager starting KStars: the user asked for them, in front
+            KStars::Instance()->openFITS(u, true);
         }
     }
     QObject::connect(qApp, SIGNAL(lastWindowClosed()), qApp, SLOT(quit()));
