@@ -8,7 +8,6 @@
                 <Action name="live_stacker" />
                 <Action name="file_save"/>
                 <Action name="file_save_as"/>
-                <Action name="movetotrash"/>
                 <Separator/>
                 <Action name="fits_header"/>
                 <Action name="blink_files"/>

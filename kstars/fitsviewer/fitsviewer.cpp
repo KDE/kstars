@@ -32,10 +32,12 @@
 #include <QFileDialog>
 #include <KMessageBox>
 #include <KToolBar>
+#include <QTimer>
 #include <knotification.h>
 
 #include <fits_debug.h>
 
+#include <functional>
 #include <memory>
 
 #define INITIAL_W 785
@@ -169,9 +171,17 @@ FITSViewer::FITSViewer(QWidget *parent, Mode mode) : KXmlGuiWindow(parent), m_Mo
     saveFileAsAction->setIcon(
         QIcon::fromTheme("document-save_as"));
 
-    // Delete key: removes bad frames while blinking
+    // Delete removes bad frames, after a question; Shift+Delete without it. Not in a menu: the keys, and the
+    // right-click menu of the Blink Files list
     action = KStandardAction::moveToTrash(this, &FITSViewer::moveToTrash, actionCollection());
     action->setEnabled(false);
+
+    action = actionCollection()->addAction("move_to_trash_now");
+    action->setText(i18n("Move to Trash Without Confirmation"));
+    action->setIcon(QIcon::fromTheme("trash-empty"));
+    actionCollection()->setDefaultShortcut(action, QKeySequence(Qt::SHIFT | Qt::Key_Delete));
+    action->setEnabled(false);
+    connect(action, &QAction::triggered, this, &FITSViewer::moveToTrashWithoutConfirmation);
 
     action = actionCollection()->addAction("fits_header");
     actionCollection()->setDefaultShortcut(action, QKeySequence(Qt::CTRL | Qt::Key_H));
@@ -1072,6 +1082,10 @@ void FITSViewer::connectBlinkTab(const QPointer<FITSTab> &tab)
     {
         showBlink(tab, index);
     });
+    connect(tab, &FITSTab::blinkFileContextMenuRequested, this, [this, tab](int row, const QPoint & globalPos)
+    {
+        showBlinkFileMenu(tab, row, globalPos);
+    });
     connect(tab, &FITSTab::blinkListChanged, this, [this, tab]()
     {
         if (!tab)
@@ -1221,29 +1235,100 @@ void FITSViewer::updateFileActions(const QPointer<FITSTab> &tab)
     actionCollection()->action("previous_blink")->setEnabled(tab->blinkFilenames().size() > 1);
     actionCollection()->action("blink_files")->setEnabled(tab->isBlinkTab());
     actionCollection()->action("blink_files")->setChecked(tab->isBlinkFilesShown());
-    actionCollection()->action(KStandardAction::name(KStandardAction::MoveToTrash))->setEnabled(
-        !trashableFile(tab).isEmpty());
+    const bool trashable = !trashableFile(tab).isEmpty();
+    actionCollection()->action(KStandardAction::name(KStandardAction::MoveToTrash))->setEnabled(trashable);
+    actionCollection()->action("move_to_trash_now")->setEnabled(trashable);
 }
 
 void FITSViewer::moveToTrash()
 {
     const int tabIndex = fitsTabWidget->currentIndex();
-    if (tabIndex < 0 || tabIndex >= m_Tabs.size() || m_BlinkBusy)
+    if (tabIndex >= 0 && tabIndex < m_Tabs.size())
+        trashShownImage(m_Tabs[tabIndex], true);
+}
+
+void FITSViewer::moveToTrashWithoutConfirmation()
+{
+    const int tabIndex = fitsTabWidget->currentIndex();
+    if (tabIndex >= 0 && tabIndex < m_Tabs.size())
+        trashShownImage(m_Tabs[tabIndex], false);
+}
+
+void FITSViewer::afterBlinkLoad(const std::function<void()> &action, int attempts)
+{
+    if (!m_BlinkBusy)
+    {
+        action();
+        return;
+    }
+    // Gives up after attempts x 100 ms, in case a load never reports back
+    if (attempts <= 0)
+        return;
+    QTimer::singleShot(100, this, [this, action, attempts]()
+    {
+        afterBlinkLoad(action, attempts - 1);
+    });
+}
+
+void FITSViewer::showBlinkFileMenu(const QPointer<FITSTab> &tab, int row, const QPoint &globalPos)
+{
+    if (!tab || row < 0 || row >= tab->blinkFilenames().size())
         return;
 
-    QPointer<FITSTab> tab = m_Tabs[tabIndex];
+    // Right-clicking an entry shows its image, as a click does. The menu opens once it is shown, so it is clear
+    // which image the entries remove.
+    const QString file = tab->blinkFilenames()[row];
+    if (row != tab->blinkUpto())
+        showBlink(tab, row);
+
+    afterBlinkLoad([this, tab, file, globalPos]()
+    {
+        if (!tab || tab->blinkList().currentFile() != file || tab->getCurrentURL()->toLocalFile() != file)
+            return;
+
+        // The viewer's trash actions, with their keys shown as QMenu shows shortcuts (after a tab)
+        QMenu menu(this);
+        QAction *withQuestion = nullptr;
+        const QStringList names = { QString(KStandardAction::name(KStandardAction::MoveToTrash)),
+                                    QStringLiteral("move_to_trash_now")
+                                  };
+        for (const QString &name : names)
+        {
+            const QAction *source = actionCollection()->action(name);
+            const QString keys = source->shortcut().toString(QKeySequence::NativeText);
+            QAction *entry = menu.addAction(source->icon(), source->text() + QLatin1Char('\t') + keys);
+            entry->setEnabled(source->isEnabled());
+            if (withQuestion == nullptr)
+                withQuestion = entry;
+        }
+
+        QAction *chosen = menu.exec(globalPos);
+        if (chosen != nullptr)
+            trashShownImage(tab, chosen == withQuestion);
+    });
+}
+
+void FITSViewer::trashShownImage(const QPointer<FITSTab> &tab, bool confirm)
+{
+    // Not while another image loads: the image shown would not be the one removed
+    if (m_BlinkBusy)
+        return;
+
     const QString filename = trashableFile(tab);
     if (filename.isEmpty())
         return;
 
-    const auto answer = KMessageBox::warningContinueCancel(this,
-                        i18n("Move %1 to the trash?", filename),
-                        i18nc("@title:window", "Move to Trash"),
-                        KGuiItem(i18nc("@action:button", "Move to Trash"), QStringLiteral("trash-empty")),
-                        KStandardGuiItem::cancel(), QStringLiteral("fits_viewer_move_to_trash"));
-    // The question ran an event loop: the tab may be gone, or a rescan may have changed its image
-    if (answer != KMessageBox::Continue || !tab || m_BlinkBusy || trashableFile(tab) != filename)
-        return;
+    if (confirm)
+    {
+        const auto answer = KMessageBox::warningContinueCancel(this,
+                            i18n("Move %1 to the trash?", filename),
+                            i18nc("@title:window", "Move to Trash"),
+                            KGuiItem(i18nc("@action:button", "Move to Trash"), QStringLiteral("trash-empty")),
+                            KStandardGuiItem::cancel(), QStringLiteral("fits_viewer_move_to_trash"));
+        // The question ran an event loop: the tab may be gone, or a rescan may have changed its image
+        if (answer != KMessageBox::Continue || !tab || m_BlinkBusy || trashableFile(tab) != filename)
+            return;
+    }
 
     if (!QFile::moveToTrash(filename))
     {
@@ -1658,6 +1743,7 @@ void FITSViewer::closeTab(int index)
         actionCollection()->action("blink_files")->setEnabled(false);
         actionCollection()->action("blink_files")->setChecked(false);
         actionCollection()->action(KStandardAction::name(KStandardAction::MoveToTrash))->setEnabled(false);
+        actionCollection()->action("move_to_trash_now")->setEnabled(false);
     }
 
     Q_EMIT closed(UID);

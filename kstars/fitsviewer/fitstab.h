@@ -386,6 +386,8 @@ class FITSTab : public QWidget
         void failed(const QString &errorMessage);
         /** @brief The user picked the image at index in the Blink Files list. */
         void blinkFileSelected(int index);
+        /** @brief The user right-clicked the entry at row of the Blink Files list (globalPos: screen position). */
+        void blinkFileContextMenuRequested(int row, const QPoint &globalPos);
         /** @brief A rescan changed the blink list (new, removed or renamed images). */
         void blinkListChanged();
         /** @brief Left (-1) or Right (+1) was pressed in the image view of this blink tab. */

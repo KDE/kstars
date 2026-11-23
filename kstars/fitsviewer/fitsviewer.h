@@ -19,6 +19,7 @@
 
 #include <QLabel>
 #include <QList>
+#include <QPoint>
 #include <QMap>
 #include <QUrl>
 
@@ -32,6 +33,8 @@
 #endif
 
 #include <fitsio.h>
+
+#include <functional>
 
 class QCloseEvent;
 class QUndoGroup;
@@ -126,10 +129,12 @@ class FITSViewer : public KXmlGuiWindow
         /** @brief Shows or hides the Blink Files panel of the current blink tab. */
         void showBlinkFiles(bool shown);
         /**
-         * @brief Moves the image file of the current tab to the trash, after asking. A blink tab then shows
-         * the next image of its list, any other tab is closed.
+         * @brief Moves the image file of the current tab to the trash, after asking (Delete). A blink tab then
+         * shows the next image of its list, any other tab is closed.
          */
         void moveToTrash();
+        /** @brief Same as moveToTrash(), without the question (Shift+Delete). */
+        void moveToTrashWithoutConfirmation();
         void stack();
         void restack(const int tabUID);
         void stackCancelled(const int tabUID);
@@ -213,6 +218,12 @@ class FITSViewer : public KXmlGuiWindow
         void updateFileActions(const QPointer<FITSTab> &tab);
         // The image file "Move to Trash" would remove for the tab, or an empty string.
         QString trashableFile(const QPointer<FITSTab> &tab) const;
+        // Moves the image shown in the tab to the trash, after asking if confirm is set. Ignored while an image loads.
+        void trashShownImage(const QPointer<FITSTab> &tab, bool confirm);
+        // The right-click menu of an entry in the Blink Files list: shows the entry's image, then offers to trash it.
+        void showBlinkFileMenu(const QPointer<FITSTab> &tab, int row, const QPoint &globalPos);
+        // Runs action now, or once the blink image that is loading is shown.
+        void afterBlinkLoad(const std::function<void()> &action, int attempts = 100);
         // Shared by blink() and blinkDirectory(); assumes m_BlinkBusy is already set.
         void loadBlinkDirectory(const QString &topDirPath);
         static bool m_BlinkBusy;

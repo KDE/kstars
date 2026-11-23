@@ -263,6 +263,12 @@ void FITSTab::setupBlinkPanel()
         if (row >= 0)
             Q_EMIT blinkFileSelected(row);
     });
+    m_BlinkFiles->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(m_BlinkFiles, &QListWidget::customContextMenuRequested, this, [this](const QPoint & pos)
+    {
+        if (QListWidgetItem *item = m_BlinkFiles->itemAt(pos))
+            Q_EMIT blinkFileContextMenuRequested(m_BlinkFiles->row(item), m_BlinkFiles->viewport()->mapToGlobal(pos));
+    });
 
     m_View->setBlinkStepKeys(true);
     connect(m_View.get(), &FITSView::blinkStepRequested, this, &FITSTab::blinkStepRequested);

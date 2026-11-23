@@ -66,10 +66,16 @@ class TestFITSViewer : public QObject
         void testDirectoryChanges();
         /** @brief Cancelling the question keeps the image. */
         void testMoveToTrashCancel();
-        /** @brief Move to Trash removes the image and shows the next one. */
+        /** @brief Move to Trash removes the image and shows the next one; it is not in the menus. */
         void testMoveToTrash();
+        /** @brief Delete asks, Shift+Delete doesn't; both work without a menu entry, also from the file list. */
+        void testMoveToTrashKeys();
+        /** @brief Right-click on a Blink Files entry shows its image and offers both ways to trash it. */
+        void testBlinkFilesContextMenu();
         /** @brief Trashing the last image closes the blink tab; a plain image tab closes as well. */
         void testMoveToTrashClosesTab();
+        /** @brief Frames Ekos hands over (captures, also with their saved file) can't be moved to the trash. */
+        void testEkosCapturesNotTrashable();
 
     private:
         bool writeImage(const QString &relativePath, int seed, bool recent = false);

@@ -12,11 +12,13 @@
 #include "kstars.h"
 #include "Options.h"
 #include "fitsviewer/fitscommon.h"
+#include "fitsviewer/fitsdata.h"
 #include "fitsviewer/fitstab.h"
 #include "fitsviewer/fitsview.h"
 #include "fitsviewer/fitsviewer.h"
 
 #include <KActionCollection>
+#include <KLocalizedString>
 #include <KMessageBox>
 #include <KStandardAction>
 
@@ -26,7 +28,10 @@
 #include <QDirIterator>
 #include <QElapsedTimer>
 #include <QGuiApplication>
+#include <QContextMenuEvent>
 #include <QListWidget>
+#include <QMenu>
+#include <QMenuBar>
 #include <QScrollBar>
 #include <QSplitter>
 #include <QStatusBar>
@@ -51,6 +56,98 @@ constexpr long IMAGE_HEIGHT = 300;
 QString trashActionName()
 {
     return QString(KStandardAction::name(KStandardAction::MoveToTrash));
+}
+
+// The action of Shift+Delete
+const QString TRASH_NOW_ACTION = QStringLiteral("move_to_trash_now");
+
+// Answers the popup menu that opens next: picks the entry whose text up to the tab (the key shown) is choice, or
+// closes the menu with Escape when choice is empty. Rejects any dialog that opens meanwhile. The texts are kept
+// without accelerator markers: KDE adds them to the entries shortly after the menu opens.
+class PopupAnswerer : public QObject
+{
+    public:
+        explicit PopupAnswerer(const QString &choice) : m_Choice(choice)
+        {
+            connect(&m_Timer, &QTimer::timeout, this, &PopupAnswerer::poll);
+            m_Timer.start(50);
+        }
+        // The texts of the menu's entries, empty until it was shown
+        QStringList menuTexts;
+        int dialogs { 0 };
+
+    private:
+        void poll()
+        {
+            if (auto dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget()))
+            {
+                ++dialogs;
+                dialog->reject();
+                return;
+            }
+            auto menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+            if (menu == nullptr || !menuTexts.isEmpty())
+                return;
+            QAction *pick = nullptr;
+            for (QAction *entry : menu->actions())
+            {
+                const QString text = KLocalizedString::removeAcceleratorMarker(entry->text());
+                menuTexts << text;
+                if (!m_Choice.isEmpty() && text.section(QLatin1Char('\t'), 0, 0) == m_Choice)
+                    pick = entry;
+            }
+            if (pick != nullptr)
+            {
+                menu->setActiveAction(pick);
+                QTest::keyClick(menu, Qt::Key_Return);
+            }
+            else
+                QTest::keyClick(menu, Qt::Key_Escape);
+        }
+
+        QString m_Choice;
+        QTimer m_Timer;
+};
+
+// Returns true if action is an entry of a menu of the menu bar (or of one of their sub-menus)
+bool inMenuBar(QMenuBar *bar, const QAction *action)
+{
+    QList<QMenu *> menus;
+    for (QAction *entry : bar->actions())
+        if (entry->menu() != nullptr)
+            menus << entry->menu();
+    while (!menus.isEmpty())
+    {
+        QMenu *menu = menus.takeFirst();
+        for (QAction *entry : menu->actions())
+        {
+            if (entry == action)
+                return true;
+            if (entry->menu() != nullptr)
+                menus << entry->menu();
+        }
+    }
+    return false;
+}
+
+// Runs run() while rejecting any dialog it opens. Returns true if a dialog was shown.
+bool runRejectingDialogs(const std::function<void()> &run)
+{
+    bool dialogShown = false;
+    QTimer closer;
+    closer.setInterval(100);
+    QObject::connect(&closer, &QTimer::timeout, [&dialogShown]()
+    {
+        if (auto dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget()))
+        {
+            dialogShown = true;
+            dialog->reject();
+        }
+    });
+    closer.start();
+    run();
+    closer.stop();
+    return dialogShown;
 }
 
 // Runs an action while rejecting any dialog it opens. Returns true if a dialog was shown. If dialogParent is
@@ -580,6 +677,11 @@ void TestFITSViewer::testMoveToTrash()
 {
     KMessageBox::saveDontShowAgainContinue(TRASH_QUESTION);
     QCOMPARE(viewerAction(trashActionName())->shortcut(), QKeySequence(Qt::Key_Delete));
+    QVERIFY(viewerAction(TRASH_NOW_ACTION) != nullptr);
+    QCOMPARE(viewerAction(TRASH_NOW_ACTION)->shortcut(), QKeySequence(Qt::SHIFT | Qt::Key_Delete));
+    // The keys and the Blink Files list only, not the menus
+    QVERIFY(!inMenuBar(m_Viewer->menuBar(), viewerAction(trashActionName())));
+    QVERIFY(!inMenuBar(m_Viewer->menuBar(), viewerAction(TRASH_NOW_ACTION)));
 
     QTest::keyClick(view().get(), Qt::Key_Right);
     QVERIFY(waitForTitle("2/4 img_2.fits"));
@@ -612,6 +714,102 @@ void TestFITSViewer::testMoveToTrash()
     QVERIFY(!QFile::exists(imagePath("sub/img_3.fits")));
 }
 
+void TestFITSViewer::testMoveToTrashKeys()
+{
+    // The keys work in the viewer window without a menu entry
+    m_Viewer->activateWindow();
+    QTRY_COMPARE_WITH_TIMEOUT(QApplication::activeWindow(), static_cast<QWidget *>(m_Viewer.get()), 5000);
+    QSharedPointer<FITSView> fitsView = view();
+    QTest::keyClick(fitsView.get(), Qt::Key_Right);
+    QVERIFY(waitForTitle("2/4 img_2.fits"));
+
+    // Delete asks: Cancel keeps the image
+    QVERIFY(runRejectingDialogs([fitsView]()
+    {
+        QTest::keyClick(fitsView.get(), Qt::Key_Delete);
+    }));
+    QVERIFY(QFile::exists(imagePath("img_2.fits")));
+    QCOMPARE(currentTitle(), QString("2/4 img_2.fits"));
+    // The offscreen test platform doesn't give the activation back after a dialog, as a window manager does
+    m_Viewer->activateWindow();
+    QTRY_COMPARE_WITH_TIMEOUT(QApplication::activeWindow(), static_cast<QWidget *>(m_Viewer.get()), 5000);
+
+    // Shift+Delete doesn't ask, although the question is on
+    QVERIFY(!runRejectingDialogs([fitsView]()
+    {
+        QTest::keyClick(fitsView.get(), Qt::Key_Delete, Qt::ShiftModifier);
+    }));
+    QVERIFY(waitForTitle("2/3 img_10.fits"));
+    QVERIFY(!QFile::exists(imagePath("img_2.fits")));
+    QVERIFY(trashedCopyExists("img_2.fits"));
+
+    // Also with the focus in the Blink Files list
+    blinkFiles()->setFocus();
+    QTRY_VERIFY_WITH_TIMEOUT(blinkFiles()->hasFocus(), 5000);
+    QVERIFY(!runRejectingDialogs([this]()
+    {
+        QTest::keyClick(blinkFiles(), Qt::Key_Delete, Qt::ShiftModifier);
+    }));
+    QVERIFY(waitForTitle("2/2 img_3.fits"));
+    QVERIFY(!QFile::exists(imagePath("img_10.fits")));
+}
+
+void TestFITSViewer::testBlinkFilesContextMenu()
+{
+    QListWidget *list = blinkFiles();
+    QVERIFY(list != nullptr);
+    QTRY_VERIFY_WITH_TIMEOUT(list->isVisible(), 5000);
+    auto rightClick = [list](int row)
+    {
+        const QPoint pos = list->visualItemRect(list->item(row)).center();
+        QContextMenuEvent event(QContextMenuEvent::Mouse, pos, list->viewport()->mapToGlobal(pos));
+        QApplication::sendEvent(list->viewport(), &event);
+    };
+    QVERIFY(viewerAction(TRASH_NOW_ACTION) != nullptr);
+    const QString trashText = KLocalizedString::removeAcceleratorMarker(viewerAction(trashActionName())->text());
+    const QString trashNowText = KLocalizedString::removeAcceleratorMarker(viewerAction(TRASH_NOW_ACTION)->text());
+
+    // Right-click on another entry: its image is shown, the menu offers both ways with their keys
+    {
+        PopupAnswerer answer(trashNowText);
+        rightClick(2);
+        QTRY_VERIFY_WITH_TIMEOUT(!answer.menuTexts.isEmpty(), 10000);
+        const QStringList expected =
+        {
+            trashText + QLatin1Char('\t') + viewerAction(trashActionName())->shortcut().toString(QKeySequence::NativeText),
+            trashNowText + QLatin1Char('\t') + viewerAction(TRASH_NOW_ACTION)->shortcut().toString(QKeySequence::NativeText)
+        };
+        QCOMPARE(answer.menuTexts, expected);
+        // Without the question, although it is on
+        QVERIFY(waitForTitle("3/3 img_3.fits"));
+        QCOMPARE(answer.dialogs, 0);
+        QVERIFY(!QFile::exists(imagePath("img_10.fits")));
+        QVERIFY(trashedCopyExists("img_10.fits"));
+    }
+
+    // Move to Trash asks; Cancel keeps the image, which stays shown
+    {
+        PopupAnswerer answer(trashText);
+        rightClick(0);
+        QVERIFY(waitForTitle("1/3 img_1.fits"));
+        QTRY_COMPARE_WITH_TIMEOUT(answer.dialogs, 1, 10000);
+        QTest::qWait(300);
+        QVERIFY(QFile::exists(imagePath("img_1.fits")));
+        QCOMPARE(currentTitle(), QString("1/3 img_1.fits"));
+    }
+
+    // Escape closes the menu: nothing is removed
+    {
+        PopupAnswerer answer { QString() };
+        rightClick(1);
+        QTRY_VERIFY_WITH_TIMEOUT(!answer.menuTexts.isEmpty(), 10000);
+        QTest::qWait(300);
+        QVERIFY(waitForTitle("2/3 img_2.fits"));
+        QCOMPARE(answer.dialogs, 0);
+        QCOMPARE(blinkTab()->blinkFilenames().size(), 3);
+    }
+}
+
 void TestFITSViewer::testMoveToTrashClosesTab()
 {
     KMessageBox::saveDontShowAgainContinue(TRASH_QUESTION);
@@ -638,6 +836,45 @@ void TestFITSViewer::testMoveToTrashClosesTab()
     QTRY_VERIFY_WITH_TIMEOUT(m_Viewer->tabs().isEmpty(), 5000);
     QVERIFY(!QFile::exists(imagePath("single.fits")));
     QVERIFY(trashedCopyExists("single.fits"));
+}
+
+void TestFITSViewer::testEkosCapturesNotTrashable()
+{
+    // Capture hands its frames to the viewer as data with the file it saved, in a FITS_NORMAL tab (as
+    // CameraProcess::updateFITSViewer() does). Trashing one would lose a frame of the session and change the frame
+    // count the scheduler reads from disk: neither key nor action may do it.
+    QVERIFY(writeImage("Light/capture_001.fits", 30));
+    QVERIFY(writeImage("Light/capture_002.fits", 31));
+    int tabUID = -1;
+    for (const QString &capture :
+            {
+                QStringLiteral("Light/capture_001.fits"), QStringLiteral("Light/capture_002.fits")
+            })
+    {
+        QSharedPointer<FITSData> data(new FITSData(FITS_NORMAL));
+        QVERIFY(data->loadFromFile(imagePath(capture)).result());
+        const QUrl url = QUrl::fromLocalFile(imagePath(capture));
+        // The first frame gets a tab, the next one replaces it, as with "Single preview"
+        if (tabUID < 0)
+            QVERIFY(m_Viewer->loadData(data, url, &tabUID, FITS_NORMAL));
+        else
+            QVERIFY(m_Viewer->updateData(data, url, tabUID, &tabUID, FITS_NORMAL));
+        QTRY_COMPARE_WITH_TIMEOUT(tabWidget()->currentIndex(), m_Viewer->tabs().size() - 1, 5000);
+        QVERIFY(!viewerAction(trashActionName())->isEnabled());
+        QVERIFY(!viewerAction(TRASH_NOW_ACTION)->isEnabled());
+
+        m_Viewer->activateWindow();
+        QTRY_COMPARE_WITH_TIMEOUT(QApplication::activeWindow(), static_cast<QWidget *>(m_Viewer.get()), 5000);
+        QSharedPointer<FITSView> fitsView = view();
+        QVERIFY(fitsView);
+        QVERIFY(!runRejectingDialogs([fitsView]()
+        {
+            QTest::keyClick(fitsView.get(), Qt::Key_Delete, Qt::ShiftModifier);
+            QTest::keyClick(fitsView.get(), Qt::Key_Delete);
+        }));
+        QVERIFY(QFile::exists(imagePath(capture)));
+        QCOMPARE(m_Viewer->tabs().size(), 2);
+    }
 }
 
 QTEST_KSTARS_MAIN(TestFITSViewer)
