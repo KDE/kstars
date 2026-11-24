@@ -50,6 +50,8 @@ class TestFITSViewer : public QObject
 
         /** @brief The file dialogs belong to the viewer window; a cancelled new viewer doesn't stay open. */
         void testFileDialogsBelongToViewer();
+        /** @brief Open Image and Blink Directory start in the folder of the last image shown or folder blinked. */
+        void testDialogsStartInImageFolder();
         /** @brief With "Single window open", opened images (file manager, D-Bus, a drop) go into one viewer as tabs. */
         void testOpenedImagesShareOneViewer();
         /** @brief FITS Header / Statistics close the tool box on a second click; the Blink Files panel is separate. */

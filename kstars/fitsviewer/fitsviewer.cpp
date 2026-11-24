@@ -74,7 +74,7 @@ FITSViewer::FITSViewer(QWidget *parent, Mode mode) : KXmlGuiWindow(parent), m_Mo
     fitsTabWidget = new QTabWidget(this);
     undoGroup = new QUndoGroup(this);
 
-    lastURL = QUrl(QDir::homePath());
+    lastURL = QUrl::fromLocalFile(QDir::homePath());
 
     fitsTabWidget->setTabsClosable(true);
 
@@ -569,7 +569,9 @@ bool FITSViewer::addFITSCommon(const QPointer<FITSTab> &tab, const QUrl &imageNa
     if (tabIndex != -1)
         return false;
 
-    if (!imageName.isValid())
+    // Open Image and Blink Directory start in the folder of the last image shown, however it was opened (file
+    // manager, D-Bus, Ekos). Not for images without a file or Ekos previews in the temporary directory.
+    if (imageName.isLocalFile() && !imageName.toLocalFile().startsWith(QDir::tempPath()))
         lastURL = QUrl(imageName.url(QUrl::RemoveFilename));
 
     if (mode != FITS_LIVESTACKING)
@@ -1053,13 +1055,15 @@ void FITSViewer::loadBlinkDirectory(const QString &topDir)
         m_BlinkBusy = false;
     });
 
-    connect(tab, &FITSTab::loaded, this, [ this, tab, imageName, destroyedConnection ]()
+    connect(tab, &FITSTab::loaded, this, [ this, tab, imageName, destroyedConnection, topDir ]()
     {
         QObject::disconnect(*destroyedConnection);
         if (tab)
         {
             // addFITSCommon() replaces these two load connections with the regular ones of a tab
             addFITSCommon(tab, imageName, FITS_NORMAL, "");
+            // The next dialog starts in the blinked folder, not in the sub-folder of its first image
+            lastURL = QUrl::fromLocalFile(topDir);
             connectBlinkTab(tab);
             updateBlinkTitle(tab);
             updateFileActions(tab);

@@ -27,11 +27,13 @@
 #include <QDialog>
 #include <QDirIterator>
 #include <QElapsedTimer>
+#include <QFileDialog>
 #include <QGuiApplication>
 #include <QContextMenuEvent>
 #include <QListWidget>
 #include <QMenu>
 #include <QMenuBar>
+#include <QScopeGuard>
 #include <QScrollBar>
 #include <QSplitter>
 #include <QStatusBar>
@@ -379,6 +381,94 @@ void TestFITSViewer::testFileDialogsBelongToViewer()
     QCOMPARE(terminated, 1);
     QTRY_COMPARE_WITH_TIMEOUT(ks->getFITSViewers().size(), viewers, 5000);
     QVERIFY(ks->getFITSViewers().contains(m_Viewer));
+}
+
+void TestFITSViewer::testDialogsStartInImageFolder()
+{
+    // The folder a file dialog of the action shows when it opens
+    auto startFolder = [](QAction * action)
+    {
+        QString folder;
+        triggerRejectingDialogs(action, nullptr, [&folder](QDialog * dialog)
+        {
+            if (auto fileDialog = qobject_cast<QFileDialog *>(dialog))
+                folder = QFileInfo(fileDialog->directory().absolutePath()).canonicalFilePath();
+        });
+        return folder;
+    };
+    auto folderOf = [this](const QString & relativePath)
+    {
+        return QFileInfo(imagePath(relativePath)).canonicalFilePath();
+    };
+    auto tabCount = [](const QSharedPointer<FITSViewer> &viewer)
+    {
+        auto tabs = viewer ? qobject_cast<QTabWidget *>(viewer->centralWidget()) : nullptr;
+        return tabs ? tabs->count() : -1;
+    };
+
+    // After blinking a folder, both dialogs start in it (not in the sub-folder of an image)
+    const QString blinked = QFileInfo(m_Dir->path()).canonicalFilePath();
+    QCOMPARE(startFolder(viewerAction("file_open")), blinked);
+    QCOMPARE(startFolder(viewerAction("blink")), blinked);
+
+    // An image opened another way than with Open Image (D-Bus, Ekos): its folder
+    m_Viewer->loadFile(QUrl::fromLocalFile(imagePath("sub/img_3.fits")));
+    QTRY_COMPARE_WITH_TIMEOUT(tabCount(m_Viewer), 2, 10000);
+    QCOMPARE(startFolder(viewerAction("file_open")), folderOf("sub"));
+    QCOMPARE(startFolder(viewerAction("blink")), folderOf("sub"));
+
+    // An Ekos preview in the temporary directory doesn't change it
+    QTemporaryDir previews(QDir::tempPath() + "/previews-XXXXXX");
+    QVERIFY(previews.isValid());
+    const QString preview = previews.filePath("preview.fits");
+    QVERIFY(QFile::copy(imagePath("img_1.fits"), preview));
+    m_Viewer->loadFile(QUrl::fromLocalFile(preview));
+    QTRY_COMPARE_WITH_TIMEOUT(tabCount(m_Viewer), 3, 10000);
+    QCOMPARE(startFolder(viewerAction("file_open")), folderOf("sub"));
+
+    // A blinked folder with its images in a sub-folder only: the dialogs start in the blinked folder
+    QVERIFY(writeImage("night/lights/img_5.fits", 5));
+    m_Viewer->blinkDirectory(imagePath("night"));
+    QTRY_COMPARE_WITH_TIMEOUT(tabCount(m_Viewer), 4, 10000);
+    QCOMPARE(startFolder(viewerAction("file_open")), folderOf("night"));
+    QCOMPARE(startFolder(viewerAction("blink")), folderOf("night"));
+
+    // An image opened from a file manager (KStars as the application for FITS files) in a new viewer: that viewer's
+    // dialogs start in the image's folder, not in the home folder
+    const bool singleWindowOpened = Options::singleWindowOpenedFITS();
+    const bool singleWindowCaptured = Options::singleWindowCapturedFITS();
+    auto restoreOptions = qScopeGuard([singleWindowOpened, singleWindowCaptured]()
+    {
+        Options::setSingleWindowOpenedFITS(singleWindowOpened);
+        Options::setSingleWindowCapturedFITS(singleWindowCaptured);
+    });
+    Options::setSingleWindowOpenedFITS(true);
+    Options::setSingleWindowCapturedFITS(false);
+    KStars *ks = KStars::Instance();
+    const QList<QSharedPointer<FITSViewer>> before = ks->getFITSViewers();
+    auto openedViewer = [ks, &before]()
+    {
+        for (const auto &viewer : ks->getFITSViewers())
+            if (!before.contains(viewer))
+                return viewer;
+        return QSharedPointer<FITSViewer>();
+    };
+    ks->openFITS(QUrl::fromLocalFile(imagePath("sub/img_3.fits")));
+    QTRY_COMPARE_WITH_TIMEOUT(tabCount(openedViewer()), 1, 10000);
+    QSharedPointer<FITSViewer> opened = openedViewer();
+    QCOMPARE(startFolder(opened->actionCollection()->action("file_open")), folderOf("sub"));
+    opened->close();
+    opened.clear();
+    QTRY_VERIFY_WITH_TIMEOUT(openedViewer().isNull(), 5000);
+
+    // A viewer without an image yet starts in the home folder (also with Qt's own dialog, which ignores a path that
+    // isn't a file URL)
+    QSharedPointer<FITSViewer> empty = ks->createFITSViewer(true);
+    QVERIFY(empty);
+    QCOMPARE(startFolder(empty->actionCollection()->action("file_open")), QFileInfo(QDir::homePath()).canonicalFilePath());
+    empty->close();
+    empty.clear();
+    QTRY_VERIFY_WITH_TIMEOUT(openedViewer().isNull(), 5000);
 }
 
 void TestFITSViewer::testOpenedImagesShareOneViewer()
