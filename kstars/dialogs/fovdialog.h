@@ -49,8 +49,8 @@ class FOVDialog : public QDialog
     private:
         /** Add new widget to list box */
         QListWidgetItem *addListWidget(FOV *f);
-
         unsigned int currentItem() const;
+        void moveFOV(int direction);
         FOVDialogUI *fov;
         static int fovID;
 };

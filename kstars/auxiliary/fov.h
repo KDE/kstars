@@ -200,6 +200,12 @@ class FOVManager
             Q_ASSERT(fov);
             m_FOVs.removeOne(fov);
         }
+        /** Move an FOV indicator to another position in the list. */
+        static void moveFOV(int from, int to)
+        {
+            if (from >= 0 && from < m_FOVs.size() && to >= 0 && to < m_FOVs.size())
+                m_FOVs.move(from, to);
+        }
         static const QList<FOV *> &getFOVs()
         {
             return m_FOVs;

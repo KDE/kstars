@@ -93,6 +93,8 @@ FOVDialog::FOVDialog(QWidget *p) : QDialog(p)
     connect(fov->EditButton, SIGNAL(clicked()), SLOT(slotEditFOV()));
     connect(fov->FOVListBox, &QListWidget::itemDoubleClicked, this, &FOVDialog::slotEditFOV);
     connect(fov->RemoveButton, SIGNAL(clicked()), SLOT(slotRemoveFOV()));
+    connect(fov->MoveUpButton, &QPushButton::clicked, this, [this]() { moveFOV(-1); });
+    connect(fov->MoveDownButton, &QPushButton::clicked, this, [this]() { moveFOV(1); });
 
     // Read list of FOVs and for each FOV create listbox entry, which stores it.
     for (auto f : FOVManager::getFOVs())
@@ -121,6 +123,9 @@ void FOVDialog::slotSelect(int irow)
     bool enable = irow >= 0;
     fov->RemoveButton->setEnabled(enable);
     fov->EditButton->setEnabled(enable);
+    fov->MoveUpButton->setEnabled(irow > 0);
+    fov->MoveDownButton->setEnabled(enable && irow < fov->FOVListBox->count() - 1);
+
     if (enable)
     {
         //paint dialog with selected FOV symbol
@@ -161,6 +166,25 @@ void FOVDialog::slotEditFOV()
     delete newfdlg;
 }
 
+void FOVDialog::moveFOV(int direction)
+{
+    auto *list = fov->FOVListBox;
+
+    const int from = list->currentRow();
+    const int to = from + direction;
+
+    if (from < 0 || to < 0 || to >= list->count())
+        return;
+
+    FOVManager::moveFOV(from, to);
+
+    QListWidgetItem *item = list->takeItem(from);
+    list->insertItem(to, item);
+    list->setCurrentRow(to);
+
+    slotSelect(to);
+}
+
 void FOVDialog::slotRemoveFOV()
 {
     int i = fov->FOVListBox->currentRow();
@@ -169,6 +193,7 @@ void FOVDialog::slotRemoveFOV()
         QListWidgetItem *item = fov->FOVListBox->takeItem(i);
         FOVManager::removeFOV(getFOV(item));
         delete item;
+        slotSelect(fov->FOVListBox->currentRow());
     }
 }
 
