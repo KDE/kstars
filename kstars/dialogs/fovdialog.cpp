@@ -91,6 +91,7 @@ FOVDialog::FOVDialog(QWidget *p) : QDialog(p)
     connect(fov->FOVListBox, SIGNAL(currentRowChanged(int)), SLOT(slotSelect(int)));
     connect(fov->NewButton, SIGNAL(clicked()), SLOT(slotNewFOV()));
     connect(fov->EditButton, SIGNAL(clicked()), SLOT(slotEditFOV()));
+    connect(fov->FOVListBox, &QListWidget::itemDoubleClicked, this, &FOVDialog::slotEditFOV);
     connect(fov->RemoveButton, SIGNAL(clicked()), SLOT(slotRemoveFOV()));
 
     // Read list of FOVs and for each FOV create listbox entry, which stores it.
