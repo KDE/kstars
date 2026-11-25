@@ -93,8 +93,14 @@ FOVDialog::FOVDialog(QWidget *p) : QDialog(p)
     connect(fov->EditButton, SIGNAL(clicked()), SLOT(slotEditFOV()));
     connect(fov->FOVListBox, &QListWidget::itemDoubleClicked, this, &FOVDialog::slotEditFOV);
     connect(fov->RemoveButton, SIGNAL(clicked()), SLOT(slotRemoveFOV()));
-    connect(fov->MoveUpButton, &QPushButton::clicked, this, [this]() { moveFOV(-1); });
-    connect(fov->MoveDownButton, &QPushButton::clicked, this, [this]() { moveFOV(1); });
+    connect(fov->MoveUpButton, &QPushButton::clicked, this, [this]()
+    {
+        moveFOV(-1);
+    });
+    connect(fov->MoveDownButton, &QPushButton::clicked, this, [this]()
+    {
+        moveFOV(1);
+    });
 
     // Read list of FOVs and for each FOV create listbox entry, which stores it.
     for (auto f : FOVManager::getFOVs())
@@ -335,9 +341,9 @@ void NewFOV::slotComputeFOV()
 
         // FOV in arcmins
         double fov_x = 206264.8062470963552 * ui->cameraWidth->value() * ui->cameraPixelSizeW->value() /
-                    60000.0 / focalLength;
+                       60000.0 / focalLength;
         double fov_y = 206264.8062470963552 * ui->cameraHeight->value() * ui->cameraPixelSizeH->value() /
-                    60000.0 / focalLength;
+                       60000.0 / focalLength;
 
         ui->FOVEditX->setText(toString(fov_x));
         ui->FOVEditY->setText(toString(fov_y));
