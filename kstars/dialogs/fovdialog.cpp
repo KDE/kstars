@@ -321,7 +321,8 @@ void NewFOV::slotComputeFOV()
 {
     if (sender() == ui->ComputeEyeFOV && ui->TLength1->value() > 0.0)
     {
-        ui->FOVEditX->setText(toString(60.0 * ui->EyeFOV->value() * ui->EyeLength->value() / ui->TLength1->value()));
+        const double focalLength = ui->TLength1->value() * ui->EyeBarlowFactor->value();
+        ui->FOVEditX->setText(toString(60.0 * ui->EyeFOV->value() * ui->EyeLength->value() / focalLength));
         ui->FOVEditY->setText(ui->FOVEditX->text());
     }
     else if (sender() == ui->ComputeCameraFOV && ui->TLength2->value() > 0.0)
@@ -330,11 +331,13 @@ void NewFOV::slotComputeFOV()
         double sy = (double)ui->ChipHeight->value() * 3438.0 / ui->TLength2->value();
         //const double aspectratio = 3.0/2.0; // Use the default aspect ratio for DSLRs / Film (i.e. 3:2)*/
 
+        const double focalLength = ui->TLength2->value() * ui->CameraBarlowFactor->value();
+
         // FOV in arcmins
-        double fov_x = 206264.8062470963552 * ui->cameraWidth->value() * ui->cameraPixelSizeW->value() / 60000.0 /
-                       ui->TLength2->value();
-        double fov_y = 206264.8062470963552 * ui->cameraHeight->value() * ui->cameraPixelSizeH->value() / 60000.0 /
-                       ui->TLength2->value();
+        double fov_x = 206264.8062470963552 * ui->cameraWidth->value() * ui->cameraPixelSizeW->value() /
+                    60000.0 / focalLength;
+        double fov_y = 206264.8062470963552 * ui->cameraHeight->value() * ui->cameraPixelSizeH->value() /
+                    60000.0 / focalLength;
 
         ui->FOVEditX->setText(toString(fov_x));
         ui->FOVEditY->setText(toString(fov_y));
@@ -406,6 +409,10 @@ void NewFOV::slotDetectFromINDI()
     {
         QList<double> values = telescopeReply.value();
         ui->TLength2->setValue(values[0]);
+        if (values.size() >= 3 && values[2] > 0.0)
+            ui->CameraBarlowFactor->setValue(values[2]);
+        else
+            ui->CameraBarlowFactor->setValue(1.0);
     }
 
     QDBusReply<QList<double>> solutionReply = alignInterface.call("getSolutionResult");
