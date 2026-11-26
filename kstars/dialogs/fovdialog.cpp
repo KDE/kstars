@@ -164,8 +164,22 @@ void FOVDialog::slotEditFOV()
     QPointer<NewFOV> newfdlg = new NewFOV(this, f);
     if (newfdlg->exec() == QDialog::Accepted)
     {
-        // Overwrite FOV
+        const QString oldName = f->name();
+
         f->sync(newfdlg->getFOV());
+
+        if (oldName != f->name())
+        {
+            QStringList names = Options::fOVNames();
+            const int index = names.indexOf(oldName);
+
+            if (index >= 0)
+            {
+                names[index] = f->name();
+                Options::setFOVNames(names);
+            }
+        }
+
         item->setText(f->name());
         fov->ViewBox->update();
     }
