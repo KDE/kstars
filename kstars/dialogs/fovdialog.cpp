@@ -167,6 +167,7 @@ void FOVDialog::slotEditFOV()
     {
         // Overwrite FOV
         f->sync(newfdlg->getFOV());
+        item->setText(f->name());
         fov->ViewBox->update();
     }
     delete newfdlg;
