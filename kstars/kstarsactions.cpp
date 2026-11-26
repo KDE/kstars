@@ -2033,11 +2033,9 @@ void KStars::slotEditViews()
 void KStars::slotFOVEdit()
 {
     QPointer<FOVDialog> fovdlg = new FOVDialog(this);
-    if (fovdlg->exec() == QDialog::Accepted)
-    {
-        FOVManager::save();
-        repopulateFOV();
-    }
+    fovdlg->exec();
+    FOVManager::save();
+    repopulateFOV();
     delete fovdlg;
 }
 
