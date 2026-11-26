@@ -937,6 +937,13 @@ QString InternalGuider::calibrationOpticsMismatch() const
     return pmath->getCalibration().opticsMismatch(currentOptics());
 }
 
+QString InternalGuider::savedCalibrationOpticsMismatch() const
+{
+    if (Options::reuseGuideCalibration() == false || Options::serializedCalibration().isEmpty())
+        return QString();
+    return Calibration::savedOpticsMismatch(Options::serializedCalibration(), currentOptics());
+}
+
 void InternalGuider::setGuideCamera(const QString &name, int chipWidth, int chipHeight)
 {
     m_GuideCameraName = name;

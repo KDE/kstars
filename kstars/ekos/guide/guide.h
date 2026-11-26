@@ -617,8 +617,18 @@ class Guide : public QWidget, public Ui::Guide
          * pixel size or the focal length changed since the calibration (a calibration converts guide star offsets
          * with them). While calibrating or guiding it only logs that and the calibration is cleared when guiding
          * starts again (see guide()). Binning changes are handled by the calibration and don't count.
+         * Without a calibration in use it warns as soon as the saved calibration ("Reuse calibration") no longer
+         * fits, e.g. after the guide train or the camera resolution changed; that calibration is then not reused
+         * (InternalGuider::restoreCalibration()) and guiding calibrates first.
          */
         void checkCalibrationOptics();
+
+        /**
+         * @brief checkSavedCalibrationOptics Logs a warning when no calibration is in use and the saved one
+         * ("Reuse calibration") doesn't fit the current camera and optics, and logs once more when it fits again.
+         * Runs from m_SavedCalibrationCheckTimer, after the camera and optics settled.
+         */
+        void checkSavedCalibrationOptics();
 
         /**
          * @brief isGuiderActive Indicate if the guider is active (i.e. calibrating, guiding, dithering, ...)
@@ -848,6 +858,11 @@ class Guide : public QWidget, public Ui::Guide
         // What differs between the calibration and the current optics, while it can't be cleared (guiding).
         // Logged once per difference, see checkCalibrationOptics().
         QString m_CalibrationOpticsMismatch;
+        // What differs between the saved calibration and the current optics while no calibration is in use.
+        // Logged once per difference, see checkCalibrationOptics().
+        QString m_SavedCalibrationOpticsMismatch;
+        // Runs checkSavedCalibrationOptics() once the camera and optics stopped changing
+        QTimer m_SavedCalibrationCheckTimer;
 
         // Was the modified frame subFramed?
         bool subFramed { false };

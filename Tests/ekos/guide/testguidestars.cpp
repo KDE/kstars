@@ -1181,6 +1181,9 @@ void TestGuideStars::testCalibrationOptics()
     else
         QVERIFY2(mismatch.contains(reason), qPrintable(mismatch));
 
+    // The early check of a saved calibration that isn't in use gives the same answer
+    QCOMPARE(Calibration::savedOpticsMismatch(encoding, current), mismatch);
+
     // Without the current optics nothing is compared, as before
     Calibration plain;
     QVERIFY(plain.restore(encoding, ISD::Mount::PIER_EAST, false, binning, binning));
@@ -1192,20 +1195,24 @@ void TestGuideStars::testCalibrationOpticsOldFormats_data()
     QTest::addColumn<double>("pixelMm");
     QTest::addColumn<int>("chipWidth");
     QTest::addColumn<bool>("restored");
+    QTest::addColumn<bool>("readable");
 
     const QString v10 = "Cal v1.0,bx=2,by=2,pw=0.0038,ph=0.0038,fl=2030,ang=293.811,angR=294.501,angD=203.121,"
                         "ramspas=72.0329,decmspas=69.3976,swap=0,ra= 194:36:15,dec=00:00:27,side=1,"
                         "when=2023-06-01 21:53:02,calEnd";
     const QString v11 = QString(v10).replace("Cal v1.0", "Cal v1.1");
     // Old calibrations have no camera: only pixel size and focal length are compared
-    QTest::newRow("v1.0 same pixel size") << v10 << 0.0038 << 3840 << true;
-    QTest::newRow("v1.1 same pixel size") << v11 << 0.0038 << 3840 << true;
-    QTest::newRow("v1.1 other pixel size") << v11 << 0.0029 << 1920 << false;
+    QTest::newRow("v1.0 same pixel size") << v10 << 0.0038 << 3840 << true << true;
+    QTest::newRow("v1.1 same pixel size") << v11 << 0.0038 << 3840 << true << true;
+    QTest::newRow("v1.1 other pixel size") << v11 << 0.0029 << 1920 << false << true;
     // A v1.1 entry with the v1.2 fields, or a v1.2 header without them, is not valid
     QTest::newRow("v1.1 with camera fields") << QString(v11).replace("calEnd", "cam=X,cw=1,ch=1,calEnd") << 0.0038
-            << 3840 << false;
+            << 3840 << false << false;
     QTest::newRow("v1.2 without camera fields") << QString(v11).replace("Cal v1.1", "Cal v1.2") << 0.0038 << 3840
-            << false;
+            << false << false;
+    // Nothing saved, or a string of another format (e.g. another KStars version)
+    QTest::newRow("empty") << QString() << 0.0038 << 3840 << false << false;
+    QTest::newRow("unknown format") << "Cal v9.9,calEnd" << 0.0038 << 3840 << false << false;
 }
 
 void TestGuideStars::testCalibrationOpticsOldFormats()
@@ -1214,6 +1221,7 @@ void TestGuideStars::testCalibrationOpticsOldFormats()
     QFETCH(double, pixelMm);
     QFETCH(int, chipWidth);
     QFETCH(bool, restored);
+    QFETCH(bool, readable);
 
     Calibration::Optics current;
     current.camera        = "ToupTek G3M678M";
@@ -1227,6 +1235,13 @@ void TestGuideStars::testCalibrationOpticsOldFormats()
     QCOMPARE(cal.restore(encoding, ISD::Mount::PIER_WEST, false, 1, 1, nullptr, &current), restored);
     if (restored)
         QVERIFY(cal.optics().camera.isEmpty());
+
+    // The early check only reports a difference for a calibration it can read; one it can't read is not
+    // reused either (restore fails), but there are no optics to name
+    const QString savedMismatch = Calibration::savedOpticsMismatch(encoding, current);
+    QCOMPARE(savedMismatch.isEmpty(), restored || !readable);
+    if (!restored && readable)
+        QVERIFY2(savedMismatch.contains("pixel size"), qPrintable(savedMismatch));
 
     // A camera name with a comma survives the save/restore round trip
     auto o = savedOptics();

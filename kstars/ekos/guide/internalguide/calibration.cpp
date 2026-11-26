@@ -122,6 +122,14 @@ QString Calibration::opticsMismatch(const Optics &current) const
     return reasons.join(", ");
 }
 
+QString Calibration::savedOpticsMismatch(const QString &encoding, const Optics &current)
+{
+    Calibration saved;
+    if (!saved.restore(encoding))
+        return QString();
+    return saved.opticsMismatch(current);
+}
+
 void Calibration::setRaPulseMsPerArcsecond(double rate)
 {
     raPulseMsPerArcsecond = rate;

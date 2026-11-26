@@ -33,6 +33,8 @@ class CameraChip;
  *
  * A guide calibration belongs to the camera size it was made at: after a switch, guiding calibrates again, both with
  * the calibration of the running session and with a saved one (Reuse calibration).
+ * A saved calibration that no longer fits is reported as soon as the camera or train changes, not only when guiding
+ * starts.
  */
 class TestEkosGuideResolution : public QObject
 {
@@ -52,6 +54,8 @@ class TestEkosGuideResolution : public QObject
         void testCalibrationAfterResolutionChange();
         void testSavedCalibrationOtherOptics_data();
         void testSavedCalibrationOtherOptics();
+        void testSavedCalibrationEarlyWarning_data();
+        void testSavedCalibrationEarlyWarning();
 
     private:
         TestEkosHelper *m_Helper { nullptr };

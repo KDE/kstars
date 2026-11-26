@@ -52,6 +52,10 @@ class Calibration
         // calibrations saved before the camera was recorded are only checked by pixel size and focal length.
         QString opticsMismatch(const Optics &current) const;
 
+        // As opticsMismatch(), for a saved calibration (the string save() writes) that isn't in use. Returns an
+        // empty string if the encoding can't be read.
+        static QString savedOpticsMismatch(const QString &encoding, const Optics &current);
+
         // Generate new calibrations according to the input parameters.
         bool calculate1D(double start_x, double start_y,
                          double end_x, double end_y, int RATotalPulse);

@@ -87,6 +87,12 @@ class InternalGuider : public GuideInterface
          */
         QString calibrationOpticsMismatch() const;
 
+        /**
+         * @return an empty string if there is no saved calibration to reuse (or it can't be read) or it fits the
+         *         current camera and optics, otherwise what differs. restoreCalibration() won't reuse it then.
+         */
+        QString savedCalibrationOpticsMismatch() const;
+
         // Set Star Position
         void setStarPosition(QVector3D &starCenter) override;
 

@@ -288,6 +288,83 @@ void TestEkosGuideResolution::testSavedCalibrationOtherOptics()
     QVERIFY2(saved.startsWith("Cal v1.2,") && saved.contains("cam=CCD%20Simulator,cw=1280,ch=1024,"), qPrintable(saved));
 }
 
+void TestEkosGuideResolution::testSavedCalibrationEarlyWarning_data()
+{
+    QTest::addColumn<QString>("change");
+    QTest::addColumn<bool>("reuse");
+    QTest::addColumn<QString>("reason");
+
+    QTest::newRow("resolution switch") << "resolution" << true << "camera size 6000 x 4000 instead of 1280 x 1024";
+    // Without Reuse calibration the saved calibration isn't used anyway
+    QTest::newRow("reuse off") << "resolution" << false << "";
+    QTest::newRow("guide train switch") << "train" << true << "instead of CCD Simulator";
+}
+
+// No calibration in use, only a saved one (as in a new session): when the guide camera's resolution or the guide
+// train changes so that the saved calibration no longer fits, the guide log says so right away, before guiding starts.
+// It is only a warning: the saved calibration is kept, nothing is started, and changing back reports that it fits
+// again.
+void TestEkosGuideResolution::testSavedCalibrationEarlyWarning()
+{
+    QFETCH(QString, change);
+    QFETCH(bool, reuse);
+    QFETCH(QString, reason);
+    Ekos::Guide *guide = Ekos::Manager::Instance()->guideModule();
+
+    // One real calibration at the small size, shared by the rows
+    static QString saved;
+    QVERIFY(setResolution(SMALL, SMALL_SIZE));
+    if (saved.isEmpty())
+    {
+        QVERIFY(calibrateAndGuide(true));
+        QVERIFY(stopGuiding());
+        saved = Options::serializedCalibration();
+    }
+    QVERIFY2(saved.contains("cam=CCD%20Simulator,cw=1280,ch=1024,"), qPrintable(saved));
+
+    guide->clearCalibration();
+    Options::setSerializedCalibration(saved);
+    Options::setReuseGuideCalibration(reuse);
+
+    const auto doChange = [&](bool back) -> bool
+    {
+        if (change == "resolution")
+            return back ? setResolution(SMALL, SMALL_SIZE) : setResolution(LARGE, LARGE_SIZE);
+        const QString train = back ? m_Helper->m_primaryTrain : m_Helper->m_guidingTrain;
+        const QString camera = back ? m_Helper->m_CCDDevice : m_Helper->m_GuiderDevice;
+        KTRY_SET_COMBO_SUB(guide, opticalTrainCombo, train);
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(guide->camera() == camera, 10000);
+        return true;
+    };
+
+    const QString warning = "The saved guide calibration was made with other optics";
+    m_GuideLog.clear();
+    m_GuideStates.clear();
+    QVERIFY(doChange(false));
+    if (reuse)
+    {
+        QTRY_VERIFY2_WITH_TIMEOUT(m_GuideLog.filter(warning).size() == 1, qPrintable(m_GuideLog.join("\n")), 10000);
+        QVERIFY2(m_GuideLog.filter(warning).first().contains(reason), qPrintable(m_GuideLog.join("\n")));
+        QVERIFY2(m_GuideLog.filter(warning).first().contains("It will not be reused"), qPrintable(m_GuideLog.join("\n")));
+    }
+    // Only once, and only a warning: nothing cleared, nothing started
+    QTest::qWait(3000);
+    QCOMPARE(m_GuideLog.filter(warning).size(), reuse ? 1 : 0);
+    QCOMPARE(Options::serializedCalibration(), saved);
+    QVERIFY2(!m_GuideStates.contains(Ekos::GUIDE_CALIBRATING), qPrintable(m_GuideLog.join("\n")));
+
+    // Changing back: the saved calibration fits again
+    m_GuideLog.clear();
+    QVERIFY(doChange(true));
+    if (reuse)
+        QTRY_VERIFY2_WITH_TIMEOUT(m_GuideLog.filter("matches the guide optics again").size() == 1,
+                                  qPrintable(m_GuideLog.join("\n")), 10000);
+    QTest::qWait(1000);
+    QCOMPARE(m_GuideLog.filter("matches the guide optics again").size(), reuse ? 1 : 0);
+    QVERIFY(m_GuideLog.filter(warning).isEmpty());
+    QCOMPARE(Options::serializedCalibration(), saved);
+}
+
 /* *********************************************************************************
  *
  * Test infrastructure

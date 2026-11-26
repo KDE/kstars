@@ -2095,6 +2095,7 @@ void Guide::clearCalibration()
 {
     calibrationComplete = false;
     m_CalibrationOpticsMismatch.clear();
+    m_SavedCalibrationOpticsMismatch.clear();
     // Drop the rotation baseline; it will be re-established when the next calibration completes.
     m_CalibrationPA = -1000.0;
     m_CalibrationPierSide = ISD::Mount::PIER_UNKNOWN;
@@ -2280,6 +2281,7 @@ void Guide::setStatus(Ekos::GuideState newState)
             manualPulseB->setEnabled(true);
             calibrationComplete = true;
             m_CalibrationOpticsMismatch.clear();
+            m_SavedCalibrationOpticsMismatch.clear();
             // Remember the field orientation and pier side this calibration was measured at, so a
             // later rotation (electronic or manual) can be detected and the calibration invalidated.
             m_CalibrationPA = m_LastSolvedPA;
@@ -2528,8 +2530,15 @@ void Guide::checkGuideChipFrameLimits()
 
 void Guide::checkCalibrationOptics()
 {
-    if (guiderType != GUIDE_INTERNAL || internalGuider == nullptr || calibrationComplete == false)
+    if (guiderType != GUIDE_INTERNAL || internalGuider == nullptr)
         return;
+
+    // No calibration in use yet: check the saved one as soon as the camera and optics settled
+    if (calibrationComplete == false)
+    {
+        m_SavedCalibrationCheckTimer.start();
+        return;
+    }
 
     const QString mismatch = internalGuider->calibrationOpticsMismatch();
     if (mismatch.isEmpty())
@@ -2550,6 +2559,27 @@ void Guide::checkCalibrationOptics()
 
     appendLogText(i18n("The guide calibration was made with other optics (%1). Clearing calibration.", mismatch));
     clearCalibration();
+}
+
+void Guide::checkSavedCalibrationOptics()
+{
+    // A calibration in use or being made replaces the saved one
+    if (guiderType != GUIDE_INTERNAL || internalGuider == nullptr || calibrationComplete || m_State == GUIDE_CALIBRATING)
+        return;
+
+    const QString savedMismatch = internalGuider->savedCalibrationOpticsMismatch();
+    if (savedMismatch == m_SavedCalibrationOpticsMismatch)
+        return;
+
+    // Only a warning, the saved calibration is kept: the driver may still change its settings (e.g. load the
+    // resolution from its config after a connect), and InternalGuider::restoreCalibration() refuses it anyway
+    // if it still doesn't match when guiding starts.
+    if (!savedMismatch.isEmpty())
+        appendLogText(i18n("The saved guide calibration was made with other optics (%1). It will not be reused, "
+                           "guiding will calibrate first.", savedMismatch));
+    else if (Options::reuseGuideCalibration() && !Options::serializedCalibration().isEmpty())
+        appendLogText(i18n("The saved guide calibration matches the guide optics again and will be reused."));
+    m_SavedCalibrationOpticsMismatch = savedMismatch;
 }
 
 void Guide::checkExposureValue(ISD::CameraChip * targetChip, double exposure, IPState expState)
@@ -3819,6 +3849,12 @@ void Guide::initConnections()
     m_DebounceTimer.setInterval(500);
     m_DebounceTimer.setSingleShot(true);
     connect(&m_DebounceTimer, &QTimer::timeout, this, &Guide::settleSettings);
+
+    // A train switch or a connect updates the camera and optics in several steps: check the saved calibration
+    // once they settled, see checkCalibrationOptics()
+    m_SavedCalibrationCheckTimer.setInterval(2000);
+    m_SavedCalibrationCheckTimer.setSingleShot(true);
+    connect(&m_SavedCalibrationCheckTimer, &QTimer::timeout, this, &Guide::checkSavedCalibrationOptics);
 
     // Guiding Box Size
     connect(guideSquareSize, static_cast<void(QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this,
