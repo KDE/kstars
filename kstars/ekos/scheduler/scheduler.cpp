@@ -1251,6 +1251,8 @@ void Scheduler::saveJob(SchedulerJob *job)
 
     if (SCHEDULER_LOADING != moduleState()->schedulerState())
     {
+        /* Make list modified, so that "Save Schedule" writes the new or changed job */
+        moduleState()->setDirty(true);
         process()->evaluateJobs(true);
     }
 }

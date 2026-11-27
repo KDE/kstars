@@ -813,6 +813,90 @@ void TestEkosSchedulerOps::testKeepOpticalTrainSelection()
     QCOMPARE(combo->currentText(), expected);
 }
 
+void TestEkosSchedulerOps::testSaveAfterJobChange_data()
+{
+    QTest::addColumn<QString>("action");
+    // A single click on a row copies the job into the editor, [+] then adds a new job.
+    QTest::newRow("ClickThenAdd") << "add";
+    // Same, with another sequence file selected before [+].
+    QTest::newRow("ClickNewSequenceThenAdd") << "newsequence";
+    // Double-click the job, select another sequence, apply, then add a copy.
+    QTest::newRow("EditApplyThenAdd") << "editapply";
+    // Move a job down, then add a copy.
+    QTest::newRow("MoveThenAdd") << "move";
+}
+
+// "Save Schedule" writes the file only when the list was changed. Adding a job must count as a change.
+void TestEkosSchedulerOps::testSaveAfterJobChange()
+{
+    QFETCH(QString, action);
+
+    connect(scheduler->process().data(), &Ekos::SchedulerProcess::newLog, this, [this](const QString & text)
+    {
+        m_schedulerLog.append(text);
+    });
+
+    // Not under QDir::tempPath(): save() treats files there as unsaved and asks for a file name.
+    QTemporaryDir dir(QDir::current().filePath("save-schedule-XXXXXX"));
+    QVERIFY(dir.isValid());
+
+    TestEkosSchedulerHelper::StartupCondition startup {Ekos::START_ASAP, 0, QDateTime()};
+    TestEkosSchedulerHelper::CompletionCondition completion {Ekos::FINISH_SEQUENCE, 1, QDateTime()};
+    QVector<TestEkosSchedulerHelper::CaptureJob> captureJob {{1, 1, "Red", "."}};
+    loadGreedySchedule(true, "Altair", startup, completion, dir, captureJob);
+    loadGreedySchedule(false, "Vega", startup, completion, dir, captureJob);
+    QCOMPARE(scheduler->moduleState()->jobs().size(), 2);
+    // Loading a schedule is not a change.
+    QVERIFY(!scheduler->moduleState()->dirty());
+
+    // The URL is the last file loaded. Write both jobs to it once (save() skips an unchanged list).
+    const QString eslFile = scheduler->schedulerURL.toLocalFile();
+    QVERIFY2(eslFile.startsWith(dir.path()), eslFile.toLocal8Bit());
+    scheduler->moduleState()->setDirty(true);
+    QVERIFY(scheduler->save());
+    QVERIFY(!scheduler->moduleState()->dirty());
+
+    const QString otherEsq = dir.filePath("other.esq");
+    QVERIFY(TestEkosSchedulerHelper::writeFile(otherEsq, TestEkosSchedulerHelper::getEsqContent(captureJob)));
+
+    if (action == "add" || action == "newsequence")
+    {
+        scheduler->queueTable->selectRow(0);
+        if (action == "newsequence")
+            scheduler->setSequence(otherEsq);
+        scheduler->addJob();
+    }
+    else if (action == "editapply")
+    {
+        scheduler->queueTable->selectRow(0);
+        scheduler->loadJob(scheduler->queueTable->model()->index(0, 0));
+        scheduler->setSequence(otherEsq);
+        scheduler->addJob();   // apply
+        QCOMPARE(scheduler->moduleState()->jobs().size(), 2);
+        scheduler->queueTable->selectRow(1);
+        scheduler->addJob();   // add a copy
+    }
+    else if (action == "move")
+    {
+        scheduler->queueTable->setCurrentCell(0, 0);
+        scheduler->moveJobDown();
+        scheduler->queueTable->selectRow(0);
+        scheduler->addJob();
+    }
+    QCOMPARE(scheduler->moduleState()->jobs().size(), 3);
+
+    // "Save Schedule" with the file name already set.
+    const int savedBefore = schedulerLogCount("Scheduler list saved to");
+    QVERIFY(scheduler->save());
+
+    QFile file(eslFile);
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    const int savedJobs = QString::fromUtf8(file.readAll()).count("<Job>");
+    QVERIFY2(savedJobs == 3, QString("The saved file has %1 jobs, the list has 3").arg(savedJobs).toLocal8Bit());
+    QCOMPARE(schedulerLogCount("Scheduler list saved to"), savedBefore + 1);
+    QVERIFY(!scheduler->moduleState()->dirty());
+}
+
 void TestEkosSchedulerOps::testMosaicJobCompletion_data()
 {
     QTest::addColumn<QString>("condition");

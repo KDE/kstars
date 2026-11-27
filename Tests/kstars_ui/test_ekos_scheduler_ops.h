@@ -58,6 +58,9 @@ class TestEkosSchedulerOps : public QObject
 
         void testBasics();
         void testKeepOpticalTrainSelection();
+        // "Save Schedule" writes the file after a job was added with [+].
+        void testSaveAfterJobChange_data();
+        void testSaveAfterJobChange();
         // Jobs created by the mosaic planner get the completion condition chosen in the planner (bug 528292).
         void testMosaicJobCompletion_data();
         void testMosaicJobCompletion();
