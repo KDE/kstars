@@ -78,6 +78,11 @@ void SkyMapDrawAbstract::drawOverlays(QPainter &p, bool drawFov)
                 fov->setCenter(centerSkyPoint);
                 fov->setNorthPA(northRotation + m_SkyMap->extraFovRotation());
             }
+            else
+            {
+                fov->setCenter(SkyPoint(0.0, 0.0));
+                fov->setNorthPA(0);
+            }
             fov->draw(p, Options::zoomFactor());
         }
     }
