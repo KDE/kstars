@@ -2706,28 +2706,61 @@ void FITSView::setTrackingBoxEnabled(bool enable)
     }
 }
 
-void FITSView::wheelEvent(QWheelEvent * event)
+void FITSView::wheelEvent(QWheelEvent *event)
 {
-    //This attempts to send the wheel event back to the Scroll Area if it was taken from a trackpad
-    //It should still do the zoom if it is a mouse wheel
     if (event->source() == Qt::MouseEventSynthesizedBySystem)
     {
         QScrollArea::wheelEvent(event);
     }
     else
     {
+        if (!m_ImageData || !widget())
+            return;
+
 #if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-        QPoint mouseCenter = getImagePoint(event->pos());
+        const QPoint mousePosition = event->pos();
 #else
-        QPoint mouseCenter = getImagePoint(event->position().toPoint());
+        const QPoint mousePosition = event->position().toPoint();
 #endif
+
+        const QSize oldSize = widget()->size();
+        const QPoint imagePosition = widget()->mapFrom(viewport(), mousePosition);
+
+        const bool anchorToMouse =
+            markerCrosshair.isNull() &&
+            !trackingBoxEnabled &&
+            !oldSize.isEmpty() &&
+            widget()->rect().contains(imagePosition);
+
         if (event->angleDelta().y() > 0)
             ZoomIn();
         else
             ZoomOut();
+
         event->accept();
-        cleanUpZoom(mouseCenter);
+
+        if (anchorToMouse)
+        {
+            // Keep the image point under the mouse stationary.
+            const QSize newSize = widget()->size();
+
+            const QPoint newImagePosition(
+                qRound(imagePosition.x() * double(newSize.width()) / oldSize.width()),
+                qRound(imagePosition.y() * double(newSize.height()) / oldSize.height()));
+
+            const QPoint delta = widget()->mapTo(viewport(), newImagePosition) - mousePosition;
+
+            horizontalScrollBar()->setValue(horizontalScrollBar()->value() + delta.x());
+            verticalScrollBar()->setValue(verticalScrollBar()->value() + delta.y());
+
+            updateMouseCursor();
+        }
+        else
+        {
+            cleanUpZoom();
+        }
     }
+
     Q_EMIT zoomRubberBand(getCurrentZoom() / ZOOM_DEFAULT);
 }
 
