@@ -1780,6 +1780,9 @@ bool Guide::guide()
     // A calibration made with other optics (e.g. after a guide camera resolution change during guiding) is
     // not used: clearing it here makes the run below calibrate first.
     checkCalibrationOptics();
+    // A saved calibration that doesn't fit is reported by InternalGuider::restoreCalibration() when this run
+    // calibrates, no early warning any more
+    m_SavedCalibrationCheckTimer.stop();
 
     auto executeGuide = [this]()
     {
@@ -2563,8 +2566,13 @@ void Guide::checkCalibrationOptics()
 
 void Guide::checkSavedCalibrationOptics()
 {
-    // A calibration in use or being made replaces the saved one
-    if (guiderType != GUIDE_INTERNAL || internalGuider == nullptr || calibrationComplete || m_State == GUIDE_CALIBRATING)
+    if (guiderType != GUIDE_INTERNAL || internalGuider == nullptr || calibrationComplete)
+        return;
+
+    // A guide run is underway (the timer may be restarted by camera updates during its captures): it either
+    // calibrates and restoreCalibration() reports the mismatch, or a calibration replaces the saved one
+    if (m_State == GUIDE_CAPTURE || m_State == GUIDE_DARK || m_State == GUIDE_SUBFRAME || m_State == GUIDE_STAR_SELECT ||
+            m_State == GUIDE_CALIBRATING)
         return;
 
     const QString savedMismatch = internalGuider->savedCalibrationOpticsMismatch();

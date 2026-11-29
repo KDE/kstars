@@ -263,6 +263,13 @@ void TestEkosGuideResolution::testSavedCalibrationOtherOptics()
     Options::setSerializedCalibration(saved);
     QVERIFY(setResolution(resolution, size));
 
+    // Guide pressed right after the change, with a real exposure: the first capture of the run takes longer than the
+    // early check's settle time (2 s), so the refusal must still be reported only once
+    if (!reused)
+    {
+        KTRY_SET_DOUBLESPINBOX(guide, guideExposure, 3.0);
+    }
+
     m_GuideLog.clear();
     m_GuideStates.clear();
     QVERIFY(guide->guide());
@@ -281,6 +288,7 @@ void TestEkosGuideResolution::testSavedCalibrationOtherOptics()
         // A fresh calibration runs
         QTest::qWait(5000);
         QCOMPARE(guide->status(), Ekos::GUIDE_CALIBRATING);
+        QVERIFY2(m_GuideLog.filter("other optics").size() == 1, qPrintable(m_GuideLog.join("\n")));
     }
     QVERIFY(stopGuiding());
 
@@ -443,6 +451,8 @@ void TestEkosGuideResolution::cleanup()
 {
     // A failed row may leave guiding or calibrating behind
     QVERIFY(stopGuiding());
+    // Some rows use a longer exposure
+    KTRY_SET_DOUBLESPINBOX(Ekos::Manager::Instance()->guideModule(), guideExposure, 0.5);
 }
 
 QTEST_KSTARS_MAIN(TestEkosGuideResolution)
