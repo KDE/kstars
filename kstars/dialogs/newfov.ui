@@ -223,10 +223,10 @@ This is one of the data fields required for defining a field-of-view (FOV) symbo
             <layout class="QHBoxLayout" name="EyeBarlowFactorLayout">
              <item>
               <widget class="QDoubleSpinBox" name="EyeBarlowFactor">
-                <property name="toolTip">
-                 <string>Focal length multiplier</string>
-                </property>
-                <property name="focusPolicy">
+               <property name="toolTip">
+                <string>Focal length multiplier</string>
+               </property>
+               <property name="focusPolicy">
                 <enum>Qt::StrongFocus</enum>
                </property>
                <property name="decimals">
@@ -546,9 +546,6 @@ This is one of the data fields required for defining a field-of-view (FOV) symbo
            </item>
            <item row="1" column="3">
             <widget class="QDoubleSpinBox" name="CameraBarlowFactor">
-             <property name="toolTip">
-              <string>Focal length multiplier</string>
-             </property>
              <property name="toolTip">
               <string>Focal length multiplier</string>
              </property>
