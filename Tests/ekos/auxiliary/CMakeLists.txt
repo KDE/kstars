@@ -1,6 +1,9 @@
 add_subdirectory(darkprocessor)
 add_subdirectory(fieldderotation)
 
+# Rotator angle and pier side calculations
+add_subdirectory(rotatorutils)
+
 # Failure diagnosis types and runner
 add_subdirectory(diagnosis)
 

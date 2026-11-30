@@ -2,7 +2,8 @@
 
 This document describes the unit tests in `Tests/ekos/auxiliary/`. The
 `darkprocessor/` subdirectory tests the dark frame processing and defect map
-subsystem, `fieldderotation/` tests Alt-Az field derotation, `solver/` tests the
+subsystem, `fieldderotation/` tests Alt-Az field derotation, `rotatorutils/` tests the
+rotator pier side handling, `solver/` tests the
 plate solving defaults, `diagnosis/` tests the failure diagnosis types and runner,
 `opticaltrain/` tests module metadata in the settings of an optical train, and
 `imageanalysis/` tests the star shape analysis of a frame in `kstars/ekos/auxiliary/`.
@@ -15,6 +16,7 @@ plate solving defaults, `diagnosis/` tests the failure diagnosis types and runne
 |---|---|
 | [`darkprocessor/`](darkprocessor/) | Dark frame defect detection and hot-pixel correction |
 | [`fieldderotation/`](fieldderotation/) | `FieldDerotation`, the Alt-Az offset model in `RotatorUtils`, `ISD::Mount` mount type |
+| [`rotatorutils/`](rotatorutils/) | `RotatorUtils` pier side of a loaded image against the mount's current pier side |
 | [`solver/`](solver/) | `SolverUtils` threading and blind field width selection, migration of saved align profiles |
 | [`diagnosis/`](diagnosis/) | `Diagnosis` report types and the `DiagnosisManager` runner |
 | [`opticaltrain/`](opticaltrain/) | `OpticalTrainSettings` module metadata: left out of a module's settings, kept when the module saves them |
@@ -27,6 +29,7 @@ plate solving defaults, `diagnosis/` tests the failure diagnosis types and runne
 - `darkprocessor/`: `INDI_FOUND` + `CFITSIO_FOUND` (parent CMakeLists guards).
   The test loads a FITS file from a relative path; run from the build root.
 - `fieldderotation/`: `INDI_FOUND`. No devices or INDI server are needed.
+- `rotatorutils/`: `INDI_FOUND`. No devices or INDI server are needed.
 - `solver/`: `StellarSolver_FOUND` + `CFITSIO_FOUND`. No index files or images
   are needed; the saved profile fixtures are found with `QFINDTESTDATA`.
 - `diagnosis/`: always built. No devices, no window, no network.
@@ -51,6 +54,7 @@ plate solving defaults, `diagnosis/` tests the failure diagnosis types and runne
 ./build/Tests/ekos/auxiliary/diagnosis/testdiagnosismanager -v2
 ./build/Tests/ekos/auxiliary/imageanalysis/testimageanalysis -v2
 QT_QPA_PLATFORM=offscreen ./build/Tests/ekos/auxiliary/fieldderotation/test_ekos_fieldderotation -v2
+QT_QPA_PLATFORM=offscreen ./build/Tests/ekos/auxiliary/rotatorutils/test_ekos_rotatorutils -v2
 ```
 
 ---
@@ -202,6 +206,20 @@ Tests `Ekos::FieldDerotation`, the Alt-Az offset model in `RotatorUtils`
 The simulated rig assumes the KStars rotator model (normal or reversed) has been
 set up correctly, as Align does through its parity check. It does not prove the
 direction of a particular rotator; that needs a test on a real Alt-Az mount.
+
+---
+
+### `rotatorutils/testrotatorutils.cpp` — Pier side of a loaded image
+
+Tests `RotatorUtils::checkImageFlip()`, which Load & Slew and scheduler FITS jobs use with the
+"Preserve rotator angle" flip policy to turn the target PA by 180° for an image from the other pier side.
+
+- The image counts as flipped only when its pier side differs from the side the mount reports now.
+  An unknown pier side on either end counts as no flip.
+- A mount that reported its pier side before RotatorUtils was connected to it: an image from the
+  same side is not flipped, and the rotator is not sent 180° away (the reported 207.09° from
+  27.09° that a ZWO CAA rejects).
+- After a meridian flip the image from the old side counts as flipped.
 
 ---
 

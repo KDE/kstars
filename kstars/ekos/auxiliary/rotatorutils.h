@@ -8,6 +8,8 @@
 
 #include "indi/indimount.h"
 
+#include <QPointer>
+
 #include <limits>
 
 class RotatorUtils : public QObject
@@ -19,7 +21,18 @@ class RotatorUtils : public QObject
         static void release();
 
         void   initRotatorUtils(const QString &train);
+        /**
+         * @brief setMount Follow the pier side, mount type and position of this mount.
+         *        Called by initRotatorUtils() with the mount of the train.
+         * @param mount mount of the active train, or nullptr
+         */
+        void   setMount(ISD::Mount *mount);
         void   setImageFlip(bool state);
+        /**
+         * @brief checkImageFlip Whether the image set with setImagePierside() was taken on the other
+         *        pier side than the one the mount is on now. With a mount, its current pier side is used,
+         *        and an unknown pier side counts as no flip.
+         */
         bool   checkImageFlip();
         double calcRotatorAngle(double PositionAngle);
         double calcCameraAngle(double RotatorAngle, bool flippedImage);
@@ -112,7 +125,7 @@ class RotatorUtils : public QObject
         {
             return m_Reversed != m_ParityReversed;
         }
-        ISD::Mount *m_Mount {nullptr};
+        QPointer<ISD::Mount> m_Mount;
         // initRotatorUtils() is called from multiple places (Capture's rotator panel, Align's
         // refreshOpticalTrain()) whenever a train is (re)activated. Track the pierSideChanged
         // connection so re-initializing doesn't stack duplicate connections onto the same mount.

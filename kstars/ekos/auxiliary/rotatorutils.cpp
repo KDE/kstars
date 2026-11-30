@@ -50,7 +50,18 @@ RotatorUtils::~RotatorUtils() {}
 void RotatorUtils::initRotatorUtils(const QString &train)
 {
     m_Offset = Options::pAOffset();
-    m_Mount = Ekos::OpticalTrainManager::Instance()->getMount(train);
+    setMount(Ekos::OpticalTrainManager::Instance()->getMount(train));
+
+    // Load the learned software-only direction parity, if one was ever confirmed
+    // (see commitParity()) or set manually via the "Rotator direction reversed"
+    // checkbox in Align settings. This is a hardware fact about the rotator, so it
+    // should not need to be rediscovered every session.
+    m_PersistedParityReversed = m_ParityReversed = Options::rotatorParityReversed();
+}
+
+void RotatorUtils::setMount(ISD::Mount *mount)
+{
+    m_Mount = mount;
 
     disconnect(m_PierSideConnection);
     if (m_Mount)
@@ -82,12 +93,6 @@ void RotatorUtils::initRotatorUtils(const QString &train)
             Q_EMIT fieldRotationChanged(position, m_Mount->isTracking());
         });
     }
-
-    // Load the learned software-only direction parity, if one was ever confirmed
-    // (see commitParity()) or set manually via the "Rotator direction reversed"
-    // checkbox in Align settings. This is a hardware fact about the rotator, so it
-    // should not need to be rediscovered every session.
-    m_PersistedParityReversed = m_ParityReversed = Options::rotatorParityReversed();
 }
 
 double RotatorUtils::calcRotatorAngle(double PositionAngle)
@@ -255,9 +260,23 @@ bool RotatorUtils::checkImageFlip()
     if (m_AltAz)
         return flipped;
 
-    if (m_ImgPierside != ISD::Mount::PIER_UNKNOWN)
-        if (!m_flippedMount != (m_ImgPierside == m_CalPierside)) // XOR
-            flipped = true;
+    if (m_ImgPierside == ISD::Mount::PIER_UNKNOWN)
+        return flipped;
+
+    // Compare with the side the mount reports now. m_flippedMount only follows pierSideChanged(),
+    // which the mount emits before it is connected here when it reports its side at startup. It
+    // then claims the other side, an image from the current side counts as flipped, and the
+    // "preserve rotator angle" policy turns the camera by 180° instead of keeping it.
+    if (m_Mount)
+    {
+        const ISD::Mount::PierSide mountPierside = m_Mount->pierSide();
+        if (mountPierside != ISD::Mount::PIER_UNKNOWN)
+            flipped = (m_ImgPierside != mountPierside);
+        return flipped;
+    }
+
+    if (!m_flippedMount != (m_ImgPierside == m_CalPierside)) // XOR
+        flipped = true;
     return flipped;
 }
 
