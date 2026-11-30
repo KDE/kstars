@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2026-11-18 23:18+0100\n"
+"PO-Revision-Date: 2026-11-30 00:26+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -6972,10 +6972,9 @@ msgid "The mount is parked. Unpark it first."
 msgstr "La montura está aparcada. Desapárquela primero."
 
 #: ekos/align/align_diagnosis.cpp:422
-#, fuzzy, kde-format
-#| msgid "Warning: the mount is not parked, switching tracking off."
+#, kde-format
 msgid "The mount driver cannot switch tracking on."
-msgstr "Advertencia: la montura no está aparcada; se desactiva el seguimiento."
+msgstr "El controlador de la montura no puede activar el seguimiento."
 
 #: ekos/align/align_diagnosis.cpp:436
 #, kde-format
@@ -7215,10 +7214,10 @@ msgstr ""
 "alineación."
 
 #: ekos/align/align_goto.cpp:805
-#, fuzzy, kde-format
-#| msgid "Warning: the mount is not parked, switching tracking off."
+#, kde-format
 msgid "Slewing failed: the mount stopped without tracking."
-msgstr "Advertencia: la montura no está aparcada; se desactiva el seguimiento."
+msgstr ""
+"Fallo en el movimiento: la montura se ha detenido sin realizar seguimiento."
 
 #: ekos/align/align_goto.cpp:806 ekos/align/align_solver.cpp:64
 #: ekos/align/align_solver.cpp:98 ekos/align/align_solver.cpp:1248
@@ -7420,6 +7419,9 @@ msgid ""
 "Warning: the mount is not tracking. Stars trail in long exposures, and the "
 "mount drifts away from the solved position."
 msgstr ""
+"Advertencia: la montura no está realizando seguimiento. Las estrellas "
+"aparecen como trazos en exposiciones largas y la montura se desplaza "
+"alejándose de la posición calculada."
 
 #: ekos/align/align_solver.cpp:144
 #, kde-format
@@ -7463,14 +7465,9 @@ msgstr ""
 "intentar en %1 segundos…"
 
 #: ekos/align/align_solver.cpp:212
-#, fuzzy, kde-format
-#| msgid "Warning: the mount is still busy after %1 minute, continuing."
-#| msgid_plural ""
-#| "Warning: the mount is still busy after %1 minutes, continuing."
+#, kde-format
 msgid "Error: the focus module is still busy after %1 minutes."
-msgstr ""
-"Advertencia: la montura sigue ocupada tras %1 minuto; se continúa la "
-"operación."
+msgstr "Advertencia: el módulo de enfoque sigue ocupado tras %1 minutos."
 
 #: ekos/align/align_solver.cpp:222
 #, kde-format
@@ -7484,7 +7481,7 @@ msgstr ""
 #: ekos/align/align_solver.cpp:234
 #, kde-format
 msgid "Error: dome %1 is still moving after %2 seconds."
-msgstr ""
+msgstr "Error: la cúpula %1 sigue moviéndose tras %2 segundos."
 
 #: ekos/align/align_solver.cpp:251
 #, kde-format
@@ -7503,7 +7500,7 @@ msgstr ""
 #: ekos/align/align_solver.cpp:271
 #, kde-format
 msgid "Error: rotator %1 is still turning after %2 seconds."
-msgstr ""
+msgstr "Error: el rotador %1 continúa girando tras %2 segundos."
 
 #: ekos/align/align_solver.cpp:293
 #, kde-format
@@ -7913,10 +7910,9 @@ msgid "Turn on mount tracking"
 msgstr "Encienda el seguimiento de la montura"
 
 #: ekos/align/aligndiagnosis.cpp:315 ekos/align/aligndiagnosis.cpp:324
-#, fuzzy, kde-format
-#| msgid "The mount no longer reports tracking."
+#, kde-format
 msgid "The mount reports that it is not tracking."
-msgstr "La montura ha dejado de informar sobre el seguimiento."
+msgstr "La montura informa que no está realizando seguimiento."
 
 #: ekos/align/aligndiagnosis.cpp:323
 #, kde-format
@@ -7929,6 +7925,8 @@ msgid ""
 "The mount driver cannot switch tracking on. Start tracking at the sidereal "
 "rate from the hand controller."
 msgstr ""
+"El controlador de la montura no puede activar el seguimiento. Inicie el "
+"seguimiento a la velocidad sidérea con el mando de control."
 
 #: ekos/align/aligndiagnosis.cpp:350
 #, kde-format
@@ -8342,10 +8340,9 @@ msgstr ""
 "objetivo."
 
 #: ekos/align/aligndiagnosis.cpp:530
-#, fuzzy, kde-format
-#| msgid "The mount no longer reports tracking."
+#, kde-format
 msgid "The mount stopped without tracking"
-msgstr "La montura ha dejado de informar sobre el seguimiento."
+msgstr "La montura se ha detenido sin realizar seguimiento."
 
 #: ekos/align/aligndiagnosis.cpp:531
 #, kde-format
@@ -8353,6 +8350,8 @@ msgid ""
 "The image was solved, but the mount stopped after the slew and did not start "
 "tracking."
 msgstr ""
+"La imagen se ha resuelto, pero la montura se ha detenido tras el "
+"desplazamiento y no ha iniciado el seguimiento."
 
 #: ekos/align/aligndiagnosis.cpp:535
 #, kde-format
