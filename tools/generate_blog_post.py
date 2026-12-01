@@ -37,7 +37,7 @@ Usage examples:
   # All options combined
   python generate_blog_post.py \
       --from-ref stable-3.8.2 --to-ref stable-3.8.3 --version 3.8.3 \
-      --llm claude --model claude-sonnet-4-5 \
+      --llm claude --model claude-sonnet-5-5 \
       --format html \
       --instructions "Keep intro under 3 sentences. Highlight Christian Kemper's Mount Modeler work." \
       --output blog-3.8.3.html
@@ -610,7 +610,7 @@ Write the full blog post now:
     return prompt
 
 
-def generate_with_claude(prompt, model="claude-sonnet-4-5"):
+def generate_with_claude(prompt, model="claude-sonnet-5-5"):
     """Generate text using the Anthropic Claude API."""
     try:
         import anthropic
@@ -633,12 +633,27 @@ def generate_with_claude(prompt, model="claude-sonnet-4-5"):
     client = anthropic.Anthropic(api_key=api_key)
     print(f"[INFO] Sending request to Claude ({model})...", file=sys.stderr)
 
-    message = client.messages.create(
+    # Stream so a large max_tokens doesn't hit the SDK's HTTP timeout. Newer
+    # models think by default, and thinking tokens count against max_tokens.
+    with client.messages.stream(
         model=model,
-        max_tokens=4096,
+        max_tokens=64000,
         messages=[{"role": "user", "content": prompt}],
-    )
-    return message.content[0].text
+    ) as stream:
+        message = stream.get_final_message()
+
+    if message.stop_reason == "refusal":
+        print("[ERROR] Claude declined the request (stop_reason: refusal).", file=sys.stderr)
+        sys.exit(1)
+    if message.stop_reason == "max_tokens":
+        print("[WARN] Output hit max_tokens and may be truncated.", file=sys.stderr)
+
+    # The response may start with thinking blocks; keep only the text blocks.
+    text = "".join(block.text for block in message.content if block.type == "text")
+    if not text.strip():
+        print("[ERROR] Claude returned no text content.", file=sys.stderr)
+        sys.exit(1)
+    return text
 
 
 def generate_with_ollama(prompt, model="llama3.2"):
@@ -744,8 +759,8 @@ def main():
     )
     parser.add_argument(
         "--model",
-        default="claude-sonnet-4-5",
-        help="Claude model name. Default: claude-sonnet-4-5",
+        default="claude-sonnet-5-5",
+        help="Claude model name. Default: claude-sonnet-5-5",
     )
     parser.add_argument(
         "--ollama-model",
