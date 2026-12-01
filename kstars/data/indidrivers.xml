@@ -9,7 +9,7 @@
     <devGroup group="Telescopes">
         <device label="Alpaca Telescope" manufacturer="Alpaca">
             <driver name="Alpaca Telescope">indi_alpaca_telescope</driver>
-            <version>1.0</version>
+            <version>1.2</version>
         </device>
         <device label="Shelyak Usis" manufacturer="Shelyak">
             <driver name="Shelyak Usis">shelyak_usis</driver>
@@ -17,87 +17,87 @@
         </device>
         <device label="LX200 10micron" manufacturer="10 Micron">
             <driver name="LX200 10micron">indi_lx200_10micron</driver>
-            <version>1.3</version>
+            <version>1.8</version>
         </device>
         <device label="LX200 Basic" manufacturer="Meade">
             <driver name="LX200 Basic">indi_lx200basic</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="LX200 GPS" manufacturer="Meade">
             <driver name="LX200 GPS">indi_lx200gps</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="LX200 Autostar" manufacturer="Meade">
             <driver name="LX200 Autostar">indi_lx200autostar</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="LX200 Classic" manufacturer="Meade">
             <driver name="LX200 Classic">indi_lx200classic</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="LX200 OnStep" manufacturer="OnStep">
             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
-            <version>1.27</version>
+            <version>1.33</version>
         </device>
         <device label="WARPDRIVE" manufacturer="WarpAstron">
             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
-            <version>1.27</version>
+            <version>1.33</version>
         </device>
         <device label="UMi" manufacturer="Proxisky">
             <driver name="Proxisky UMi">indi_lx200_proxisky</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="EM31Pro" manufacturer="Emcan Astro">
             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
-            <version>1.27</version>
+            <version>1.33</version>
         </device>
         <device label="Juwei 14" manufacturer="Juwei">
             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
-            <version>1.27</version>
+            <version>1.33</version>
         </device>
         <device label="Juwei 17" manufacturer="Juwei">
             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
-            <version>1.27</version>
+            <version>1.33</version>
         </device>
         <device label="SAL-33" manufacturer="MLAstro">
             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
-            <version>1.27</version>
+            <version>1.33</version>
         </device>
         <device label="LX200 OpenAstroTech" manufacturer="OpenAstroTech">
             <driver name="LX200 OpenAstroTech">indi_lx200_OpenAstroTech</driver>
-            <version>0.10</version>
+            <version>0.11</version>
         </device>
         <device label="LX200 TeenAstro" manufacturer="TeenAstro">
             <driver name="LX200 TeenAstro">indi_lx200_TeenAstro</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="LX200 16" manufacturer="Meade">
             <driver name="LX200 16">indi_lx200_16</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="LX90" manufacturer="Meade">
             <driver name="LX200 GPS">indi_lx200gps</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="ETX125" manufacturer="Meade">
             <driver name="LX200 GPS">indi_lx200gps</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="ETX105" manufacturer="Meade">
             <driver name="LX200 GPS">indi_lx200gps</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="ETX90" manufacturer="Meade">
             <driver name="LX200 GPS">indi_lx200gps</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="EQ500X" manufacturer="Omegon">
             <driver name="EQ500X">indi_eq500x_telescope</driver>
-            <version>1.0</version>
+            <version>1.2</version>
         </device>
         <device label="AstroPhysics V2" manufacturer="Astrophysics">
             <driver name="AstroPhysics V2">indi_lx200ap_v2</driver>
-            <version>1.1</version>
+            <version>1.2</version>
         </device>
         <device label="AstroPhysics GTOCP2" manufacturer="Astrophysics">
             <driver name="AstroPhysics GTOCP2">indi_lx200ap_legacy</driver>
@@ -105,67 +105,67 @@
         </device>
         <device label="Pegasus NYX-88" manufacturer="Pegasus Astro">
             <driver name="Pegasus NYX-101">indi_lx200_pegasus_nyx101</driver>
-            <version>2.2</version>
+            <version>2.5</version>
         </device>
         <device label="Pegasus NYX-101" manufacturer="Pegasus Astro">
             <driver name="Pegasus NYX-101">indi_lx200_pegasus_nyx101</driver>
-            <version>2.2</version>
+            <version>2.5</version>
         </device>
         <device label="ZWO AM7 WiFi" manufacturer="ZWO">
             <driver name="ZWO AM5">indi_lx200am5</driver>
-            <version>1.5</version>
+            <version>1.7</version>
         </device>
         <device label="ZWO AM7 USB" manufacturer="ZWO">
             <driver name="ZWO AM5">indi_lx200am5</driver>
-            <version>1.5</version>
+            <version>1.7</version>
         </device>
         <device label="ZWO AM5 WiFi" manufacturer="ZWO">
             <driver name="ZWO AM5">indi_lx200am5</driver>
-            <version>1.5</version>
+            <version>1.7</version>
         </device>
         <device label="ZWO AM5 USB" manufacturer="ZWO">
             <driver name="ZWO AM5">indi_lx200am5</driver>
-            <version>1.5</version>
+            <version>1.7</version>
         </device>
         <device label="ZWO AM3 WiFi" manufacturer="ZWO">
             <driver name="ZWO AM5">indi_lx200am5</driver>
-            <version>1.5</version>
+            <version>1.7</version>
         </device>
         <device label="ZWO AM3 USB" manufacturer="ZWO">
             <driver name="ZWO AM5">indi_lx200am5</driver>
-            <version>1.5</version>
+            <version>1.7</version>
         </device>
         <device label="TOUPTEK SH20" manufacturer="Touptek">
             <driver name="TOUPTEK SH20">indi_touptek_sh20</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="Celestron GPS" manufacturer="Celestron">
             <driver name="Celestron GPS">indi_celestron_gps</driver>
-            <version>3.6</version>
+            <version>3.7</version>
         </device>
         <device label="Celestron CPC HC" manufacturer="Celestron">
             <driver name="Celestron GPS">indi_celestron_gps</driver>
-            <version>3.6</version>
+            <version>3.7</version>
         </device>
         <device label="Celestron NexStar HC" manufacturer="Celestron">
             <driver name="Celestron GPS">indi_celestron_gps</driver>
-            <version>3.6</version>
+            <version>3.7</version>
         </device>
         <device label="Celestron Advanced VX HC" manufacturer="Celestron">
             <driver name="Celestron GPS">indi_celestron_gps</driver>
-            <version>3.6</version>
+            <version>3.7</version>
         </device>
         <device label="Celestron CGEM HC" manufacturer="Celestron">
             <driver name="Celestron GPS">indi_celestron_gps</driver>
-            <version>3.6</version>
+            <version>3.7</version>
         </device>
         <device label="Celestron CGX HC" manufacturer="Celestron">
             <driver name="Celestron GPS">indi_celestron_gps</driver>
-            <version>3.6</version>
+            <version>3.7</version>
         </device>
         <device label="Astro-Electronic FS-2" manufacturer="Astro-Electronic">
             <driver name="Astro-Electronic FS-2">indi_lx200fs2</driver>
-            <version>2.3</version>
+            <version>2.4</version>
         </device>
         <device label="Paramount" manufacturer="Software Bisque">
             <driver name="Paramount">indi_paramount_telescope</driver>
@@ -177,15 +177,15 @@
         </device>
         <device label="Rainbow RST-135" manufacturer="Rainbow Astro">
             <driver name="Rainbow">indi_rainbow_telescope</driver>
-            <version>1.3</version>
+            <version>1.4</version>
         </device>
         <device label="Rainbow RST-300" manufacturer="Rainbow Astro">
             <driver name="Rainbow">indi_rainbow_telescope</driver>
-            <version>1.3</version>
+            <version>1.4</version>
         </device>
         <device label="CRUX TitanTCS" manufacturer="HOBYM">
             <driver name="CRUX TitanTCS">indi_crux_mount</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="Sky Scan" manufacturer="SkyWatcher">
             <driver name="SynScan">indi_synscan_telescope</driver>
@@ -193,11 +193,11 @@
         </device>
         <device label="Losmandy Gemini" manufacturer="Losmandy">
             <driver name="Losmandy Gemini">indi_lx200gemini</driver>
-            <version>1.6</version>
+            <version>1.8</version>
         </device>
         <device label="Mel Bartels" manufacturer="DIY">
             <driver name="LX200 Basic">indi_lx200basic</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="Temma Takahashi" manufacturer="Takahashi">
             <driver name="Temma">indi_temma_telescope</driver>
@@ -205,7 +205,7 @@
         </device>
         <device label="Argo Navis" manufacturer="Argo Navis">
             <driver name="LX200 Basic">indi_lx200basic</driver>
-            <version>2.1</version>
+            <version>2.2</version>
         </device>
         <device label="SynScan" manufacturer="SkyWatcher">
             <driver name="SynScan">indi_synscan_telescope</driver>
@@ -217,7 +217,7 @@
         </device>
         <device label="SkySensor2000PC" manufacturer="Vixen">
             <driver name="SkySensor2000PC">indi_lx200ss2000pc</driver>
-            <version>1.1</version>
+            <version>1.2</version>
         </device>
         <device label="iOptron iEQ Legacy" manufacturer="iOptron">
             <driver name="iEQ">indi_ieqlegacy_telescope</driver>
@@ -225,7 +225,7 @@
         </device>
         <device label="iOptron SkyGuider Pro" manufacturer="iOptron">
             <driver name="Telescope Simulator">indi_simulator_telescope</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="iOptron iEQ30 Pro" manufacturer="iOptron">
             <driver name="iEQ">indi_ieq_telescope</driver>
@@ -329,11 +329,11 @@
         </device>
         <device label="GotoNova 8400 Kit" manufacturer="iOptron">
             <driver name="GotoNova">indi_lx200gotonova</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="iOptron HC8406" manufacturer="iOptron">
             <driver name="iOptron HC8406">indi_ioptronHC8406</driver>
-            <version>1.3</version>
+            <version>1.4</version>
         </device>
         <device label="iOptron v3" manufacturer="iOptron">
             <driver name="iOptronV3">indi_ioptronv3_telescope</driver>
@@ -353,7 +353,7 @@
         </device>
         <device label="Pulsar2" manufacturer="GTD">
             <driver name="Pulsar2">indi_lx200pulsar2</driver>
-            <version>1.3</version>
+            <version>1.4</version>
         </device>
         <device label="SkyCommander" manufacturer="DIY">
             <driver name="SkyCommander">indi_skycommander_telescope</driver>
@@ -361,7 +361,7 @@
         </device>
         <device label="Telescope Simulator" manufacturer="Simulator">
             <driver name="Telescope Simulator">indi_simulator_telescope</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="Skywatcher Alt-Az" manufacturer="SkyWatcher">
             <driver name="Skywatcher Alt-Az">indi_skywatcherAltAzMount</driver>
@@ -385,15 +385,15 @@
         </device>
         <device label="ES G-11 PMC-Eight" manufacturer="Explore Scientific">
             <driver name="PMC8">indi_pmc8_telescope</driver>
-            <version>0.5</version>
+            <version>0.6</version>
         </device>
         <device label="ES EXOS2-GT PMC-Eight" manufacturer="Explore Scientific">
             <driver name="PMC8">indi_pmc8_telescope</driver>
-            <version>0.5</version>
+            <version>0.6</version>
         </device>
         <device label="ES iEXOS100 PMC-Eight" manufacturer="Explore Scientific">
             <driver name="PMC8">indi_pmc8_telescope</driver>
-            <version>0.5</version>
+            <version>0.6</version>
         </device>
         <device label="Planewave" manufacturer="Planewave Instruments">
             <driver name="Planewave">indi_planewave_telescope</driver>
@@ -401,7 +401,7 @@
         </device>
         <device label="ESP32go" manufacturer="DIY">
             <driver name="LX200 ESP32go">indi_lx200_esp32go</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="MX-HD Telescope" manufacturer="GOTO INC">
             <driver name="MX-HD Telescope">indi_mxhd_telescope</driver>
@@ -411,7 +411,7 @@
     <devGroup group="Rotators">
         <device label="Rigelsys nFrame" manufacturer="Rigel Systems">
             <driver name="Rigelsys nFrame">indi_nframe_rotator</driver>
-            <version>1.0</version>
+            <version>1.3</version>
         </device>
         <device label="Gemini Focusing Rotator" manufacturer="Optec">
             <driver name="Gemini Focusing Rotator">indi_gemini_focus</driver>
@@ -449,6 +449,10 @@
             <driver name="Wanderer Rotator Lite V2">indi_wanderer_rotator_lite_v2</driver>
             <version>1.0</version>
         </device>
+        <device label="Rotator Pro V2" manufacturer="Wanderer Astro">
+            <driver name="Wanderer Rotator Pro V2">indi_wanderer_rotator_pro_v2</driver>
+            <version>1.0</version>
+        </device>
         <device label="NightCrawler" manufacturer="MoonLite">
             <driver name="NightCrawler">indi_nightcrawler_focus</driver>
             <version>1.4</version>
@@ -477,7 +481,7 @@
         </device>
         <device label="Focuser Simulator" manufacturer="Simulator">
             <driver name="Focuser Simulator">indi_simulator_focus</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="RoboFocus" manufacturer="Robofocus">
             <driver name="RoboFocus">indi_robo_focus</driver>
@@ -501,7 +505,7 @@
         </device>
         <device label="PlaneWave EFA" manufacturer="Planewave Instruments">
             <driver name="PlaneWave EFA">indi_efa_focus</driver>
-            <version>1.4</version>
+            <version>1.6</version>
         </device>
         <device label="Rainbow Astro RSF" manufacturer="Rainbow Astro">
             <driver name="Rainbow Astro RSF">indi_rainbowrsf_focus</driver>
@@ -565,11 +569,11 @@
         </device>
         <device label="Pegasus DMFC" manufacturer="Pegasus Astro">
             <driver name="Pegasus DMFC">indi_dmfc_focus</driver>
-            <version>1.1</version>
+            <version>1.2</version>
         </device>
         <device label="Pegasus Prodigy MF" manufacturer="Pegasus Astro">
             <driver name="Pegasus DMFC">indi_dmfc_focus</driver>
-            <version>1.1</version>
+            <version>1.2</version>
         </device>
         <device label="Pegasus FocusCube" manufacturer="Pegasus Astro">
             <driver name="Pegasus FocusCube">indi_pegasus_focuscube</driver>
@@ -641,11 +645,11 @@
         </device>
         <device label="Esatto" manufacturer="Primaluce Lab">
             <driver name="Esatto">indi_esatto_focus</driver>
-            <version>1.0</version>
+            <version>1.2</version>
         </device>
         <device label="Esatto Arco" manufacturer="Primaluce Lab">
             <driver name="Esatto Arco">indi_esattoarco_focus</driver>
-            <version>1.0</version>
+            <version>1.3</version>
         </device>
         <device label="Lakeside" manufacturer="LakesideAstro">
             <driver name="Lakeside">indi_lakeside_focus</driver>
@@ -653,7 +657,7 @@
         </device>
         <device label="FocusLynx" manufacturer="Optec">
             <driver name="FocusLynx">indi_lynx_focus</driver>
-            <version>1.44</version>
+            <version>1.47</version>
         </device>
         <device label="PerfectStar" manufacturer="DIY">
             <driver name="PerfectStar">indi_perfectstar_focus</driver>
@@ -665,11 +669,11 @@
         </device>
         <device label="Lacerta MFOC" manufacturer="Lacerta Optics">
             <driver name="Lacerta MFOC">indi_lacerta_mfoc_focus</driver>
-            <version>0.4</version>
+            <version>1.1</version>
         </device>
         <device label="Lacerta MFOC FMC" manufacturer="Lacerta Optics">
             <driver name="Lacerta MFOC FMC">indi_lacerta_mfoc_fmc_focus</driver>
-            <version>0.1</version>
+            <version>1.1</version>
         </device>
         <device label="ActiveFocuser" manufacturer="Optique Unterlinden">
             <driver name="ActiveFocuser">indi_activefocuser_focus</driver>
@@ -699,15 +703,15 @@
         </device>
         <device label="Alpaca Camera" manufacturer="Alpaca">
             <driver name="Alpaca Camera">indi_alpaca_ccd</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="SmartEye" manufacturer="Pegasus Astro">
             <driver name="Alpaca Camera">indi_alpaca_ccd</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="Seestar CCD" manufacturer="ZWO">
             <driver name="Seestar CCD">indi_seestar_ccd</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="DMK CCD" manufacturer="DMK">
             <driver name="V4L2 CCD">indi_v4l2_ccd</driver>
@@ -845,7 +849,7 @@
         </device>
         <device label="SkySafari" manufacturer="Others">
             <driver name="SkySafari">indi_skysafari</driver>
-            <version>0.2</version>
+            <version>0.3</version>
         </device>
         <device label="Pegasus FlatMaster" manufacturer="Pegasus Astro">
             <driver name="Pegasus FlatMaster">indi_pegasus_flatmaster</driver>
@@ -853,7 +857,7 @@
         </device>
         <device label="Pegasus FlatMaster Neo" manufacturer="Pegasus Astro">
             <driver name="Pegasus FlatMaster Neo">indi_pegasus_flatmaster_neo</driver>
-            <version>1.0</version>
+            <version>1.5</version>
         </device>
         <device label="Pegasus FlatMaster WiFi" manufacturer="Pegasus Astro">
             <driver name="Pegasus FlatMaster WiFi">indi_pegasus_flatmaster_wifi</driver>
@@ -869,7 +873,7 @@
         </device>
         <device label="Joystick" manufacturer="Others">
             <driver name="Joystick">indi_joystick</driver>
-            <version>0.2</version>
+            <version>1.1</version>
         </device>
         <device label="Alnitak Remote Dust Cover" manufacturer="Optec">
             <driver name="Flip Flat">indi_flipflat</driver>
@@ -889,7 +893,7 @@
         </device>
         <device label="RBF Excalibur" manufacturer="RB Focus">
             <driver name="RBF Excalibur">indi_Excalibur</driver>
-            <version>1.1</version>
+            <version>1.2</version>
         </device>
         <device label="GIOTTO" manufacturer="Primaluce Lab">
             <driver name="GIOTTO">indi_giotto</driver>
@@ -917,7 +921,7 @@
         </device>
         <device label="OAPA" manufacturer="MBAstro">
             <driver name="OAPA">indi_oapa</driver>
-            <version>3.0</version>
+            <version>3.1</version>
         </device>
         <device label="MLAstro RPA" manufacturer="MLAstro">
             <driver name="MLAstro RPA">indi_mlastro_rpa</driver>
@@ -933,7 +937,7 @@
         </device>
         <device label="STAR2000" manufacturer="Others">
             <driver name="STAR2000">indi_star2000</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="GPS Simulator" manufacturer="Simulator">
             <driver name="GPS Simulator">indi_simulator_gps</driver>
@@ -977,11 +981,11 @@
         </device>
         <device label="Wanderer ETA M54" manufacturer="Wanderer Astro">
             <driver name="Wanderer ETA">indi_wanderer_eta</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="DragonLIGHT" manufacturer="Dark Dragons Astro">
             <driver name="DragonLIGHT">indi_dragon_light</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="Waveshare Relay" manufacturer="Waveshare">
             <driver name="Waveshare Relay">indi_wavesharemodbus_relay</driver>
@@ -1001,7 +1005,7 @@
         </device>
         <device label="NUT UPS Safety" manufacturer="NUT UPS Safety">
             <driver name="UPS">indi_ups_safety</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="StarTech 7-Ports Managed USB Hub" manufacturer="StarTech">
             <driver name="StarTech 7-Ports Managed USB Hub">indi_startech_hub</driver>
@@ -1051,11 +1055,11 @@
         </device>
         <device label="NexDome Beaver" manufacturer="Lunatico">
             <driver name="NexDome Beaver">indi_nexdome_beaver</driver>
-            <version>1.1</version>
+            <version>1.2</version>
         </device>
         <device label="Caterpillar Dome" manufacturer="Lunatico">
             <driver name="NexDome Beaver">indi_nexdome_beaver</driver>
-            <version>1.1</version>
+            <version>1.2</version>
         </device>
         <device label="Hakos Roll Off Roof" manufacturer="Hakos Astrofarm">
             <driver name="Hakos Roll Off Roof">indi_hakos_roof</driver>
@@ -1063,11 +1067,11 @@
         </device>
         <device label="DragonLAIR" manufacturer="Dark Dragons Astro">
             <driver name="DragonLAIR">indi_dragonlair_dome</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="Universal ROR" manufacturer="Others">
             <driver name="Universal ROR">indi_universalror_dome</driver>
-            <version>0.1</version>
+            <version>0.2</version>
         </device>
         <device label="Alpaca Dome" manufacturer="Alpaca">
             <driver name="Alpaca Dome">indi_alpaca_dome</driver>
@@ -1089,7 +1093,7 @@
         </device>
         <device label="Weather Meta" manufacturer="Others">
             <driver name="Weather Meta">indi_meta_weather</driver>
-            <version>1.0</version>
+            <version>1.1</version>
         </device>
         <device label="OpenWeatherMap" manufacturer="Others">
             <driver name="OpenWeatherMap">indi_openweathermap_weather</driver>
@@ -1105,11 +1109,11 @@
         </device>
         <device label="Weather Watcher" manufacturer="Others">
             <driver name="Weather Watcher">indi_watcher_weather</driver>
-            <version>1.1</version>
+            <version>2.3</version>
         </device>
         <device label="AAG Solo CloudWatcher" manufacturer="Lunatico">
             <driver name="AAG Solo CloudWatcher">indi_aagsolo_weather</driver>
-            <version>0.1</version>
+            <version>0.2</version>
         </device>
         <device label="Weather Safety Proxy" manufacturer="Others">
             <driver name="Weather Safety Proxy">indi_weather_safety_proxy</driver>
@@ -1141,7 +1145,7 @@
     <devGroup group="Power">
         <device label="Pegasus Saddle Powerbox" manufacturer="Pegasus Astro">
             <driver name="Pegasus SPB">indi_pegasus_spb</driver>
-            <version>1.2</version>
+            <version>1.3</version>
         </device>
         <device label="Terrans PowerBoxPro V2" manufacturer="Terrans Industry">
             <driver name="Terrans PowerBoxPro V2">indi_terrans_powerboxpro_v2</driver>
@@ -1165,7 +1169,7 @@
         </device>
         <device label="Pegasus UPB" manufacturer="Pegasus Astro">
             <driver name="Pegasus UPB">indi_pegasus_upb</driver>
-            <version>1.6</version>
+            <version>1.8</version>
         </device>
         <device label="Pegasus UPB3" manufacturer="Pegasus Astro">
             <driver name="Pegasus UPB3">indi_pegasus_upb3</driver>
@@ -1213,11 +1217,11 @@
     <devGroup group="Weather">
         <device label="AAG Cloud Watcher NG" manufacturer="Lunatico">
             <driver name="AAG Cloud Watcher NG">indi_aagcloudwatcher_ng</driver>
-            <version>1.9</version>
+            <version>1.10</version>
         </device>
         <device label="Pocket Cloud Watcher 2" manufacturer="Lunatico">
             <driver name="AAG Cloud Watcher NG">indi_aagcloudwatcher_ng</driver>
-            <version>1.9</version>
+            <version>1.10</version>
         </device>
     </devGroup>
 </driversList>
@@ -1267,31 +1271,31 @@
     <devGroup group="CCDs">
         <device label="ZWO CCD" mdpd="true" manufacturer="ZWO">
             <driver name="ZWO CCD">indi_asi_ccd</driver>
-            <version>2.7</version>
+            <version>2.8</version>
         </device>
     </devGroup>
     <devGroup group="Filter Wheels">
         <device label="ZWO EFW" mdpd="true" manufacturer="ZWO">
             <driver name="ZWO EFW">indi_asi_wheel</driver>
-            <version>2.7</version>
+            <version>2.8</version>
         </device>
     </devGroup>
     <devGroup group="Focusers">
         <device label="ZWO EAF" mdpd="true" manufacturer="ZWO">
             <driver name="ZWO EAF">indi_asi_focuser</driver>
-            <version>2.7</version>
+            <version>2.8</version>
         </device>
     </devGroup>
     <devGroup group="Rotators">
         <device label="ZWO CAA" mdpd="true" manufacturer="ZWO">
             <driver name="ZWO CAA">indi_asi_rotator</driver>
-            <version>2.7</version>
+            <version>2.8</version>
         </device>
     </devGroup>
     <devGroup group="Auxiliary">
         <device label="ZWO ST4" manufacturer="ZWO">
             <driver name="ZWO ST4">indi_asi_st4</driver>
-            <version>2.7</version>
+            <version>2.8</version>
         </device>
     </devGroup>
 </driversList>
@@ -1333,8 +1337,8 @@
 </driversList>
 <driversList>
     <devGroup group="Filter Wheels">
-        <device label="Atik EFW" mdpd="true" manufacturer="Atik">
-            <driver name="Atik EFW">indi_atik_efw</driver>
+        <device label="Atik EFW1 (Legacy)" mdpd="true" manufacturer="Atik">
+            <driver name="Atik EFW1">indi_atik_efw</driver>
             <version>1.2</version>
         </device>
     </devGroup>
@@ -1407,59 +1411,59 @@
     <devGroup group="Telescopes">
         <device label="Celestron AUX" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron Wedge" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron WiFi" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron Evolution WiFi" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron Evolution WiFi Wedge" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron CPC Wired" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron CGEM II Wired" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron CGEM II WiFi" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron CGX Wired" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron CGX WiFi" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron Advanced VX Wired" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron Advanced VX WiFi" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron Advanced GT Wired" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
         <device label="Celestron Advanced GT WiFi" manufacturer="Celestron">
             <driver name="Celestron AUX">indi_celestron_aux</driver>
-            <version>1.7</version>
+            <version>1.8</version>
         </device>
     </devGroup>
 </driversList>
@@ -1529,35 +1533,35 @@
     <devGroup group="Telescopes">
         <device label="EQMod Mount" manufacturer="SkyWatcher">
             <driver name="EQMod Mount">indi_eqmod_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="Star Adventurer GTi" manufacturer="SkyWatcher">
             <driver name="Star Adventurer GTi">indi_staradventurergti_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="AZ-GTi Equatorial WiFi" manufacturer="SkyWatcher">
             <driver name="AZ-GTi">indi_azgti_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="Star Adventurer 2i WiFi" manufacturer="SkyWatcher">
             <driver name="Star Adventurer 2i">indi_staradventurer2i_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="Star Adventurer 2i USB" manufacturer="SkyWatcher">
             <driver name="Star Adventurer 2i">indi_staradventurer2i_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="AHP GT Mount" manufacturer="AHP">
             <driver name="AHP GT Mount">indi_ahpgt_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="Wave 150i" manufacturer="SkyWatcher">
             <driver name="EQMod Mount">indi_eqmod_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
         <device label="Wave 100i" manufacturer="SkyWatcher">
             <driver name="EQMod Mount">indi_eqmod_telescope</driver>
-            <version>1.4</version>
+            <version>1.5</version>
         </device>
     </devGroup>
 </driversList>
@@ -1685,33 +1689,33 @@
     <devGroup group="Focusers">
         <device label="Armadillo focuser" manufacturer="Lunatico">
             <driver name="Armadillo focuser">indi_armadillo_focus</driver>
-            <version>2.2</version>
+            <version>2.3</version>
         </device>
         <device label="Platypus focuser" manufacturer="Lunatico">
             <driver name="Platypus focuser">indi_platypus_focus</driver>
-            <version>2.2</version>
+            <version>2.3</version>
         </device>
     </devGroup>
     <devGroup group="Auxiliary">
         <device label="DragonFly Controller" manufacturer="Lunatico">
             <driver name="DragonFly Controller">indi_dragonfly</driver>
-            <version>2.2</version>
+            <version>2.3</version>
         </device>
     </devGroup>
     <devGroup group="Rotators">
         <device label="Seletek Rotator" manufacturer="Lunatico">
             <driver name="Seletek Rotator">indi_seletek_rotator</driver>
-            <version>2.2</version>
+            <version>2.3</version>
         </device>
     </devGroup>
     <devGroup group="Domes">
         <device label="DragonFly Dome" manufacturer="Lunatico">
             <driver name="DragonFly Dome">indi_dragonfly_dome</driver>
-            <version>2.2</version>
+            <version>2.3</version>
         </device>
         <device label="Beaver Dome" manufacturer="Lunatico">
             <driver name="Beaver Dome">indi_beaver_dome</driver>
-            <version>2.2</version>
+            <version>2.3</version>
         </device>
     </devGroup>
 </driversList>
@@ -1841,7 +1845,7 @@
     <devGroup group="Domes">
         <device label="OCS" manufacturer="Other">
             <driver name="OCS">indi_ocs</driver>
-            <version>1.6</version>
+            <version>1.7</version>
         </device>
     </devGroup>
 </driversList>
@@ -1913,25 +1917,25 @@
     <devGroup group="CCDs">
         <device label="PlayerOne CCD" mdpd="true" manufacturer="PlayerOne">
             <driver name="PlayerOne CCD">indi_playerone_ccd</driver>
-            <version>1.24</version>
+            <version>1.26</version>
         </device>
         <device label="PlayerOne Camera 1" manufacturer="PlayerOne">
             <driver name="PlayerOne Camera">indi_playerone_single_ccd</driver>
-            <version>1.24</version>
+            <version>1.26</version>
         </device>
         <device label="PlayerOne Camera 2" manufacturer="PlayerOne">
             <driver name="PlayerOne Camera">indi_playerone_single_ccd</driver>
-            <version>1.24</version>
+            <version>1.26</version>
         </device>
         <device label="PlayerOne Camera 3" manufacturer="PlayerOne">
             <driver name="PlayerOne Camera">indi_playerone_single_ccd</driver>
-            <version>1.24</version>
+            <version>1.26</version>
         </device>
     </devGroup>
     <devGroup group="Filter Wheels">
         <device label="PlayerOne EFW" mdpd="true" manufacturer="PlayerOne">
             <driver name="PlayerOne EFW">indi_playerone_wheel</driver>
-            <version>1.24</version>
+            <version>1.26</version>
         </device>
     </devGroup>
 </driversList>
@@ -1993,7 +1997,7 @@
     <devGroup group="Focusers">
         <device label="ScopeLink" manufacturer="Astrolabs">
             <driver name="ScopeLink">indi_scopelink</driver>
-            <version>1.0</version>
+            <version>1.4</version>
         </device>
     </devGroup>
 </driversList>
@@ -2146,6 +2150,14 @@
         <device label="Tscam AAF" mdpd="true" manufacturer="Teleskop">
             <driver name="Teleskop">indi_tscam_focuser</driver>
             <version>2.6</version>
+        </device>
+    </devGroup>
+</driversList>
+<driversList>
+    <devGroup group="Telescopes">
+        <device label="Prometheus Astro Tyr" manufacturer="Prometheus Astro">
+            <driver name="Prometheus Astro Tyr">indi_tyr_telescope</driver>
+            <version>0.3</version>
         </device>
     </devGroup>
 </driversList>
