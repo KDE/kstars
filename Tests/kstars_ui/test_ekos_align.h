@@ -201,6 +201,11 @@ class TestEkosAlign : public QObject
          *         by suspending when a slew occurs and recovers when the scope returns
          *         to tracking mode */
         void testMountModelToolRecoverFromSlewing();
+
+        /** @brief Test the manual dome option of the mount model tool: with a hand-turned dome the
+         *         capture of each alignment point is held until the operator confirms the dome is
+         *         aligned, either by pressing [Dome Aligned] or by clearing the option */
+        void testMountModelManualDome();
 };
 
 #endif // HAVE_INDI

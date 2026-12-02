@@ -69,6 +69,24 @@ class MountModel : public QDialog, public Ui::mountModel
             return m_IsRunning;
         }
 
+        /**
+         * @brief Is the manual dome option enabled for this run?
+         * @return true if the operator asked the tool to wait for a hand-turned dome after every slew.
+         */
+        bool manualDomePauseRequested() const
+        {
+            return manualDomeBox && manualDomeBox->isChecked();
+        }
+
+        /**
+         * @brief Is the current alignment point on hold, waiting for the dome to be lined up by hand?
+         * @return true while the capture of the current point is deferred.
+         */
+        bool isWaitingForManualDome() const
+        {
+            return m_waitingForDome;
+        }
+
         void setAlignStatus(Ekos::AlignState state);
 
         /**
@@ -118,6 +136,18 @@ class MountModel : public QDialog, public Ui::mountModel
          */
         Q_INVOKABLE void slotSortAlignmentPoints();
 
+        /**
+         * @brief Put the capture of the current alignment point on hold so the operator can rotate a manual
+         * dome into position. Called by Align when a slew finishes while the manual dome option is checked.
+         */
+        Q_INVOKABLE void waitForManualDome();
+
+        /**
+         * @brief Resume the alignment point that is on hold: capture and solve it.
+         * A no-op unless a point is actually on hold.
+         */
+        Q_INVOKABLE void slotDomeAligned();
+
     protected:
         void slotStarSelected(const QString selectedStar);
         void slotLoadAlignmentPoints();
@@ -152,6 +182,12 @@ class MountModel : public QDialog, public Ui::mountModel
         void restoreSolverSettings();
 
         /**
+         * @brief Drop the manual dome hold and hide the [Dome Aligned] button.
+         * Called when the point on hold is finished, paused, reset or aborted.
+         */
+        void clearManualDomeHold();
+
+        /**
              * @brief Get formatted RA & DEC coordinates compatible with astrometry.net format.
              * @param ra Right ascension
              * @param dec Declination
@@ -179,6 +215,9 @@ class MountModel : public QDialog, public Ui::mountModel
         int m_savedGotoMode { 2 };  // Align::GOTO_NOTHING -- safe no-op default
 
         bool m_WaitingForUnpark { false };
+
+        // True while the capture of the current point is deferred so the operator can turn a manual dome.
+        bool m_waitingForDome { false };
 
 };
 }

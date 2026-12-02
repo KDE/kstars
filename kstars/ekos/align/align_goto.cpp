@@ -289,6 +289,14 @@ void Align::updateProperty(INDI::Property prop)
                             setState(ALIGN_PROGRESS);
                             Q_EMIT newStatus(state);
 
+                            // A hand-turned dome has no INDI feedback, so the mount model tool holds the capture
+                            // until the operator confirms the aperture is lined up with the telescope.
+                            if (m_MountModel && m_MountModel->isRunning() && m_MountModel->manualDomePauseRequested())
+                            {
+                                m_MountModel->waitForManualDome();
+                                return;
+                            }
+
                             if (alignSettlingTime->value() >= DELAY_THRESHOLD_NOTIFY)
                                 appendLogText(i18n("Settling..."));
                             scheduleCaptureAndSolve(alignSettlingTime->value());
@@ -574,6 +582,19 @@ void Align::SlewToTarget()
         return;
     }
     Slew();
+}
+
+void Align::resumeManualDomeCapture()
+{
+    // The slew that put the mount on the alignment point already moved Align to ALIGN_PROGRESS. Anything else
+    // (idle, aborted, a solve in progress) means there is nothing to resume.
+    if (state != ALIGN_PROGRESS)
+        return;
+
+    if (alignSettlingTime->value() >= DELAY_THRESHOLD_NOTIFY)
+        appendLogText(i18n("Settling..."));
+
+    scheduleCaptureAndSolve(alignSettlingTime->value());
 }
 
 void Align::getFormattedCoords(double ra, double dec, QString &ra_str, QString &dec_str)

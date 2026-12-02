@@ -336,6 +336,12 @@ class Align : public QWidget, public Ui::Align
         void SlewToTarget();
 
         /**
+         * @brief resumeManualDomeCapture Resume a mount model run that is on hold because the operator is turning
+         * a manual dome into position: capture and solve the alignment point the mount just slewed to.
+         */
+        void resumeManualDomeCapture();
+
+        /**
          * @brief getStellarSolverProfiles
          * @return list of StellarSolver profile names
          */

@@ -489,6 +489,39 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="manualDomeGroup">
+     <property name="title">
+      <string>Manual Dome</string>
+     </property>
+     <layout class="QHBoxLayout" name="manualDomeLayout">
+      <item>
+       <widget class="QCheckBox" name="manualDomeBox">
+        <property name="toolTip">
+         <string>&lt;p&gt;Check this if the dome is rotated by hand. The mount model tool slews the mount to each alignment point and then captures and solves an image. With a manual dome the aperture has to be lined up with the telescope before that capture, and there is no INDI dome device to tell Ekos when that is done.&lt;/p&gt;
+&lt;p&gt;When checked, the tool waits after every slew until you press &lt;b&gt;Dome Aligned&lt;/b&gt;, giving you time to move the dome. When unchecked, the capture starts as soon as the slew finishes, as before.&lt;/p&gt;</string>
+        </property>
+        <property name="text">
+         <string>Wait for me to align the dome by hand before capturing</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="domeReadyB">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="toolTip">
+         <string>Press once the dome aperture is lined up with the telescope. The mount model tool then captures and solves the current alignment point.</string>
+        </property>
+        <property name="text">
+         <string>Dome Aligned</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <property name="spacing">
       <number>0</number>

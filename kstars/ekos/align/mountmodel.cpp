@@ -120,6 +120,14 @@ MountModel::MountModel(Align *parent) : QDialog(parent)
     connect(stopAlignB, &QPushButton::clicked, this, &Ekos::MountModel::resetAlignmentProcedure);
     connect(startAlignB, &QPushButton::clicked, this, &Ekos::MountModel::startStopAlignmentProcedure);
 
+    connect(domeReadyB, &QPushButton::clicked, this, &Ekos::MountModel::slotDomeAligned);
+    // Clearing the option while a point is on hold must not leave the run waiting for a button press.
+    connect(manualDomeBox, &QCheckBox::toggled, this, [this](bool checked)
+    {
+        if (!checked && m_waitingForDome)
+            slotDomeAligned();
+    });
+
     generateAlignStarList();
 
 }
@@ -1110,6 +1118,7 @@ void MountModel::slotFindAlignObject()
 
 void MountModel::resetAlignmentProcedure()
 {
+    clearManualDomeHold();
     alignTable->setCellWidget(currentAlignmentPoint, 3, new QWidget());
     QTableWidgetItem *statusReport = new QTableWidgetItem();
     statusReport->setFlags(Qt::ItemIsSelectable);
@@ -1228,6 +1237,7 @@ void MountModel::startStopAlignmentProcedure()
     {
         startAlignB->setIcon(
             QIcon::fromTheme("media-playback-start"));
+        clearManualDomeHold();
         alignTable->setCellWidget(currentAlignmentPoint, 3, new QWidget());
         Q_EMIT newLog(i18n("The Mount Model Tool is Paused."));
         Q_EMIT aborted();
@@ -1275,6 +1285,7 @@ void MountModel::finishAlignmentPoint(bool solverSucceeded)
 {
     if (m_IsRunning && currentAlignmentPoint >= 0 && currentAlignmentPoint < alignTable->rowCount())
     {
+        clearManualDomeHold();
         alignTable->setCellWidget(currentAlignmentPoint, 3, new QWidget());
         QTableWidgetItem *statusReport = new QTableWidgetItem();
         statusReport->setFlags(Qt::ItemIsSelectable);
@@ -1302,6 +1313,47 @@ void MountModel::finishAlignmentPoint(bool solverSucceeded)
             Q_EMIT progressUpdated({{"isRunning", false}, {"currentAlignmentPoint", 0}, {"points", getAlignmentPointsList()}});
         }
     }
+}
+
+void MountModel::waitForManualDome()
+{
+    if (m_waitingForDome)
+        return;
+
+    m_waitingForDome = true;
+    domeReadyB->setEnabled(true);
+    Q_EMIT newLog(i18n("Slew complete. Rotate the dome by hand, then press [Dome Aligned] to capture and solve "
+                       "alignment point %1.", currentAlignmentPoint + 1));
+    Q_EMIT progressUpdated({{"isRunning", true},
+        {"currentAlignmentPoint", currentAlignmentPoint},
+        {"waitingForDome", true},
+        {"manualDomePause", true},
+        {"points", getAlignmentPointsList()}});
+}
+
+void MountModel::slotDomeAligned()
+{
+    if (!m_waitingForDome)
+        return;
+
+    clearManualDomeHold();
+
+    if (!m_IsRunning)
+        return;
+
+    Q_EMIT newLog(i18n("Dome aligned. Capturing and solving alignment point %1.", currentAlignmentPoint + 1));
+    Q_EMIT progressUpdated({{"isRunning", true},
+        {"currentAlignmentPoint", currentAlignmentPoint},
+        {"waitingForDome", false},
+        {"manualDomePause", manualDomePauseRequested()},
+        {"points", getAlignmentPointsList()}});
+    m_AlignInstance->resumeManualDomeCapture();
+}
+
+void MountModel::clearManualDomeHold()
+{
+    m_waitingForDome = false;
+    domeReadyB->setEnabled(false);
 }
 
 void MountModel::saveAndOverrideSolverSettings()
@@ -1382,6 +1434,8 @@ QVariantMap MountModel::getAllSettings()
     settings["numPoints"] = alignPtNum->value();
     settings["isRunning"] = m_IsRunning;
     settings["currentAlignmentPoint"] = currentAlignmentPoint;
+    settings["manualDomePause"] = manualDomePauseRequested();
+    settings["waitingForDome"] = m_waitingForDome;
 
     return settings;
 }
@@ -1392,6 +1446,8 @@ void MountModel::setAllSettings(const QVariantMap &settings)
         minAltBox->setValue(settings["minAltitude"].toInt());
     if (settings.contains("numPoints"))
         alignPtNum->setValue(settings["numPoints"].toInt());
+    if (settings.contains("manualDomePause"))
+        manualDomeBox->setChecked(settings["manualDomePause"].toBool());
 
     if (settings.contains("points"))
     {

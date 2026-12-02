@@ -182,6 +182,61 @@ void TestEkosAlign::testMountModelToolRecoverFromSlewing()
     QVERIFY(runMountModelTool(points, true));
 }
 
+void TestEkosAlign::testMountModelManualDome()
+{
+    int points = 2;
+    // prepare the mount model
+    QVERIFY(prepareMountModel(points));
+
+    Ekos::MountModel *mountModel = Ekos::Manager::Instance()->alignModule()->mountModel();
+
+    // the option is off by default and the button is only enabled while a point is on hold
+    KVERIFY_SUB(!mountModel->manualDomePauseRequested());
+    KVERIFY_SUB(!mountModel->isWaitingForManualDome());
+    KVERIFY_SUB(!mountModel->domeReadyB->isEnabled());
+
+    // switch the manual dome option on
+    mountModel->manualDomeBox->setChecked(true);
+    KVERIFY_SUB(mountModel->manualDomePauseRequested());
+
+    // start model creation
+    KVERIFY_SUB(mountModel->startAlignB->isEnabled());
+    mountModel->startAlignB->click();
+
+    for (int i = 1; i <= points; i++)
+    {
+        // the mount slews to the alignment point and starts tracking again
+        expectedTelescopeStates.append(ISD::Mount::MOUNT_TRACKING);
+        KVERIFY_EMPTY_QUEUE_WITH_TIMEOUT_SUB(expectedTelescopeStates, 60000);
+
+        // instead of capturing, the tool holds the point until the dome is moved by hand
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(mountModel->isWaitingForManualDome(), 5000);
+        KVERIFY_SUB(mountModel->domeReadyB->isEnabled());
+        // no capture has been started for this point yet
+        KVERIFY_SUB(image_count == i - 1);
+
+        if (i == 1)
+        {
+            // give the dome some time, then confirm it is lined up
+            QTest::qWait(2000);
+            mountModel->domeReadyB->click();
+        }
+        else
+        {
+            // clearing the option while a point is on hold must not leave the run stuck
+            mountModel->manualDomeBox->setChecked(false);
+        }
+
+        // the hold is gone and the capture of this point runs
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(!mountModel->isWaitingForManualDome(), 5000);
+        KVERIFY_SUB(!mountModel->domeReadyB->isEnabled());
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(image_count == i, 60000);
+    }
+
+    // the run finishes on its own afterwards
+    KTRY_VERIFY_WITH_TIMEOUT_SUB(!mountModel->isRunning(), 60000);
+}
+
 /* *********************************************************************************
  *
  * Test infrastructure
