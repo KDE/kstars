@@ -72,8 +72,8 @@ MountModel::MountModel(Align *parent) : QDialog(parent)
     alignTable->verticalHeader()->setSectionsMovable(true);
     alignTable->verticalHeader()->setDragEnabled(true);
     alignTable->verticalHeader()->setDragDropMode(QAbstractItemView::InternalMove);
-    connect(alignTable->verticalHeader(), SIGNAL(sectionMoved(int, int, int)), this,
-            SLOT(moveAlignPoint(int, int, int)));
+    // moveAlignPoint() is not a slot, so the old SIGNAL/SLOT form silently failed to connect.
+    connect(alignTable->verticalHeader(), &QHeaderView::sectionMoved, this, &Ekos::MountModel::moveAlignPoint);
 
     loadAlignB->setIcon(
         QIcon::fromTheme("document-open"));
