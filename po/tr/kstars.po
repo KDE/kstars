@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2026-11-26 17:25+0300\n"
+"PO-Revision-Date: 2026-12-02 18:59+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -8483,129 +8483,117 @@ msgstr ""
 "denetleyin; örneğin, meridyen sınırı gibi."
 
 #: ekos/align/aligndiagnosis.cpp:737
-#, fuzzy, kde-format
-#| msgid ""
-#| "Warning: the mount is not parked, switching tracking off before "
-#| "disconnecting."
+#, kde-format
 msgid ""
 "Switch tracking on: some mounts end a slew without tracking when tracking "
 "was off before it."
 msgstr ""
-"Uyarı: Kaide park edilmemiş; bağlantıyı kesme öncesi izleme kapatılıyor."
+"Anahtar izleme açık: Bazı kaideler, izleme ondan önce kapalıyken çevirmeleri "
+"izleme olmadan bitirirler."
 
 #: ekos/align/aligndiagnosis.cpp:738
-#, fuzzy, kde-format
-#| msgid "Warning: the mount is not parked, switching tracking off."
+#, kde-format
 msgid "Check that the slew was not stopped by hand."
-msgstr "Uyarı: Kaide park edilmemiş; izleme kapatılıyor."
+msgstr "Çevirmenin elle durdurulmadığından emin olun."
 
 #: ekos/align/aligndiagnosis.cpp:746
-#, fuzzy, kde-format
-#| msgid "Image Transfer"
+#, kde-format
 msgid "Enable image transfer"
-msgstr "Görsel Aktarımı"
+msgstr "Görsel aktarımını etkinleştir"
 
 #: ekos/align/aligndiagnosis.cpp:747
-#, fuzzy, kde-format
-#| msgid ""
-#| "Image transfer is disabled for this camera. Would you like to enable it?"
+#, kde-format
 msgid "Image transfer is disabled for the camera %1."
-msgstr ""
-"Bu kamera için görsel aktarımı devre dışı. Etkinleştirmek ister misiniz?"
+msgstr "Görsel aktarımı, kamera %1 için devre dışıdır."
 
 #: ekos/align/aligndiagnosis.cpp:754 ekos/focus/focusdiagnosis.cpp:548
-#, fuzzy, kde-format
-#| msgid "Open the WUT dialog"
+#, kde-format
 msgid "Open the dust cap"
-msgstr "Bu Gece Ne Var iletişim kutusunu aç"
+msgstr "Toz kapağını açın"
 
 #: ekos/align/aligndiagnosis.cpp:755 ekos/focus/focusdiagnosis.cpp:549
-#, fuzzy, kde-format
-#| msgid "Dust cap error."
+#, kde-format
 msgid "The dust cap reports an error."
-msgstr "Toz kapağı hatası."
+msgstr "Toz kapağı bir hata bildiriyor."
 
 #: ekos/align/aligndiagnosis.cpp:756 ekos/focus/focusdiagnosis.cpp:550
 #, kde-format
 msgid "Open or remove the dust cap by hand."
-msgstr ""
+msgstr "Toz kapağını elinizle açın veya çıkarın."
 
 #: ekos/align/aligndiagnosis.cpp:757 ekos/focus/focusdiagnosis.cpp:551
 #, kde-format
 msgid "Check the dust cap cable and power."
-msgstr ""
+msgstr "Toz kapağı kablosunu ve gücünü denetleyin."
 
 #: ekos/align/aligndiagnosis.cpp:765 ekos/focus/focusdiagnosis.cpp:138
-#, fuzzy, kde-format
-#| msgid "Error: lost connection to filter wheel."
+#, kde-format
 msgid "Connect the filter wheel"
-msgstr "Hata: Süzgeç tekerleğine olan bağlantı kesildi."
+msgstr "Süzgeç tekerleğini bağlayın"
 
 #: ekos/align/aligndiagnosis.cpp:766 ekos/focus/focusdiagnosis.cpp:139
-#, fuzzy, kde-format
-#| msgid "The host disconnected."
+#, kde-format
 msgid "The filter wheel is disconnected."
-msgstr "Makine bağlantıyı kesti."
+msgstr "Süzgeç tekerleği bağlantısı kesilmiş."
 
 #: ekos/align/aligndiagnosis.cpp:774 ekos/focus/focusdiagnosis.cpp:535
-#, fuzzy, kde-format
-#| msgid "Filter wheel"
+#, kde-format
 msgid "Check the filter wheel"
-msgstr "Süzgeç tekerleği"
+msgstr "Süzgeç tekerleğini denetleyin"
 
 #: ekos/align/aligndiagnosis.cpp:776 ekos/focus/focusdiagnosis.cpp:537
 #, kde-format
 msgid "Change the filter from the Filter Manager and check that it arrives."
 msgstr ""
+"Süzgeç Yöneticisi içinden süzgeci değiştirin ve gelip gelmediğine bakın."
 
 #: ekos/align/aligndiagnosis.cpp:777 ekos/focus/focusdiagnosis.cpp:539
 #, kde-format
 msgid "Check the filter wheel cable and power."
-msgstr ""
+msgstr "Süzgeç tekerleğinin kablosunu ve gücünü denetleyin."
 
 #: ekos/align/aligndiagnosis.cpp:787 ekos/focus/focusdiagnosis.cpp:520
 #, kde-format
 msgid "Check the camera cable and power"
-msgstr ""
+msgstr "Kamera kablosunu ve gücünü denetleyin."
 
 #: ekos/align/aligndiagnosis.cpp:788
 #, kde-format
 msgid "The camera reported %1 exposure errors."
-msgstr ""
+msgstr "Kamera, %1 pozlama hatası bildirdi."
 
 #: ekos/align/aligndiagnosis.cpp:789
-#, fuzzy, kde-format
-#| msgid "Select script to execute after starting the driver"
+#, kde-format
 msgid "No image arrived, even after restarting the camera driver."
-msgstr "Sürücüyü başlattıktan sonra yürütülecek betiği seç"
+msgstr "Gelen görsel yok, kamera sürücüsünü yeniden başlattıktan sonra bile."
 
 #: ekos/align/aligndiagnosis.cpp:790 ekos/focus/focusdiagnosis.cpp:523
 #, kde-format
 msgid ""
 "Check the camera USB cable and use a powered hub if the camera shares one."
 msgstr ""
+"Kamera USB kablosunu denetleyin ve kamera bir adaptör kullanıyorsa elektriği "
+"olduğundan emin olun."
 
 #: ekos/align/aligndiagnosis.cpp:791 ekos/focus/focusdiagnosis.cpp:524
 #, kde-format
 msgid "Check the camera power supply."
-msgstr ""
+msgstr "Kamera güç kaynağını denetleyin."
 
 #: ekos/align/aligndiagnosis.cpp:792
 #, kde-format
 msgid "Take a test exposure from the Capture module."
-msgstr ""
+msgstr "Çekim modülünden bir test pozlaması alın."
 
 #: ekos/align/aligndiagnosis.cpp:800
-#, fuzzy, kde-format
-#| msgid "Starting remote solver..."
+#, kde-format
 msgid "Check the remote solver"
-msgstr "Uzak çözücü başlatılıyor…"
+msgstr "Uzak çözücüyü denetleyin"
 
 #: ekos/align/aligndiagnosis.cpp:802
-#, fuzzy, kde-format
-#| msgid "Remote astrometry driver is no longer connected."
+#, kde-format
 msgid "Check that the remote astrometry driver is running."
-msgstr "Uzak astrometri sürücüsü artık bağlı değil."
+msgstr "Uzak astrometri sürücüsünün çalışıyor olduğundan emin olun."
 
 #: ekos/align/aligndiagnosis.cpp:803
 #, kde-format
