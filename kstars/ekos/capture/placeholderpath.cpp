@@ -462,7 +462,8 @@ QString PlaceholderPath::generateFilenameInternal(const QMap<PathProperty, QVari
         //        }
         else if ((match.captured("name") == "sequence") || (match.captured("name") == "s"))
         {
-            if (glob)
+            // Explicit sequence placeholders must vary during Scheduler file counting too.
+            if (glob || gettingSignature)
                 replacement = "(?<id>\\d+)";
             else if (local)
             {
@@ -510,6 +511,20 @@ QString PlaceholderPath::generateFilenameInternal(const QMap<PathProperty, QVari
         tempFilename = tempFormat + extension;
     else
         tempFilename = tempFormat.left(tempFormat.lastIndexOf("_"));
+
+    if (glob || gettingSignature)
+    {
+        // Only the final sequence field supplies the next Capture number. Earlier
+        // fields still vary, but duplicate named groups would invalidate the regex.
+        const QString idCapture = "(?<id>\\d+)";
+        const int lastSequence = tempFilename.lastIndexOf(idCapture);
+        if (lastSequence >= 0)
+        {
+            QString prefix = tempFilename.left(lastSequence);
+            prefix.replace(idCapture, "\\d+");
+            tempFilename = prefix + tempFilename.mid(lastSequence);
+        }
+    }
 
     return tempFilename;
 }

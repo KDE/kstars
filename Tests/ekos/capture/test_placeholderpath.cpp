@@ -13,6 +13,7 @@
 #include "kspaths.h"
 
 #include <QFile>
+#include <QTemporaryDir>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
 
@@ -834,6 +835,64 @@ void TestPlaceholderPath::testGetCompletedFilesWithDottedTargetName()
     QHash<QString, QStringList> dirCache;
     QCOMPARE(Ekos::PlaceholderPath::getCompletedFiles(jobA.getSignature(), dirCache), cameraAFiles.size());
     QCOMPARE(Ekos::PlaceholderPath::getCompletedFiles(jobB.getSignature(), dirCache), cameraBFiles.size());
+}
+
+void TestPlaceholderPath::testRepeatedSequenceSignatureCount()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    for (const QString &format :
+            {
+                QString("/%t/%T/%F/%t_%T_%F_%e_%s3"),
+                QString("/%t/%T/%F/%t_%T_%F_%e_%s3_%sequence3"),
+                QString("/%t/%T/%F/%t_%T_%F_%e")
+            })
+    {
+        XMLEle *xml = addXMLEle(nullptr, "Job");
+        const auto field = [xml](const char *name, const QString & value)
+        {
+            editXMLEle(addXMLEle(xml, name), value.toUtf8().constData());
+        };
+        field("Exposure", "120");
+        field("Filter", "NoFilter");
+        field("Type", "Light");
+        field("FITSDirectory", dir.path());
+        field("PlaceholderFormat", format);
+        field("PlaceholderSuffix", "3");
+        SequenceJob job(xml, "M_31");
+        delXMLEle(xml);
+        Ekos::PlaceholderPath path;
+        path.processJobInfo(&job);
+        const QString signature = job.getSignature();
+        // Use actual production filename generation, then actual Scheduler counting.
+        for (int id = 1; id <= 123; ++id)
+        {
+            const QString filename = path.generateSequenceFilename(job, true, true, id, ".fits", "");
+            QVERIFY(QDir().mkpath(QFileInfo(filename).absolutePath()));
+            QFile file(filename);
+            QVERIFY(file.open(QIODevice::WriteOnly));
+        }
+        QCOMPARE(Ekos::PlaceholderPath::getCompletedFiles(signature), 123);
+        QCOMPARE(path.getCompletedFiles(job), 123);
+        QCOMPARE(path.checkSeqBoundary(job), 124);
+        // Add old fixed-first-field names to ensure existing captures remain discoverable.
+        if (format.endsWith("%s3") || format.endsWith("%sequence3"))
+        {
+            const QString filename = path.generateSequenceFilename(job, true, true, 124, ".fits", "");
+            QString historical = filename;
+            historical.replace("_124_124_124.fits", "_001_001_124.fits");
+            historical.replace("_124_124.fits", "_001_124.fits");
+            QFile file(historical);
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            file.close();
+            QCOMPARE(Ekos::PlaceholderPath::getCompletedFiles(signature), 124);
+            QCOMPARE(path.checkSeqBoundary(job), 125);
+        }
+        // Both formats share a directory. Remove this format's files before the next
+        // iteration so prefix matching cannot count files from the previous format.
+        for (const QString &name : QDir(dir.path() + "/M_31/Light/NoFilter").entryList(QDir::Files))
+            QVERIFY(QFile::remove(dir.path() + "/M_31/Light/NoFilter/" + name));
+    }
 }
 
 void TestPlaceholderPath::cleanupTestCase()

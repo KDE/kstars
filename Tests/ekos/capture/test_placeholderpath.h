@@ -58,6 +58,8 @@ class TestPlaceholderPath : public QObject
 
         void testGetCompletedFilesWithDottedTargetName();
 
+        void testRepeatedSequenceSignatureCount();
+
         void cleanupTestCase();
 };
 
