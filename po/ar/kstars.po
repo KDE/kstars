@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2026-11-19 18:13+0400\n"
+"PO-Revision-Date: 2026-12-03 09:21+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -26749,7 +26749,7 @@ msgstr "تجميع دليل %1×%1 غير متاح. الحد الأقصى %2×%2
 #: ekos/guide/guide.cpp:2507
 #, kde-format
 msgid "Guide camera size changed to %1 x %2 pixels, using the full frame."
-msgstr ""
+msgstr "تغير حجم كاميرا جهاز التوجيه إلى %1 × %2 بكسل، باستخدام الإطار الكامل."
 
 #: ekos/guide/guide.cpp:2513
 #, kde-format
@@ -26757,6 +26757,8 @@ msgid ""
 "The guide calibration may no longer match the new camera size. Calibrate "
 "again if guiding becomes unstable."
 msgstr ""
+"قد لا تتوافق معايرة جهاز التوجيه مع الحجم الجديد للكاميرا. أعِد المعايرة إذا "
+"أصبح التوجيه غير مستقر."
 
 #: ekos/guide/guide.cpp:2530
 #, kde-format
