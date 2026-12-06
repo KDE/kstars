@@ -604,7 +604,8 @@
             "config-opts": [
                 "-DBUILD_LIBS=ON",
                 "-DINDI_INSTALL_UDEV_RULES=OFF",
-                "-DINDI_INSTALL_FIRMWARE=OFF"
+                "-DINDI_INSTALL_FIRMWARE=OFF",
+                "-DSBIG_INSTALL_FPGA_DATA=ON"
             ],
             "sources": [
                 {
