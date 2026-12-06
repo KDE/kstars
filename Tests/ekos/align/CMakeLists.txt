@@ -26,3 +26,8 @@ ADD_EXECUTABLE( testaligndiagnosis testaligndiagnosis.cpp )
 TARGET_LINK_LIBRARIES( testaligndiagnosis ${TEST_LIBRARIES})
 ADD_TEST( NAME AlignDiagnosisTest COMMAND testaligndiagnosis )
 SET_TESTS_PROPERTIES( AlignDiagnosisTest PROPERTIES LABELS "stable")
+
+ADD_EXECUTABLE( testpaccorrectionplanner testpaccorrectionplanner.cpp )
+TARGET_LINK_LIBRARIES( testpaccorrectionplanner ${TEST_LIBRARIES})
+ADD_TEST( NAME PACCorrectionPlannerTest COMMAND testpaccorrectionplanner )
+SET_TESTS_PROPERTIES( PACCorrectionPlannerTest PROPERTIES LABELS "stable")
