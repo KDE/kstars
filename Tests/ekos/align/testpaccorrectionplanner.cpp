@@ -43,6 +43,9 @@ class TestPACCorrectionPlanner : public QObject
         void testBothAxesInsideDeadband();
         void testIncreaseIsConfirmedBeforeReversing();
         void testIncreaseNotConfirmedKeepsDirection();
+        void testReversalAppliesToLaterCorrections_data();
+        void testReversalAppliesToLaterCorrections();
+        void testReversalAppliesDuringConfirmationOfOtherAxis();
         void testAutoChangeDirectionOff();
         void testAxisInsideDeadbandIsNotReversed();
         void testNoImprovementStops();
@@ -108,6 +111,66 @@ void TestPACCorrectionPlanner::testIncreaseNotConfirmedKeepsDirection()
     QCOMPARE(result.action, PACCorrectionPlanner::SEND_CORRECTION);
     QCOMPARE(result.azError, deg(-50));
     QVERIFY(hasMessage(result, "Az error increase not confirmed"));
+}
+
+void TestPACCorrectionPlanner::testReversalAppliesToLaterCorrections_data()
+{
+    QTest::addColumn<bool>("altitude");
+    QTest::newRow("azimuth") << false;
+    QTest::newRow("altitude") << true;
+}
+
+void TestPACCorrectionPlanner::testReversalAppliesToLaterCorrections()
+{
+    // The errors of an Ekos run with an Avalon UPAS whose azimuth axis moved the wrong way: once the reversal is
+    // confirmed, every later correction of that axis must be reversed too, not only the first one.
+    QFETCH(bool, altitude);
+    PACCorrectionPlanner planner;
+    auto next = [&](double arcmin)
+    {
+        return altitude ? planner.next(0, deg(arcmin), 2.0, true) : planner.next(deg(arcmin), 0, 2.0, true);
+    };
+    auto sent = [&](const PACCorrectionPlanner::Result & result)
+    {
+        return altitude ? result.altError : result.azError;
+    };
+
+    QCOMPARE(next(-60).action, PACCorrectionPlanner::SEND_CORRECTION);
+    QCOMPARE(next(-92.7).action, PACCorrectionPlanner::CONFIRM);
+
+    auto result = next(-145.9);
+    QCOMPARE(result.action, PACCorrectionPlanner::SEND_CORRECTION);
+    QCOMPARE(sent(result), deg(145.9));
+
+    for (double error :
+            {
+                -37.7, -10.0, 3.0
+            })
+    {
+        result = next(error);
+        QCOMPARE(result.action, PACCorrectionPlanner::SEND_CORRECTION);
+        QCOMPARE(sent(result), deg(-error));
+    }
+}
+
+void TestPACCorrectionPlanner::testReversalAppliesDuringConfirmationOfOtherAxis()
+{
+    PACCorrectionPlanner planner;
+    planner.next(deg(-60), deg(20), 2.0, true);
+    QCOMPARE(planner.next(deg(-90), deg(15), 2.0, true).action, PACCorrectionPlanner::CONFIRM);
+
+    // Azimuth reversed, altitude unchanged.
+    auto result = planner.next(deg(-95), deg(14), 2.0, true);
+    QCOMPARE(result.action, PACCorrectionPlanner::SEND_CORRECTION);
+    QCOMPARE(result.azError, deg(95));
+    QCOMPARE(result.altError, deg(14));
+
+    // Now altitude grows. The correction after its confirmation reverses altitude and keeps azimuth reversed.
+    QCOMPARE(planner.next(deg(-40), deg(25), 2.0, true).action, PACCorrectionPlanner::CONFIRM);
+    result = planner.next(deg(-38), deg(26), 2.0, true);
+    QCOMPARE(result.action, PACCorrectionPlanner::SEND_CORRECTION);
+    QCOMPARE(result.azError, deg(38));
+    QCOMPARE(result.altError, deg(-26));
 }
 
 void TestPACCorrectionPlanner::testAutoChangeDirectionOff()

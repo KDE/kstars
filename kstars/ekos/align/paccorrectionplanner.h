@@ -79,6 +79,7 @@ class PACCorrectionPlanner
         bool m_PrevAzCorrected  { false };
         bool m_PrevAltCorrected { false };
         // Direction-reversal may only be applied once per axis per session to prevent oscillation.
+        // Once an axis is reversed, all its later corrections are reversed.
         bool m_AzDirectionFlipped  { false };
         bool m_AltDirectionFlipped { false };
         // Set to true when an error increase is detected and we are waiting for a confirmation

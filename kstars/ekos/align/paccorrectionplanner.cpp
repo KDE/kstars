@@ -26,9 +26,10 @@ PACCorrectionPlanner::Result PACCorrectionPlanner::next(double azError, double a
     // Total error in arcminutes.
     const double totalErrorArcMin = std::hypot(azError, altError) * 60.0;
 
-    // Determine corrected errors (direction may be flipped).
-    double correctedAzError  = azError;
-    double correctedAltError = altError;
+    // Determine corrected errors. A confirmed reversal applies to every later correction of the axis, not only to
+    // the first one: the axis keeps moving the wrong way otherwise, with growing corrections.
+    double correctedAzError  = m_AzDirectionFlipped  ? -azError  : azError;
+    double correctedAltError = m_AltDirectionFlipped ? -altError : altError;
 
     // -----------------------------------------------------------------------
     // CONFIRMATION PATH
