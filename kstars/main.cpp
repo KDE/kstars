@@ -444,19 +444,15 @@ int main(int argc, char *argv[])
     if (!dbusService.isRegistered())
         return 0;
 
-    // Opens the given FITS/image files and raises the main window.
+    // Opens the given FITS/image files and raises the main window. A launch while KStars is still
+    // loading must not show the unfinished window: KStars keeps the request until loading has finished.
     const auto openRequestedFiles = [](const QList<QUrl> &fileUrls)
     {
         KStars *ks = KStars::Instance();
         if (ks == nullptr)
             return;
 
-        for (const QUrl &url : fileUrls)
-            ks->openFITS(url);
-
-        ks->show();
-        ks->raise();
-        ks->activateWindow();
+        ks->openRequestedFiles(fileUrls);
     };
 
     QObject::connect(&dbusService, &KDBusService::activateRequested, &app,

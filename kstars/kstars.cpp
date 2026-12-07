@@ -46,6 +46,8 @@
 #include <QStatusBar>
 #include <QMenu>
 #include <QThread>
+#include <QTimer>
+#include <QCloseEvent>
 
 #include <kstars_debug.h>
 
@@ -123,8 +125,10 @@ KStars::KStars(bool doSplash, bool clockrun, const QString &startdate, const boo
     m_GenericFITSViewer.clear();
 #endif
 
-    // Set pinstance to yourself
+    // Set pinstance to yourself. KStars::Instance() is reachable from now on, but KStars is loading
+    // until the end of this constructor.
     pinstance = this;
+    m_Loading = true;
 
     connect(qApp, SIGNAL(aboutToQuit()), this, SLOT(slotAboutToQuit()));
 
@@ -203,12 +207,48 @@ KStars::KStars(bool doSplash, bool clockrun, const QString &startdate, const boo
     OriginalPalette = QApplication::palette();
     */
 
-    //Initialize data.  When initialization is complete, it will run dataInitFinished()
-    if (!m_KStarsData->initialize())
+    // Initialize data, then build the main window in datainitFinished(). Both process events (progress
+    // messages, startup wizard), so the window can be closed meanwhile: closeEvent() defers that until here.
+    const bool initialized = m_KStarsData->initialize();
+    if (initialized)
+    {
+        delete splash;
+        if (!liveStacker)
+            datainitFinished();
+    }
+    m_Loading = false;
+
+    if (m_CloseRequestedWhileLoading)
+    {
+        qCInfo(KSTARS) << "Closing KStars, as requested while it was loading.";
+        QTimer::singleShot(0, this, &KStars::close);
         return;
-    delete splash;
-    if (!liveStacker)
-        datainitFinished();
+    }
+
+    if (initialized && m_OpenRequestedWhileLoading)
+    {
+        m_OpenRequestedWhileLoading = false;
+        const QList<QUrl> urls = m_PendingOpenRequests;
+        m_PendingOpenRequests.clear();
+        openRequestedFiles(urls);
+    }
+}
+
+void KStars::openRequestedFiles(const QList<QUrl> &urls)
+{
+    if (m_Loading)
+    {
+        m_OpenRequestedWhileLoading = true;
+        m_PendingOpenRequests.append(urls);
+        return;
+    }
+
+    for (const QUrl &url : urls)
+        openFITS(url);
+
+    show();
+    raise();
+    activateWindow();
 }
 
 KStars *KStars::createInstance(bool doSplash, bool clockrun, const QString &startdate, const bool liveStacker)
@@ -721,6 +761,16 @@ void KStars::clearAllViewers()
 
 void KStars::closeEvent(QCloseEvent *event)
 {
+    // Closing deletes the window. While the constructor is still loading, that would delete KStars and
+    // its data under the running constructor, so the close waits until loading has finished.
+    if (m_Loading)
+    {
+        qCInfo(KSTARS) << "KStars is still loading, it will close when loading has finished.";
+        m_CloseRequestedWhileLoading = true;
+        event->ignore();
+        return;
+    }
+
     KStars::Closing = true;
     QWidget::closeEvent(event);
     slotAboutToQuit();
