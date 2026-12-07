@@ -4,7 +4,7 @@
 # Ilpo Kantonen <ilpo@iki.fi>, 2005.
 # Teemu Rytilahti <teemu.rytilahti@kde-fi.org>, 2008.
 # Lasse Liehu <lasse.liehu@gmail.com>, 2010, 2011, 2012, 2013, 2014, 2015, 2022.
-# SPDX-FileCopyrightText: 2011, 2019, 2020, 2023, 2024 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2011, 2019, 2020, 2023, 2024, 2026 Tommi Nieminen <translator@legisign.org>
 # Niklas Laxström <niklas.laxstrom+kdetrans@gmail.com>, 2012.
 # Jiri Grönroos <jiri.gronroos+l10n@iki.fi>, 2013.
 # Pasi Sarkkinen <pasarkkinen@gmail.com>, 2016.
@@ -32,7 +32,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2024-11-21 20:29+0200\n"
+"PO-Revision-Date: 2026-12-03 18:15+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -40,7 +40,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 25.04.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -1760,12 +1760,12 @@ msgstr "Omaa datatiedostoa ei saatu avattua: "
 #: catalogsdb/catalogsdb.cpp:783
 #, kde-format
 msgid "Could not create catalog registry in output file.<br>%1"
-msgstr ""
+msgstr "Tulostiedostoon ei voitu luoda luettelorekisteriä.<br>%1"
 
 #: catalogsdb/catalogsdb.cpp:795
 #, kde-format
 msgid "Could not insert catalog into registry in output file.<br>%1"
-msgstr ""
+msgstr "Luetteloa ei voitu lisätä tulostiedoston rekisteriin.<br>%1"
 
 #: catalogsdb/catalogsdb.cpp:801
 #, kde-format
@@ -1780,7 +1780,7 @@ msgstr "Ei voitu lisätä viedyn tietokannan sovellustunnistetta.<br>%1"
 #: catalogsdb/catalogsdb.cpp:824
 #, kde-format
 msgid "Catalog file is not readable."
-msgstr ""
+msgstr "Luettelotiedosto ei ole luettavissa."
 
 #: catalogsdb/catalogsdb.cpp:833
 #, fuzzy, kde-format
@@ -1803,7 +1803,7 @@ msgstr "Tiedostoa %1 ei voitu tuhota"
 #: catalogsdb/catalogsdb.cpp:857
 #, kde-format
 msgid "Could read the catalog id.<br>%1"
-msgstr ""
+msgstr "Luettelotunnistetta ei voitu lukea.<br>%1"
 
 #: catalogsdb/catalogsdb.cpp:867
 #, fuzzy, kde-format
@@ -1814,37 +1814,37 @@ msgstr "Tämä kaupunki on jo tietokannassa."
 #: catalogsdb/catalogsdb.cpp:884 dialogs/catalogsdbui.cpp:213
 #, kde-format
 msgid "Could not import the catalog.<br>%1"
-msgstr ""
+msgstr "Luetteloa ei voitu tuoda.<br>%1"
 
 #: catalogsdb/catalogsdb.cpp:889
 #, kde-format
 msgid "Could not refresh the master catalog.<br>"
-msgstr ""
+msgstr "Pääluetteloa ei voitu virkistää.<br>"
 
 #: catalogsdb/catalogsdb.cpp:898
 #, kde-format
 msgid "Removing the user catalog is not allowed."
-msgstr ""
+msgstr "Käyttäjäluettelon poistamista ei sallita."
 
 #: catalogsdb/catalogsdb.cpp:918
 #, kde-format
 msgid "Could not remove the catalog from the registry.<br>%1"
-msgstr ""
+msgstr "Luetteloa ei voitu poistaa rekisteristä.<br>%1"
 
 #: catalogsdb/catalogsdb.cpp:932
 #, kde-format
 msgid "Both catalogs have to exist!"
-msgstr ""
+msgstr "Kummankin luettelon on oltava olemassa!"
 
 #: catalogsdb/catalogsdb.cpp:935
 #, kde-format
 msgid "Destination catalog has to be mutable!"
-msgstr ""
+msgstr "Kohdeluettelon on oltava muutettavissa!"
 
 #: catalogsdb/catalogsdb.cpp:951
 #, kde-format
 msgid "Cannot update nonexisting catalog."
-msgstr ""
+msgstr "Olemassa olematonta luetteloa ei voi päivittää."
 
 #. i18n: ectx: Menu (file)
 #: data/fitsviewerui.rc:5 data/kstarsui.rc:5
@@ -4191,7 +4191,7 @@ msgstr "Valitse verkkotietokanta"
 #: dialogs/details_links.ui:13
 #, kde-format
 msgid "Details - Resource Links"
-msgstr ""
+msgstr "Yksityiskohdat – resurssilinkit"
 
 #. i18n: ectx: property (text), widget (QLabel, InfoTitle)
 #: dialogs/details_links.ui:47 kstarslite/qml/dialogs/DetailsDialog.qml:357
@@ -4239,7 +4239,7 @@ msgstr "Käyttäjän loki"
 #: dialogs/details_position.ui:14
 #, kde-format
 msgid "Details - Position Data"
-msgstr ""
+msgstr "Yksityiskohdat – sijaintitieto"
 
 #. i18n: ectx: property (text), widget (QLabel, CoordTitle)
 #. i18n: ectx: property (text), widget (QRadioButton, coordinatesR)
@@ -5934,7 +5934,7 @@ msgstr "Tyyppi:"
 #: dialogs/newview.ui:136
 #, kde-format
 msgid "Mirrored on the vertical axis (i.e. inverted and mirrored)"
-msgstr ""
+msgstr "Peilattu pystyakselilla (ts. käännetty ja peilattu)"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: dialogs/newview.ui:154
@@ -5947,7 +5947,7 @@ msgstr "Okulaarin kuvakenttä:"
 #: dialogs/newview.ui:189
 #, kde-format
 msgid "###°"
-msgstr ""
+msgstr "###°"
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
 #: dialogs/newview.ui:203
@@ -5999,7 +5999,7 @@ msgstr "Valitse kuvakenttäsymbolin muoto"
 #: dialogs/skyobjectsearchadapter.cpp:83
 #, kde-format
 msgid "Restrict search to an object category"
-msgstr ""
+msgstr "Rajoita haku kohdeluokkaan"
 
 #: dialogs/timedialog.cpp:39
 #, fuzzy, kde-format
@@ -6034,7 +6034,7 @@ msgstr "Nykyhetki"
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Sky Map Views"
-msgstr ""
+msgstr "Hallinnoi taivaskarttanäkymiä"
 
 #: dialogs/viewsdialog.cpp:198
 #, fuzzy, kde-format
@@ -6062,13 +6062,13 @@ msgstr "Asetuksen nimi"
 msgid ""
 "There already exists a view with the name you attempted to use. Please "
 "choose a different name for this view."
-msgstr ""
+msgstr "Yrittämälläsi nimellä on jo näkymä. Valitse tälle näkymälle eri nimi."
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ViewsDialog)
 #: dialogs/viewsdialog.ui:14
 #, kde-format
 msgid "Edit Sky Map Views"
-msgstr ""
+msgstr "Muokkaa taivaskarttanäkymiä"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, NewButton)
 #: dialogs/viewsdialog.ui:65
@@ -6170,7 +6170,7 @@ msgstr "FITS-tiedostojen oletuskansio"
 #: dialogs/wizdata.ui:119
 #, kde-format
 msgid "Optional Files for the Data directory:"
-msgstr ""
+msgstr "Valinnaiset tiedostot datakansioon:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: dialogs/wizdata.ui:137
@@ -6447,13 +6447,13 @@ msgstr "Pysäytä"
 #: ekos/align/align.ui:160
 #, kde-format
 msgid "Select which action to perform after the captured image is solved"
-msgstr ""
+msgstr "Valitse, mitä tehdään, kun kaapattu kuva on ratkaistu"
 
 #. i18n: ectx: property (statusTip), widget (QGroupBox, gotoBox)
 #: ekos/align/align.ui:163
 #, kde-format
 msgid "Select what action to take once a solution is found."
-msgstr ""
+msgstr "Valitse, mitä tehdään, kun ratkaisu on löytynyt."
 
 #. i18n: ectx: property (title), widget (QGroupBox, gotoBox)
 #: ekos/align/align.ui:166
@@ -6493,7 +6493,7 @@ msgstr "Seuraava kohde >"
 #: ekos/align/align.ui:222
 #, kde-format
 msgid "Just solve"
-msgstr ""
+msgstr "Ainoastaan ratkaise"
 
 #. i18n: ectx: property (text), widget (QRadioButton, nothingR)
 #: ekos/align/align.ui:228
@@ -6874,7 +6874,7 @@ msgstr "Kohteen nimi"
 #: ekos/align/align.ui:927 ekos/align/mountmodel.ui:483
 #, kde-format
 msgid "~~"
-msgstr ""
+msgstr "~~"
 
 #. i18n: ectx: property (text), widget (QTableWidget, solutionTable)
 #: ekos/align/align.ui:932
@@ -6897,6 +6897,8 @@ msgid ""
 "Clear all of the solutions from the solutions table.  Be careful because you "
 "cannot get them back."
 msgstr ""
+"Tyhjennä ratkaisutaulukosta kaikki ratkaisut. Ole varovainen, sillä niitä ei "
+"saa takaisin."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, removeSolutionB)
 #: ekos/align/align.ui:984
@@ -6907,6 +6909,10 @@ msgid ""
 "results that you do not need any more.  It can clean up clutter on both the "
 "graph and table."
 msgstr ""
+"Poista ratkaisutaulukosta valittu rivi. Tästä voi olla apua, kun haluaa "
+"päästä eroon tuloksista, jotka eivät ratkaise taulukosta mitään, tai "
+"tuloksista, joita ei enää tarvita. Tämä voi vähentää roskaa niin kaaviosta "
+"kuin taulukostakin."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, exportSolutionsCSV)
 #: ekos/align/align.ui:1006
@@ -6915,6 +6921,8 @@ msgid ""
 "Export all of the solutions in the Solution Results table to CSV file of "
 "your choosing for further analysis in a spreadsheet."
 msgstr ""
+"Vie kaikki ratkaisutulostaulukon ratkaisut CSV-tiedostoksi "
+"taulukkolaskennassa tehtävää lisäkäsittelyä varten."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, autoScaleGraphB)
 #: ekos/align/align.ui:1028
@@ -7238,7 +7246,7 @@ msgstr ""
 #: ekos/align/align_goto.cpp:337 ekos/align/align_goto.cpp:516
 #, kde-format
 msgid "Syncing failed."
-msgstr ""
+msgstr "Tahdistus epäonnistui."
 
 #: ekos/align/align_goto.cpp:339
 #, fuzzy, kde-format
@@ -7346,7 +7354,7 @@ msgstr "Tähdistöjen nimien näyttö"
 #: ekos/align/align_settings.cpp:85
 #, kde-format
 msgid "External & Online Programs"
-msgstr ""
+msgstr "Ulkoiset &verkko-ohjelmat"
 
 #: ekos/align/align_settings.cpp:89
 #, fuzzy, kde-format
@@ -7578,6 +7586,8 @@ msgstr ""
 #, kde-format
 msgid "Cannot capture while focus module is busy. Retrying in %1 seconds..."
 msgstr ""
+"Kohdistusmoduulin työskennellessä ei voi kaapata. Yritetään uudelleen %1 "
+"sekunnissa…"
 
 #: ekos/align/align_solver.cpp:212
 #, kde-format
@@ -7640,6 +7650,8 @@ msgid ""
 "directories.Please download some index files or add the correct directory to "
 "the list."
 msgstr ""
+"Järjestelmään määritetyistä indeksikansioista ei löytynyt indeksitiedostoja. "
+"Lataa indeksitiedostoja tai lisää luetteloon oikea kansio."
 
 #: ekos/align/align_solver.cpp:617
 #, fuzzy, kde-format
@@ -8455,7 +8467,8 @@ msgid "Focal length"
 msgstr "Polttoväli:"
 
 #: ekos/align/aligndiagnosis.cpp:571 ekos/guide/guidediagnosis.cpp:275
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Aperture"
 msgid "Aperture"
 msgstr "Aukko"
 
@@ -9151,7 +9164,7 @@ msgstr "Farmington"
 #: ekos/align/remoteastrometryparser.cpp:260
 #, kde-format
 msgid "Solver failed. Try again."
-msgstr ""
+msgstr "Ratkaisin epäonnistui. Yritä uudelleen."
 
 #: ekos/align/astapastrometryparser.cpp:149
 #, kde-format
@@ -9839,7 +9852,7 @@ msgstr ""
 #: ekos/align/opsalign.ui:233
 #, kde-format
 msgid "Overlay"
-msgstr ""
+msgstr "Peittokuva"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PAHAutoPark)
 #: ekos/align/opsalign.ui:240
@@ -10060,6 +10073,8 @@ msgid ""
 "If the system cannot reach the desired threshold within this period, it "
 "aborts the automatic correction."
 msgstr ""
+"Ellei järjestelmä saavuta haluttua kynnysarvoa tässä ajassa, "
+"automaattikorjaus keskeytetään."
 
 #. i18n: ectx: property (text), widget (QLabel, labelCorrectionTimeout)
 #: ekos/align/opsalign.ui:466
@@ -10470,13 +10485,13 @@ msgstr ""
 #: ekos/align/opsastrometryindexfiles.cpp:164
 #, kde-format
 msgid "No index file directories configured."
-msgstr ""
+msgstr "Indeksitiedostokansioita ei ole asetettu."
 
 #: ekos/align/opsastrometryindexfiles.cpp:188
 #: ekos/align/opsastrometryindexfiles.cpp:628
 #, kde-format
 msgid "No writable index file directory found."
-msgstr ""
+msgstr "Kirjoitettavissa olevaa indeksitiedostokansiota ei löytynyt"
 
 #: ekos/align/opsastrometryindexfiles.cpp:194
 #: ekos/align/opsastrometryindexfiles.cpp:709
@@ -10490,21 +10505,23 @@ msgstr "Palvelimeen ei saada yhteyttä"
 msgid ""
 "Downloads Disabled, this is not a directory, it is a list of all index files."
 msgstr ""
+"Lataus poistettu käytöstä: tämä ei ole kansio vaan luettelo kaikista "
+"indeksitiedostoista."
 
 #: ekos/align/opsastrometryindexfiles.cpp:281
 #, kde-format
 msgid "Downloads Enabled, the directory exists and is writeable."
-msgstr ""
+msgstr "Lataus käytössä: kansio on olemassa ja kirjoitettavissa."
 
 #: ekos/align/opsastrometryindexfiles.cpp:283
 #, kde-format
 msgid "Downloads Disabled, directory permissions issue."
-msgstr ""
+msgstr "Lataus poistettu käytöstä: käyttöoikeusongelma."
 
 #: ekos/align/opsastrometryindexfiles.cpp:285
 #, kde-format
 msgid "Downloads Disabled, directory does not exist."
-msgstr ""
+msgstr "Lataus poistettu käytöstä: kansiota ei ole."
 
 #. i18n: ectx: property (text), widget (QLabel, label_32)
 #: ekos/align/opsastrometryindexfiles.cpp:335
@@ -10667,7 +10684,7 @@ msgstr "Yksityiskohdat"
 #: ekos/align/opsastrometryindexfiles.ui:253
 #, kde-format
 msgid "Add a folder where index files are stored"
-msgstr ""
+msgstr "Lisää kansio, johon indeksitiedostot talletetaan"
 
 #. i18n: ectx: property (text), widget (QPushButton, addIndexFileDirectory)
 #. i18n: ectx: property (text), widget (QPushButton, zoomInB)
@@ -11437,7 +11454,7 @@ msgstr "22'–30'"
 #: ekos/align/opsprograms.ui:17
 #, kde-format
 msgid "Load Typical Default Paths"
-msgstr ""
+msgstr "Lataa tavalliset oletussijainnit"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, defaultPathSelector)
 #: ekos/align/opsprograms.ui:23
@@ -11446,12 +11463,14 @@ msgid ""
 "Choose your current setup from the list to load the typical paths to those "
 "programs for your computer "
 msgstr ""
+"Valitse nykyinen asetus luettelosta, niin ladataan ohjelmien tavalliset "
+"sijainnit koneella "
 
 #. i18n: ectx: property (text), item, widget (QComboBox, defaultPathSelector)
 #: ekos/align/opsprograms.ui:27
 #, kde-format
 msgid "Select to load one of the default sets"
-msgstr ""
+msgstr "Valitse ladattavaksi jokin oletusjoukoista"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, defaultPathSelector)
 #: ekos/align/opsprograms.ui:32
@@ -11464,13 +11483,13 @@ msgstr "Oletus"
 #: ekos/align/opsprograms.ui:37
 #, kde-format
 msgid "Linux KStars Internal "
-msgstr ""
+msgstr "Linuxin KStars, sisäinen "
 
 #. i18n: ectx: property (text), item, widget (QComboBox, defaultPathSelector)
 #: ekos/align/opsprograms.ui:42
 #, kde-format
 msgid "Mac Homebrew"
-msgstr ""
+msgstr "Mac Homebrew"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, defaultPathSelector)
 #: ekos/align/opsprograms.ui:47
@@ -11559,13 +11578,13 @@ msgstr "ASTAP"
 #: ekos/align/opsprograms.ui:155
 #, kde-format
 msgid "ASTAP binary:"
-msgstr ""
+msgstr "ASTAP-ohjelmatiedosto:"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, kcfg_ASTAPExecutable)
 #: ekos/align/opsprograms.ui:162
 #, kde-format
 msgid "ASTAP Program binary path"
-msgstr ""
+msgstr "ASTAP-ohjelmatiedoston sijainti"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_6)
 #: ekos/align/opsprograms.ui:175
@@ -12398,7 +12417,7 @@ msgstr "Asetus"
 #: ekos/align/polaralignwidget.ui:397
 #, kde-format
 msgid "Adjust"
-msgstr ""
+msgstr "Säädä"
 
 #: ekos/align/pushtoassistant.cpp:23
 #, fuzzy, kde-format
@@ -12649,7 +12668,7 @@ msgstr "Tiedostoa %1 ei voitu tuhota"
 #, kde-format
 msgctxt "Short label for the Nth camera"
 msgid "Cam %1"
-msgstr ""
+msgstr "Kam %1"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIFocuserLogging)
 #. i18n: ectx: property (title), widget (QGroupBox, focuserGroup)
@@ -13660,7 +13679,7 @@ msgstr "Yksityiskohdat"
 #, kde-format
 msgctxt "@title:window"
 msgid "Y-Axis Tool"
-msgstr ""
+msgstr "Y-akselityökalu"
 
 #. i18n: ectx: property (text), widget (QLabel, statLabel)
 #: ekos/analyze/yaxistool.ui:25
@@ -13702,7 +13721,7 @@ msgstr "Automaattinen tila"
 #: ekos/analyze/yaxistool.ui:173
 #, kde-format
 msgid "Use for Left Axis"
-msgstr ""
+msgstr "Käytä vasemmalle akselille"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: ekos/analyze/yaxistool.ui:188
@@ -13749,7 +13768,7 @@ msgstr "Siirtymät"
 #: ekos/auxiliary/buildfilteroffsets.cpp:249
 #, kde-format
 msgid "Interrupt processing when utility is running"
-msgstr ""
+msgstr "Keskeytä käsittely työkalun työskennellessä"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:250
 #, fuzzy, kde-format
@@ -14310,7 +14329,7 @@ msgstr ""
 #: ekos/auxiliary/darklibrary.ui:595
 #, kde-format
 msgid "Defect Maps"
-msgstr ""
+msgstr "Viallisia karttoja"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #. i18n: ectx: property (text), widget (QLabel, MasterDarkLabel)
@@ -14383,7 +14402,7 @@ msgstr "pikseliä"
 #: ekos/auxiliary/darklibrary.ui:834 ekos/auxiliary/darklibrary.ui:952
 #, kde-format
 msgid "Detected pixels after aggressiveness filter"
-msgstr ""
+msgstr "Aggressiivisuussuodattimen jälkeen havaittiin kuvapisteitä"
 
 #. i18n: ectx: property (text), widget (QLabel, label_22)
 #: ekos/auxiliary/darklibrary.ui:847
@@ -14469,7 +14488,7 @@ msgstr "asteroidi"
 msgid ""
 "Remove one row from the database and delete the associated dark frame from "
 "disk"
-msgstr ""
+msgstr "Poista tietokannasta yksi rivi sekä siihen liittyvä tumma kuva levyltä"
 
 #. i18n: ectx: property (text), widget (QPushButton, clearRowB)
 #: ekos/auxiliary/darklibrary.ui:1095
@@ -14603,7 +14622,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Clean Up Unused Devices"
-msgstr ""
+msgstr "Hylkää käyttämättömät laitteet"
 
 #: ekos/auxiliary/devicecleanupdialog.cpp:32
 #, kde-format
@@ -15256,7 +15275,7 @@ msgstr ""
 #: ekos/auxiliary/opslogs.ui:334 options/opsadvanced.ui:307
 #, kde-format
 msgid "&Verbose"
-msgstr ""
+msgstr "&Yksityiskohtainen"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIDetectorLogging)
 #: ekos/auxiliary/opslogs.ui:344
@@ -15411,7 +15430,7 @@ msgstr "Opasteet"
 #: ekos/auxiliary/opticaltrainmanager.cpp:1438
 #, kde-format
 msgid "%1 - %2"
-msgstr ""
+msgstr "%1 – %2"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, OpticalTrain)
 #: ekos/auxiliary/opticaltrains.ui:14
@@ -15734,7 +15753,7 @@ msgstr "Ohita laite"
 #: ekos/auxiliary/serialportassistant.cpp:124
 #, kde-format
 msgid "Physical Port Mapping"
-msgstr ""
+msgstr "Fyysinen porttikytkentä"
 
 #: ekos/auxiliary/serialportassistant.cpp:127
 #, kde-format
@@ -17031,13 +17050,13 @@ msgstr ""
 #: ekos/capture/camera.ui:328
 #, kde-format
 msgid "8-bit"
-msgstr ""
+msgstr "8-bittinen"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, videoStreamDepthS)
 #: ekos/capture/camera.ui:333
 #, kde-format
 msgid "16-bit"
-msgstr ""
+msgstr "16-bittinen"
 
 #. i18n: ectx: property (text), widget (QLabel, label_7)
 #. i18n: ectx: property (text), widget (QLabel, formatLabel)
@@ -17390,7 +17409,7 @@ msgstr "Etä"
 #: ekos/capture/camera.ui:1735
 #, kde-format
 msgid "Both"
-msgstr ""
+msgstr "Kumpikin"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_18)
 #: ekos/capture/camera.ui:1756
@@ -17410,7 +17429,7 @@ msgstr "Kansio:"
 #: ekos/capture/camera.ui:1787
 #, kde-format
 msgid "Reset placeholder format to default"
-msgstr ""
+msgstr "Palauta paikkamerkkimuotoilu oletukseksi"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_7)
 #: ekos/capture/camera.ui:1806
@@ -17426,7 +17445,7 @@ msgstr "Ladataan tähtiä"
 #: ekos/capture/camera.ui:1822
 #, kde-format
 msgid "/home/pi"
-msgstr ""
+msgstr "/home/pi"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_4)
 #: ekos/capture/camera.ui:1829
@@ -18784,7 +18803,7 @@ msgstr "Kohdistus valmis"
 #: ekos/capture/camerastate.cpp:752
 #, kde-format
 msgid "Autofocus failed. Aborting exposure..."
-msgstr ""
+msgstr "Automaattikohdistus epäonnistui. Keskeytetään valotusta…"
 
 #. i18np since guidingRate is DOUBLE value (e.g. 1.36) so we always use plural with that.
 #: ekos/capture/camerastate.cpp:789
@@ -18796,7 +18815,7 @@ msgstr "Ladataan tähtiä"
 #: ekos/capture/camerastate.cpp:812
 #, kde-format
 msgid "Limit: %1 °C"
-msgstr ""
+msgstr "Raja: %1 °C"
 
 #: ekos/capture/camerastate.cpp:816
 #, fuzzy, kde-format
@@ -19145,7 +19164,7 @@ msgstr "Muut"
 #: ekos/capture/capturepreviewwidget.cpp:186 ekos/focus/focus.cpp:1117
 #, kde-format
 msgid "Delete directly, do not move to trash."
-msgstr ""
+msgstr "Poista suoraan, älä siirrä roskakoriin."
 
 #: ekos/capture/capturepreviewwidget.cpp:244
 #, fuzzy, kde-format
@@ -19206,7 +19225,7 @@ msgstr ""
 #: ekos/capture/captureprocessoverlay.ui:227
 #, kde-format
 msgid "dd.mm.yyyy hh:mm"
-msgstr ""
+msgstr "pp.kk.vvvv tt:mm"
 
 #. i18n: ectx: property (text), widget (QLabel, historyCountsLabel)
 #: ekos/capture/captureprocessoverlay.ui:242
@@ -19224,7 +19243,7 @@ msgstr ""
 #: ekos/capture/captureprocessoverlay.ui:334
 #, kde-format
 msgid "<ISO>"
-msgstr ""
+msgstr "<ISO>"
 
 #. i18n: ectx: property (text), widget (QLabel, frameTypeLabel)
 #: ekos/capture/captureprocessoverlay.ui:352
@@ -19244,7 +19263,7 @@ msgstr "Ladataan tähtiä"
 #: ekos/capture/captureprocessoverlay.ui:421
 #, kde-format
 msgid "<width x height>"
-msgstr ""
+msgstr "<leveys × korkeus>"
 
 #. i18n: ectx: property (text), widget (QLabel, binningValue)
 #: ekos/capture/captureprocessoverlay.ui:445
@@ -19346,7 +19365,7 @@ msgstr "Koko:"
 #: ekos/capture/dslrinfodialog.cpp:39
 #, kde-format
 msgid "Invalid values. Please set all values."
-msgstr ""
+msgstr "Virheellisiä arvoja. Aseta kaikki arvot."
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, ExposureCalculatorDialog)
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:32
@@ -19607,7 +19626,7 @@ msgstr "Kohinan vähennys"
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:968
 #, kde-format
 msgid "dy ="
-msgstr ""
+msgstr "dy ="
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, targetNoiseRatio)
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:981
@@ -19619,25 +19638,25 @@ msgstr ""
 #, kde-format
 msgctxt "camera name, followed by its status"
 msgid "%1 (update available)"
-msgstr ""
+msgstr "%1 (saatavilla päivitys)"
 
 #: ekos/capture/exposurecalculator/fileutilitycameradatadialog.cpp:80
 #, kde-format
 msgctxt "camera name, followed by its status"
 msgid "%1 (installed)"
-msgstr ""
+msgstr "%1 (asennettu)"
 
 #: ekos/capture/exposurecalculator/fileutilitycameradatadialog.cpp:100
 #, kde-format
 msgid "An update is available for 1 installed camera."
 msgid_plural "Updates are available for %1 installed cameras."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Yhteen asennettuun kameraan on saatavilla päivitys."
+msgstr[1] "%1 asennettuun kameraan on saatavilla päivitys."
 
 #: ekos/capture/exposurecalculator/fileutilitycameradatadialog.cpp:110
 #, kde-format
 msgid "The list of cameras could not be downloaded: %1"
-msgstr ""
+msgstr "Kameraluetteloa ei voitu ladata: %1"
 
 #: ekos/capture/exposurecalculator/fileutilitycameradatadialog.cpp:122
 #: ekos/capture/exposurecalculator/fileutilitycameradatadialog.cpp:146
@@ -20148,7 +20167,7 @@ msgstr ""
 #: ekos/capture/opsstreamtrackingsettings.ui:79
 #, kde-format
 msgid "Aggressiveness:"
-msgstr ""
+msgstr "Aggressiivisuus:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, labelStreamTrackingMaxPulse)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_StreamTrackingMaxPulse)
@@ -21008,7 +21027,7 @@ msgstr "Onnistui"
 #: ekos/ekos.h:140
 #, kde-format
 msgid "Syncing"
-msgstr ""
+msgstr "Tahdistetaan"
 
 #: ekos/ekos.h:140 ekos/scheduler/scheduler.cpp:2435 indi/indimount.cpp:30
 #: indi/indimount.cpp:1625
@@ -21244,7 +21263,7 @@ msgstr "Nimetyt tähdet"
 #: ekos/focus/aberrationinspector.cpp:118
 #, kde-format
 msgid "R²"
-msgstr ""
+msgstr "R²"
 
 #: ekos/focus/aberrationinspector.cpp:107
 #, kde-format
@@ -22891,7 +22910,7 @@ msgstr ""
 #: ekos/focus/focus.ui:817
 #, kde-format
 msgid "ΔT ="
-msgstr ""
+msgstr "ΔT ="
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, resetFrameB)
 #: ekos/focus/focus.ui:870
@@ -24671,7 +24690,7 @@ msgstr ""
 #: fitsviewer/statform.ui:81
 #, kde-format
 msgid "HFR"
-msgstr ""
+msgstr "HFR"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, focusStarMeasure)
 #: ekos/focus/opsfocusprocess.ui:264
@@ -24683,7 +24702,7 @@ msgstr ""
 #: ekos/focus/opsfocusprocess.ui:269
 #, kde-format
 msgid "FWHM"
-msgstr ""
+msgstr "FWHM"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, focusStarMeasure)
 #: ekos/focus/opsfocusprocess.ui:274
@@ -25416,7 +25435,7 @@ msgstr "Kokonaisaika:"
 #: ekos/focus/tiltcorrectionwidget.cpp:126
 #, kde-format
 msgid "Sensor (rear view)"
-msgstr ""
+msgstr "Anturi (näkymä takaa)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:133
 #, fuzzy, kde-format
@@ -25432,7 +25451,7 @@ msgstr ""
 #: ekos/focus/tiltcorrectionwidget.cpp:149
 #, kde-format
 msgid "View from behind camera"
-msgstr ""
+msgstr "Näkymä kameran takaa"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:151
 #, kde-format
@@ -25454,7 +25473,7 @@ msgstr "CCDB"
 #: ekos/focus/tiltcorrectionwidget.cpp:258
 #, kde-format
 msgid "%1%2 μm"
-msgstr ""
+msgstr "%1%2 μm"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:289
 #, fuzzy, kde-format
@@ -25574,49 +25593,49 @@ msgstr "Kynnys:"
 #, kde-format
 msgctxt "Thread preset"
 msgid "M2.5 (0.45 mm)"
-msgstr ""
+msgstr "M2.5 (0,45 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:353
 #, kde-format
 msgctxt "Thread preset"
 msgid "M3 (0.50 mm)"
-msgstr ""
+msgstr "M3 (0,50 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:354
 #, kde-format
 msgctxt "Thread preset"
 msgid "M3 fine (0.35 mm)"
-msgstr ""
+msgstr "M3 fine (0,35 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:355
 #, kde-format
 msgctxt "Thread preset"
 msgid "M4 (0.70 mm)"
-msgstr ""
+msgstr "M4 (0,70 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:356
 #, kde-format
 msgctxt "Thread preset"
 msgid "M4 fine (0.50 mm)"
-msgstr ""
+msgstr "M4 fine (0,50 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:357
 #, kde-format
 msgctxt "Thread preset"
 msgid "M5 (0.80 mm)"
-msgstr ""
+msgstr "M5 (0,80 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:358
 #, kde-format
 msgctxt "Thread preset"
 msgid "M5 fine (0.50 mm)"
-msgstr ""
+msgstr "M5 fine (0,50 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:359
 #, kde-format
 msgctxt "Thread preset"
 msgid "M6 (1.00 mm)"
-msgstr ""
+msgstr "M6 (1,00 mm)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:360
 #, kde-format
@@ -25648,7 +25667,7 @@ msgstr "Koko:"
 #, kde-format
 msgctxt "millimeters per turn suffix"
 msgid " mm/turn"
-msgstr ""
+msgstr " mm/kierros"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:374
 #, kde-format
@@ -25689,7 +25708,7 @@ msgstr "Malli:"
 #, kde-format
 msgctxt "Tilt correction mode"
 msgid "Relative (± deltas)"
-msgstr ""
+msgstr "Suhteellinen (± deltat)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:397
 #, kde-format
@@ -25714,22 +25733,22 @@ msgstr ""
 #: ekos/focus/tiltcorrectionwidget.cpp:436
 #, kde-format
 msgid "Point 1: —"
-msgstr ""
+msgstr "Piste 1: —"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:437
 #, kde-format
 msgid "Point 2: —"
-msgstr ""
+msgstr "Piste 2: —"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:438
 #, kde-format
 msgid "Point 3: —"
-msgstr ""
+msgstr "Piste 3: —"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:439
 #, kde-format
 msgid "Point 4: —"
-msgstr ""
+msgstr "Piste 4: —"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:457
 #: ekos/focus/tiltcorrectionwidget.cpp:725
@@ -25750,22 +25769,22 @@ msgstr ""
 #: ekos/focus/tiltcorrectionwidget.cpp:532
 #, kde-format
 msgid "Point 1: N/A"
-msgstr ""
+msgstr "Piste 1: ei käyt."
 
 #: ekos/focus/tiltcorrectionwidget.cpp:533
 #, kde-format
 msgid "Point 2: N/A"
-msgstr ""
+msgstr "Piste 2: ei käyt."
 
 #: ekos/focus/tiltcorrectionwidget.cpp:534
 #, kde-format
 msgid "Point 3: N/A"
-msgstr ""
+msgstr "Piste 3: ei käyt."
 
 #: ekos/focus/tiltcorrectionwidget.cpp:535
 #, kde-format
 msgid "Point 4: N/A"
-msgstr ""
+msgstr "Piste 4: ei käyt."
 
 #: ekos/focus/tiltcorrectionwidget.cpp:601
 #, kde-format
@@ -25798,19 +25817,19 @@ msgstr ""
 #, kde-format
 msgctxt "3-point tilt plate screw"
 msgid "Point 1 (%1)"
-msgstr ""
+msgstr "Piste 1 (%1)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:705
 #, kde-format
 msgctxt "3-point tilt plate screw"
 msgid "Point 2 (%1)"
-msgstr ""
+msgstr "Piste 2 (%1)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:707
 #, kde-format
 msgctxt "3-point tilt plate screw"
 msgid "Point 3 (%1)"
-msgstr ""
+msgstr "Piste 3 (%1)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:712
 #: ekos/focus/tiltcorrectionwidget.cpp:805
@@ -25837,25 +25856,25 @@ msgstr ""
 #, kde-format
 msgctxt "4-point tilt plate screw"
 msgid "Screw 1 (%1)"
-msgstr ""
+msgstr "Ruuvi 1 (%1)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:792
 #, kde-format
 msgctxt "4-point tilt plate screw"
 msgid "Screw 2 (%1)"
-msgstr ""
+msgstr "Ruuvi 2 (%1)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:794
 #, kde-format
 msgctxt "4-point tilt plate screw"
 msgid "Screw 3 (%1)"
-msgstr ""
+msgstr "Ruuvi 3 (%1)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:796
 #, kde-format
 msgctxt "4-point tilt plate screw"
 msgid "Screw 4 (%1)"
-msgstr ""
+msgstr "Ruuvi 4 (%1)"
 
 #: ekos/focus/tiltcorrectionwidget.cpp:807
 #, kde-format
@@ -25950,7 +25969,7 @@ msgstr ""
 #: ekos/guide/aiguideprotocol.cpp:512
 #, kde-format
 msgid "No data to train"
-msgstr ""
+msgstr "Ei harjoitusdataa"
 
 #: ekos/guide/aiguideprotocol.cpp:517
 #, kde-format
@@ -26154,7 +26173,7 @@ msgstr ""
 #: ekos/guide/aiguidewizard.ui:217
 #, kde-format
 msgid "Ready to begin..."
-msgstr ""
+msgstr "Valmiina alkamaan…"
 
 #. i18n: ectx: property (html), widget (QTextEdit, logTextEdit)
 #: ekos/guide/aiguidewizard.ui:252
@@ -26184,7 +26203,7 @@ msgstr "valmis"
 #, kde-format
 msgid ""
 "System identification data has been saved. Please choose a training method."
-msgstr ""
+msgstr "Järjestelmän tunnistustiedot on tallennettu. Valitse harjoitustapa."
 
 #. i18n: ectx: property (text), widget (QPushButton, exportOfflineButton)
 #: ekos/guide/aiguidewizard.ui:276
@@ -26199,6 +26218,8 @@ msgid ""
 "Saves the system identification data to a JSON file so you can train the AI "
 "model on your local computer using the provided Python scripts."
 msgstr ""
+"Tallentaa järjestelmän tunnistustiedot JSON-tiedostoksi, jotta paikallisella "
+"koneella voi tarjotuilla Python-skripteillä harjoittaa tekoälymallia."
 
 #. i18n: ectx: property (text), widget (QPushButton, trainEkosLiveButton)
 #: ekos/guide/aiguidewizard.ui:295
@@ -98782,10 +98803,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, userNotesLabel)
 #: tools/imagingplanner.ui:856
-#, fuzzy, kde-format
-#| msgid "Remote:"
+#, kde-format
 msgid "Note:"
-msgstr "Etä:"
+msgstr "Huomaa:"
 
 #. i18n: ectx: property (placeholderText), widget (QTextEdit, userNotesEdit)
 #: tools/imagingplanner.ui:888
@@ -98851,10 +98871,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, minMoonLabel)
 #: tools/imagingplanner.ui:1122
-#, fuzzy, kde-format
-#| msgid "Moon"
+#, kde-format
 msgid "Moon:"
-msgstr "Kuu"
+msgstr "Kuu:"
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, minMoon)
 #: tools/imagingplanner.ui:1141
@@ -98892,10 +98911,9 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, SearchLabel)
 #. i18n: ectx: property (text), widget (QLabel, SearchLabel2)
 #: tools/imagingplanner.ui:1245 tools/imagingplanner.ui:1582
-#, fuzzy, kde-format
-#| msgid "Auto Stretch"
+#, kde-format
 msgid "Search"
-msgstr "Automaattinen venytys"
+msgstr "Etsi"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, astrobinButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, astrobinButton2)
@@ -98909,27 +98927,23 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, astrobinButton)
 #. i18n: ectx: property (text), widget (QPushButton, astrobinButton2)
 #: tools/imagingplanner.ui:1278 tools/imagingplanner.ui:1615
-#, fuzzy, kde-format
-#| msgid "Astro.net"
+#, kde-format
 msgid "Astrobin"
-msgstr "Astro.net"
+msgstr "Astrobin"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, searchWikipedia)
 #. i18n: ectx: property (toolTip), widget (QPushButton, searchWikipedia2)
 #: tools/imagingplanner.ui:1308 tools/imagingplanner.ui:1645
-#, fuzzy, kde-format
-#| msgid "Duration of night for selected date"
+#, kde-format
 msgid "Search Wikipedia for the selected object."
-msgstr "Yön kesto valittuna päivämääränä"
+msgstr "Etsi valittua kohdetta Wikipediasta"
 
 #. i18n: ectx: property (text), widget (QPushButton, searchWikipedia)
 #. i18n: ectx: property (text), widget (QPushButton, searchWikipedia2)
 #: tools/imagingplanner.ui:1311 tools/imagingplanner.ui:1648
-#, fuzzy, kde-format
-#| msgctxt "Image/info menu item (should be translated)"
-#| msgid "Wikipedia Page"
+#, kde-format
 msgid "Wikipedia"
-msgstr "Wikipedia-sivu"
+msgstr "Wikipedia"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, searchSpecialWebPageImages)
 #. i18n: ectx: property (toolTip), widget (QPushButton, searchSpecialWebPageImages2)
@@ -98948,10 +98962,9 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QPushButton, searchSimbad)
 #. i18n: ectx: property (toolTip), widget (QPushButton, searchSimbad2)
 #: tools/imagingplanner.ui:1374 tools/imagingplanner.ui:1711
-#, fuzzy, kde-format
-#| msgid "Search Radius"
+#, kde-format
 msgid "Search Simbad."
-msgstr "Etsintäsäde"
+msgstr "Etsi Simbadista."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, AstrobinAward)
 #: tools/imagingplanner.ui:1386
@@ -98994,9 +99007,9 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, FiltersLabel)
 #. i18n: ectx: property (text), widget (QLabel, FiltersLabel2)
 #: tools/imagingplanner.ui:1791 tools/imagingplanner.ui:2180
-#, fuzzy, kde-format
+#, kde-format
 msgid "Filters"
-msgstr "Kaupunkisuodatin:"
+msgstr "Suodattimet"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, minHoursLabel)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, minHours)
@@ -99174,10 +99187,9 @@ msgstr "Ladataan tähtiä"
 
 #. i18n: ectx: property (text), widget (QCheckBox, notImagedCB)
 #: tools/imagingplanner.ui:1984
-#, fuzzy, kde-format
-#| msgid "(No Image)"
+#, kde-format
 msgid "Not imaged"
-msgstr "(Ei kuvaa)"
+msgstr "Ei kuvattu"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, dontCareImagedCB)
 #: tools/imagingplanner.ui:1991
@@ -99198,9 +99210,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, loadImagedB)
 #: tools/imagingplanner.ui:2021
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Load"
+#, kde-format
 msgid "Load"
 msgstr "Lataa"
 
@@ -99281,34 +99291,30 @@ msgstr ""
 
 #. i18n: ectx: property (placeholderText), widget (QTextEdit, keywordEdit)
 #: tools/imagingplanner.ui:2102
-#, fuzzy, kde-format
-#| msgid "Keyword"
+#, kde-format
 msgid "keyword"
-msgstr "Avainsana"
+msgstr "hakusana"
 
 #. i18n: ectx: property (text), widget (QLabel, ImageFrameLabel)
 #. i18n: ectx: property (text), widget (QLabel, ImageFrameLabel2)
 #: tools/imagingplanner.ui:2236 tools/imagingplanner.ui:2396
-#, fuzzy, kde-format
-#| msgid "Catalog name:"
+#, kde-format
 msgid "Catalog Image"
-msgstr "Luettelon nimi:"
+msgstr "Luettelokuva"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, LoadCatalogButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, LoadCatalogButton2)
 #: tools/imagingplanner.ui:2274 tools/imagingplanner.ui:2428
-#, fuzzy, kde-format
-#| msgid "Load Catalog..."
+#, kde-format
 msgid "Load a new catalog"
-msgstr "Lataa luettelo…"
+msgstr "Lataa uusi luettelo"
 
 #. i18n: ectx: property (text), widget (QPushButton, LoadCatalogButton)
 #. i18n: ectx: property (text), widget (QPushButton, LoadCatalogButton2)
 #: tools/imagingplanner.ui:2277 tools/imagingplanner.ui:2431
-#, fuzzy, kde-format
-#| msgid "Load Catalog..."
+#, kde-format
 msgid "Load Catalog"
-msgstr "Lataa luettelo…"
+msgstr "Lataa luettelo"
 
 #: tools/imagingplanneroptions.cpp:25
 #, fuzzy, kde-format
@@ -99365,11 +99371,10 @@ msgid "Start Solving Immediately"
 msgstr ""
 
 #: tools/jmoontool.cpp:30
-#, fuzzy, kde-format
-#| msgid "Jupiter Moons Tool"
+#, kde-format
 msgctxt "@title:window"
 msgid "Jupiter Moons Tool"
-msgstr "Jupiterin kuut"
+msgstr "Jupiterin kuut -työkalu"
 
 #: tools/jmoontool.cpp:87
 #, kde-format
@@ -99428,9 +99433,9 @@ msgid "First position: %1"
 msgstr "Ensimmäinen sijainti: %1"
 
 #: tools/modcalcangdist.cpp:104
-#, fuzzy, kde-format
+#, kde-format
 msgid "Second position: %1"
-msgstr "epsilon"
+msgstr "Toinen sijainti: %1"
 
 #. i18n: ectx: property (title), widget (QGroupBox, FirstPositionBox)
 #: tools/modcalcangdist.cpp:115 tools/modcalcangdist.ui:62
@@ -99481,9 +99486,9 @@ msgstr "Kulmaetäisyys:"
 
 #. i18n: ectx: property (text), widget (QLabel, AngDistLabel_2)
 #: tools/modcalcangdist.ui:338
-#, fuzzy, kde-format
+#, kde-format
 msgid "Position angle:"
-msgstr "&Kohdistus"
+msgstr "Sijaintikulma:"
 
 #. i18n: ectx: property (text), widget (QLabel, AngDistLabel_3)
 #: tools/modcalcangdist.ui:363
@@ -99542,17 +99547,15 @@ msgstr "Kentät tulostiedostossa plus tulos"
 
 #. i18n: ectx: property (text), widget (QRadioButton, allRadioBatch)
 #: tools/modcalcangdist.ui:563
-#, fuzzy, kde-format
-#| msgid "All parameters"
+#, kde-format
 msgid "A&ll parameters"
-msgstr "Kaikki parametrit"
+msgstr "K&aikki parametrit"
 
 #. i18n: ectx: property (text), widget (QRadioButton, inputRadioBatch)
 #: tools/modcalcangdist.ui:570
-#, fuzzy, kde-format
-#| msgid "Only parameters in input file"
+#, kde-format
 msgid "Onl&y parameters in input file"
-msgstr "Vain syötetiedoston parametrit"
+msgstr "Vain &syötetiedoston parametrit"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_4)
 #: tools/modcalcangdist.ui:583 tools/modcalcapcoord.ui:637
@@ -99769,10 +99772,9 @@ msgstr "Eräajotila"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: tools/modcalcdaylength.ui:843
-#, fuzzy, kde-format
-#| msgid "Specify local time in the input file."
+#, kde-format
 msgid "Specify Dates for the Calculation in the Input File"
-msgstr "Anna paikallinen aika syötetiedostossa."
+msgstr "Määritä päivämäärät syötetiedoston laskentaan"
 
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #: tools/modcalcdaylength.ui:852 tools/modcalcjd.ui:171
@@ -99789,10 +99791,9 @@ msgstr "Tulostiedosto: "
 #. i18n: ectx: property (text), widget (QPushButton, ViewButtonBatch)
 #: tools/modcalcdaylength.ui:914 tools/modcalcjd.ui:233
 #: tools/modcalcsidtime.ui:326 tools/modcalcvizequinox.ui:319
-#, fuzzy, kde-format
-#| msgid "View output"
+#, kde-format
 msgid "View Output..."
-msgstr "Näytä tulos"
+msgstr "Näytä tulos…"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
@@ -99812,9 +99813,9 @@ msgstr "Galaktiset koordinaatit"
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_6)
 #: tools/modcalcgalcoord.ui:183 tools/modcalcgeod.ui:343
 #: tools/modcalcplanets.ui:515 tools/modcalcvlsr.ui:465
-#, fuzzy, kde-format
+#, kde-format
 msgid "Select Parameters in Input File"
-msgstr "Valitse kentät tiedostosta"
+msgstr "Valitse syötetiedoston parametrit"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, epochCheckBatch)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, galLongCheckBatch)
@@ -99854,9 +99855,9 @@ msgstr "Gal. lev.:"
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_6)
 #: tools/modcalcgalcoord.ui:321 tools/modcalcgeod.ui:475
 #: tools/modcalcvlsr.ui:656
-#, fuzzy, kde-format
+#, kde-format
 msgid "Select Parameters for Output File"
-msgstr "Valitse tulostiedoston kentät"
+msgstr "Valitse tulostiedoston parametrit"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_5)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_7)
@@ -100024,9 +100025,9 @@ msgid "Errors found while parsing some lines in the input file"
 msgstr "Syötetiedoston joitakin rivejä jäsennettäessä paljastui virheitä."
 
 #: tools/modcalcplanets.cpp:443
-#, fuzzy, kde-format
+#, kde-format
 msgid "Errors in lines"
-msgstr "Virhe tiedoston poistossa"
+msgstr "Virheitä riveillä"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: tools/modcalcplanets.ui:57 tools/modcalcsidtime.ui:190
@@ -100043,16 +100044,16 @@ msgstr "Aurinkokunnan kohde:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_4)
 #: tools/modcalcplanets.ui:346
-#, fuzzy, kde-format
+#, kde-format
 msgid "Heliocentric Ecliptic Coordinates"
-msgstr "Aurinkokeskeiset ekliptiset koordinaatit"
+msgstr "Aurinkokeskiset ekliptiset koordinaatit"
 
 #. i18n: ectx: property (text), widget (QLabel, label_11)
 #. i18n: ectx: property (text), widget (QLabel, label_12)
 #: tools/modcalcplanets.ui:374 tools/modcalcplanets.ui:461
-#, fuzzy, kde-format
+#, kde-format
 msgid "Distance (AU):"
-msgstr "Etäisyys:"
+msgstr "Etäisyys (AU):"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_5)
 #: tools/modcalcplanets.ui:412
@@ -100062,15 +100063,15 @@ msgstr "Maakeskeiset ekliptiset koordinaatit"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_7)
 #: tools/modcalcplanets.ui:762
-#, fuzzy, kde-format
+#, kde-format
 msgid "Select Coordinate System for Output File"
-msgstr "Valitse tulostiedoston kentät"
+msgstr "Valitse tulostiedoston koordinaattijärjestelmä"
 
 #. i18n: ectx: property (text), widget (QCheckBox, HelioEclCheckBatch)
 #: tools/modcalcplanets.ui:783
-#, fuzzy, kde-format
+#, kde-format
 msgid "Heliocentric ecliptic"
-msgstr "Maakeskeinen ekliptika"
+msgstr "Aurinkokeskinen ekliptinen"
 
 #. i18n: ectx: property (text), widget (QCheckBox, GeoEclCheckBatch)
 #: tools/modcalcplanets.ui:803
@@ -100086,9 +100087,9 @@ msgstr "Horisonttikehä"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_8)
 #: tools/modcalcplanets.ui:826
-#, fuzzy, kde-format
+#, kde-format
 msgid "Other Parameters for Output File"
-msgstr "Vain syötetiedoston parametrit"
+msgstr "Muut tulostiedoston parametrit"
 
 #: tools/modcalcsidtime.cpp:134
 #, kde-format
@@ -100157,10 +100158,9 @@ msgstr "Laske tähtiaika"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ComputeComboBatch)
 #: tools/modcalcsidtime.ui:167
-#, fuzzy, kde-format
-#| msgid "Date and time"
+#, kde-format
 msgid "Compute standard time"
-msgstr "Päivämäärä ja aika"
+msgstr "Laske vakioaika"
 
 #. i18n: ectx: property (text), widget (QCheckBox, DateCheckBatch)
 #. i18n: ectx: property (text), widget (QCheckBox, LocationCheckBatch)
@@ -100171,10 +100171,9 @@ msgstr "Lue syötetiedostosta"
 
 #. i18n: ectx: property (text), widget (QLabel, HelpLabel)
 #: tools/modcalcsidtime.ui:271
-#, fuzzy, kde-format
-#| msgid "Specify local time in the input file."
+#, kde-format
 msgid "Specify Local Time in the Input File"
-msgstr "Anna paikallinen aika syötetiedostossa."
+msgstr "Määritä syötetiedoston paikallinen aika"
 
 #. i18n: ectx: property (text), widget (QLabel, angle1aLabel)
 #: tools/modcalcsimple.ui:130
@@ -100185,10 +100184,9 @@ msgstr ""
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox1b)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox2b)
 #: tools/modcalcsimple.ui:140 tools/modcalcsimple.ui:215
-#, fuzzy, kde-format
-#| msgid "Results"
+#, kde-format
 msgid "Angle Result"
-msgstr "Tulokset"
+msgstr "Kulmatulos"
 
 #. i18n: ectx: property (text), widget (QLabel, angle1bLabel)
 #. i18n: ectx: property (text), widget (QLabel, angle2Label)
@@ -100209,16 +100207,18 @@ msgid "Sun's Declination"
 msgstr "Auringon deklinaatio"
 
 #: tools/modcalcvizequinox.cpp:101
-#, fuzzy, kde-format
+#, kde-format
 msgid "# Timing of Equinoxes and Solstices\n"
-msgstr "Päiväntasaukset ja -seisaukset"
+msgstr "# Päiväntasausten ja -seisausten ajoitus\n"
 
 #: tools/modcalcvizequinox.cpp:101
-#, fuzzy, kde-format
+#, kde-format
 msgid ""
 "# computed by KStars\n"
 "#\n"
-msgstr "Tervetuloa KStarsiin."
+msgstr ""
+"# KStarsin laskemana\n"
+"#\n"
 
 #: tools/modcalcvizequinox.cpp:102
 #, kde-format
@@ -100252,16 +100252,15 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, HelpLabel)
 #: tools/modcalcvizequinox.ui:264
-#, fuzzy, kde-format
-#| msgid "Specify local time in the input file."
+#, kde-format
 msgid "Specify Years for the Calculation in the Input File"
-msgstr "Anna paikallinen aika syötetiedostossa."
+msgstr "Määritä laskentaa varten syötetiedoston vuodet"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: tools/modcalcvlsr.ui:116
-#, fuzzy, kde-format
+#, kde-format
 msgid "Target position:"
-msgstr "Tuloksen epookki:"
+msgstr "Kohdesijainti:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #: tools/modcalcvlsr.ui:278
@@ -100277,51 +100276,51 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #: tools/modcalcvlsr.ui:334
-#, fuzzy, kde-format
+#, kde-format
 msgid "Heliocentric:"
-msgstr "Aurinkokeskeinen lev.:"
+msgstr "Aurinkokeskinen:"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2)
 #: tools/modcalcvlsr.ui:370
-#, fuzzy, kde-format
+#, kde-format
 msgid "Geocentric:"
-msgstr "Maakeskeinen lev.:"
+msgstr "Maakeskinen:"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel3)
 #: tools/modcalcvlsr.ui:406
-#, fuzzy, kde-format
+#, kde-format
 msgid "Topocentric:"
-msgstr "Paikkakeskeiset koordinaatit"
+msgstr "Paikkakeskinen:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, ElevationCheckBatch)
 #: tools/modcalcvlsr.ui:498
-#, fuzzy, kde-format
+#, kde-format
 msgid "Elevation (m):"
-msgstr "Korkeus (metriä):"
+msgstr "Korkeus (m):"
 
 #. i18n: ectx: property (text), widget (QCheckBox, InputVelocityCheckBatch)
 #: tools/modcalcvlsr.ui:604
-#, fuzzy, kde-format
+#, kde-format
 msgid "Input velocity:"
-msgstr "Syötteen epookki:"
+msgstr "Syötenopeus:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, InputVelocityComboBatch)
 #: tools/modcalcvlsr.ui:612
-#, fuzzy, kde-format
+#, kde-format
 msgid "Heliocentric"
-msgstr "Aurinkokeskeinen lev.:"
+msgstr "Aurinkokeskinen"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, InputVelocityComboBatch)
 #: tools/modcalcvlsr.ui:617
-#, fuzzy, kde-format
+#, kde-format
 msgid "Geocentric"
-msgstr "Maakeskeinen lev.:"
+msgstr "Maakeskinen"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, InputVelocityComboBatch)
 #: tools/modcalcvlsr.ui:622
-#, fuzzy, kde-format
+#, kde-format
 msgid "Topocentric"
-msgstr "Paikkakeskeiset koordinaatit"
+msgstr "Paikkakeskinen"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, InputVelocityComboBatch)
 #: tools/modcalcvlsr.ui:627
@@ -100369,10 +100368,9 @@ msgid "Error parsing XML from CDS Sesame: %1 on line %2 @ col = %3"
 msgstr ""
 
 #: tools/nameresolver.cpp:275
-#, fuzzy, kde-kuit-format
-#| msgid "Select Input Coordinates"
+#, kde-kuit-format
 msgid "Resolved %1 successfully."
-msgstr "Syötekoordinaattien valinta"
+msgstr "Ratkaistiin onnistuneesti %1."
 
 #: tools/observinglist.cpp:80
 #, kde-format
@@ -100409,19 +100407,16 @@ msgid "Current Altitude"
 msgstr "Nykyinen korkeus"
 
 #: tools/observinglist.cpp:101
-#, fuzzy, kde-format
-#| msgctxt "Constellation Name"
-#| msgid "Constell. Name"
+#, kde-format
 msgctxt "Constellation"
 msgid "Constell."
-msgstr "Tähdistön nimi"
+msgstr "Tähdistö"
 
 #: tools/observinglist.cpp:198
-#, fuzzy, kde-format
-#| msgid "Does not rise"
+#, kde-format
 msgctxt "Short text to describe that object has not risen yet"
 msgid "Not risen"
-msgstr "Ei nouse"
+msgstr "Ei noussut"
 
 #: tools/observinglist.cpp:204
 #, kde-format
@@ -100476,13 +100471,12 @@ msgid "No image available. Click on the placeholder image to download one."
 msgstr ""
 
 #: tools/observinglist.cpp:626
-#, fuzzy, kde-format
-#| msgid "%1, %2 and %3"
+#, kde-format
 msgctxt ""
 "%1 magnitude of object, %2 type of sky object (planet, asteroid etc), %3 "
 "name of a constellation"
 msgid "%1 mag %2 in %3"
-msgstr "%1, %2 ja %3"
+msgstr "%1 mag %2 tähdistössä %3"
 
 #: tools/observinglist.cpp:778
 #, fuzzy, kde-format
@@ -100805,11 +100799,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, WizardButton)
 #: tools/observinglist.ui:310
-#, fuzzy, kde-format
-#| msgctxt "star name"
-#| msgid "Mizar"
+#, kde-format
 msgid "Wizard..."
-msgstr "Mizar"
+msgstr "Opastettu toiminto…"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, FindButton)
 #: tools/observinglist.ui:323
@@ -100839,10 +100831,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, WUTButton)
 #: tools/observinglist.ui:348
-#, fuzzy, kde-format
-#| msgid "What's up Tonight"
+#, kde-format
 msgid "What's up Tonight..."
-msgstr "Mitä tänään näkyy"
+msgstr "Mitä tänään näkyy…"
 
 #. i18n: ectx: property (text), widget (QPushButton, batchAddButton)
 #: tools/observinglist.ui:355
@@ -100859,25 +100850,21 @@ msgstr "Toivelista"
 
 #. i18n: ectx: attribute (title), widget (QWidget, Session)
 #: tools/observinglist.ui:451
-#, fuzzy, kde-format
-#| msgctxt "Country name (optional, but should be translated)"
-#| msgid "Ascension Island"
+#, kde-format
 msgid "Session Plan"
-msgstr "Ascension Island"
+msgstr "Istuntosuunnitelma"
 
 #. i18n: ectx: property (text), widget (QLabel, scheduledTimeLabel)
 #: tools/observinglist.ui:502
-#, fuzzy, kde-format
-#| msgid "Set Time..."
+#, kde-format
 msgid "Scheduled Time"
-msgstr "Aseta aika..."
+msgstr "Ajastettu aika"
 
 #. i18n: ectx: property (text), widget (QLabel, quickInfoLabel)
 #: tools/observinglist.ui:545
-#, fuzzy, kde-format
-#| msgid "Information"
+#, kde-format
 msgid "Select an Object to View Information here"
-msgstr "Tieto"
+msgstr "Näytä kohteesta tietoja tässä valitsemalla se"
 
 #. i18n: ectx: property (text), widget (QLabel, ImagePreview)
 #: tools/observinglist.ui:597
@@ -100887,17 +100874,15 @@ msgstr "(Ei kuvaa)"
 
 #. i18n: ectx: property (text), widget (QLabel, dssMetadataLabel)
 #: tools/observinglist.ui:621
-#, fuzzy, kde-format
-#| msgid "Image Links"
+#, kde-format
 msgid "Image Metadata Info"
-msgstr "Liitetyt kuvat"
+msgstr "Kuvan metatiedot"
 
 #. i18n: ectx: property (text), widget (QPushButton, SearchImage)
 #: tools/observinglist.ui:648
-#, fuzzy, kde-format
-#| msgid "Replace from Internet"
+#, kde-format
 msgid "Replace from Internet..."
-msgstr "Korvattu internetistä"
+msgstr "Korvaa internetistä…"
 
 #. i18n: ectx: property (text), widget (QPushButton, DeleteImage)
 #: tools/observinglist.ui:661
@@ -100912,18 +100897,14 @@ msgid "Record object notes here."
 msgstr ""
 
 #: tools/obslistpopupmenu.cpp:27
-#, fuzzy, kde-format
-#| msgctxt "Country name (optional, but should be translated)"
-#| msgid "Ascension Island"
+#, kde-format
 msgid "Add to session plan"
-msgstr "Ascension Island"
+msgstr "Lisää istuntosuunnitelmaan"
 
 #: tools/obslistpopupmenu.cpp:28
-#, fuzzy, kde-format
-#| msgctxt "Country name (optional, but should be translated)"
-#| msgid "Ascension Island"
+#, kde-format
 msgid "Add objects visible tonight to session plan"
-msgstr "Ascension Island"
+msgstr "Lisää tänään näkyvät kohteet istuntosuunnitelmaan"
 
 #: tools/obslistpopupmenu.cpp:31
 #, kde-format
@@ -100943,16 +100924,14 @@ msgid "Scope"
 msgstr "Kaukoputki"
 
 #: tools/obslistpopupmenu.cpp:64
-#, fuzzy, kde-format
-#| msgid "Show SEDS Image"
+#, kde-format
 msgid "Show SDSS image"
-msgstr "Näytä SEDS-kuva"
+msgstr "Näytä SDSS-kuva"
 
 #: tools/obslistpopupmenu.cpp:65
-#, fuzzy, kde-format
-#| msgid "Show SEDS Image"
+#, kde-format
 msgid "Show DSS image"
-msgstr "Näytä SEDS-kuva"
+msgstr "Näytä DSS-kuva"
 
 #: tools/obslistpopupmenu.cpp:66
 #, kde-format
@@ -100960,21 +100939,19 @@ msgid "Customized DSS download"
 msgstr ""
 
 #: tools/obslistpopupmenu.cpp:68
-#, fuzzy, kde-format
-#| msgid "Show image of "
+#, kde-format
 msgid "Show images from web "
-msgstr "Näytä kuva"
+msgstr "Näytä kuvia verkosta "
 
 #: tools/obslistpopupmenu.cpp:74
-#, fuzzy, kde-format
-#| msgid "Remove From List"
+#, kde-format
 msgid "Remove from WishList"
-msgstr "Poista havaintoluettelosta"
+msgstr "Poista toivelistalta"
 
 #: tools/obslistpopupmenu.cpp:76
-#, fuzzy, kde-format
+#, kde-format
 msgid "Remove from Session Plan"
-msgstr "Poista havaintoluettelosta"
+msgstr "Poista istuntosuunnitelmasta"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.cpp:273 tools/obslistwizard.cpp:416
@@ -101011,9 +100988,9 @@ msgstr "Planetaariset sumut"
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.cpp:283 tools/obslistwizard.cpp:408
 #: tools/obslistwizard.cpp:462 tools/obslistwizard.ui:110
-#, fuzzy, kde-format
+#, kde-format
 msgid "Sun, moon, planets"
-msgstr "Aurinko, kuu ja planeetat"
+msgstr "Aurinko, kuu, planeetat"
 
 #: tools/obslistwizard.cpp:354
 #, kde-format
@@ -101064,9 +101041,9 @@ msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, AllButton)
 #: tools/obslistwizard.ui:170
-#, fuzzy, kde-format
+#, kde-format
 msgid "Select all items in the list"
-msgstr "Valitse kaikki suuret taivaankappaleet"
+msgstr "Valitse kaikki luettelon kohteet"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, NoneButton)
 #: tools/obslistwizard.ui:180
@@ -101110,9 +101087,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, RegionSelectLabel)
 #: tools/obslistwizard.ui:303
-#, fuzzy, kde-format
+#, kde-format
 msgid "I wish to select objects:"
-msgstr "Kohdetyyppi:"
+msgstr "Haluan valita:"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
 #: tools/obslistwizard.ui:335
@@ -101122,9 +101099,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
 #: tools/obslistwizard.ui:340
-#, fuzzy, kde-format
+#, kde-format
 msgid "by constellation"
-msgstr "tähdistö"
+msgstr "tähdistön mukaan"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
 #: tools/obslistwizard.ui:345

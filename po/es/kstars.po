@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2026-11-30 00:26+0100\n"
+"PO-Revision-Date: 2026-12-06 17:59+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -8573,13 +8573,14 @@ msgstr ""
 #: ekos/align/aligndiagnosis.cpp:734
 #, kde-format
 msgid "Check why the mount stopped"
-msgstr "Comprobar la montura"
+msgstr "Compruebe por qué se ha detenido la montura"
 
 #: ekos/align/aligndiagnosis.cpp:735
-#, fuzzy, kde-format
-#| msgid "Hide faint stars while slewing?"
+#, kde-format
 msgid "The mount stopped after the slew and did not track."
-msgstr "¿Ocultar estrellas más débiles durante el desplazamiento?"
+msgstr ""
+"La montura se ha detenido tras el movimiento de desplazamiento y no ha "
+"realizado seguimiento."
 
 #: ekos/align/aligndiagnosis.cpp:736
 #, kde-format
@@ -8587,18 +8588,17 @@ msgid ""
 "Check the mount driver or hand controller for a limit error, e.g. the "
 "meridian limit."
 msgstr ""
+"Compruebe si el controlador de la montura o el su mando presentan un error "
+"de límite (por ejemplo, el límite del meridiano)."
 
 #: ekos/align/aligndiagnosis.cpp:737
-#, fuzzy, kde-format
-#| msgid ""
-#| "Warning: the mount is not parked, switching tracking off before "
-#| "disconnecting."
+#, kde-format
 msgid ""
 "Switch tracking on: some mounts end a slew without tracking when tracking "
 "was off before it."
 msgstr ""
-"Advertencia: la montura no está aparcada; se desactiva el seguimiento antes "
-"de desconectar."
+"Active el seguimiento: algunas monturas finalizan un movimiento rápido sin "
+"activar el seguimiento si este estaba desactivado previamente."
 
 #: ekos/align/aligndiagnosis.cpp:738
 #, fuzzy, kde-format
