@@ -3633,8 +3633,12 @@ void Guide::nonGuidedDither()
 
 void Guide::handleManualDither()
 {
-    ISD::CameraChip *targetChip = m_Camera->getChip(useGuideHead ? ISD::CameraChip::GUIDE_CCD : ISD::CameraChip::PRIMARY_CCD);
-    if (targetChip == nullptr)
+    // External guiders (PHD2, LinGuider) can guide without a camera in the guide train. They dither
+    // by a magnitude only, so the frame limits of the camera are needed by the internal guider alone.
+    ISD::CameraChip *targetChip = nullptr;
+    if (m_Camera)
+        targetChip = m_Camera->getChip(useGuideHead ? ISD::CameraChip::GUIDE_CCD : ISD::CameraChip::PRIMARY_CCD);
+    if (targetChip == nullptr && guiderType == GUIDE_INTERNAL)
         return;
 
     Ui::ManualDither ditherDialog;
@@ -3648,13 +3652,16 @@ void Guide::handleManualDither()
         ditherDialog.y->setEnabled(false);
     }
 
-    int minX, maxX, minY, maxY, minW, maxW, minH, maxH;
-    targetChip->getFrameMinMax(&minX, &maxX, &minY, &maxY, &minW, &maxW, &minH, &maxH);
+    if (targetChip)
+    {
+        int minX, maxX, minY, maxY, minW, maxW, minH, maxH;
+        targetChip->getFrameMinMax(&minX, &maxX, &minY, &maxY, &minW, &maxW, &minH, &maxH);
 
-    ditherDialog.x->setMinimum(minX);
-    ditherDialog.x->setMaximum(maxX);
-    ditherDialog.y->setMinimum(minY);
-    ditherDialog.y->setMaximum(maxY);
+        ditherDialog.x->setMinimum(minX);
+        ditherDialog.x->setMaximum(maxX);
+        ditherDialog.y->setMinimum(minY);
+        ditherDialog.y->setMaximum(maxY);
+    }
 
     ditherDialog.x->setValue(starCenter.x());
     ditherDialog.y->setValue(starCenter.y());

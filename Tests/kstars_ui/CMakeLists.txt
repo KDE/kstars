@@ -258,6 +258,12 @@ TARGET_LINK_LIBRARIES(test_ekos_guide_gpgperiod ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosGuideGPGPeriod COMMAND test_ekos_guide_gpgperiod)
 SET_TESTS_PROPERTIES( TestEkosGuideGPGPeriod PROPERTIES LABELS "ui" TIMEOUT 600 )
 
+# Manual dither with and without a guide camera, internal guider
+ADD_EXECUTABLE(test_ekos_guide_manual_dither ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_guide_manual_dither.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_guide_manual_dither ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestEkosGuideManualDither COMMAND test_ekos_guide_manual_dither)
+SET_TESTS_PROPERTIES( TestEkosGuideManualDither PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # Guide Simulator resolution switch (CCD_RESOLUTION), internal guider; no index files needed
 ADD_EXECUTABLE(test_ekos_guide_resolution ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_guide_resolution.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_guide_resolution ${KSTARS_UI_EKOS_LIBS})
@@ -293,6 +299,7 @@ set_tests_properties(
     TestArtificialHorizon
     TestEkosMount
     TestCatalogDownload
+    TestEkosGuideManualDither
     PROPERTIES RESOURCE_LOCK kstars-ui
 )
 
