@@ -1605,8 +1605,10 @@ void ScriptBuilder::slotArgWidget()
         else if (sf->name() == "loadColorScheme")
         {
             sb->ArgStack->setCurrentWidget(argLoadColorScheme);
-            argLoadColorScheme->SchemeList->setCurrentItem(
-                argLoadColorScheme->SchemeList->findItems(sf->argVal(0).remove('\"'), Qt::MatchExactly).at(0));
+            // A newly added function has no scheme name yet, and a loaded script may name a
+            // scheme that no longer exists: select nothing in both cases.
+            const auto schemes = argLoadColorScheme->SchemeList->findItems(sf->argVal(0).remove('\"'), Qt::MatchExactly);
+            argLoadColorScheme->SchemeList->setCurrentItem(schemes.isEmpty() ? nullptr : schemes.first());
         }
         else if (sf->name() == "stop")
         {
