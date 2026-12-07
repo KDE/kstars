@@ -985,6 +985,22 @@ class KStars : public KXmlGuiWindow
             return m_SkyMap != nullptr;
         }
 
+        /**
+         * @return true while the constructor loads the data and builds the main window.
+         * Loading processes events to show its progress, so other code can run in the meantime.
+         */
+        bool isLoading() const
+        {
+            return m_Loading;
+        }
+
+        /**
+         * @brief Open the files a second launch of KStars hands over, and raise the main window.
+         * @param urls files to open in the FITS viewer, may be empty.
+         * @note While KStars is loading, the request waits until loading has finished.
+         */
+        void openRequestedFiles(const QList<QUrl> &urls);
+
         /** Was KStars started with the clock running, or paused? */
         bool isStartedWithClockRunning()
         {
@@ -1015,6 +1031,12 @@ class KStars : public KXmlGuiWindow
 
         KStarsData *m_KStarsData { nullptr };
         SkyMap *m_SkyMap { nullptr };
+
+        // Loading state, see isLoading(). Requests to close or to open files while loading wait until it ends.
+        bool m_Loading { false };
+        bool m_CloseRequestedWhileLoading { false };
+        bool m_OpenRequestedWhileLoading { false };
+        QList<QUrl> m_PendingOpenRequests;
 
         // Widgets
         TimeStepBox *m_TimeStepBox { nullptr };
