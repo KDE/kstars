@@ -18,6 +18,7 @@
 #include "pipeline/stackmemoryestimator.h"
 
 #include <wcshdr.h>
+#include <wcsfix.h>
 #include <fitsio.h>
 
 /**
@@ -778,11 +779,12 @@ bool FITSStack::calcWarpMatrix(struct wcsprm * wcs1, struct wcsprm * wcs2, cv::M
                 double px = (double)i * (width - 1.0) / (gridSize - 1);
                 double py = (double)j * (height - 1.0) / (gridSize - 1);
 
-                double imgcrd[2], phi, theta, world[2], pixcrd[2];
-                int status, stat[2];
+                // One coordinate per WCS axis: a color sub has a third axis
+                double imgcrd[NWCSFIX], phi, theta, world[NWCSFIX] = {0}, pixcrd[NWCSFIX];
+                int status, stat[NWCSFIX];
 
                 // Pixel (Ref) -> World
-                double pix1_fits[2] = { px + 1.0, py + 1.0 };
+                double pix1_fits[NWCSFIX] = { px + 1.0, py + 1.0 };
                 status = wcsp2s(wcs1, 1, 2, pix1_fits, imgcrd, &phi, &theta, world, stat);
                 if (status != 0)
                 {
