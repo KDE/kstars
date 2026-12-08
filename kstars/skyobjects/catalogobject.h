@@ -293,8 +293,11 @@ class CatalogObject : public SkyObject
 
         /**
          * The database path which this object was loaded from.
+         *
+         * Held by value: objects often outlive the DBManager that loaded
+         * them, so a reference to its file name would dangle.
          */
-        std::reference_wrapper<const QString> m_database_path;
+        QString m_database_path;
 
         /**
          * Whether the image for this catalog object has been loaded.
