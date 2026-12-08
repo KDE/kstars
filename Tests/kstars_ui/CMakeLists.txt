@@ -290,6 +290,12 @@ TARGET_LINK_LIBRARIES(test_kstars_close_while_loading ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestKStarsCloseWhileLoading COMMAND test_kstars_close_while_loading)
 SET_TESTS_PROPERTIES( TestKStarsCloseWhileLoading PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# Creates its own KStars instance and closes it while the Imaging Planner loads its catalog
+ADD_EXECUTABLE(test_imagingplanner_close_while_loading ${KSTARS_UI_TESTS_SRC} test_imagingplanner_close_while_loading.cpp)
+TARGET_LINK_LIBRARIES(test_imagingplanner_close_while_loading ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestImagingPlannerCloseWhileLoading COMMAND test_imagingplanner_close_while_loading)
+SET_TESTS_PROPERTIES( TestImagingPlannerCloseWhileLoading PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # These UI tests share global resources (KStars instance, INDI simulators, DBus services) and are not safe to run in parallel.
 set_tests_properties(
     TestEkosSimulator
@@ -306,6 +312,7 @@ set_tests_properties(
     TestEkosMount
     TestCatalogDownload
     TestKStarsCloseWhileLoading
+    TestImagingPlannerCloseWhileLoading
     TestEkosGuideManualDither
     PROPERTIES RESOURCE_LOCK kstars-ui
 )

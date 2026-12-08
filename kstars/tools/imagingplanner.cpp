@@ -3709,7 +3709,11 @@ void ImagingPlanner::loadCatalog(const QString &path)
     setFixedSize(this->width(), this->height());
 
     m_loadingCatalog = true;
+    QPointer<ImagingPlanner> self(this);
     loadCatalogFromFile(path);
+    // Closing KStars while the catalog loads deletes the planner
+    if (self.isNull())
+        return;
     catalogLoaded();
 
     // Re-enable UI
@@ -3771,6 +3775,8 @@ CatalogImageInfo::CatalogImageInfo(const QString &csv)
 // - Can request removing a KStars DSO catalog given its ID (presumably an old version).
 void ImagingPlanner::loadCatalogFromFile(QString path, bool reset)
 {
+    // Loading processes events, and closing KStars meanwhile deletes the planner
+    QPointer<ImagingPlanner> self(this);
     QFile inputFile(path);
     if (reset)
     {
@@ -3826,7 +3832,11 @@ void ImagingPlanner::loadCatalogFromFile(QString path, bool reset)
                                       .arg(QDir::separator()).arg(match.captured(1));
                     }
                     if (catFullPath != path)
+                    {
                         loadCatalogFromFile(catFullPath, false);
+                        if (self.isNull())
+                            return;
+                    }
                 }
                 continue;
             }
@@ -3894,6 +3904,8 @@ void ImagingPlanner::loadCatalogFromFile(QString path, bool reset)
                 DPRINTF(stderr, "No catalog image for %s\n", name.toLatin1().data());
             }
             QCoreApplication::processEvents();
+            if (self.isNull())
+                return;
         }
         inputFile.close();
 
