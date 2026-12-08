@@ -14,6 +14,9 @@
 #include <QtConcurrent/QtConcurrentRun>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
+#include <cstring>
+#include <memory>
+#include <vector>
 #include <qtestcase.h>
 #include "catalogsdb.h"
 #include "skymesh.h"
@@ -599,6 +602,32 @@ class TestCatalogsDB_DBManager : public QObject
             QVERIFY(m_manager.update_catalog_meta(cat.second).first);
             QCOMPARE(m_manager.get_catalog_colors(1).at("default"),
                      "#001000"); // does not change
+        }
+
+        // Objects loaded through a short-lived DBManager (What's Interesting,
+        // the observing list wizard, ...) must still be able to look up their
+        // catalog after that manager is gone (Sentry KSTARS-W5, KSTARS-156).
+        void catalog_object_outlives_manager()
+        {
+            const auto db_file = getTestSqliteFile();
+            const int expected_catalog = some_object().getCatalog().id;
+
+            CatalogObjectList objects;
+            {
+                auto manager = std::make_unique<DBManager>(QString(db_file));
+                objects = manager->get_objects(99, 1);
+            }
+            QCOMPARE(objects.size(), size_t(1));
+
+            // Reuse the memory the manager occupied, as the rest of KStars would.
+            std::vector<std::unique_ptr<char[]>> scratch;
+            for (int i = 0; i < 1024; i++)
+            {
+                scratch.emplace_back(new char[sizeof(DBManager)]);
+                std::memset(scratch.back().get(), 0x5a, sizeof(DBManager));
+            }
+
+            QCOMPARE(objects.front().getCatalog().id, expected_catalog);
         }
 };
 
