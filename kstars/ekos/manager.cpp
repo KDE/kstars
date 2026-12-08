@@ -4151,7 +4151,9 @@ void Manager::restartDriver(const QString &deviceName)
         {
             if (oneDevice->getDeviceName() == deviceName)
             {
-                DriverManager::Instance()->restartDriver(oneDevice->getDriverInfo());
+                // Hold the driver here: restarting removes this device, and getDriverInfo() is a reference into it.
+                const auto driver = oneDevice->getDriverInfo();
+                DriverManager::Instance()->restartDriver(driver);
                 break;
             }
         }

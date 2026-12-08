@@ -100,6 +100,10 @@ class TestEkosSimulator : public QObject
         /** Regression test for a crash (use after free) when the INDI server drops during a capture: Ekos deleted the
          *  Capture module while its capture countdown kept running and dereferenced the deleted module every second. */
         void testServerDropDuringCapture();
+
+        /** Regression test for a crash (use after free) when Ekos restarts a driver, e.g. after a capture timeout
+         *  (Sentry KSTARS-14V): the driver was passed down by a reference into the device that the restart removes. */
+        void testRestartDriver();
 };
 
 #endif // HAVE_INDI

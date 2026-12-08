@@ -499,3 +499,24 @@ void TestEkosSimulator::testServerDropDuringCapture()
     QTest::qWait(5000);
     QVERIFY(ekos->indiStatus() == Ekos::Idle);
 }
+
+void TestEkosSimulator::testRestartDriver()
+{
+    // Restarting the driver removes its device, and freed the device while the driver was still used through a
+    // reference into it. To make that use after free crash reliably, run with freed memory overwritten:
+    // MALLOC_PERTURB_=165 GLIBC_TUNABLES=glibc.malloc.tcache_count=0
+    Ekos::Manager * const ekos = Ekos::Manager::Instance();
+    const QString deviceName("CCD Simulator");
+
+    QSharedPointer<ISD::GenericDevice> device;
+    QTRY_VERIFY_WITH_TIMEOUT(INDIListener::findDevice(deviceName, device) && device->isConnected(), 10000);
+    QPointer<ISD::GenericDevice> oldDevice(device.data());
+    device.clear();
+
+    // What Capture does when the camera times out
+    ekos->restartDriver(deviceName); // Must NOT crash
+
+    // The old device is gone and the driver comes back with a new one
+    QTRY_VERIFY_WITH_TIMEOUT(oldDevice.isNull(), 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(INDIListener::findDevice(deviceName, device) && device->isConnected(), 30000);
+}
