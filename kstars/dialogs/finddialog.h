@@ -43,6 +43,32 @@ class FindDialog : public QDialog
 {
         Q_OBJECT
     public:
+        /** @short Object type categories available in the FindDialog filter dropdown. */
+        enum FilterCategory
+        {
+            FilterAny = 0,
+            FilterStars,
+            FilterSolarSystem,
+            FilterOpenClusters,
+            FilterGlobularClusters,
+            FilterGaseousNebulae,
+            FilterPlanetaryNebulae,
+            FilterSupernovaRemnants,
+            FilterGalaxies,
+            FilterGalaxyClusters,
+            FilterDarkNebulae,
+            FilterAsterisms,
+            FilterQuasars,
+            FilterMultipleStars,
+            FilterRadioSources,
+            FilterComets,
+            FilterAsteroids,
+            FilterConstellations,
+            FilterSupernovae,
+            FilterSatellites,
+            FilterUnknownType
+        };
+
         static FindDialog *Instance();
 
         /**
@@ -153,6 +179,12 @@ class FindDialog : public QDialog
         /** @short Finishes the processing towards closing the dialog initiated by slotOk() or slotResolve() */
         void finishProcessing(SkyObject *selObj = nullptr, bool resolve = true);
 
+        /** @short @return the active FilterCategory from the FilterType combo box. */
+        FilterCategory currentFilterCategory() const;
+
+        /** @short Loads matching catalog objects from SQLite into CatalogsComponent for browsing/filtering. */
+        void loadCatalogObjectsForTypes(const QList<SkyObject::TYPE> &types, const QString &searchText = QString());
+
         /** @short pre-filter the list of objects according to the selected object type. */
         void filterByType();
 
@@ -172,4 +204,6 @@ class FindDialog : public QDialog
 
         // DSO Database
         CatalogsDB::DBManager m_dbManager; // runs in this thread
+
+        friend class TestFindDialog;
 };

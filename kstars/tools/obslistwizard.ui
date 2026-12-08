@@ -142,7 +142,52 @@
            </item>
            <item>
             <property name="text">
+             <string>Supernova remnants</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
              <string>Galaxies</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Galaxy clusters</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Dark nebulae</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Asterisms</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Quasars</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Multiple stars</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Radio sources</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Supernovae</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Unknown type</string>
             </property>
            </item>
           </widget>

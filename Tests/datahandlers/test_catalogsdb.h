@@ -629,6 +629,112 @@ class TestCatalogsDB_DBManager : public QObject
 
             QCOMPARE(objects.front().getCatalog().id, expected_catalog);
         }
+
+        void query_objects_by_type_without_maglim()
+        {
+            const auto addedRadioNoMag = m_manager.add_object(
+                user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 12.34 }, dms{ 45.67 },
+                "PSR B1919+21", qQNaN(), "Bug385327 Test Pulsar", "PSR", 0.0f, 0.0f, 0.0,
+                42.5f);
+            QVERIFY(addedRadioNoMag.first);
+
+            const auto addedRadioWithMag = m_manager.add_object(
+                user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 13.0 }, dms{ 20.0 },
+                "3C 273 Radio", 12.0f, "Bug385327 Radio Bright", "3C", 0.0f, 0.0f, 0.0,
+                5.0f);
+            QVERIFY(addedRadioWithMag.first);
+
+            const auto addedQuasar = m_manager.add_object(
+                user_catalog_id, SkyObject::QUASAR, dms{ 14.0 }, dms{ 25.0 },
+                "QSO Bug385327", qQNaN(), "Bug385327 Test Quasar", "QSO", 0.0f, 0.0f, 0.0,
+                0.0f);
+            QVERIFY(addedQuasar.first);
+
+            // Magnitude-limited queries intentionally exclude objects without a magnitude.
+            const auto magFiltered = m_manager.get_objects(SkyObject::RADIO_SOURCE, 99.0f, -1);
+            for (const auto &obj : magFiltered)
+            {
+                QVERIFY(obj.name() != QLatin1String("PSR B1919+21"));
+            }
+
+            // Unfiltered type lookup must include both NaN-magnitude (flux-only) and magnitude-bearing objects.
+            const auto radioObjs = m_manager.get_objects_by_type(SkyObject::RADIO_SOURCE);
+            bool foundNoMag      = false;
+            bool foundWithMag    = false;
+            for (const auto &obj : radioObjs)
+            {
+                QCOMPARE(obj.type(), SkyObject::RADIO_SOURCE);
+                if (obj.name() == QLatin1String("PSR B1919+21"))
+                {
+                    foundNoMag = true;
+                    QVERIFY(qIsNaN(obj.mag()));
+                    QCOMPARE(obj.flux(), 42.5f);
+                }
+                else if (obj.name() == QLatin1String("3C 273 Radio"))
+                {
+                    foundWithMag = true;
+                }
+            }
+            QVERIFY(foundNoMag);
+            QVERIFY(foundWithMag);
+            QCOMPARE(m_manager.get_objects_by_type(SkyObject::RADIO_SOURCE, 1).size(), 1);
+
+            const auto quasarObjs = m_manager.get_objects_by_type(SkyObject::QUASAR);
+            QVERIFY(std::any_of(quasarObjs.cbegin(), quasarObjs.cend(), [](const auto &obj)
+            {
+                return obj.name() == QLatin1String("QSO Bug385327")
+                       && obj.type() == SkyObject::QUASAR;
+            }));
+
+            for (const QString &name :
+                 { QStringLiteral("PSR B1919+21"), QStringLiteral("3C 273 Radio"),
+                   QStringLiteral("QSO Bug385327") })
+            {
+                const auto matches = m_manager.find_objects_by_name(user_catalog_id, name, 1);
+                QCOMPARE(matches.size(), 1);
+                QVERIFY(m_manager.remove_object(user_catalog_id, matches.front().getId()).first);
+            }
+        }
+
+        void find_objects_by_name_and_type()
+        {
+            const auto addedRadio = m_manager.add_object(
+                user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 10.0 }, dms{ 15.0 },
+                "Bug385327 Match Radio", qQNaN(), "Bug385327 Common LongName", "PSR",
+                0.0f, 0.0f, 0.0, 18.0f);
+            QVERIFY(addedRadio.first);
+
+            const auto addedGalaxy = m_manager.add_object(
+                user_catalog_id, SkyObject::GALAXY, dms{ 11.0 }, dms{ 16.0 },
+                "Bug385327 Match Galaxy", 11.5f, "Bug385327 Common LongName", "NGC",
+                1.0f, 1.0f, 0.0, 0.0f);
+            QVERIFY(addedGalaxy.first);
+
+            const auto radioMatches =
+                m_manager.find_objects_by_name_and_type("Bug385327 Match", SkyObject::RADIO_SOURCE);
+            QCOMPARE(radioMatches.size(), 1);
+            QCOMPARE(radioMatches.front().name(), QStringLiteral("Bug385327 Match Radio"));
+            QCOMPARE(radioMatches.front().type(), SkyObject::RADIO_SOURCE);
+
+            const auto galaxyMatches =
+                m_manager.find_objects_by_name_and_type("Bug385327 Match", SkyObject::GALAXY);
+            QCOMPARE(galaxyMatches.size(), 1);
+            QCOMPARE(galaxyMatches.front().name(), QStringLiteral("Bug385327 Match Galaxy"));
+            QCOMPARE(galaxyMatches.front().type(), SkyObject::GALAXY);
+
+            const auto longNameRadioMatches =
+                m_manager.find_objects_by_name_and_type("Bug385327 Common LongName", SkyObject::RADIO_SOURCE);
+            QCOMPARE(longNameRadioMatches.size(), 1);
+            QCOMPARE(longNameRadioMatches.front().name(), QStringLiteral("Bug385327 Match Radio"));
+
+            for (const QString &name :
+                 { QStringLiteral("Bug385327 Match Radio"), QStringLiteral("Bug385327 Match Galaxy") })
+            {
+                const auto matches = m_manager.find_objects_by_name(user_catalog_id, name, 1);
+                QCOMPARE(matches.size(), 1);
+                QVERIFY(m_manager.remove_object(user_catalog_id, matches.front().getId()).first);
+            }
+        }
 };
 
 QTEST_GUILESS_MAIN(TestCatalogsDB_DBManager);

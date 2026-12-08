@@ -16,6 +16,36 @@
 #include "catalogobject.h"
 #include "catalogsdb.h"
 
+#include <QSet>
+
+namespace
+{
+struct DsoTypeEntry
+{
+    SkyObject::TYPE type;
+    const char *label;
+    bool isDeepSky;
+};
+
+constexpr DsoTypeEntry kDsoTypeEntries[] =
+{
+    { SkyObject::OPEN_CLUSTER,      "Open clusters",      true  },
+    { SkyObject::GLOBULAR_CLUSTER,  "Globular clusters",  true  },
+    { SkyObject::GASEOUS_NEBULA,    "Gaseous nebulae",    true  },
+    { SkyObject::PLANETARY_NEBULA,  "Planetary nebulae",  true  },
+    { SkyObject::SUPERNOVA_REMNANT, "Supernova remnants", true  },
+    { SkyObject::GALAXY,            "Galaxies",           true  },
+    { SkyObject::GALAXY_CLUSTER,    "Galaxy clusters",    true  },
+    { SkyObject::DARK_NEBULA,       "Dark nebulae",       true  },
+    { SkyObject::ASTERISM,          "Asterisms",          true  },
+    { SkyObject::QUASAR,            "Quasars",            true  },
+    { SkyObject::MULT_STAR,         "Multiple stars",     true  },
+    { SkyObject::RADIO_SOURCE,      "Radio sources",      true  },
+    { SkyObject::SUPERNOVA,         "Supernovae",         false },
+    { SkyObject::TYPE_UNKNOWN,      "Unknown type",       false },
+};
+} // namespace
+
 ObsListWizardUI::ObsListWizardUI(QWidget *p) : QFrame(p)
 {
     setupUi(this);
@@ -127,16 +157,12 @@ void ObsListWizard::initialize()
     //Initialize object counts
     ObjectCount   = 0; //number of objects in observing list
 
-    StarCount     = data->skyComposite()->stars().size();     //total number of stars
-    PlanetCount   = std::size(sun_moon_planets_list);         //Sun, Moon, 7 planets (excluding Earth and Pluto)
-    AsteroidCount = data->skyComposite()->asteroids().size(); //total number of asteroids
-    CometCount    = data->skyComposite()->comets().size();    //total number of comets
-    //DeepSkyObjects
-    OpenClusterCount = 0;
-    GlobClusterCount = 0;
-    GasNebCount      = 0;
-    PlanNebCount     = 0;
-    GalaxyCount      = 0;
+    StarCount      = data->skyComposite()->stars().size();     //total number of stars
+    PlanetCount    = std::size(sun_moon_planets_list);         //Sun, Moon, 7 planets (excluding Earth and Pluto)
+    AsteroidCount  = data->skyComposite()->asteroids().size(); //total number of asteroids
+    CometCount     = data->skyComposite()->comets().size();    //total number of comets
+    SupernovaCount = data->skyComposite()->supernovae().size(); //total number of supernovae
+    m_dsoTypeCounts.clear();
 
     CatalogsDB::DBManager manager{ CatalogsDB::dso_db_path() };
 
@@ -146,30 +172,10 @@ void ObsListWizard::initialize()
 
     for (const auto &element : stats.second.object_counts)
     {
-        auto cnt = element.second;
-        switch (element.first)
-        {
-            case SkyObject::GALAXY:
-                GalaxyCount += cnt;
-                break;
-            case SkyObject::STAR:// Excluded case SkyObject::CATALOG_STAR later on in filter as well.
-                break;
-            case SkyObject::OPEN_CLUSTER:
-                OpenClusterCount += cnt;
-                break;
-            case SkyObject::GLOBULAR_CLUSTER:
-                GlobClusterCount += cnt;
-                break;
-            case SkyObject::GASEOUS_NEBULA:
-            case SkyObject::SUPERNOVA_REMNANT:
-                GasNebCount += cnt;
-                break;
-            case SkyObject::PLANETARY_NEBULA:
-                PlanNebCount += cnt;
-                break;
-            default:
-                break;
-        }
+        // Exclude SkyObject::STAR / SkyObject::CATALOG_STAR since Stars uses skyComposite()->stars().
+        if (element.first == SkyObject::STAR || element.first == SkyObject::CATALOG_STAR)
+            continue;
+        m_dsoTypeCounts[element.first] += element.second;
     }
 }
 
@@ -185,7 +191,7 @@ bool ObsListWizard::isItemSelected(const QString &name, QListWidget *listWidget)
 
 void ObsListWizard::setItemSelected(const QString &name, QListWidget *listWidget, bool value)
 {
-    QList<QListWidgetItem *> items = listWidget->findItems(name, Qt::MatchContains);
+    QList<QListWidgetItem *> items = listWidget->findItems(name, Qt::MatchFixedString);
     if (items.size())
         items[0]->setSelected(value);
 }
@@ -270,11 +276,11 @@ void ObsListWizard::slotNoneButton()
 void ObsListWizard::slotDeepSkyButton()
 {
     olw->TypeList->clearSelection();
-    setItemSelected(i18n("Open clusters"), olw->TypeList, true);
-    setItemSelected(i18n("Globular clusters"), olw->TypeList, true);
-    setItemSelected(i18n("Gaseous nebulae"), olw->TypeList, true);
-    setItemSelected(i18n("Planetary nebulae"), olw->TypeList, true);
-    setItemSelected(i18n("Galaxies"), olw->TypeList, true);
+    for (const auto &entry : kDsoTypeEntries)
+    {
+        if (entry.isDeepSky)
+            setItemSelected(i18n(entry.label), olw->TypeList, true);
+    }
 }
 
 void ObsListWizard::slotSolarSystemButton()
@@ -411,16 +417,13 @@ void ObsListWizard::slotUpdateObjectCount()
         ObjectCount += CometCount;
     if (isItemSelected(i18n("Asteroids"), olw->TypeList))
         ObjectCount += AsteroidCount;
-    if (isItemSelected(i18n("Galaxies"), olw->TypeList))
-        ObjectCount += GalaxyCount;
-    if (isItemSelected(i18n("Open clusters"), olw->TypeList))
-        ObjectCount += OpenClusterCount;
-    if (isItemSelected(i18n("Globular clusters"), olw->TypeList))
-        ObjectCount += GlobClusterCount;
-    if (isItemSelected(i18n("Gaseous nebulae"), olw->TypeList))
-        ObjectCount += GasNebCount;
-    if (isItemSelected(i18n("Planetary nebulae"), olw->TypeList))
-        ObjectCount += PlanNebCount;
+    if (isItemSelected(i18n("Supernovae"), olw->TypeList))
+        ObjectCount += SupernovaCount;
+    for (const auto &entry : kDsoTypeEntries)
+    {
+        if (isItemSelected(i18n(entry.label), olw->TypeList))
+            ObjectCount += m_dsoTypeCounts.value(entry.type, 0);
+    }
 
     applyFilters(false); //false = only adjust counts, do not build list
     QApplication::restoreOverrideCursor();
@@ -476,13 +479,14 @@ void ObsListWizard::applyFilters(bool doBuildList)
         }
     }
 
-    bool dso = (isItemSelected(i18n("Open clusters"), olw->TypeList) ||
-                isItemSelected(i18n("Globular clusters"), olw->TypeList) ||
-                isItemSelected(i18n("Gaseous nebulae"), olw->TypeList) ||
-                isItemSelected(i18n("Planetary nebulae"), olw->TypeList) ||
-                isItemSelected(i18n("Galaxies"), olw->TypeList));
+    QSet<int> selectedDsoTypes;
+    for (const auto &entry : kDsoTypeEntries)
+    {
+        if (isItemSelected(i18n(entry.label), olw->TypeList))
+            selectedDsoTypes.insert(entry.type);
+    }
 
-    if (dso)
+    if (!selectedDsoTypes.isEmpty())
     {
         CatalogsDB::DBManager manager{ CatalogsDB::dso_db_path() };
         CatalogsDB::CatalogObjectList cObjectList =
@@ -490,36 +494,7 @@ void ObsListWizard::applyFilters(bool doBuildList)
 
         for (auto &o : cObjectList)
         {
-            //Skip unselected object types
-            bool typeSelected = false;
-            switch (o.type())
-            {
-                case SkyObject::OPEN_CLUSTER:
-                    if (isItemSelected(i18n("Open clusters"), olw->TypeList))
-                        typeSelected = true;
-                    break;
-
-                case SkyObject::GLOBULAR_CLUSTER:
-                    if (isItemSelected(i18n("Globular clusters"), olw->TypeList))
-                        typeSelected = true;
-                    break;
-
-                case SkyObject::GASEOUS_NEBULA:
-                case SkyObject::SUPERNOVA_REMNANT:
-                    if (isItemSelected(i18n("Gaseous nebulae"), olw->TypeList))
-                        typeSelected = true;
-                    break;
-
-                case SkyObject::PLANETARY_NEBULA:
-                    if (isItemSelected(i18n("Planetary nebulae"), olw->TypeList))
-                        typeSelected = true;
-                    break;
-                case SkyObject::GALAXY:
-                    if (isItemSelected(i18n("Galaxies"), olw->TypeList))
-                        typeSelected = true;
-                    break;
-            }
-            if (!typeSelected)
+            if (!selectedDsoTypes.contains(o.type()))
                 continue;
 
             auto *obj = &o;
@@ -537,6 +512,12 @@ void ObsListWizard::applyFilters(bool doBuildList)
     if (isItemSelected(i18n("Asteroids"), olw->TypeList))
     {
         for (auto o : data->skyComposite()->asteroids())
+            applyMagnitudeAndRegionAndObservableFilter(o, filterParameters);
+    }
+
+    if (isItemSelected(i18n("Supernovae"), olw->TypeList))
+    {
+        for (auto o : data->skyComposite()->supernovae())
             applyMagnitudeAndRegionAndObservableFilter(o, filterParameters);
     }
 

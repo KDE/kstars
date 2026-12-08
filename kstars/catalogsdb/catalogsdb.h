@@ -207,9 +207,11 @@ class DBManager
             swap(m_q_obj_by_trixel_null_mag, other.m_q_obj_by_trixel_null_mag);
             swap(m_q_obj_by_name, other.m_q_obj_by_name);
             swap(m_q_obj_by_name_exact, other.m_q_obj_by_name_exact);
+            swap(m_q_obj_by_name_and_type, other.m_q_obj_by_name_and_type);
             swap(m_q_obj_by_lim, other.m_q_obj_by_lim);
             swap(m_q_obj_by_maglim, other.m_q_obj_by_maglim);
             swap(m_q_obj_by_maglim_and_type, other.m_q_obj_by_maglim_and_type);
+            swap(m_q_obj_by_type, other.m_q_obj_by_type);
             swap(m_q_obj_by_oid, other.m_q_obj_by_oid);
 
             return *this;
@@ -299,6 +301,15 @@ class DBManager
                                                const int limit = -1);
 
         /**
+         * \brief Find objects of a specific \p `type` whose name or long name matches \p `name`.
+         *
+         * \return a list of matching objects
+         */
+        CatalogObjectList find_objects_by_name_and_type(const QString &name,
+                                                        SkyObject::TYPE type,
+                                                        const int limit = -1);
+
+        /**
          * \brief Find an objects by searching the name four wildcard. See
          * the LIKE sqlite statement.
          *
@@ -348,6 +359,12 @@ class DBManager
          */
         CatalogObjectList get_objects(SkyObject::TYPE type, float maglim = default_maglim,
                                       int limit = -1);
+
+        /**
+         * Get up to \p limit objects of \p type from the database, including objects
+         * without a known magnitude (`magnitude IS NULL`).
+         */
+        CatalogObjectList get_objects_by_type(SkyObject::TYPE type, int limit = -1);
         /**
          * Get \p limit objects from the catalog with \p `catalog_id` of
          * \p type with magnitude smaller than \p maglim (smaller =
@@ -581,9 +598,11 @@ class DBManager
         QSqlQuery m_q_obj_by_trixel_no_nulls;
         QSqlQuery m_q_obj_by_name;
         QSqlQuery m_q_obj_by_name_exact;
+        QSqlQuery m_q_obj_by_name_and_type;
         QSqlQuery m_q_obj_by_lim;
         QSqlQuery m_q_obj_by_maglim;
         QSqlQuery m_q_obj_by_maglim_and_type;
+        QSqlQuery m_q_obj_by_type;
         QSqlQuery m_q_obj_by_oid;
         //@}
 

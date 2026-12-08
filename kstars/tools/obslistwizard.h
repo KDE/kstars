@@ -10,6 +10,7 @@
 #include "skyobjects/skypoint.h"
 
 #include <QDialog>
+#include <QHash>
 
 class QListWidget;
 class QPushButton;
@@ -110,11 +111,9 @@ class ObsListWizard : public QDialog
         uint PlanetCount { 0 };
         uint CometCount { 0 };
         uint AsteroidCount { 0 };
-        uint GalaxyCount { 0 };
-        uint OpenClusterCount { 0 };
-        uint GlobClusterCount { 0 };
-        uint GasNebCount { 0 };
-        uint PlanNebCount { 0 };
+        uint SupernovaCount { 0 };
+        QHash<int, uint> m_dsoTypeCounts;
+        friend class TestObsListWizard;
         const char* sun_moon_planets_list[9] =   // Move this def? And pNames in modCalcPlanets.cpp etc...
         {
             "Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"

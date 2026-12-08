@@ -358,6 +358,15 @@ const QString _dso_by_name_exact = "SELECT %1 FROM master WHERE name = :name LIM
 const QString dso_by_name       = QString(_dso_by_name).arg(object_fields).arg(mag_asc);
 const QString dso_by_name_exact = QString(_dso_by_name_exact).arg(object_fields);
 
+const QString _dso_by_name_and_type =
+    "SELECT %1 FROM master "
+    "WHERE type = :type AND (name LIKE \"%\" || :name || \"%\" OR "
+    "long_name LIKE \"%\" || :name || \"%\") "
+    "ORDER BY name, long_name, %2 LIMIT :limit";
+
+const QString dso_by_name_and_type =
+    QString(_dso_by_name_and_type).arg(object_fields).arg(mag_asc);
+
 inline const QString dso_by_name_and_catalog(const int id)
 {
     return QString("SELECT %1 FROM cat_%2 WHERE name like \"%\" || :name || \"%\" "
@@ -413,6 +422,13 @@ const QString _dso_by_maglim_and_type =
 
 const QString dso_by_maglim_and_type =
     QString(_dso_by_maglim_and_type).arg(object_fields).arg(mag_asc);
+
+const QString _dso_by_type =
+    "SELECT %1 FROM master WHERE type = :type "
+    "ORDER BY magnitude IS NULL, %2 LIMIT :limit";
+
+const QString dso_by_type =
+    QString(_dso_by_type).arg(object_fields).arg(mag_asc);
 
 const QString _dso_count_by_type       = "SELECT type, COUNT(*) FROM %1 GROUP BY type";
 const QString dso_count_by_type_master = _dso_count_by_type.arg("master");
