@@ -296,6 +296,12 @@ TARGET_LINK_LIBRARIES(test_imagingplanner_close_while_loading ${KSTARS_UI_EKOS_L
 ADD_TEST(NAME TestImagingPlannerCloseWhileLoading COMMAND test_imagingplanner_close_while_loading)
 SET_TESTS_PROPERTIES( TestImagingPlannerCloseWhileLoading PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# The sky objects the FITS Viewer finds in mono and color plate-solved images
+ADD_EXECUTABLE(test_fits_sky_objects ${KSTARS_UI_EKOS_SRC} test_fits_sky_objects.cpp)
+TARGET_LINK_LIBRARIES(test_fits_sky_objects ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestFITSSkyObjects COMMAND test_fits_sky_objects)
+SET_TESTS_PROPERTIES( TestFITSSkyObjects PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # These UI tests share global resources (KStars instance, INDI simulators, DBus services) and are not safe to run in parallel.
 set_tests_properties(
     TestEkosSimulator
@@ -313,6 +319,7 @@ set_tests_properties(
     TestCatalogDownload
     TestKStarsCloseWhileLoading
     TestImagingPlannerCloseWhileLoading
+    TestFITSSkyObjects
     TestEkosGuideManualDither
     PROPERTIES RESOURCE_LOCK kstars-ui
 )
