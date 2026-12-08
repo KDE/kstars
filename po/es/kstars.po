@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2026-12-06 17:59+0100\n"
+"PO-Revision-Date: 2026-12-08 00:03+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -8771,7 +8771,7 @@ msgstr ""
 #: ekos/focus/focusdiagnosis.cpp:681
 #, kde-format
 msgid "Check the sky and the dust cap"
-msgstr ""
+msgstr "Compruebe el cielo y la cubierta antipolvo"
 
 #: ekos/align/aligndiagnosis.cpp:945
 #, kde-format
@@ -24303,12 +24303,11 @@ msgid "The focuser moves by time, and the step is too short to move it."
 msgstr ""
 
 #: ekos/focus/focusdiagnosis.cpp:395
-#, fuzzy, kde-format
-#| msgid "Align cannot capture until the dust cap is open."
+#, kde-format
 msgid "Autofocus cannot capture until the dust cap is open."
 msgstr ""
-"La alineación no puede realizar capturas hasta que la cubierta antipolvo "
-"esté abierta."
+"El enfoque automático no puede realizar capturas hasta que la cubierta "
+"antipolvo esté abierta."
 
 #: ekos/focus/focusdiagnosis.cpp:398
 #, kde-format
@@ -24466,16 +24465,14 @@ msgid "Only %1 stars were found in the focus frame."
 msgstr "Solo se han encontrado %1 estrellas en una exposición de %2 segundos."
 
 #: ekos/focus/focusdiagnosis.cpp:596
-#, fuzzy, kde-format
-#| msgid "Check that the dust cap or cover is open."
+#, kde-format
 msgid "Check that the dust cap is open."
-msgstr "Compruebe que la cubierta antipolvo o la tapa está abierta."
+msgstr "Compruebe que la cubierta antipolvo está abierta."
 
 #: ekos/focus/focusdiagnosis.cpp:598 ekos/focus/focusdiagnosis.cpp:683
-#, fuzzy, kde-format
-#| msgid "Check that the dust cap or cover is open."
+#, kde-format
 msgid "Check that the dust cap or cover is off."
-msgstr "Compruebe que la cubierta antipolvo o la tapa está abierta."
+msgstr "Compruebe que la cubierta antipolvo o la tapa está desactivada."
 
 #: ekos/focus/focusdiagnosis.cpp:600
 #, fuzzy, kde-format
@@ -24498,10 +24495,9 @@ msgid ""
 msgstr ""
 
 #: ekos/focus/focusdiagnosis.cpp:620
-#, fuzzy, kde-format
-#| msgid "Donut Buster"
+#, kde-format
 msgid "Turn on Donut Buster"
-msgstr "Reductor de dónut"
+msgstr "Active el reductor de dónut"
 
 #: ekos/focus/focusdiagnosis.cpp:621
 #, kde-format
@@ -24622,22 +24618,19 @@ msgid ""
 msgstr ""
 
 #: ekos/focus/focusdiagnosis.cpp:829
-#, fuzzy, kde-format
-#| msgid "The camera driver is not connected."
+#, kde-format
 msgid "The camera and the focuser are connected."
-msgstr "El controlador de la cámara no está conectado."
+msgstr "La cámara y el enfocador están conectados."
 
 #: ekos/focus/focusdiagnosis.cpp:831
-#, fuzzy, kde-format
-#| msgid "Delete focus frames?"
+#, kde-format
 msgid "The focus frame has stars."
-msgstr "¿Borrar fotogramas de enfoque?"
+msgstr "El fotograma de enfoque tiene estrellas."
 
 #: ekos/focus/focusdiagnosis.cpp:1168
-#, fuzzy, kde-format
-#| msgid "Please Check the Alignment Points."
+#, kde-format
 msgid "Check the Focus log"
-msgstr "Compruebe los puntos de alineación."
+msgstr "Compruebe el registro de enfoque"
 
 #: ekos/focus/focusdiagnosis.cpp:1171
 #, kde-format
@@ -24653,10 +24646,9 @@ msgid ""
 msgstr ""
 
 #: ekos/focus/focusdiagnosis.cpp:1202
-#, fuzzy, kde-format
-#| msgid "The camera %1 is disconnected."
+#, kde-format
 msgid "The focuser %1 is connected."
-msgstr "La cámara %1 está desconectada."
+msgstr "El enfocador %1 está conectado."
 
 #: ekos/focus/focusdiagnosis.cpp:1226
 #, fuzzy, kde-format
@@ -24667,7 +24659,7 @@ msgstr "El desplazamiento ha fallado."
 #: ekos/focus/focusdiagnosis.cpp:1227
 #, kde-format
 msgid "No problems were found in the Focus setup."
-msgstr ""
+msgstr "No se han encontrado problemas en la configuración del enfoque."
 
 #. i18n: ectx: property (text), widget (QTableWidget, tableWidget)
 #: ekos/focus/focushfrvplot.cpp:44 fitsviewer/fitsheaderdialog.ui:53
@@ -28615,10 +28607,9 @@ msgid ""
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:193
-#, fuzzy, kde-format
-#| msgid "Calibration Failed: drift too short."
+#, kde-format
 msgid "The calibration drift is too short"
-msgstr "La calibración ha fallado: deriva demasiado corta."
+msgstr "La deriva de calibración es demasiado corta"
 
 #: ekos/guide/guidediagnosis.cpp:194
 #, fuzzy, kde-format
@@ -28664,10 +28655,9 @@ msgid "The guide star disappeared from several frames in a row."
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:209
-#, fuzzy, kde-format
-#| msgid "Calibration failed to start."
+#, kde-format
 msgid "Calibration could not start"
-msgstr "No se ha podido iniciar la calibración."
+msgstr "No se ha podido iniciar la calibración"
 
 #: ekos/guide/guidediagnosis.cpp:210
 #, kde-format
@@ -28676,22 +28666,19 @@ msgid ""
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:213
-#, fuzzy, kde-format
-#| msgid "Guide Star found."
+#, kde-format
 msgid "No guide star was found"
-msgstr "Se ha encontrado la estrella guía."
+msgstr "Se ha encontrado ninguna estrella guía"
 
 #: ekos/guide/guidediagnosis.cpp:214
-#, fuzzy, kde-format
-#| msgid "Align could not select its filter."
+#, kde-format
 msgid "Guide could not select a guide star in the frame."
-msgstr "La alineación no puede seleccionar su filtro."
+msgstr "El guiado no puede seleccionar una estrella guía en el fotograma."
 
 #: ekos/guide/guidediagnosis.cpp:217
-#, fuzzy, kde-format
-#| msgid "Guide Star lost."
+#, kde-format
 msgid "The guide star was lost"
-msgstr "Se ha perdido la estrella guía."
+msgstr "Se ha perdido la estrella guía"
 
 #: ekos/guide/guidediagnosis.cpp:218
 #, kde-format
@@ -28701,10 +28688,9 @@ msgid ""
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:222
-#, fuzzy, kde-format
-#| msgid "The camera stopped responding"
+#, kde-format
 msgid "The guide camera stopped responding"
-msgstr "La cámara ha dejado de responder"
+msgstr "La cámara de guiado ha dejado de responder"
 
 #: ekos/guide/guidediagnosis.cpp:223
 #, fuzzy, kde-format
@@ -28757,17 +28743,14 @@ msgid "PHD2 reported: %1"
 msgstr "PHD2: error de JSON: %1"
 
 #: ekos/guide/guidediagnosis.cpp:239
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Guiding Rate"
+#, kde-format
 msgid "Guiding failed"
-msgstr "Índice de guiado"
+msgstr "El guiado ha fallado"
 
 #: ekos/guide/guidediagnosis.cpp:260
-#, fuzzy, kde-format
-#| msgid "Guide star"
+#, kde-format
 msgid "Guide camera"
-msgstr "Estrella guía"
+msgstr "Cámara de guiado"
 
 #: ekos/guide/guidediagnosis.cpp:262
 #, fuzzy, kde-format
@@ -28782,10 +28765,9 @@ msgid "Star moved"
 msgstr "Nombre de la estrella"
 
 #: ekos/guide/guidediagnosis.cpp:269
-#, fuzzy, kde-format
-#| msgid "Pulse:"
+#, kde-format
 msgid "Pulse"
-msgstr "Pulso:"
+msgstr "Pulso"
 
 #: ekos/guide/guidediagnosis.cpp:285
 #, fuzzy, kde-format
@@ -28810,10 +28792,9 @@ msgid "Only %1 stars were found in the guide frame."
 msgstr "Solo se han encontrado %1 estrellas en una exposición de %2 segundos."
 
 #: ekos/guide/guidediagnosis.cpp:312
-#, fuzzy, kde-format
-#| msgid "Connect the camera"
+#, kde-format
 msgid "Focus the guide camera"
-msgstr "Conecte la cámara"
+msgstr "Enfoque la cámara de guiado"
 
 #: ekos/guide/guidediagnosis.cpp:313
 #, kde-format
@@ -28835,10 +28816,9 @@ msgid "Lock the focuser of the guide scope, so it does not slip."
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:327
-#, fuzzy, kde-format
-#| msgid "Use the frame exposure value"
+#, kde-format
 msgid "Use a shorter guide exposure."
-msgstr "Usar el valor de exposición del fotograma"
+msgstr "Use una exposición de guiado más corta."
 
 #: ekos/guide/guidediagnosis.cpp:367 ekos/guide/guidediagnosis.cpp:392
 #, fuzzy, kde-format
@@ -28952,15 +28932,15 @@ msgid "Check that no cable snags as the mount tracks."
 msgstr "Seguimiento de la montura"
 
 #: ekos/guide/guidediagnosis.cpp:500
-#, fuzzy, kde-format
-#| msgid "This could cause the telescope to cross the meridian."
+#, kde-format
 msgid "Shield the telescope from the wind."
-msgstr "Esto puede hacer que el telescopio cruce el meridiano."
+msgstr "Proteja el telescopio del viento."
 
 #: ekos/guide/guidediagnosis.cpp:501
 #, kde-format
 msgid "Check that the guide scope and camera are mounted firmly."
 msgstr ""
+"Compruebe que el telescopio y la cámara de guiado están montados firmemente."
 
 #: ekos/guide/guidediagnosis.cpp:507
 #, fuzzy, kde-format
@@ -28974,16 +28954,14 @@ msgid "Guide waits longer for a passing cloud before it stops."
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:524 ekos/guide/guidediagnosis.cpp:744
-#, fuzzy, kde-format
-#| msgid "Connect the camera"
+#, kde-format
 msgid "Connect the guide camera"
-msgstr "Conecte la cámara"
+msgstr "Conecte la cámara de guiado"
 
 #: ekos/guide/guidediagnosis.cpp:530
-#, fuzzy, kde-format
-#| msgid "Check the camera cable and power"
+#, kde-format
 msgid "Check the guide camera cable and power"
-msgstr "Compruebe el cable y la alimentación de la cámara"
+msgstr "Compruebe el cable y la alimentación de la cámara de guiado"
 
 #: ekos/guide/guidediagnosis.cpp:531
 #, fuzzy, kde-format
@@ -28998,27 +28976,23 @@ msgid "The guide camera did not come back after a driver restart."
 msgstr "No se ha podido reconectar la cámara tras el reinicio del controlador."
 
 #: ekos/guide/guidediagnosis.cpp:533
-#, fuzzy, kde-format
-#| msgid ""
-#| "Check the camera USB cable and use a powered hub if the camera shares one."
+#, kde-format
 msgid ""
 "Check the guide camera USB cable and use a powered hub if the camera shares "
 "one."
 msgstr ""
-"Compruebe el cable USB de la cámara y use un concentrador con alimentación "
-"si la cámara comparte uno."
+"Compruebe el cable USB de la cámara de guiado y use un concentrador con "
+"alimentación si la cámara comparte uno."
 
 #: ekos/guide/guidediagnosis.cpp:534
-#, fuzzy, kde-format
-#| msgid "Use the frame exposure value"
+#, kde-format
 msgid "Use a shorter or better USB cable."
-msgstr "Usar el valor de exposición del fotograma"
+msgstr "Use un cable USB más corto o de más calidad."
 
 #: ekos/guide/guidediagnosis.cpp:535
-#, fuzzy, kde-format
-#| msgid "Restart camera driver"
+#, kde-format
 msgid "Restart the guide camera driver."
-msgstr "Reiniciar el controlador de la cámara"
+msgstr "Reinicie el controlador de la cámara de guiado."
 
 #: ekos/guide/guidediagnosis.cpp:544
 #, kde-format
@@ -29070,22 +29044,19 @@ msgid "A failed dither then only costs one frame instead of stopping guiding."
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:581 ekos/guide/guidediagnosis.cpp:750
-#, fuzzy, kde-format
-#| msgid "The camera %1 is disconnected."
+#, kde-format
 msgid "The guide camera %1 is connected."
-msgstr "La cámara %1 está desconectada."
+msgstr "La cámara de guiado %1 está conectada."
 
 #: ekos/guide/guidediagnosis.cpp:583
-#, fuzzy, kde-format
-#| msgid "The host disconnected."
+#, kde-format
 msgid "The mount is connected."
-msgstr "Se ha desconectado el servidor."
+msgstr "La montura está conectada."
 
 #: ekos/guide/guidediagnosis.cpp:708
-#, fuzzy, kde-format
-#| msgid "Please Check the Alignment Points."
+#, kde-format
 msgid "Check the Guide log"
-msgstr "Compruebe los puntos de alineación."
+msgstr "Compruebe el registro de guiado"
 
 #: ekos/guide/guidediagnosis.cpp:711
 #, kde-format
@@ -29099,10 +29070,9 @@ msgid ""
 msgstr ""
 
 #: ekos/guide/guidediagnosis.cpp:761
-#, fuzzy, kde-format
-#| msgid "Filter set to %1."
+#, kde-format
 msgid "Guide pulses go to %1."
-msgstr "Filtro asignado a %1."
+msgstr "Los pulsos de guiado van a %1."
 
 #: ekos/guide/guidediagnosis.cpp:781
 #, fuzzy, kde-format
@@ -29128,10 +29098,9 @@ msgstr ""
 "su mando."
 
 #: ekos/guide/guidediagnosis.cpp:785
-#, fuzzy, kde-format
-#| msgid "Calibrating"
+#, kde-format
 msgid "Calibrate again."
-msgstr "Calibrando"
+msgstr "Volver a calibrar."
 
 #: ekos/guide/guidediagnosis.cpp:790
 #, kde-format
@@ -37648,10 +37617,9 @@ msgid "Safety monitor monitoring disabled"
 msgstr "Operación del monitor de seguridad desactivada"
 
 #: ekos/scheduler/schedulerutils.cpp:424 ekos/scheduler/schedulerutils.cpp:438
-#, fuzzy, kde-format
-#| msgid "Unable to open file %1"
+#, kde-format
 msgid "Unable to open FITS file %1: %2"
-msgstr "No se puede abrir el archivo %1"
+msgstr "No se puede abrir el archivo FITS %1: %2"
 
 #: ekos/scheduler/schedulerutils.cpp:452
 #, kde-format
@@ -49274,6 +49242,8 @@ msgstr "Servidor de EkosLive en línea"
 #, kde-format
 msgid "Failure diagnosis items the user dismissed for good, as module:itemId."
 msgstr ""
+"Elementos de diagnóstico de fallos que el usuario ha desestimado "
+"permanentemente, como module:itemId."
 
 #. i18n: ectx: label, entry (shutterfulCCDs), group (DarkLibrary)
 #: kstars.kcfg:2092
@@ -50929,6 +50899,8 @@ msgid ""
 "On an Alt-Az mount, turn the rotator while the mount tracks to keep the "
 "camera position angle constant."
 msgstr ""
+"En una montura altacimutal, gira el rotador mientras la montura realiza "
+"seguimiento para mantener constante el ángulo de posición de la cámara."
 
 #. i18n: ectx: whatsthis, entry (RotatorDerotationThreshold), group (Align)
 #: kstars.kcfg:2965
@@ -50937,6 +50909,8 @@ msgid ""
 "Position angle drift in arcminutes that triggers a field derotation "
 "correction."
 msgstr ""
+"Deriva del ángulo de posición en minutos de arco que activa una corrección "
+"de anulación de rotación del campo."
 
 #. i18n: ectx: label, entry (AstrometrySolverWCS), group (Align)
 #: kstars.kcfg:2971
@@ -51276,18 +51250,16 @@ msgstr ""
 
 #. i18n: ectx: label, entry (PAHCorrectionTimeout), group (Align)
 #: kstars.kcfg:3141
-#, fuzzy, kde-format
-#| msgid ""
-#| "Timeout in seconds for automatic polar alignment correction. If the "
-#| "system cannot reach the desired threshold within this period, it aborts."
+#, kde-format
 msgid ""
 "Timeout in seconds for automatic polar alignment correction, not counting "
 "the time the corrector spends moving. If the system cannot reach the desired "
 "threshold within this period, it aborts."
 msgstr ""
 "Tiempo de espera en segundos para la corrección de alineación polar "
-"automática. Si el sistema no puede alcanzar el umbral deseado dentro de este "
-"período, se interrumpe el proceso."
+"automática, sin contar el tiempo que el corrector tarda en moverse. Si el "
+"sistema no puede alcanzar el umbral deseado dentro de este período, se "
+"interrumpe el proceso."
 
 #. i18n: ectx: label, entry (GuideExposure), group (Guide)
 #: kstars.kcfg:3147
@@ -86097,12 +86069,10 @@ msgid "Intelsat"
 msgstr "Intelsat"
 
 #: kstars_i18n.cpp:5650
-#, fuzzy, kde-kuit-format
-#| msgctxt "Satellite group name"
-#| msgid "Iridium"
+#, kde-kuit-format
 msgctxt "Satellite group name"
 msgid "Iridium NEXT"
-msgstr "Iridium"
+msgstr "Iridium NEXT"
 
 #: kstars_i18n.cpp:5651
 #, kde-kuit-format
@@ -96481,9 +96451,7 @@ msgid "Satellite Orbital Elements Update"
 msgstr "Actualización de elementos orbitales de satélites"
 
 #: skycomponents/satellitescomponent.cpp:179
-#, fuzzy, kde-format
-#| msgctxt "name of the failed task, then its error message"
-#| msgid "%1: %2"
+#, kde-format
 msgctxt "satellite group name: error message"
 msgid "%1: %2"
 msgstr "%1: %2"
@@ -96494,6 +96462,9 @@ msgid ""
 "Failed to update the orbital elements of the following satellite groups:\n"
 "%1"
 msgstr ""
+"No se han podido actualizar los elementos orbitales de los siguientes grupos "
+"de satélites:\n"
+"%1"
 
 #: skycomponents/skymapcomposite.cpp:127
 #, kde-format
@@ -96765,7 +96736,7 @@ msgstr "Error desconocido"
 #: skyobjects/satellitegroup.cpp:91
 #, kde-format
 msgid "The server did not return any orbital elements."
-msgstr ""
+msgstr "El servidor no ha devuelto ningún elemento orbital."
 
 #: skyobjects/skyobject.cpp:343 skyobjects/skyobject.cpp:395
 #, kde-format

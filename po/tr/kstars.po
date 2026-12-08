@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2026-12-05 21:22+0300\n"
+"PO-Revision-Date: 2026-12-07 17:28+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -4962,7 +4962,7 @@ msgstr "Yeni konum eklenemiyor; UTC ofseti eksik"
 #: dialogs/locationdialog.cpp:638
 #, kde-format
 msgid "City is Read Only. Change name to add new city."
-msgstr "Şehir saltokunur. Yeni şehir eklemek için adı değiştirin."
+msgstr "Şehir salt okunur. Yeni şehir eklemek için adı değiştirin."
 
 #. i18n: ectx: property (title), widget (QGroupBox, CityGroupBox)
 #: dialogs/locationdialog.ui:50
@@ -32408,7 +32408,7 @@ msgstr "(doldurmak için MCP sunucusunu etkinleştirin)"
 #: ekos/opsekos.cpp:257
 #, kde-format
 msgid "read-only"
-msgstr "saltokunur"
+msgstr "salt okunur"
 
 #: ekos/opsekos.cpp:257
 #, kde-format
@@ -32609,13 +32609,13 @@ msgstr "Yeniden Üret"
 #: ekos/opsekos.ui:448
 #, kde-format
 msgid "Read-only mode (refuse rig control tools)"
-msgstr "Saltokunur kip (teçhizat denetim araçlarını reddet)"
+msgstr "Salt okunur kip (teçhizat denetim araçlarını reddet)"
 
 #. i18n: ectx: property (text), widget (QLabel, mcpROTokenLabel)
 #: ekos/opsekos.ui:457
 #, kde-format
 msgid "Read-only token:"
-msgstr "Saltokunur jeton:"
+msgstr "Salt okunur jeton:"
 
 #. i18n: ectx: property (text), widget (QLabel, mcpFileAccessRootLabel)
 #: ekos/opsekos.ui:532
@@ -51997,7 +51997,7 @@ msgstr "MCP sunucusu kapısı"
 #: kstars.kcfg:4100
 #, kde-format
 msgid "Allow only read-only MCP tools"
-msgstr "Yalnızca saltokunur MCP araçlarına izin ver"
+msgstr "Yalnızca salt okunur MCP araçlarına izin ver"
 
 #. i18n: ectx: label, entry (MCPDisabledTools), group (MCP)
 #: kstars.kcfg:4104
