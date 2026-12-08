@@ -1617,6 +1617,79 @@ void TestFitsData::testChannelBlendOperation()
     }
 }
 
+void TestFitsData::testChannelBlendRegistration_data()
+{
+    QTest::addColumn<int>("naxis");
+
+    QTest::newRow("mono WCS") << 2;
+    // A WCS solved on a color image has a third axis
+    QTest::newRow("color WCS") << 3;
+}
+
+// Verifies that blendRGB() registers a channel onto the reference grid through both WCS,
+// whatever number of axes they have.
+void TestFitsData::testChannelBlendRegistration()
+{
+    QFETCH(int, naxis);
+
+    constexpr int width = 64, height = 48, shift = 5;
+    struct WcsDeleter
+    {
+        void operator()(wcsprm *wcs) const
+        {
+            wcsfree(wcs);
+            delete wcs;
+        }
+    };
+    auto makeWcs = [naxis](double crpix1)
+    {
+        std::unique_ptr<wcsprm, WcsDeleter> wcs(new wcsprm);
+        wcs->flag = -1;
+        if (wcsini(1, naxis, wcs.get()) != 0)
+            return decltype(wcs)();
+        strncpy(wcs->ctype[0], "RA---TAN", 72);
+        strncpy(wcs->ctype[1], "DEC--TAN", 72);
+        wcs->crval[0] = 83.633083;
+        wcs->crval[1] = -5.391111;
+        wcs->crpix[0] = crpix1;
+        wcs->crpix[1] = (height + 1) / 2.0;
+        wcs->cdelt[0] = -0.001;
+        wcs->cdelt[1] = 0.001;
+        if (wcsset(wcs.get()) != 0)
+            return decltype(wcs)();
+        return wcs;
+    };
+
+    // The green channel was solved with the same sky shift pixels further right
+    auto refWcs = makeWcs((width + 1) / 2.0);
+    auto greenWcs = makeWcs((width + 1) / 2.0 + shift);
+    QVERIFY(refWcs && greenWcs);
+
+    cv::Mat red(height, width, CV_32FC1, cv::Scalar(0.0f));
+    cv::Mat green(height, width, CV_32FC1, cv::Scalar(0.0f));
+    red.at<float>(20, 20) = 1000.0f;
+    green.at<float>(20, 20 + shift) = 1000.0f;
+
+    ChannelBlendOperation::WeightedInput redInput{red, 1.0};
+    redInput.wcs = refWcs.get();
+    ChannelBlendOperation::WeightedInput greenInput{green, 1.0};
+    greenInput.wcs = greenWcs.get();
+
+    cv::Mat rgb;
+    const struct wcsprm *outRefWcs = nullptr;
+    QString error;
+    QVERIFY2(ChannelBlendOperation::blendRGB({ redInput }, { greenInput }, { {red, 1.0} }, rgb, outRefWcs, error,
+    false),
+    qPrintable(error));
+    QCOMPARE(outRefWcs, refWcs.get());
+
+    // The green star now sits on the red one
+    const cv::Vec3f star = rgb.at<cv::Vec3f>(20, 20);
+    QVERIFY2(star[1] > 990.0f, qPrintable(QString("green %1").arg(star[1])));
+    QVERIFY2(rgb.at<cv::Vec3f>(20, 20 + shift)[1] < 10.0f,
+             qPrintable(QString("green %1").arg(rgb.at<cv::Vec3f>(20, 20 + shift)[1])));
+}
+
 void TestFitsData::testDetectStarTrailing()
 {
     const int size = 200;

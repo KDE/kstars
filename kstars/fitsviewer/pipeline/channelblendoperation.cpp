@@ -40,7 +40,10 @@ bool ChannelBlendOperation::registerToReference(cv::Mat &image, const struct wcs
     const int rowsPerChunk = std::max(1, std::min(height, targetChunkPoints / std::max(1, width)));
     const size_t maxPoints = static_cast<size_t>(rowsPerChunk) * width;
 
-    std::vector<double> pixcrd(2 * maxPoints), imgcrd(2 * maxPoints), world(2 * maxPoints);
+    // wcslib reads and writes one coordinate per WCS axis, and a color image has a third
+    // axis, so each point takes as many elements as the larger of the two WCS has axes.
+    const int nelem = std::max({2, refWcs->naxis, imageWcs->naxis});
+    std::vector<double> pixcrd(nelem * maxPoints), imgcrd(nelem * maxPoints), world(nelem * maxPoints);
     std::vector<double> phi(maxPoints), theta(maxPoints);
     std::vector<int> stat(maxPoints);
 
@@ -55,15 +58,15 @@ bool ChannelBlendOperation::registerToReference(cv::Mat &image, const struct wcs
             for (int x = 0; x < width; x++)
             {
                 const size_t i = static_cast<size_t>(r) * width + x;
-                pixcrd[2 * i]     = x + 1.0;      // wcslib is 1-based
-                pixcrd[2 * i + 1] = y0 + r + 1.0;
+                pixcrd[nelem * i]     = x + 1.0;      // wcslib is 1-based
+                pixcrd[nelem * i + 1] = y0 + r + 1.0;
             }
         }
 
         // WCSERR_BAD_PIX / WCSERR_BAD_WORLD are per-point and reported via stat[] — a
         // frame corner that projects off the sphere is normal and just leaves that
         // pixel unmapped. Any other status is a broken wcsprm, which is fatal.
-        int status = wcsp2s(const_cast<struct wcsprm *>(refWcs), nPoints, 2, pixcrd.data(), imgcrd.data(),
+        int status = wcsp2s(const_cast<struct wcsprm *>(refWcs), nPoints, nelem, pixcrd.data(), imgcrd.data(),
                             phi.data(), theta.data(), world.data(), stat.data());
         if (status != WCSERR_SUCCESS && status != WCSERR_BAD_PIX)
         {
@@ -76,7 +79,7 @@ bool ChannelBlendOperation::registerToReference(cv::Mat &image, const struct wcs
         if (refHadBadPoints)
             refStat.assign(stat.begin(), stat.begin() + nPoints);
 
-        status = wcss2p(const_cast<struct wcsprm *>(imageWcs), nPoints, 2, world.data(), phi.data(), theta.data(),
+        status = wcss2p(const_cast<struct wcsprm *>(imageWcs), nPoints, nelem, world.data(), phi.data(), theta.data(),
                         imgcrd.data(), pixcrd.data(), stat.data());
         if (status != WCSERR_SUCCESS && status != WCSERR_BAD_WORLD)
         {
@@ -98,8 +101,8 @@ bool ChannelBlendOperation::registerToReference(cv::Mat &image, const struct wcs
                     row[x] = cv::Vec2f(-1.0f, -1.0f);
                     continue;
                 }
-                const float sx = static_cast<float>(pixcrd[2 * i] - 1.0);
-                const float sy = static_cast<float>(pixcrd[2 * i + 1] - 1.0);
+                const float sx = static_cast<float>(pixcrd[nelem * i] - 1.0);
+                const float sy = static_cast<float>(pixcrd[nelem * i + 1] - 1.0);
                 row[x] = cv::Vec2f(sx, sy);
                 if (sx >= 0.0f && sy >= 0.0f && sx <= width - 1.0f && sy <= height - 1.0f)
                     insideCount++;

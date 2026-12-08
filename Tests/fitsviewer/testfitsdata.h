@@ -71,6 +71,8 @@ class TestFitsData : public QObject
         void testSaturationOperation();
         void testContrastOperation();
         void testChannelBlendOperation();
+        void testChannelBlendRegistration_data();
+        void testChannelBlendRegistration();
         void testDetectStarTrailing();
 
         // How captured raw colour frames are debayered for display
