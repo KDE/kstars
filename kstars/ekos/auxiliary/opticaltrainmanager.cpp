@@ -7,6 +7,7 @@
 #include "opticaltrainmanager.h"
 #include "opticaltraindbusinterface.h"
 #include <kstars_debug.h>
+#include "ekos_debug.h"
 
 #include "ksnotification.h"
 #include "kstarsdata.h"
@@ -559,6 +560,13 @@ QString OpticalTrainManager::addOpticalTrain(uint8_t index, const QString &name)
 ////////////////////////////////////////////////////////////////////////////
 void OpticalTrainManager::addOpticalTrain(const QJsonObject &value)
 {
+    // EkosLive can send this as soon as Ekos started, before setProfile() is called once all devices are ready.
+    if (!m_Profile)
+    {
+        qCWarning(KSTARS_EKOS) << "Cannot add optical train" << value["name"].toString() << "before the profile is loaded.";
+        return;
+    }
+
     auto newTrain = value.toVariantMap();
     newTrain["profile"] = m_Profile->id;
     KStarsData::Instance()->userdb()->AddOpticalTrain(newTrain);
