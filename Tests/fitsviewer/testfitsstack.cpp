@@ -9,6 +9,7 @@
 #include <QTest>
 
 #include <wcs.h>
+#include <wcsfix.h>
 
 #include <cmath>
 #include <cstring>
@@ -41,12 +42,13 @@ struct WcsDeleter
 };
 using WcsPtr = std::unique_ptr<wcsprm, WcsDeleter>;
 
-// A plate-solved TAN WCS for a full resolution sub centered on ra/dec and rotated by rotationDeg
-WcsPtr makeWcs(double ra, double dec, double rotationDeg)
+// A plate-solved TAN WCS for a full resolution sub centered on ra/dec and rotated by rotationDeg.
+// A color sub has a third axis, and so does its WCS.
+WcsPtr makeWcs(double ra, double dec, double rotationDeg, int naxis)
 {
     WcsPtr wcs(new wcsprm);
     wcs->flag = -1;
-    if (wcsini(1, 2, wcs.get()) != 0)
+    if (wcsini(1, naxis, wcs.get()) != 0)
         return nullptr;
 
     std::strcpy(wcs->ctype[0], "RA---TAN");
@@ -61,8 +63,8 @@ WcsPtr makeWcs(double ra, double dec, double rotationDeg)
     const double rotation = rotationDeg * M_PI / 180.0;
     wcs->pc[0] = std::cos(rotation);
     wcs->pc[1] = -std::sin(rotation);
-    wcs->pc[2] = std::sin(rotation);
-    wcs->pc[3] = std::cos(rotation);
+    wcs->pc[naxis] = std::sin(rotation);
+    wcs->pc[naxis + 1] = std::cos(rotation);
 
     if (wcsset(wcs.get()) != 0)
         return nullptr;
@@ -76,6 +78,7 @@ void TestFitsStack::testCalcWarpMatrix_data()
     QTest::addColumn<double>("rotationDeg");
     QTest::addColumn<double>("raOffsetFrames");
     QTest::addColumn<bool>("expectAligned");
+    QTest::addColumn<int>("naxis");
 
     const QList<QPair<StackDownscale, QString>> downscales
     {
@@ -89,12 +92,15 @@ void TestFitsStack::testCalcWarpMatrix_data()
     {
         const QByteArray nameBytes = downscale.second.toLatin1();
         const char *name = nameBytes.constData();
-        QTest::addRow("%s same pier side", name) << static_cast<int>(downscale.first) << 0.0 << 0.0 << true;
+        QTest::addRow("%s same pier side", name) << static_cast<int>(downscale.first) << 0.0 << 0.0 << true << 2;
         // A meridian flip rotates the frame 180 degrees about its center
-        QTest::addRow("%s meridian flip", name) << static_cast<int>(downscale.first) << 180.0 << 0.0 << true;
-        QTest::addRow("%s flip with small offset", name) << static_cast<int>(downscale.first) << 180.0 << 0.02 << true;
+        QTest::addRow("%s meridian flip", name) << static_cast<int>(downscale.first) << 180.0 << 0.0 << true << 2;
+        QTest::addRow("%s flip with small offset", name) << static_cast<int>(downscale.first) << 180.0 << 0.02 << true << 2;
         // A sub whose center is most of a frame away has to be rejected
-        QTest::addRow("%s wrong target", name) << static_cast<int>(downscale.first) << 0.0 << 0.75 << false;
+        QTest::addRow("%s wrong target", name) << static_cast<int>(downscale.first) << 0.0 << 0.75 << false << 2;
+        // Color subs have a 3-axis WCS
+        QTest::addRow("%s color flip with small offset", name) << static_cast<int>(downscale.first) << 180.0 << 0.02 << true
+                << 3;
     }
 }
 
@@ -104,14 +110,15 @@ void TestFitsStack::testCalcWarpMatrix()
     QFETCH(double, rotationDeg);
     QFETCH(double, raOffsetFrames);
     QFETCH(bool, expectAligned);
+    QFETCH(int, naxis);
 
     const double ra = 1.0;
     const double dec = 66.0;
     // Offset along RA by a fraction of the frame width (on sky, so scaled by cos(dec))
     const double raOffset = raOffsetFrames * FULL_WIDTH * PIXEL_SCALE_DEG / std::cos(dec * M_PI / 180.0);
 
-    WcsPtr master = makeWcs(ra, dec, 0.0);
-    WcsPtr sub = makeWcs(ra + raOffset, dec, rotationDeg);
+    WcsPtr master = makeWcs(ra, dec, 0.0, naxis);
+    WcsPtr sub = makeWcs(ra + raOffset, dec, rotationDeg, naxis);
     QVERIFY(master);
     QVERIFY(sub);
 
@@ -135,9 +142,9 @@ void TestFitsStack::testCalcWarpMatrix()
     QCOMPARE(warp.rows, 3);
     QCOMPARE(warp.cols, 3);
 
-    double world[2], imgcrd[2], pixcrd[2], phi, theta;
-    int stat[1];
-    const double masterCenter[2] = { (FULL_WIDTH + 1) / 2.0, (FULL_HEIGHT + 1) / 2.0 };
+    double world[NWCSFIX] = {0}, imgcrd[NWCSFIX], pixcrd[NWCSFIX], phi, theta;
+    int stat[NWCSFIX];
+    const double masterCenter[NWCSFIX] = { (FULL_WIDTH + 1) / 2.0, (FULL_HEIGHT + 1) / 2.0 };
     QCOMPARE(wcsp2s(master.get(), 1, 2, masterCenter, imgcrd, &phi, &theta, world, stat), 0);
     QCOMPARE(wcss2p(sub.get(), 1, 2, world, &phi, &theta, imgcrd, pixcrd, stat), 0);
 
