@@ -6640,8 +6640,9 @@ bool FITSData::findWCSBounds(double &minRA, double &maxRA, double &minDec, doubl
 
     auto updateMinMax = [&](int x, int y)
     {
-        int stat[2];
-        double imgcrd[2], phi, pixcrd[2], theta, world[2];
+        // One coordinate per WCS axis: a color image has a third axis
+        int stat[NWCSFIX];
+        double imgcrd[NWCSFIX], phi, pixcrd[NWCSFIX] = {0}, theta, world[NWCSFIX];
 
         pixcrd[0] = x;
         pixcrd[1] = y;
@@ -6771,8 +6772,9 @@ bool FITSData::findObjectsInImage(SkyPoint startPoint, SkyPoint endPoint)
         }
     }
 
-    double world[2], phi, theta, imgcrd[2], pixcrd[2];
-    int stat[2];
+    // wcslib reads and writes one coordinate per WCS axis, and a color image has a third axis.
+    double world[NWCSFIX] = {0}, phi, theta, imgcrd[NWCSFIX], pixcrd[NWCSFIX];
+    int stat[NWCSFIX];
     for (auto &object : list)
     {
         world[0] = object->ra0().Degrees();
@@ -6801,7 +6803,7 @@ bool FITSData::findObjectsInImage(SkyPoint startPoint, SkyPoint endPoint)
                     const double halfMajorDeg = dso->a() / 2.0 / 60.0;
                     const double halfMinorDeg = (dso->b() > 0 ? dso->b() : dso->a()) / 2.0 / 60.0;
 
-                    double majorWorld[2], minorWorld[2], majorPix[2], minorPix[2];
+                    double majorWorld[NWCSFIX] = {0}, minorWorld[NWCSFIX] = {0}, majorPix[NWCSFIX], minorPix[NWCSFIX];
                     majorWorld[0] = world[0] + halfMajorDeg * std::sin(paRad) / cosDec;
                     majorWorld[1] = world[1] + halfMajorDeg * std::cos(paRad);
                     minorWorld[0] = world[0] + halfMinorDeg * std::sin(paRad + M_PI_2) / cosDec;
@@ -7190,8 +7192,9 @@ bool FITSData::addCatObject(const int num, const QString name, const QString typ
     catObject.highlight = false;
     catObject.show = getCatObjectFilter(type);
 
-    double world[2], phi, theta, imgcrd[2], pixcrd[2];
-    int stat[2];
+    // One coordinate per WCS axis: a color image has a third axis
+    double world[NWCSFIX] = {0}, phi, theta, imgcrd[NWCSFIX], pixcrd[NWCSFIX];
+    int stat[NWCSFIX];
 
     world[0] = r.Degrees();
     world[1] = d.Degrees();
