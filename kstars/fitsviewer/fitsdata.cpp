@@ -3183,6 +3183,14 @@ bool FITSData::loadFITSImage(const QByteArray &buffer, const bool isCompressed)
             m_Statistics.channels = 1;
     }
 
+    // Statistic keeps per-channel values in fixed 3-element arrays, so a cube
+    // with more planes than that can only be handled as a mono image.
+    if (naxes[2] > 3)
+    {
+        qCWarning(KSTARS_FITS) << "FITS cube with" << naxes[2] << "planes, using the first plane only.";
+        m_Statistics.channels = 1;
+    }
+
     m_ImageBufferSize = m_Statistics.samples_per_channel * m_Statistics.channels * m_Statistics.bytesPerPixel;
     m_ImageBuffer = new uint8_t[m_ImageBufferSize];
     if (m_ImageBuffer == nullptr)
