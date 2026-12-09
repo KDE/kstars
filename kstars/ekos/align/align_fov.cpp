@@ -8,6 +8,7 @@
 
 #include "align.h"
 #include "align_p.h"
+#include "alignfov.h"
 #include "fov.h"
 #include "opsastrometry.h"
 #include "polaralignmentassistant.h"
@@ -91,18 +92,12 @@ void Align::calculateEffectiveFocalLength(double newFOVW)
     if (newFOVW < 0 || isEqual(newFOVW, m_FOVWidth))
         return;
 
-    auto reducedFocalLength = m_Reducer * m_FocalLength;
-    double new_focal_length = 0;
+    const double new_focal_length = AlignFOV::focalLengthFromFOV(newFOVW, m_CameraWidth, m_CameraPixelWidth, m_FocalRatio > 0);
+    const double effectiveFocalLength = AlignFOV::effectiveFocalLength(new_focal_length, m_FocalLength, m_Reducer);
 
-    if (m_FocalRatio > 0)
-        new_focal_length = ((m_CameraWidth * m_CameraPixelWidth / 1000.0) / tan(newFOVW * dms::DegToRad / 120.0)) / 2;
-    else
-        new_focal_length = ((m_CameraWidth * m_CameraPixelWidth / 1000.0) * 206264.8062470963552) / (newFOVW * 60.0);
-    double focal_diff = std::abs(new_focal_length - reducedFocalLength);
-
-    if (focal_diff > 1)
+    if (effectiveFocalLength > 0)
     {
-        m_EffectiveFocalLength = new_focal_length / m_Reducer;
+        m_EffectiveFocalLength = effectiveFocalLength;
         appendLogText(i18n("Effective telescope focal length is updated to %1 mm (FL: %2 Reducer: %3 W: %4 Pitch: %5 FOVW: %6).",
                            m_EffectiveFocalLength,
                            m_FocalLength,
@@ -116,8 +111,8 @@ void Align::calculateEffectiveFocalLength(double newFOVW)
 void Align::calculateFOV()
 {
     auto reducedFocalLength = m_Reducer * m_FocalLength;
-    auto reducecdEffectiveFocalLength = m_Reducer * m_EffectiveFocalLength;
     auto reducedFocalRatio = m_Reducer * m_FocalRatio;
+    const int binning = alignBinning->currentIndex() + 1;
 
     if (m_FocalRatio > 0)
     {
@@ -136,7 +131,7 @@ void Align::calculateFOV()
     // Calculate FOV
 
     // Pix Scale
-    m_FOVPixelScale = (m_FOVWidth * (alignBinning->currentIndex() + 1)) / m_CameraWidth;
+    m_FOVPixelScale = (m_FOVWidth * binning) / m_CameraWidth;
 
     // FOV in arcmins
     m_FOVWidth /= 60.0;
@@ -144,6 +139,7 @@ void Align::calculateFOV()
 
     double calculated_fov_x = m_FOVWidth;
     double calculated_fov_y = m_FOVHeight;
+    double calculated_pixel_scale = m_FOVPixelScale;
 
     QString calculatedFOV = (QString("%1' x %2'").arg(m_FOVWidth, 0, 'f', 1).arg(m_FOVHeight, 0, 'f', 1));
 
@@ -154,31 +150,6 @@ void Align::calculateFOV()
             i18n("Warning! The calculated field of view (%1) is out of bounds. Ensure the telescope focal length and camera pixel size are correct.",
                  calculatedFOV));
         return;
-    }
-
-    FocalLengthOut->setText(QString("%1 (%2)").arg(reducedFocalLength, 0, 'f', 1).
-                            arg(m_EffectiveFocalLength > 0 ? reducecdEffectiveFocalLength : reducedFocalLength, 0, 'f', 1));
-    // DSLR
-    if (m_FocalRatio > 0)
-        FocalRatioOut->setText(QString("%1 (%2)").arg(reducedFocalRatio, 0, 'f', 1).
-                               arg(m_EffectiveFocalLength > 0 ? reducecdEffectiveFocalLength / m_Aperture : reducedFocalRatio, 0,
-                                   'f', 1));
-    // Telescope
-    else if (m_Aperture > 0)
-        FocalRatioOut->setText(QString("%1 (%2)").arg(reducedFocalLength / m_Aperture, 0, 'f', 1).
-                               arg(m_EffectiveFocalLength > 0 ? reducecdEffectiveFocalLength / m_Aperture : reducedFocalLength / m_Aperture, 0,
-                                   'f', 1));
-    ReducerOut->setText(QString("%1x").arg(m_Reducer, 0, 'f', 2));
-
-    if (m_EffectiveFocalLength > 0)
-    {
-        double focal_diff = std::abs(m_EffectiveFocalLength  - m_FocalLength);
-        if (focal_diff < 5)
-            FocalLengthOut->setStyleSheet("color:green");
-        else if (focal_diff < 15)
-            FocalLengthOut->setStyleSheet("color:yellow");
-        else
-            FocalLengthOut->setStyleSheet("color:red");
     }
 
     // JM 2018-04-20 Above calculations are for RAW FOV. Starting from 2.9.5, we are using EFFECTIVE FOV
@@ -194,13 +165,55 @@ void Align::calculateFOV()
                  calculatedFOV));
         m_FOVWidth = calculated_fov_x;
         m_FOVHeight = calculated_fov_y;
+        m_FOVPixelScale = calculated_pixel_scale;
+        m_EffectiveFocalLength = -1;
         m_EffectiveFOVPending = true;
     }
     else
     {
         m_EffectiveFOVPending = false;
         FOVOut->setToolTip(i18n("<p>Effective field of view size in arcminutes.</p>"));
+
+        // The effective focal length and the pixel scale are not stored, derive them from the effective FOV.
+        // Otherwise they keep the nominal values after a restart, and since the pixel scale then matches the nominal one,
+        // the next solve does not update them either.
+        const double measuredFocalLength = AlignFOV::focalLengthFromFOV(m_FOVWidth, m_CameraWidth, m_CameraPixelWidth,
+                                           m_FocalRatio > 0);
+        m_EffectiveFocalLength = AlignFOV::effectiveFocalLength(measuredFocalLength, m_FocalLength, m_Reducer);
+
+        const double pixelScale = AlignFOV::pixelScaleFromFOV(m_FOVWidth, m_CameraWidth, binning);
+        if (pixelScale > 0)
+            m_FOVPixelScale = pixelScale;
     }
+
+    const double reducedEffectiveFocalLength = m_Reducer * m_EffectiveFocalLength;
+
+    FocalLengthOut->setText(QString("%1 (%2)").arg(reducedFocalLength, 0, 'f', 1).
+                            arg(m_EffectiveFocalLength > 0 ? reducedEffectiveFocalLength : reducedFocalLength, 0, 'f', 1));
+    // DSLR
+    if (m_FocalRatio > 0)
+        FocalRatioOut->setText(QString("%1 (%2)").arg(reducedFocalRatio, 0, 'f', 1).
+                               arg(m_EffectiveFocalLength > 0 ? reducedEffectiveFocalLength / m_Aperture : reducedFocalRatio, 0,
+                                   'f', 1));
+    // Telescope
+    else if (m_Aperture > 0)
+        FocalRatioOut->setText(QString("%1 (%2)").arg(reducedFocalLength / m_Aperture, 0, 'f', 1).
+                               arg(m_EffectiveFocalLength > 0 ? reducedEffectiveFocalLength / m_Aperture : reducedFocalLength / m_Aperture, 0,
+                                   'f', 1));
+    ReducerOut->setText(QString("%1x").arg(m_Reducer, 0, 'f', 2));
+
+    if (m_EffectiveFocalLength > 0)
+    {
+        double focal_diff = std::abs(m_EffectiveFocalLength  - m_FocalLength);
+        if (focal_diff < 5)
+            FocalLengthOut->setStyleSheet("color:green");
+        else if (focal_diff < 15)
+            FocalLengthOut->setStyleSheet("color:yellow");
+        else
+            FocalLengthOut->setStyleSheet("color:red");
+    }
+    else
+        FocalLengthOut->setStyleSheet(QString());
 
     solverFOV->setSize(m_FOVWidth, m_FOVHeight);
     sensorFOV->setSize(m_FOVWidth, m_FOVHeight);

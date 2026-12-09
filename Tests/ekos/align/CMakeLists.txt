@@ -31,3 +31,8 @@ ADD_EXECUTABLE( testpaccorrectionplanner testpaccorrectionplanner.cpp )
 TARGET_LINK_LIBRARIES( testpaccorrectionplanner ${TEST_LIBRARIES})
 ADD_TEST( NAME PACCorrectionPlannerTest COMMAND testpaccorrectionplanner )
 SET_TESTS_PROPERTIES( PACCorrectionPlannerTest PROPERTIES LABELS "stable")
+
+ADD_EXECUTABLE( testalignfov testalignfov.cpp )
+TARGET_LINK_LIBRARIES( testalignfov ${TEST_LIBRARIES})
+ADD_TEST( NAME AlignFOVTest COMMAND testalignfov )
+SET_TESTS_PROPERTIES( AlignFOVTest PROPERTIES LABELS "stable")

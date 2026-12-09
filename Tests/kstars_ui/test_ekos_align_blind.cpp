@@ -81,6 +81,18 @@ void TestEkosAlignBlind::testWrongFOV()
     QVERIFY(verifySolution(0, 0));
     QVERIFY(logContains("Retrying without scale constraint"));
 
+    // Align uses the measured optics from now on, not the ones of the train
+    const double focalLength = solvedFocalLength();
+    QVERIFY(verifyEffectiveOptics(focalLength, 1e-3));
+
+    // Align stores only the effective FOV. Switch to a train configuration without it, where Align must drop the
+    // effective focal length, and back, where it must restore the focal length and the pixel scale from the stored
+    // effective FOV alone, as after a restart.
+    QVERIFY(setTrainReducer(1.0));
+    QVERIFY(verifyEffectiveOptics(m_TrueFocalLength, PIXSCALE_TOLERANCE));
+    QVERIFY(setTrainReducer(reducer));
+    QVERIFY(verifyEffectiveOptics(focalLength, 1e-3));
+
     // Align learns the effective FOV from the solution, so the next solve succeeds with the scale hint
     m_AlignLog.clear();
     QVERIFY(captureAndSolve());
@@ -243,6 +255,38 @@ bool TestEkosAlignBlind::verifySolution(double raOffset, double deOffset)
     KVERIFY2_SUB(std::abs(m_SolvedPixScale / truePixScale - 1.0) < PIXSCALE_TOLERANCE,
                  QString("Solved pixel scale %1 differs from the true pixel scale %2")
                  .arg(m_SolvedPixScale).arg(truePixScale).toLocal8Bit());
+    return true;
+}
+
+double TestEkosAlignBlind::solvedFocalLength()
+{
+    Ekos::Align *align = Ekos::Manager::Instance()->alignModule();
+    QComboBox *alignBinning = align->findChild<QComboBox *>("alignBinning");
+    if (alignBinning == nullptr || m_SolvedPixScale <= 0)
+        return -1;
+    return 206.2648062 * align->cameraInfo()[2] * (alignBinning->currentIndex() + 1) / m_SolvedPixScale;
+}
+
+bool TestEkosAlignBlind::verifyEffectiveOptics(double focalLength, double tolerance)
+{
+    Ekos::Align *align = Ekos::Manager::Instance()->alignModule();
+    KVERIFY_SUB(focalLength > 0);
+
+    // Pixel scale that Align uses for the scale hint and to decide whether a solve measured a new FOV
+    KTRY_GADGET_SUB(align, QComboBox, alignBinning);
+    const double pixScale = 206.2648062 * align->cameraInfo()[2] * (alignBinning->currentIndex() + 1) / focalLength;
+    KVERIFY2_SUB(std::abs(align->fov()[2] / pixScale - 1.0) < tolerance,
+                 QString("Align pixel scale %1 differs from %2").arg(align->fov()[2]).arg(pixScale).toLocal8Bit());
+
+    // The focal length field shows "nominal (effective)"
+    KTRY_GADGET_SUB(align, QLineEdit, FocalLengthOut);
+    const QRegularExpressionMatch match = QRegularExpression("\\(([\\d.]+)\\)").match(FocalLengthOut->text());
+    KVERIFY2_SUB(match.hasMatch(), QString("No effective focal length in \"%1\"").arg(FocalLengthOut->text()).toLocal8Bit());
+    const double effective = match.captured(1).toDouble();
+    // The field rounds to 0.1 mm
+    KVERIFY2_SUB(std::abs(effective - focalLength) < focalLength * tolerance + 0.05,
+                 QString("Effective focal length %1 differs from %2 (%3)")
+                 .arg(effective).arg(focalLength).arg(FocalLengthOut->text()).toLocal8Bit());
     return true;
 }
 

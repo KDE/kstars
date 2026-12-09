@@ -68,6 +68,19 @@ class TestEkosAlignBlind : public QObject
         bool verifySolution(double raOffset, double deOffset);
 
         /**
+         * @brief Verify the optics Align uses for the next solve: the pixel scale, and the effective focal length
+         *        shown in brackets, which includes the reducer
+         * @param focalLength expected focal length in mm in front of the sensor
+         * @param tolerance allowed relative deviation
+         */
+        bool verifyEffectiveOptics(double focalLength, double tolerance);
+
+        /**
+         * @brief Focal length in mm in front of the sensor that gives the last solved pixel scale
+         */
+        double solvedFocalLength();
+
+        /**
          * @brief Check if the align log contains a message
          */
         bool logContains(const QString &text) const;
@@ -89,7 +102,8 @@ class TestEkosAlignBlind : public QObject
 
         /**
          * @brief The optical train has a wrong reducer or barlow. Align must retry without
-         *        the image scale and then learn the effective FOV.
+         *        the image scale and then learn the effective FOV. It must restore the effective
+         *        focal length and pixel scale from the stored effective FOV, as after a restart.
          */
         void testWrongFOV_data();
         void testWrongFOV();

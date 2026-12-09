@@ -133,3 +133,25 @@ simulators in `Tests/kstars_ui/test_ekos_align_diagnosis.cpp`.
 ./build/Tests/ekos/align/testindexfiles -v2
 ./build/Tests/ekos/align/testaligndiagnosis -v2
 ```
+
+---
+
+### `testalignfov.cpp` — Effective FOV conversions
+
+Tests `Ekos::AlignFOV` (`kstars/ekos/align/alignfov.h`), the pure helpers Align uses to turn the
+effective FOV measured by the solver into the effective focal length and the pixel scale. Align
+stores only the effective FOV, so it uses these helpers to restore both when the FOV is loaded
+again, e.g. after KStars restarts. No KStars window.
+
+- **`testFocalLengthFromFOV`** — converting the FOV Align calculates for a focal length back gives
+  the same focal length, for telescopes and camera lenses.
+- **`testPixelScaleFromFOV`** — arcseconds per binned pixel, and invalid inputs.
+- **`testEffectiveFocalLength`** — the effective focal length without reducer or barlow, and -1
+  when it is within 1 mm of the nominal focal length.
+- **`testRestoreAfterRestart`** — values from a reproduction with the CCD simulator: the restored
+  effective focal length and the measured pixel scale, which differs from the nominal one by less
+  than the 0.005"/px threshold that made the next solve skip the update.
+
+```bash
+./build/Tests/ekos/align/testalignfov -v2
+```
