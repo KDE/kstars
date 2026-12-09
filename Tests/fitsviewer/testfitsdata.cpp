@@ -2182,6 +2182,9 @@ void TestFitsData::testChannelMinMax_data()
         QTest::newRow(type + ", middle channel widest") << isFloat << QVector<double> { 2000, 500, 1000 }
                 << QVector<double> { 2100, 5000, 1200 };
     }
+    // The maximum starts below every value, not at the smallest positive float
+    QTest::newRow("float, negative channels") << true << QVector<double> { -500, -300, -200 }
+            << QVector<double> { -100, -50, -10 };
 }
 
 // Every channel of a colour image has its own minimum and maximum

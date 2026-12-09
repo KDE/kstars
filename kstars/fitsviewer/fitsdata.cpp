@@ -5084,7 +5084,7 @@ QPair<T, T> FITSData::getParitionMinMax(uint32_t start, uint32_t stride, bool ro
 {
     auto * buffer = reinterpret_cast<T *>(roi ? m_ImageRoiBuffer : m_ImageBuffer);
     T min = std::numeric_limits<T>::max();
-    T max = std::numeric_limits<T>::min();
+    T max = std::numeric_limits<T>::lowest();
 
     uint32_t end = start + stride;
 
@@ -5111,7 +5111,7 @@ void FITSData::calculateMinMax(bool roi)
     {
         // Each channel starts afresh, so it does not inherit the extremes of the previous ones
         T min = std::numeric_limits<T>::max();
-        T max = std::numeric_limits<T>::min();
+        T max = std::numeric_limits<T>::lowest();
 
         uint32_t cStart = n * (roi ? m_ROIStatistics.samples_per_channel : m_Statistics.samples_per_channel);
 

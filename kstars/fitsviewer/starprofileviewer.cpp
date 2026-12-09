@@ -774,7 +774,7 @@ void StarProfileViewer::getSubFrameMinMax(float *subFrameMin, float *subFrameMax
 {
     auto *buffer = reinterpret_cast<T const *>(imageData->getImageBuffer());
     T min = std::numeric_limits<T>::max();
-    T max = std::numeric_limits<T>::min();
+    T max = std::numeric_limits<T>::lowest();
     int width = imageData->width();
     for (int y = subFrame.y(); y < subFrame.y() + subFrame.height(); y++)
     {
