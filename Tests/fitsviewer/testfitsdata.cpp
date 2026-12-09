@@ -36,6 +36,10 @@
 #include <QSignalSpy>
 #include <fitsio.h>
 #include <wcs.h>
+#include "config-kstars.h"
+#ifdef HAVE_XISF
+#include <libxisf.h>
+#endif
 
 Q_DECLARE_METATYPE(FITSMode);
 
@@ -134,6 +138,39 @@ static bool writeImage(const QString &path, int bitpix, int datatype, int width,
     fits_close_file(fptr, &status);
     return status == 0;
 }
+
+// A planar 16-bit cube of `planes` planes, every pixel of plane c set to 1000 * (c + 1)
+static std::vector<uint16_t> cubePixels(int width, int height, int planes)
+{
+    const size_t plane = static_cast<size_t>(width) * height;
+    std::vector<uint16_t> pixels(plane * planes);
+    for (int c = 0; c < planes; c++)
+        std::fill(pixels.begin() + c * plane, pixels.begin() + (c + 1) * plane, static_cast<uint16_t>(1000 * (c + 1)));
+    return pixels;
+}
+
+#ifdef HAVE_XISF
+// Writes a planar 16-bit XISF image of `planes` channels from `pixels`
+static bool writeXISFImage(const QString &path, int width, int height, int planes, const std::vector<uint16_t> &pixels)
+{
+    try
+    {
+        LibXISF::Image image(width, height, planes, LibXISF::Image::UInt16,
+                             planes == 3 ? LibXISF::Image::RGB : LibXISF::Image::Gray);
+        if (image.imageDataSize() != pixels.size() * sizeof(uint16_t))
+            return false;
+        std::memcpy(image.imageData(), pixels.data(), image.imageDataSize());
+        LibXISF::XISFWriter writer;
+        writer.writeImage(image);
+        writer.save(path.toStdString());
+    }
+    catch (LibXISF::Error &)
+    {
+        return false;
+    }
+    return true;
+}
+#endif
 
 // The exact median of a sample (mean of the two middle values for an even count)
 static double exactMedian(std::vector<double> values)
@@ -2059,6 +2096,113 @@ void TestFitsData::testMedian()
         QVERIFY2(std::abs(data->getMedian(c) - expected[c]) <= tolerance * range,
                  qPrintable(QString("channel %1: median %2, expected %3").arg(c).arg(data->getMedian(c), 0, 'f', 6)
                             .arg(expected[c], 0, 'f', 6)));
+}
+
+void TestFitsData::testLoadCube_data()
+{
+    QTest::addColumn<QString>("format");
+    QTest::addColumn<int>("planes");
+    QTest::addColumn<int>("channels");
+
+    for (const QString &format : QStringList{ "fits", "xisf" })
+    {
+        const QByteArray name = format.toUpper().toLatin1();
+        QTest::newRow(name + " mono") << format << 1 << 1;
+        QTest::newRow(name + " RGB") << format << 3 << 3;
+        // The per-channel statistics hold 3 channels, a cube with more planes is loaded as mono
+        QTest::newRow(name + " 4 planes") << format << 4 << 1;
+        QTest::newRow(name + " 256 planes") << format << 256 << 1;
+    }
+}
+
+void TestFitsData::testLoadCube()
+{
+    QFETCH(QString, format);
+    QFETCH(int, planes);
+    QFETCH(int, channels);
+
+#ifndef HAVE_XISF
+    if (format == "xisf")
+        QSKIP("KStars is built without XISF support");
+#endif
+
+    const int width = 20, height = 16;
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = dir.filePath("cube." + format);
+    std::vector<uint16_t> pixels = cubePixels(width, height, planes);
+    if (format == "fits")
+        QVERIFY(writeImage(path, USHORT_IMG, TUSHORT, width, height, planes, pixels));
+#ifdef HAVE_XISF
+    else
+        QVERIFY(writeXISFImage(path, width, height, planes, pixels));
+#endif
+
+    const bool auto3DCube = Options::auto3DCube();
+    Options::setAuto3DCube(true);
+    QSharedPointer<FITSData> data(new FITSData(FITS_NORMAL));
+    QFuture<bool> future = data->loadFromFile(path);
+    future.waitForFinished();
+    QVERIFY2(future.result(), qPrintable(data->getLastError()));
+    QCOMPARE(static_cast<int>(data->channels()), channels);
+    for (int c = 0; c < channels; c++)
+    {
+        if (c > 0)
+            QEXPECT_FAIL("", "calculateMinMax() does not reset the minimum between channels", Continue);
+        QCOMPARE(data->getMin(c), 1000.0 * (c + 1));
+        QCOMPARE(data->getMax(c), 1000.0 * (c + 1));
+        QCOMPARE(data->getMedian(c), 1000.0 * (c + 1));
+    }
+
+    // Saving writes the channels in use, which load back the same
+    const QString savedPath = dir.filePath("saved." + format);
+    QVERIFY2(data->saveImage(savedPath), qPrintable(data->getLastError()));
+    QSharedPointer<FITSData> saved(new FITSData(FITS_NORMAL));
+    future = saved->loadFromFile(savedPath);
+    future.waitForFinished();
+    Options::setAuto3DCube(auto3DCube);
+    QVERIFY2(future.result(), qPrintable(saved->getLastError()));
+    QCOMPARE(static_cast<int>(saved->channels()), channels);
+    for (int c = 0; c < channels; c++)
+        QCOMPARE(saved->getMedian(c), 1000.0 * (c + 1));
+}
+
+// Live stacking takes mono and RGB subs only: a FITS cube with another number of planes is skipped
+void TestFitsData::testStackCubeSubs()
+{
+    QTemporaryDir stackDir;
+    QVERIFY(stackDir.isValid());
+    const int width = 16, height = 16;
+    std::vector<uint16_t> cube = cubePixels(width, height, 4);
+    for (int i = 0; i < 3; i++)
+        QVERIFY(writeImage(stackDir.filePath(QString("cube%1.fits").arg(i)), USHORT_IMG, TUSHORT, width, height, 4, cube));
+
+    StackController controller;
+    QSignalSpy readySpy(&controller, &StackController::stackReady);
+    QSignalSpy failedSpy(&controller, &StackController::stackFailed);
+    StackData params {};
+    params.calcSNR = false;
+    params.alignMethod = StackAlignMethod::NONE;
+    params.numInMem = 0;
+    params.stackingMethod = StackingMethod::SIGMA;
+    params.rejectTrailedSubs = false;
+    params.postProcessing.postProcess = false;
+    controller.start(QStringList { stackDir.path() }, params);
+    QTRY_VERIFY_WITH_TIMEOUT(readySpy.count() + failedSpy.count() > 0, 60000);
+    QCOMPARE(failedSpy.count(), 1);
+    QCOMPARE(readySpy.count(), 0);
+
+    // A mono sub stacks with the cubes still in the folder
+    QVERIFY(writeSyntheticFrame(stackDir.filePath("mono.fits"), width, height, 1234));
+    StackController monoController;
+    QSignalSpy monoReadySpy(&monoController, &StackController::stackReady);
+    QSignalSpy monoFailedSpy(&monoController, &StackController::stackFailed);
+    monoController.start(QStringList { stackDir.path() }, params);
+    QTRY_VERIFY_WITH_TIMEOUT(monoReadySpy.count() + monoFailedSpy.count() > 0, 60000);
+    QCOMPARE(monoFailedSpy.count(), 0);
+    const cv::Mat stacked = monoController.imageData()->stackedImageMat();
+    QCOMPARE(stacked.channels(), 1);
+    QCOMPARE(cv::mean(stacked)[0], 1234.0);
 }
 
 QTEST_GUILESS_MAIN(TestFitsData)

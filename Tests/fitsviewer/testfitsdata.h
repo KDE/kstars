@@ -88,6 +88,11 @@ class TestFitsData : public QObject
         // FITSData's per-channel median estimate
         void testMedian_data();
         void testMedian();
+
+        // FITS and XISF images with more channels than the statistics hold
+        void testLoadCube_data();
+        void testLoadCube();
+        void testStackCubeSubs();
     private:
         void runParallelSolvers(int multiAlgoOverride);
         void startGuideDetect(const QString &filename);

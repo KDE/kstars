@@ -3386,6 +3386,15 @@ bool FITSData::stackLoadFITSImage(QString filename, const bool isCompressed)
         return false;
     }
 
+    // Stacking handles mono and RGB subs only, like stackLoadXISFImage(). The per-channel statistics
+    // are kept in fixed 3-element arrays, so a cube with more planes would overrun them.
+    if (naxes[2] != 1 && naxes[2] != 3)
+    {
+        qCDebug(KSTARS_FITS) << QString("Image %1 has %2 planes, it is neither mono nor color. Ignoring...")
+                             .arg(filename).arg(naxes[2]);
+        return false;
+    }
+
     m_StackStatistics.stats.width               = naxes[0];
     m_StackStatistics.stats.height              = naxes[1];
     m_StackStatistics.stats.channels            = naxes[2];
@@ -3828,6 +3837,14 @@ bool FITSData::loadXISFImage(const QByteArray &buffer)
         m_Statistics.height = image.height();
         m_Statistics.samples_per_channel = m_Statistics.width * m_Statistics.height;
         m_Statistics.channels = image.channelCount();
+        // Statistic keeps per-channel values in fixed 3-element arrays, so an image
+        // with more channels than that can only be handled as a mono image.
+        if (image.channelCount() > 3)
+        {
+            qCWarning(KSTARS_FITS) << "XISF image with" << image.channelCount()
+                                   << "channels, using the first channel only.";
+            m_Statistics.channels = 1;
+        }
         m_Statistics.size = buffer.size();
         roiCenter.setX(m_Statistics.width / 2);
         roiCenter.setY(m_Statistics.height / 2);
@@ -3845,7 +3862,10 @@ bool FITSData::loadXISFImage(const QByteArray &buffer)
 
         setupWCSParams();
 
-        m_ImageBufferSize = image.imageDataSize();
+        // Only keep the channels in use, so the buffer matches the image geometry again when it is saved
+        const size_t usedSize = static_cast<size_t>(m_Statistics.samples_per_channel) * m_Statistics.channels *
+                                m_Statistics.bytesPerPixel;
+        m_ImageBufferSize = std::min<size_t>(image.imageDataSize(), usedSize);
         m_ImageBuffer = new uint8_t[m_ImageBufferSize];
         std::memcpy(m_ImageBuffer, image.imageData(), m_ImageBufferSize);
 
@@ -8273,7 +8293,8 @@ bool FITSData::debayer(bool reload)
             LibXISF::XISFReader xisfReader;
             xisfReader.open(m_Filename.toStdString());
             const LibXISF::Image &image = xisfReader.getImage(0);
-            m_ImageBufferSize = image.imageDataSize();
+            // Never copy more than the current buffer holds
+            m_ImageBufferSize = std::min < size_t > (image.imageDataSize(), m_ImageBufferSize);
             std::memcpy(m_ImageBuffer, image.imageData(), m_ImageBufferSize);
         }
 #endif
