@@ -2147,8 +2147,6 @@ void TestFitsData::testLoadCube()
     QCOMPARE(static_cast<int>(data->channels()), channels);
     for (int c = 0; c < channels; c++)
     {
-        if (c > 0)
-            QEXPECT_FAIL("", "calculateMinMax() does not reset the minimum between channels", Continue);
         QCOMPARE(data->getMin(c), 1000.0 * (c + 1));
         QCOMPARE(data->getMax(c), 1000.0 * (c + 1));
         QCOMPARE(data->getMedian(c), 1000.0 * (c + 1));
@@ -2165,6 +2163,71 @@ void TestFitsData::testLoadCube()
     QCOMPARE(static_cast<int>(saved->channels()), channels);
     for (int c = 0; c < channels; c++)
         QCOMPARE(saved->getMedian(c), 1000.0 * (c + 1));
+}
+
+void TestFitsData::testChannelMinMax_data()
+{
+    QTest::addColumn<bool>("isFloat");
+    QTest::addColumn<QVector<double>>("lows");
+    QTest::addColumn<QVector<double>>("highs");
+
+    const bool types[] = { false, true };
+    for (bool isFloat : types)
+    {
+        const QByteArray type = isFloat ? "float" : "16 bit";
+        QTest::newRow(type + ", rising channels") << isFloat << QVector<double> { 1000, 2000, 3000 }
+                << QVector<double> { 1100, 2100, 3100 };
+        QTest::newRow(type + ", falling channels") << isFloat << QVector<double> { 3000, 2000, 1000 }
+                << QVector<double> { 3100, 2100, 1100 };
+        QTest::newRow(type + ", middle channel widest") << isFloat << QVector<double> { 2000, 500, 1000 }
+                << QVector<double> { 2100, 5000, 1200 };
+    }
+}
+
+// Every channel of a colour image has its own minimum and maximum
+void TestFitsData::testChannelMinMax()
+{
+    QFETCH(bool, isFloat);
+    QFETCH(QVector<double>, lows);
+    QFETCH(QVector<double>, highs);
+
+    const int width = 40, height = 30;
+    const size_t plane = static_cast<size_t>(width) * height;
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = dir.filePath("rgb.fits");
+
+    // Each plane holds its low value except one pixel at its high value, away from the plane's edges
+    std::vector<double> values(3 * plane);
+    for (int c = 0; c < 3; c++)
+    {
+        std::fill(values.begin() + c * plane, values.begin() + (c + 1) * plane, lows[c]);
+        values[c * plane + plane / 2 + c] = highs[c];
+    }
+    if (isFloat)
+    {
+        std::vector<float> pixels(values.begin(), values.end());
+        QVERIFY(writeImage(path, FLOAT_IMG, TFLOAT, width, height, 3, pixels));
+    }
+    else
+    {
+        std::vector<uint16_t> pixels(values.begin(), values.end());
+        QVERIFY(writeImage(path, USHORT_IMG, TUSHORT, width, height, 3, pixels));
+    }
+
+    const bool auto3DCube = Options::auto3DCube();
+    Options::setAuto3DCube(true);
+    QSharedPointer<FITSData> data(new FITSData(FITS_NORMAL));
+    QFuture<bool> future = data->loadFromFile(path);
+    future.waitForFinished();
+    Options::setAuto3DCube(auto3DCube);
+    QVERIFY2(future.result(), qPrintable(data->getLastError()));
+    QCOMPARE(static_cast<int>(data->channels()), 3);
+    for (int c = 0; c < 3; c++)
+    {
+        QCOMPARE(data->getMin(c), lows[c]);
+        QCOMPARE(data->getMax(c), highs[c]);
+    }
 }
 
 // Live stacking takes mono and RGB subs only: a FITS cube with another number of planes is skipped

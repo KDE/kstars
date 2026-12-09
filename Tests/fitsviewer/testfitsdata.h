@@ -93,6 +93,10 @@ class TestFitsData : public QObject
         void testLoadCube_data();
         void testLoadCube();
         void testStackCubeSubs();
+
+        // Per-channel minimum and maximum of colour images
+        void testChannelMinMax_data();
+        void testChannelMinMax();
     private:
         void runParallelSolvers(int multiAlgoOverride);
         void startGuideDetect(const QString &filename);

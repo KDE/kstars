@@ -5104,15 +5104,15 @@ QPair<T, T> FITSData::getParitionMinMax(uint32_t start, uint32_t stride, bool ro
 template <typename T>
 void FITSData::calculateMinMax(bool roi)
 {
-    T min = std::numeric_limits<T>::max();
-    T max = std::numeric_limits<T>::min();
-
-
     // Create N threads
     const uint8_t nThreads = 16;
 
     for (int n = 0; n < m_Statistics.channels; n++)
     {
+        // Each channel starts afresh, so it does not inherit the extremes of the previous ones
+        T min = std::numeric_limits<T>::max();
+        T max = std::numeric_limits<T>::min();
+
         uint32_t cStart = n * (roi ? m_ROIStatistics.samples_per_channel : m_Statistics.samples_per_channel);
 
         // Calculate how many elements we process per thread
