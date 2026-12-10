@@ -469,16 +469,18 @@ void AberrationInspector::fitCurves()
 
     for (int tile = 0; tile < m_measures.count(); tile++)
     {
-        curveFitting->fitCurve(CurveFitting::FittingGoal::BEST, m_positions, m_measures[tile], m_weights[tile], outliers,
-                               m_data.curveFit, m_data.useWeights, m_data.optDir);
+        // Each region is a separate curve, so do not seed it with the previous region's fit.
+        CurveFitting regionalFit;
+        regionalFit.fitCurve(CurveFitting::FittingGoal::BEST, m_positions, m_measures[tile], m_weights[tile], outliers,
+                             m_data.curveFit, m_data.useWeights, m_data.optDir);
 
         double position = 0.0;
         double measure = 0.0;
         double R2 = 0.0;
-        bool foundFit = curveFitting->findMinMax(expected, static_cast<double>(minPos), static_cast<double>(maxPos), &position,
-                        &measure, m_data.curveFit, m_data.optDir);
+        bool foundFit = regionalFit.findMinMax(expected, static_cast<double>(minPos), static_cast<double>(maxPos), &position,
+                                               &measure, m_data.curveFit, m_data.optDir);
         if (foundFit)
-            R2 = curveFitting->calculateR2(m_data.curveFit);
+            R2 = regionalFit.calculateR2(m_data.curveFit);
 
         position = round(position);
         m_minimum.append(position);
@@ -495,8 +497,7 @@ void AberrationInspector::fitCurves()
         }
 
         m_plot->addData(m_positions, m_measures[tile], m_weights[tile], outliers);
-        // Fit the curve - note this needs curveFitting with the parameters for the current solution
-        m_plot->drawCurve(tile, curveFitting.get(), position, measure, foundFit, R2);
+        m_plot->drawCurve(tile, &regionalFit, position, measure, foundFit, R2);
         // Draw solutions on the plot
         m_plot->drawMaxMin(tile, position, measure);
         // Draw the CFZ for the central tile
