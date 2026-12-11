@@ -22,12 +22,20 @@ namespace
 // Module settings are maps: as the module passed them, or as read back from the database
 bool isMap(const QVariant &value)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     return value.typeId() == QMetaType::QVariantMap || value.typeId() == QMetaType::QJsonObject;
+#else
+    return value.type() == QMetaType::QVariantMap || value.type() == QMetaType::QJsonObject;
+#endif
 }
 
 QVariantMap toMap(const QVariant &value)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     return value.typeId() == QMetaType::QJsonObject ? value.toJsonObject().toVariantMap() : value.toMap();
+#else
+    return value.type() == QMetaType::QJsonObject ? value.toJsonObject().toVariantMap() : value.toMap();
+#endif
 }
 }
 
