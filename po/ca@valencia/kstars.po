@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-23 03:05+0000\n"
-"PO-Revision-Date: 2026-12-07 00:20+0100\n"
+"PO-Revision-Date: 2026-12-10 16:08+0100\n"
 "Last-Translator: Antoni Bella Pérez <antonibella5@yahoo.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca@valencia\n"
@@ -1434,7 +1434,7 @@ msgstr ""
 #, kde-format
 msgid "Hover over target and freely rotate view with mouse in XPlanet Viewer"
 msgstr ""
-"Passeu el cursor per damunt de l'objectiu i feu rodar lliurement la vista "
+"Passeu el cursor per damunt de l'objectiu i feu girar lliurement la vista "
 "amb el ratolí en el visor d'Xplanet"
 
 #: auxiliary/xplanetimageviewer.cpp:284
@@ -1494,7 +1494,7 @@ msgstr "Rotació:"
 #: auxiliary/xplanetimageviewer.cpp:359
 #, kde-format
 msgid "Set the view rotation to the desired angle"
-msgstr "Establix el rodament de la vista a l'angle desitjat"
+msgstr "Establix el gir de la vista a l'angle desitjat"
 
 #: auxiliary/xplanetimageviewer.cpp:368
 #, kde-format
@@ -6008,7 +6008,7 @@ msgstr "Ara"
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Sky Map Views"
-msgstr "Gestioneu les vistes del mapa celest"
+msgstr "Gestioneu les vistes del mapa celeste"
 
 #: dialogs/viewsdialog.cpp:198
 #, kde-format
@@ -6040,7 +6040,7 @@ msgstr ""
 #: dialogs/viewsdialog.ui:14
 #, kde-format
 msgid "Edit Sky Map Views"
-msgstr "Editeu les vistes del mapa celest"
+msgstr "Editeu les vistes del mapa celeste"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QPushButton, NewButton)
@@ -6764,7 +6764,7 @@ msgstr "Exp:"
 #: ekos/align/align.ui:718 ekos/align/opsalign.ui:273
 #, kde-format
 msgid "Rotator Settings"
-msgstr "Configureu el rotor"
+msgstr "Configureu el rotador"
 
 #. i18n: ectx: property (text), widget (QLabel, label_11)
 #. i18n: ectx: property (text), widget (QLabel, ISOLabel)
@@ -6948,18 +6948,18 @@ msgstr "El mòdul de resolució remot ha exhaurit el temps."
 #, kde-format
 msgid "Dustcap unparked. Resuming capture and solve."
 msgstr ""
-"La tapa per la pols s'ha desaparcat. Es reprén la captura i la resolució."
+"La tapa contra la pols s'ha desaparcat. Es reprén la captura i la resolució."
 
 #: ekos/align/align_devices.cpp:293
 #, kde-format
 msgid "Dustcap error detected. Aborting alignment."
 msgstr ""
-"S'ha detectat un error en la tapa per la pols. S'interromp l'alineació."
+"S'ha detectat un error en la tapa contra la pols. S'interromp l'alineació."
 
 #: ekos/align/align_devices.cpp:354 ekos/focus/focus.cpp:6026
 #, kde-format
 msgid "Dustcap device %1 removed."
-msgstr "S'ha extret la tapa per la pols del dispositiu %1."
+msgstr "S'ha extret la tapa contra la pols del dispositiu %1."
 
 #: ekos/align/align_devices.cpp:384
 #, kde-format
@@ -7197,7 +7197,7 @@ msgstr "L'alineació astromètrica s'ha completat amb èxit"
 msgid "PA difference ~%1°, image is flipped. Preserving rotator angle."
 msgstr ""
 "Diferència de l'AP de ~%1°, la imatge està capgirada. Es manté l'angle del "
-"rotor."
+"rotador."
 
 #: ekos/align/align_goto.cpp:283
 #, kde-format
@@ -7225,12 +7225,12 @@ msgstr "No s'ha pogut fer l'apuntament."
 #: ekos/align/align_goto.cpp:370
 #, kde-format
 msgid "Rotator error detected. Aborting alignment."
-msgstr "S'ha detectat un error en el rotor. S'interromp l'alineació."
+msgstr "S'ha detectat un error al rotador. S'interromp l'alineació."
 
 #: ekos/align/align_goto.cpp:392
 #, kde-format
 msgid "Rotator reached camera position angle."
-msgstr "El rotor ha arribat a l'angle de posició de la càmera."
+msgstr "El rotador ha arribat a l'angle de posició de la càmera."
 
 #: ekos/align/align_goto.cpp:426
 #, kde-format
@@ -7238,7 +7238,7 @@ msgid ""
 "Rotator failed to arrive at the requested position angle (Deviation %1 "
 "arcmin)."
 msgstr ""
-"El rotor no ha pogut arribar fins a l'angle de posició sol·licitat "
+"El rotador no ha pogut arribar fins a l'angle de posició sol·licitat "
 "(desviació de %1 minuts d'arc)."
 
 #: ekos/align/align_goto.cpp:466
@@ -7298,8 +7298,8 @@ msgstr "L'AP actual és %1; l'AP de l'objectiu és %2; dif.: %3"
 #, kde-format
 msgid "Rotator timeout after %1 seconds. Aborting alignment."
 msgstr ""
-"S'ha exhaurit el temps d'espera del rotor després de %1 segons. S'interromp "
-"l'alineació."
+"S'ha exhaurit el temps d'espera del rotador després de %1 segons. "
+"S'interromp l'alineació."
 
 #: ekos/align/align_goto.cpp:805
 #, kde-format
@@ -7535,14 +7535,14 @@ msgstr ""
 #, kde-format
 msgid "Dustcap is parked. Unparking before capture and solve..."
 msgstr ""
-"La tapa per la pols està aparcada. Es desaparcarà abans de la captura i la "
-"solució…"
+"La tapa contra la pols està aparcada. Es desaparcarà abans de la captura i "
+"la solució…"
 
 #: ekos/align/align_solver.cpp:196
 #, kde-format
 msgid "Dustcap is not ready (status: %1). Waiting before capture and solve..."
 msgstr ""
-"La tapa per la pols no està a punt (estat: %1). S'esperarà abans de la "
+"La tapa contra la pols no està a punt (estat: %1). S'esperarà abans de la "
 "captura i la resolució…"
 
 #: ekos/align/align_solver.cpp:209
@@ -7579,21 +7579,21 @@ msgstr ""
 #, kde-format
 msgid "Cannot capture while rotator is busy: Time delay estimate started..."
 msgstr ""
-"No es pot capturar mentre el rotor està ocupat: s'ha iniciat l'estimació del "
-"retard…"
+"No es pot capturar mentre el rotador està ocupat: s'ha iniciat l'estimació "
+"del retard…"
 
 #: ekos/align/align_solver.cpp:265
 #, kde-format
 msgid "Cannot capture while rotator is busy: Retrying in %1 seconds..."
 msgstr ""
-"No es pot capturar mentre el rotor està ocupat: es tornarà a intentar en %1 "
-"segons…"
+"No es pot capturar mentre el rotador està ocupat: es tornarà a intentar en "
+"%1 segons…"
 
 #: ekos/align/align_solver.cpp:271
 #, kde-format
 msgid "Error: rotator %1 is still turning after %2 seconds."
 msgstr ""
-"S'ha produït un error: el rotor %1 encara està girant després de %2 segons."
+"S'ha produït un error: el rotador %1 encara està girant després de %2 segons."
 
 #: ekos/align/align_solver.cpp:293
 #, kde-format
@@ -7715,8 +7715,8 @@ msgid ""
 "Rotator is moving in the wrong direction. Automatically compensating rotator "
 "direction and retrying..."
 msgstr ""
-"El rotor s'està movent en la direcció incorrecta. S'està compensant "
-"automàticament la direcció del rotor i es tornarà a intentar…"
+"El rotador s'està movent en la direcció incorrecta. S'està compensant "
+"automàticament la direcció del rotador i es tornarà a intentar…"
 
 #: ekos/align/align_solver.cpp:1005
 #, kde-format
@@ -7725,9 +7725,9 @@ msgid ""
 "from %1° to %2° after rotation. Auto-reverse was already tried. Please check "
 "rotator configuration."
 msgstr ""
-"El rotor s'està movent en la direcció incorrecta. L'error de l'angle de "
+"El rotador s'està movent en la direcció incorrecta. L'error de l'angle de "
 "posició ha augmentat des de %1° fins a %2° després de la rotació. Ja s'ha "
-"provat la inversió automàtica. Comproveu la configuració del rotor."
+"provat la inversió automàtica. Comproveu la configuració del rotador."
 
 #: ekos/align/align_solver.cpp:1035
 #, kde-format
@@ -8207,13 +8207,14 @@ msgstr "La càmera no envia les seues imatges a KStars."
 #: ekos/align/aligndiagnosis.cpp:450 ekos/focus/focusdiagnosis.cpp:394
 #, kde-format
 msgid "The dust cap reports an error"
-msgstr "La tapa per la pols ha informat d'un error"
+msgstr "La tapa contra la pols ha informat d'un error"
 
 #: ekos/align/aligndiagnosis.cpp:451
 #, kde-format
 msgid "Align cannot capture until the dust cap is open."
 msgstr ""
-"El mòdul «Alinea» no pot capturar fins que la tapa per la pols estiga oberta."
+"El mòdul «Alinea» no pot capturar fins que la tapa contra la pols estiga "
+"oberta."
 
 # skip-rule: punctuation-period-no
 #: ekos/align/aligndiagnosis.cpp:454 ekos/focus/focusdiagnosis.cpp:378
@@ -8367,40 +8368,40 @@ msgstr ""
 #: ekos/align/aligndiagnosis.cpp:509
 #, kde-format
 msgid "The rotator reports an error"
-msgstr "El rotor informa d'un error"
+msgstr "El rotador informa d'un error"
 
 #: ekos/align/aligndiagnosis.cpp:510
 #, kde-format
 msgid "The rotator stopped with an error while turning the camera."
-msgstr "El rotor s'ha parat amb un error mentre girava la càmera."
+msgstr "El rotador s'ha parat amb un error mentre girava la càmera."
 
 #: ekos/align/aligndiagnosis.cpp:513
 #, kde-format
 msgid "The rotator did not reach the position angle"
-msgstr "El rotor no ha arribat a l'angle de posició"
+msgstr "El rotador no ha arribat a l'angle de posició"
 
 #: ekos/align/aligndiagnosis.cpp:514
 #, kde-format
 msgid ""
 "The camera position angle is outside the rotator threshold of %1 arcmin."
 msgstr ""
-"L'angle de posició de la càmera està fora del llindar del rotor de %1 minuts "
-"d'arc."
+"L'angle de posició de la càmera està fora del llindar del rotador de %1 "
+"minuts d'arc."
 
 #: ekos/align/aligndiagnosis.cpp:518
 #, kde-format
 msgid "The rotator timed out"
-msgstr "S'ha exhaurit el temps d'espera del rotor"
+msgstr "S'ha exhaurit el temps d'espera del rotador"
 
 #: ekos/align/aligndiagnosis.cpp:519 ekos/align/aligndiagnosis.cpp:819
 #, kde-format
 msgid "The rotator did not finish turning in time."
-msgstr "El rotor no ha acabat de girar a temps."
+msgstr "El rotador no ha acabat de girar a temps."
 
 #: ekos/align/aligndiagnosis.cpp:522
 #, kde-format
 msgid "The rotator turns the wrong way"
-msgstr "El rotor gira en sentit invers"
+msgstr "El rotador gira en sentit invers"
 
 #: ekos/align/aligndiagnosis.cpp:523
 #, kde-format
@@ -8681,7 +8682,7 @@ msgid ""
 "was off before it."
 msgstr ""
 "Activa el seguiment: algunes muntures acaben un apuntament sense fer el "
-"seguiment si este estava desactivat abans d'iniciar-lo."
+"seguiment si ja estava desactivat abans d'iniciar-lo."
 
 #: ekos/align/aligndiagnosis.cpp:738
 #, kde-format
@@ -8702,22 +8703,22 @@ msgstr "S'ha desactivat la transmissió d'imatges per a la càmera %1."
 #: ekos/align/aligndiagnosis.cpp:754 ekos/focus/focusdiagnosis.cpp:548
 #, kde-format
 msgid "Open the dust cap"
-msgstr "Obriu la tapa per la pols"
+msgstr "Obriu la tapa contra la pols"
 
 #: ekos/align/aligndiagnosis.cpp:755 ekos/focus/focusdiagnosis.cpp:549
 #, kde-format
 msgid "The dust cap reports an error."
-msgstr "La tapa per la pols informa d'un error."
+msgstr "La tapa contra la pols informa d'un error."
 
 #: ekos/align/aligndiagnosis.cpp:756 ekos/focus/focusdiagnosis.cpp:550
 #, kde-format
 msgid "Open or remove the dust cap by hand."
-msgstr "Obriu o traeu la tapa per la pols a mà."
+msgstr "Obriu o traeu la tapa contra la pols a mà."
 
 #: ekos/align/aligndiagnosis.cpp:757 ekos/focus/focusdiagnosis.cpp:551
 #, kde-format
 msgid "Check the dust cap cable and power."
-msgstr "Comproveu el cable i l'alimentació de la tapa per la pols."
+msgstr "Comproveu el cable i l'alimentació de la tapa contra la pols."
 
 #: ekos/align/aligndiagnosis.cpp:765 ekos/focus/focusdiagnosis.cpp:138
 #, kde-format
@@ -8804,30 +8805,31 @@ msgstr "O canvieu «Alinea» al mòdul de resolució de plaques local."
 #: ekos/align/aligndiagnosis.cpp:817
 #, kde-format
 msgid "The rotator turned away from the target position angle."
-msgstr "El rotor s'ha girat en direcció oposada a l'angle de posició objectiu."
+msgstr ""
+"El rotador s'ha girat en direcció oposada a l'angle de posició objectiu."
 
 #: ekos/align/aligndiagnosis.cpp:821
 #, kde-format
 msgid "The rotator did not reach the target position angle."
-msgstr "El rotor no ha arribat a l'angle de posició objectiu."
+msgstr "El rotador no ha arribat a l'angle de posició objectiu."
 
 #: ekos/align/aligndiagnosis.cpp:822
 #, kde-format
 msgid "Check the rotator"
-msgstr "Comproveu el rotor"
+msgstr "Comproveu el rotador"
 
 #: ekos/align/aligndiagnosis.cpp:823
 #, kde-format
 msgid "Check that the rotator turns freely and its cables do not snag."
 msgstr ""
-"Comproveu que el rotor gire lliurement i que els seus cables no s'enreden."
+"Comproveu que el rotador gire lliurement i que els seus cables no s'enreden."
 
 #: ekos/align/aligndiagnosis.cpp:824
 #, kde-format
 msgid "Check the reverse direction setting of the rotator driver."
 msgstr ""
 "Comproveu la configuració de la inversió del sentit del controlador del "
-"rotor."
+"rotador."
 
 #: ekos/align/aligndiagnosis.cpp:825
 #, kde-format
@@ -8854,7 +8856,7 @@ msgstr ""
 #: ekos/focus/focusdiagnosis.cpp:681
 #, kde-format
 msgid "Check the sky and the dust cap"
-msgstr "Comproveu el cel i la tapa per la pols"
+msgstr "Comproveu el cel i la tapa contra la pols"
 
 #: ekos/align/aligndiagnosis.cpp:945
 #, kde-format
@@ -8864,7 +8866,7 @@ msgstr "Només s'han trobat %1 estreles al fotograma fallit."
 #: ekos/align/aligndiagnosis.cpp:947
 #, kde-format
 msgid "Check that the dust cap or cover is open."
-msgstr "Comproveu que la tapa per la pols o la coberta estiguen obertes."
+msgstr "Comproveu que la tapa contra la pols o la coberta estiguen obertes."
 
 #: ekos/align/aligndiagnosis.cpp:948 ekos/focus/focusdiagnosis.cpp:599
 #: ekos/focus/focusdiagnosis.cpp:684
@@ -9193,7 +9195,7 @@ msgstr "%1°"
 #: ekos/align/manualrotator.ui:14
 #, kde-format
 msgid "Manual Rotator"
-msgstr "Rotor manual"
+msgstr "Rotador manual"
 
 #. i18n: ectx: property (text), widget (QLabel, helpLabel)
 #: ekos/align/manualrotator.ui:35
@@ -9204,7 +9206,7 @@ msgid ""
 "Options&quot;.</p></body></html>"
 msgstr ""
 "<html><head/><body><p>Per a desactivar la validació de la rotació, "
-"desmarqueu l'opció «Control automàtic i manual del rotor» a «Opcions de "
+"desmarqueu l'opció «Control automàtic i manual del rotador» a «Opcions de "
 "StellarSolver».</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, currentRotationL)
@@ -9746,7 +9748,7 @@ msgid ""
 "Display the alignment points on the skymap as flags.  Clicking it again will "
 "remove the flags.  The flags will not be saved."
 msgstr ""
-"Mostra els punts d'alineació en el mapa celest com a indicadors. Quan s'hi "
+"Mostra els punts d'alineació en el mapa celeste com a indicadors. Quan s'hi "
 "clique una altra vegada, s'eliminaran. Els indicadors no es guardaran."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, startAlignB)
@@ -9940,7 +9942,7 @@ msgstr "Opcions d'alineació"
 msgid "Display received FITS images unto solver FOV rectangle in the sky map"
 msgstr ""
 "Mostra les imatges FITS rebudes dins del rectangle de CDV del mòdul de "
-"resolució en el mapa celest."
+"resolució en el mapa celeste."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AstrometrySolverOverlay)
 #: ekos/align/opsalign.ui:233
@@ -10002,7 +10004,7 @@ msgstr "Llindar dinàmic"
 #: ekos/align/opsalign.ui:285
 #, kde-format
 msgid "Automatic and Manual Rotator Control"
-msgstr "Control automàtic i manual del rotor"
+msgstr "Control automàtic i manual del rotador"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label)
 #: ekos/align/opsalign.ui:294
@@ -10043,9 +10045,9 @@ msgid ""
 "pierside.</p></body></html>"
 msgstr ""
 "<html><head/><body><p>La <span style=\"font-weight:600;\">Política "
-"d'inversió</span> determina com reacciona el rotor després d'una inversió o "
-"si el resultat d'una imatge de referència resolta informa d'un costat de la "
-"columna diferent del de la muntura real.</p></body></html>"
+"d'inversió</span> determina com reacciona el rotador després d'una inversió "
+"o si el resultat d'una imatge de referència resolta informa d'un costat de "
+"la columna diferent del de la muntura real.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: ekos/align/opsalign.ui:339
@@ -10064,8 +10066,8 @@ msgid ""
 "images.</p></body></html>"
 msgstr ""
 "<html><head/><body><p><span style=\"font-weight:600;\">Mantín l'angle del "
-"rotor</span> conservarà la posició del rotor. El rotor roman inactiu i, per "
-"tant, la càmera fa la rotació virtualment de 180°.</p><p>La majoria "
+"rotador</span> conservarà la posició del rotador. El rotador roman inactiu "
+"i, per tant, la càmera fa la rotació virtualment de 180°.</p><p>La majoria "
 "d'aplicacions modernes de processament d'imatges astronòmiques poden "
 "gestionar les imatges «capgirades».</p></body></html>"
 
@@ -10073,7 +10075,7 @@ msgstr ""
 #: ekos/align/opsalign.ui:349
 #, kde-format
 msgid "Preserve rotator angle"
-msgstr "Mantín l'angle del rotor"
+msgstr "Mantín l'angle del rotador"
 
 #. i18n: ectx: property (toolTip), widget (QRadioButton, FlipRotationNotAllowed)
 #: ekos/align/opsalign.ui:363
@@ -10085,7 +10087,7 @@ msgid ""
 "exactly the original star arrangement.</p></body></html>"
 msgstr ""
 "<html><head/><body><p><span style=\"font-weight:600;\">Mantín l'angle de "
-"posició</span> conservarà l'angle de posició de la càmera. El rotor sempre "
+"posició</span> conservarà l'angle de posició de la càmera. El rotador sempre "
 "gira la càmera fins a l'angle de posició original i, per tant, la imatge "
 "mostra exactament la disposició original de les estreles.</p></body></html>"
 
@@ -10103,7 +10105,7 @@ msgid ""
 "direction expected. Detected and set automatically the first time the wrong-"
 "direction check confirms it; can also be set manually.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Marqueu-la si el rotor gira físicament en direcció "
+"<html><head/><body><p>Marqueu-la si el rotador gira físicament en direcció "
 "oposada a l'esperada. Detectat i configurat automàticament la primera vegada "
 "que ho confirma la comprovació de la direcció incorrecta. També es pot "
 "configurar manualment.</p></body></html>"
@@ -10112,7 +10114,7 @@ msgstr ""
 #: ekos/align/opsalign.ui:376
 #, kde-format
 msgid "Rotator direction reversed"
-msgstr "Direcció del rotor invertida"
+msgstr "Direcció del rotador invertida"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBoxAutoPAC)
 #: ekos/align/opsalign.ui:389
@@ -15275,7 +15277,7 @@ msgid ""
 msgstr ""
 "<html><head/><body><p>Establix els desplaçaments <span style=\"font-style:"
 "italic;\">relatius</span> del filtre en passos directament en la taula o "
-"utilitzeu l'eina «Construïx els desplaçaments».</p></body></html>"
+"utilitzeu l'eina «Construcció dels desplaçaments».</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QPushButton, buildOffsetsButton)
 #: ekos/auxiliary/filtersettings.ui:100
@@ -15675,7 +15677,7 @@ msgstr "Registra l'activitat del mòdul «Enfocament» d'Ekos."
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:509
 #, kde-format
 msgid "Rotator"
-msgstr "Rotor"
+msgstr "Rotador"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_9)
 #: ekos/auxiliary/opslogs.ui:400
@@ -15774,7 +15776,7 @@ msgstr "Roda de filtres"
 #: ekos/auxiliary/opticaltrainmanager.cpp:1418
 #, kde-format
 msgid "Dust cap"
-msgstr "Tapa per la pols"
+msgstr "Tapa contra la pols"
 
 # skip-rule: kct-box
 #: ekos/auxiliary/opticaltrainmanager.cpp:1419
@@ -15886,14 +15888,14 @@ msgstr ""
 #, kde-format
 msgid "Select a mechanized dust cap if any (e.g. FlipFlat)."
 msgstr ""
-"Se selecciona una tapa mecanitzada per la pols, si n'hi ha (p. ex., "
+"Se selecciona una tapa mecanitzada contra la pols, si n'hi ha (p. ex., "
 "FlipFlat)."
 
 #. i18n: ectx: property (text), widget (QLabel, dustCapLlabel)
 #: ekos/auxiliary/opticaltrains.ui:209
 #, kde-format
 msgid "Dust cap:"
-msgstr "Tapa per la pols:"
+msgstr "Tapa contra la pols:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, reducerLabel)
 #: ekos/auxiliary/opticaltrains.ui:229
@@ -16011,13 +16013,13 @@ msgstr "x"
 #: ekos/auxiliary/opticaltrains.ui:356
 #, kde-format
 msgid "Select a mechanized rotator if any."
-msgstr "Se selecciona un rotor mecanitzat, si n'hi ha."
+msgstr "Se selecciona un rotador mecanitzat, si n'hi ha."
 
 #. i18n: ectx: property (text), widget (QLabel, rotatorLabel)
 #: ekos/auxiliary/opticaltrains.ui:359
 #, kde-format
 msgid "Rotator:"
-msgstr "Rotor:"
+msgstr "Rotador:"
 
 #. i18n: ectx: property (text), widget (QPushButton, opticalElementsB)
 #: ekos/auxiliary/opticaltrains.ui:411
@@ -17739,7 +17741,7 @@ msgstr "Bibl. fosca"
 #: ekos/capture/camera.ui:1202 ekos/capture/rotatorsettings.ui:20 main.cpp:186
 #, kde-format
 msgid "Rotator Control"
-msgstr "Control del rotor"
+msgstr "Control del rotador"
 
 #. i18n: ectx: property (text), widget (QLabel, exposureCalculationLabel)
 #: ekos/capture/camera.ui:1226
@@ -19046,7 +19048,7 @@ msgid ""
 msgstr ""
 "S'ha parat el calibratge dels plans. L'ADU es manté prop de %1 encara que "
 "canvia l'exposició, de manera que no es pot assolir l'ADU objectiu de %2. "
-"Comproveu l'ADU objectiu i la font de llum dels plans."
+"Comproveu l'ADU objectiu i la font dels plans."
 
 #: ekos/capture/cameraprocess.cpp:2572
 #, kde-format
@@ -19231,8 +19233,7 @@ msgid ""
 "light boxes switch their light off at that brightness."
 msgstr ""
 "La brillantor de la caixa de llum s'ha deixat a %1 en lloc de restaurar-la a "
-"%2, ja que algunes caixes de llum apaguen la il·luminació amb esta "
-"brillantor."
+"%2, ja que algunes caixes de llum apaguen el llum amb esta brillantor."
 
 # skip-rule: kct-box
 #: ekos/capture/cameraprocess.cpp:3006
@@ -19254,7 +19255,7 @@ msgid ""
 msgstr ""
 "S'ha parat el calibratge dels plans. La imatge encara és massa brillant amb "
 "l'exposició més curta de %1 segons, de manera que no es pot assolir l'ADU "
-"objectiu de %2. Atenueu la font de llum dels plans."
+"objectiu de %2. Atenueu la font dels plans."
 
 #: ekos/capture/cameraprocess.cpp:3028
 #, kde-format
@@ -19265,7 +19266,7 @@ msgid ""
 msgstr ""
 "S'ha parat el calibratge dels plans. La imatge encara és massa fosca amb "
 "l'exposició més llarga de %1 segons, de manera que no es pot assolir l'ADU "
-"objectiu de %2. Comproveu la font de llum dels plans."
+"objectiu de %2. Comproveu la font dels plans."
 
 #: ekos/capture/cameraprocess.cpp:3137
 #, kde-format
@@ -19388,17 +19389,17 @@ msgstr "Avís: Ha fallat el microdesplaçament."
 #: ekos/capture/camerastate.cpp:294
 #, kde-format
 msgid "Dust cap error."
-msgstr "S'ha produït un error de la tapa per la pols."
+msgstr "S'ha produït un error de la tapa contra la pols."
 
 #: ekos/capture/camerastate.cpp:297
 #, kde-format
 msgid "Dust cap parked."
-msgstr "La tapa per la pols està aparcada."
+msgstr "La tapa contra la pols està aparcada."
 
 #: ekos/capture/camerastate.cpp:300
 #, kde-format
 msgid "Dust cap unparked."
-msgstr "La tapa per la pols està desaparcada."
+msgstr "La tapa contra la pols està desaparcada."
 
 #: ekos/capture/camerastate.cpp:499
 #, kde-format
@@ -20992,7 +20993,7 @@ msgstr "S'ha desactivat la desrotació de camp."
 #: ekos/capture/rotatorsettings.cpp:168
 #, kde-format
 msgid "Initial rotator angle %1° is read in successfully."
-msgstr "S'ha llegit correctament l'angle %1° inicial del rotor."
+msgstr "S'ha llegit correctament l'angle %1° inicial del rotador."
 
 #: ekos/capture/rotatorsettings.cpp:406
 #, kde-format
@@ -21001,7 +21002,7 @@ msgid ""
 "position angle instead of rotating."
 msgstr ""
 "Desrotació de camp: l'angle de posició ha canviat %1° de cop. Es manté "
-"l'angle de posició nou en lloc de girar."
+"l'angle de posició nou en lloc de fer la rotació."
 
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #: ekos/capture/rotatorsettings.ui:67
@@ -21018,9 +21019,9 @@ msgid ""
 "angle (yellow) and the raw rotator angle (gray). Calibrate the rotator by "
 "plate solving in the Align module.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>L'indicador del rotor mostra l'angle de posició real "
-"de la càmera (en groc) i l'angle sense processar del rotor (en gris). "
-"Calibreu el rotor fent resolució de plaques al mòdul «Alinea».</p></body></"
+"<html><head/><body><p>L'indicador del rotador mostra l'angle de posició real "
+"de la càmera (en groc) i l'angle sense processar del rotador (en gris). "
+"Calibreu el rotador fent resolució de plaques al mòdul «Alinea».</p></body></"
 "html>"
 
 #. i18n: ectx: property (toolTip), widget (QRoundProgressBar, rotatorGauge)
@@ -21031,16 +21032,16 @@ msgid ""
 "angle (yellow) and the raw rotator angle (gray). To calibrate the rotator, "
 "capture and solve an image in the Align module.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>L'indicador del rotor mostra l'angle de posició real "
-"de la càmera (en groc) i l'angle sense processar del rotor (en gris). Per a "
-"calibrar el rotor, captureu i resoleu una imatge en el mòdul «Alinea».</p></"
-"body></html>"
+"<html><head/><body><p>L'indicador del rotador mostra l'angle de posició real "
+"de la càmera (en groc) i l'angle sense processar del rotador (en gris). Per "
+"a calibrar el rotador, captureu i resoleu una imatge en el mòdul «Alinea».</"
+"p></body></html>"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, FlipPolicy)
 #: ekos/capture/rotatorsettings.ui:212
 #, kde-format
 msgid "Preserve Rotator Angle"
-msgstr "Mantín l'angle del rotor"
+msgstr "Mantín l'angle del rotador"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, FlipPolicy)
 #: ekos/capture/rotatorsettings.ui:217
@@ -21093,12 +21094,12 @@ msgid ""
 "Settings&quot;.</span></p></body></html>"
 msgstr ""
 "<html><head/><body><p>La <span style=\"font-weight:600;\">Política "
-"d'inversió</span> determina com reacciona el rotor després d'una inversió o "
-"si el resultat d'una imatge de referència resolta informa d'un costat de la "
-"columna diferent respecte al costat de la columna real de la muntura.</"
+"d'inversió</span> determina com reacciona el rotador després d'una inversió "
+"o si el resultat d'una imatge de referència resolta informa d'un costat de "
+"la columna diferent respecte al costat de la columna real de la muntura.</"
 "p><p>La política d'inversió es pot modificar en les <span style=\"font-"
 "weight:600;\">Opcions d'alineació</span><span style=\"font-size:12pt;\"> en "
-"«Configureu el rotor».</span></p></body></html>"
+"«Configureu el rotador».</span></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #: ekos/capture/rotatorsettings.ui:336
@@ -21110,7 +21111,7 @@ msgstr "Política d'inversió"
 #: ekos/capture/rotatorsettings.ui:358
 #, kde-format
 msgid "<html><head/><body><p>Raw rotator Angle</p></body></html>"
-msgstr "<html><head/><body><p>Angle en brut del rotor.</p></body></html>"
+msgstr "<html><head/><body><p>Angle en brut del rotador.</p></body></html>"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_2)
 #: ekos/capture/rotatorsettings.ui:382
@@ -21122,7 +21123,7 @@ msgid ""
 "pierside EAST.</p></body></html>"
 msgstr ""
 "<html><head/><body><p>L'angle en brut de cercle complet del dispositiu "
-"rotor, el qual es calcula com la diferència de l'origen del rotor (angle "
+"rotador, el qual es calcula com la diferència de l'origen del rotador (angle "
 "zero) respecte al nord al costat de la columna OEST o respecte al sud al "
 "costat de la columna EST.</p></body></html>"
 
@@ -21130,7 +21131,7 @@ msgstr ""
 #: ekos/capture/rotatorsettings.ui:385
 #, kde-format
 msgid "Rotator Angle"
-msgstr "Angle del rotor"
+msgstr "Angle del rotador"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_4)
 #: ekos/capture/rotatorsettings.ui:397
@@ -21144,12 +21145,12 @@ msgid ""
 "(-179.99° to 180.00°).</p></body></html>"
 msgstr ""
 "<html><head/><body><p>L'angle de la direcció vertical de la càmera (vegeu "
-"CDV) respecte a la direcció d'origen del rotor. El desplaçament de la càmera "
-"es determina automàticament mitjançant <span style=\"font-weight:700;"
-"\">Captura i resol</span> o <span style=\"font-weight:700;\">Carrega i "
-"apunta…</span> en el mòdul «Alinea».</p><p>El desplaçament de la càmera es "
-"mesura en l'interval de l'angle de posició (de -179,99° a 180,00°).</p></"
-"body></html>"
+"CDV) respecte de la direcció d'origen del rotador. El desplaçament de la "
+"càmera es determina automàticament mitjançant una funció <span style=\"font-"
+"weight:700;\">Captura i resol</span> o <span style=\"font-weight:700;"
+"\">Carrega i apunta…</span> en el mòdul «Alinea».</p><p>El desplaçament de "
+"la càmera es mesura dins l'interval de l'angle de posició (de -179,99° fins "
+"a 180,00°).</p></body></html>"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_3)
 #: ekos/capture/rotatorsettings.ui:449
@@ -21162,10 +21163,10 @@ msgid ""
 "body></html>"
 msgstr ""
 "<html><head/><body><p>Mentre s'establix l'angle de posició de la càmera es "
-"mourà el rotor. L'indicador reflectix l'estat del rotor. Segons la precisió "
-"del rotor, hi pot haver alguna desviació en l'angle de posició final.</"
-"p><p>L'angle de posició es mesura en graus a l'est del nord.</p></body></"
-"html>"
+"mourà el rotador. L'indicador reflectix l'estat del rotador. Segons la "
+"precisió del rotador, hi pot haver alguna desviació en l'angle de posició "
+"final.</p><p>L'angle de posició es mesura en graus a l'est del nord.</p></"
+"body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: ekos/capture/rotatorsettings.ui:452
@@ -21184,7 +21185,7 @@ msgstr ""
 #: ekos/capture/rotatorsettings.ui:557
 #, kde-format
 msgid "Reverse Direction of Rotator"
-msgstr "Invertix el sentit del rotor"
+msgstr "Invertix el sentit del rotador"
 
 #. i18n: ectx: property (text), widget (QPushButton, AlignOptions)
 #: ekos/capture/rotatorsettings.ui:570
@@ -21213,7 +21214,7 @@ msgid ""
 "While the mount tracks, turn the rotator to keep the camera position angle "
 "constant."
 msgstr ""
-"Mentre la muntura fa el seguiment, gira el rotor per a mantindre constant "
+"Mentre la muntura fa el seguiment, gira el rotador per a mantindre constant "
 "l'angle de posició de la càmera."
 
 #. i18n: ectx: property (text), widget (QCheckBox, derotateField)
@@ -21229,7 +21230,8 @@ msgid ""
 "The rotator is corrected when the position angle drifts by more than this "
 "amount."
 msgstr ""
-"El rotor es corregix quan l'angle de posició es desvia més d'esta quantitat."
+"El rotador es corregix quan l'angle de posició es desvia més d'esta "
+"quantitat."
 
 # skip-rule: t-apo_fim
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, derotationThreshold)
@@ -21388,12 +21390,12 @@ msgstr "Cobriu el telescopi per a fer una exposició de fosc."
 #: ekos/capture/sequencejobstate.cpp:591 ekos/capture/sequencejobstate.cpp:800
 #, kde-format
 msgid "Unparking dust cap..."
-msgstr "S'està desaparcant la tapa per la pols…"
+msgstr "S'està desaparcant la tapa contra la pols…"
 
 #: ekos/capture/sequencejobstate.cpp:591
 #, kde-format
 msgid "Parking dust cap..."
-msgstr "S'està aparcant la tapa per la pols…"
+msgstr "S'està aparcant la tapa contra la pols…"
 
 # skip-rule: kct-box
 #: ekos/capture/sequencejobstate.cpp:603 ekos/capture/sequencejobstate.cpp:682
@@ -21487,32 +21489,32 @@ msgstr "S'ha produït un error de la caixa de llum."
 #: ekos/capture/sequencejobstate.cpp:1090
 #, kde-format
 msgid "Dust cap error occurred."
-msgstr "S'ha produït un error en la tapa per la pols."
+msgstr "S'ha produït un error en la tapa contra la pols."
 
 #: ekos/capture/sequencejobstate.cpp:1096
 #, kde-format
 msgid "Dust cap is idle."
-msgstr "La tapa per la pols està en espera."
+msgstr "La tapa contra la pols està en espera."
 
 #: ekos/capture/sequencejobstate.cpp:1099
 #, kde-format
 msgid "Dust cap is parked."
-msgstr "La tapa per la pols està aparcada."
+msgstr "La tapa contra la pols està aparcada."
 
 #: ekos/capture/sequencejobstate.cpp:1102
 #, kde-format
 msgid "Dust cap is parking..."
-msgstr "S'està aparcant la tapa per la pols…"
+msgstr "S'està aparcant la tapa contra la pols…"
 
 #: ekos/capture/sequencejobstate.cpp:1105
 #, kde-format
 msgid "Dust cap is unparking..."
-msgstr "S'està desaparcant la tapa per la pols…"
+msgstr "S'està desaparcant la tapa contra la pols…"
 
 #: ekos/capture/sequencejobstate.cpp:1108
 #, kde-format
 msgid "Dust cap status unknown."
-msgstr "Estat desconegut de la tapa per la pols."
+msgstr "Estat desconegut de la tapa contra la pols."
 
 #: ekos/capture/sequencequeue.cpp:162
 #, kde-format
@@ -21701,7 +21703,7 @@ msgstr "S'està establint la temperatura"
 #: ekos/ekos.h:74
 #, kde-format
 msgid "Setting Rotator"
-msgstr "Configureu el rotor"
+msgstr "Configureu el rotador"
 
 #: ekos/ekos.h:74 ekos/scheduler/scheduler.cpp:2441
 #, kde-format
@@ -22119,15 +22121,15 @@ msgid ""
 "between the sensor centre and the average of the centre corners.</p></body></"
 "html>"
 msgstr ""
-"<html><head/><body><p>El delta de l'enfocament posterior és la diferència en "
-"la posició de l'enfocament entre el centre del sensor i la mitjana dels "
-"centres dels cantons.</p></body></html>"
+"<html><head/><body><p>La delta de la distància focal posterior és la "
+"diferència en la posició de l'enfocament entre el centre del sensor i la "
+"mitjana dels centres dels cantons.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: ekos/focus/aberrationinspector.ui:281
 #, kde-format
 msgid "Backfocus Δ:"
-msgstr "Δ de l'enfocament posterior:"
+msgstr "Δ de la distància focal posterior:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: ekos/focus/aberrationinspector.ui:294
@@ -22342,7 +22344,7 @@ msgstr "Mode simulació"
 #, kde-format
 msgid "<html><head/><body><p>Backfocus slider</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Control lliscant de l'enfocament posterior.</p></"
+"<html><head/><body><p>Control lliscant de la distància focal posterior.</p></"
 "body></html>"
 
 #. i18n: ectx: property (toolTip), widget (QSlider, abInsTiltLRSlider)
@@ -22858,13 +22860,13 @@ msgstr "Mecànica de l'enfocament"
 #: ekos/focus/focus.cpp:574
 #, kde-format
 msgid "Dustcap unparked. Resuming capture."
-msgstr "La tapa per la pols està desaparcada. Es reprén la captura."
+msgstr "La tapa contra la pols està desaparcada. Es reprén la captura."
 
 #: ekos/focus/focus.cpp:580
 #, kde-format
 msgid "Dustcap error detected. Aborting focus."
 msgstr ""
-"S'ha detectat un error en la tapa per la pols. S'interromp l'enfocament."
+"S'ha detectat un error en la tapa contra la pols. S'interromp l'enfocament."
 
 #: ekos/focus/focus.cpp:985
 #, kde-format
@@ -22999,13 +23001,14 @@ msgstr "S'ha produït un error: S'ha perdut la connexió amb la càmera."
 #: ekos/focus/focus.cpp:1933
 #, kde-format
 msgid "Dustcap is parked. Unparking before capture..."
-msgstr "La tapa per la pols està aparcada. Es desaparcarà abans de la captura…"
+msgstr ""
+"La tapa contra la pols està aparcada. Es desaparcarà abans de la captura…"
 
 #: ekos/focus/focus.cpp:1941
 #, kde-format
 msgid "Dustcap is not ready (status: %1). Waiting before capture..."
 msgstr ""
-"La tapa per la pols no està a punt (estat: %1). S'esperarà abans de la "
+"La tapa contra la pols no està a punt (estat: %1). S'esperarà abans de la "
 "captura…"
 
 #: ekos/focus/focus.cpp:1965
@@ -23630,7 +23633,7 @@ msgid ""
 "Delta temperature in Celsius. It is the difference between the last recorded "
 "temperature when autofocus was successful and the current source temperature."
 msgstr ""
-"Delta de la temperatura en Celsius. És la diferència entre l'última "
+"La delta de la temperatura en Celsius. És la diferència entre l'última "
 "temperatura registrada quan l'enfocament automàtic fou correcte i la "
 "temperatura actual de la font."
 
@@ -24603,8 +24606,8 @@ msgstr "L'enfocador es mou per temps i el pas és massa curt per a moure'l."
 #, kde-format
 msgid "Autofocus cannot capture until the dust cap is open."
 msgstr ""
-"L'enfocament automàtic no pot capturar fins que la tapa per la pols estiga "
-"oberta."
+"L'enfocament automàtic no pot capturar fins que la tapa contra la pols "
+"estiga oberta."
 
 #: ekos/focus/focusdiagnosis.cpp:398
 #, kde-format
@@ -24763,12 +24766,12 @@ msgstr "Només s'han trobat %1 estreles al fotograma d'enfocament."
 #: ekos/focus/focusdiagnosis.cpp:596
 #, kde-format
 msgid "Check that the dust cap is open."
-msgstr "Comproveu que la tapa per la pols estiga oberta."
+msgstr "Comproveu que la tapa contra la pols estiga oberta."
 
 #: ekos/focus/focusdiagnosis.cpp:598 ekos/focus/focusdiagnosis.cpp:683
 #, kde-format
 msgid "Check that the dust cap or cover is off."
-msgstr "Comproveu que la tapa per la pols o la coberta estiguen tretes."
+msgstr "Comproveu que la tapa contra la pols o la coberta estiguen tretes."
 
 #: ekos/focus/focusdiagnosis.cpp:600
 #, kde-format
@@ -27948,7 +27951,8 @@ msgstr "S'ha netejat el calibratge."
 #, kde-format
 msgid "Field rotated %1° since guide calibration. Clearing calibration."
 msgstr ""
-"El camp ha rodat %1° des del calibratge del guiatge. Es neteja el calibratge."
+"El camp ha fet la rotació de %1° des del calibratge del guiatge. Es neteja "
+"el calibratge."
 
 #: ekos/guide/guide.cpp:2230
 #, kde-format
@@ -30421,11 +30425,11 @@ msgid ""
 "handled separately and do not. Works with the internal guider and PHD2.</p></"
 "body></html>"
 msgstr ""
-"<html><head/><body><p>Restablix el calibratge del guiatge cada vegada que "
-"rodi el camp, de manera que es mesure un calibratge nou durant l'inici "
-"següent del guiatge en lloc d'emprar un guiatge obsolet. La rotació es "
-"detecta a partir de l'angle de posició obtingut per la placa resolta, de "
-"manera que cobrix tant els moviments del rotor electrònic, com la rotació "
+"<html><head/><body><p>Restablix el calibratge del guiatge cada vegada que es "
+"faça la rotació del camp, de manera que es mesure un calibratge nou durant "
+"l'inici següent del guiatge en lloc d'emprar un guiatge obsolet. La rotació "
+"es detecta a partir de l'angle de posició obtingut per la placa resolta, de "
+"manera que cobrix tant els moviments del rotador electrònic, com la rotació "
 "manual de la càmera (per exemple, quan s'enquadra una imatge de referència "
 "d'una sessió anterior). Qualsevol rotació confirmada activa un restabliment -"
 "els canvis de meridià es gestionen per separat i no ho faran-. Funciona amb "
@@ -30435,7 +30439,7 @@ msgstr ""
 #: ekos/guide/opscalibration.ui:437
 #, kde-format
 msgid "Reset guide calibration when the field rotates."
-msgstr "Restablix el calibratge del guiatge quan es faça rodar el camp."
+msgstr "Restablix el calibratge del guiatge quan es fa la rotació del camp."
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_DitherPixels)
 #: ekos/guide/opsdither.ui:43
@@ -31381,7 +31385,7 @@ msgid ""
 "Maximum delta RMS permitted before stopping guide process and searching for "
 "new guide stars."
 msgstr ""
-"Delta màxima permesa del RMS abans de parar el procés de guiatge i buscar "
+"La delta màxima permesa del RMS abans de parar el procés de guiatge i buscar "
 "estreles guia noves."
 
 #. i18n: ectx: property (text), widget (QLabel, label_13)
@@ -31888,7 +31892,7 @@ msgstr "L'enfocador «%1» està en línia."
 #: ekos/manager.cpp:2149
 #, kde-format
 msgid "Rotator %1 is online."
-msgstr "El rotor «%1» està en línia."
+msgstr "El rotador «%1» està en línia."
 
 #: ekos/manager.cpp:2165
 #, kde-format
@@ -31908,7 +31912,7 @@ msgstr "El «PAC %1» està en línia."
 #: ekos/manager.cpp:2188
 #, kde-format
 msgid "%1 Dust cap is online."
-msgstr "La tapa per la pols «%1» està en línia."
+msgstr "La tapa contra la pols «%1» està en línia."
 
 # skip-rule: kct-box
 #: ekos/manager.cpp:2195
@@ -34921,7 +34925,8 @@ msgstr "Angle de posició:"
 #, kde-format
 msgid "Go to center and rotate to match this position angle"
 msgstr ""
-"Apunta cap al centre i roda perquè coincidisca amb este angle de posició."
+"Apunta cap al centre i fa la rotació perquè coincidisca amb este angle de "
+"posició."
 
 #. i18n: ectx: property (text), widget (QLabel, label_16)
 #: ekos/scheduler/framingassistant.ui:855
@@ -35007,7 +35012,7 @@ msgstr "Importa…"
 #: ekos/scheduler/framingassistant.ui:990
 #, kde-format
 msgid "Reset mosaic center to sky map center"
-msgstr "Restablix el centre del mosaic al centre del mapa celest."
+msgstr "Restablix el centre del mosaic al centre del mapa celeste."
 
 #. i18n: ectx: property (text), widget (QPushButton, recenterB)
 #: ekos/scheduler/framingassistant.ui:993
@@ -35048,7 +35053,7 @@ msgid ""
 "center of the mosaic on the sky map."
 msgstr ""
 "Ajusta el centre de la quadrícula introduint manualment el centre J2000 o "
-"arrossegant el centre del mosaic en el mapa celest."
+"arrossegant el centre del mosaic en el mapa celeste."
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QPushButton, backToSelectGrid)
@@ -36284,7 +36289,7 @@ msgstr "AP"
 #: ekos/scheduler/scheduler.ui:338
 #, kde-format
 msgid "Fill coordinates with Sky Map center"
-msgstr "Emplena les coordenades amb el centre del mapa celest."
+msgstr "Emplena les coordenades amb el centre del mapa celeste."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, groupLabel)
 #. i18n: ectx: property (toolTip), widget (QLineEdit, groupEdit)
@@ -38247,7 +38252,7 @@ msgstr "Estació meteorològica"
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:503
 #, kde-format
 msgid "Dust Cap"
-msgstr "Tapa per la pols"
+msgstr "Tapa contra la pols"
 
 # skip-rule: kct-box
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:505
@@ -42687,7 +42692,7 @@ msgid ""
 "html>"
 msgstr ""
 "<html><head/><body><p>Trieu un catàleg per a identificar els objectes en la "
-"imatge. El valor predeterminat és el mapa celest intern. Els catàlegs "
+"imatge. El valor predeterminat és el mapa celeste intern. Els catàlegs "
 "externs requerixen WCS i accés a Internet.</p><p><span style=\"font-"
 "weight:600;\">Avís: La consulta de catàlegs externs pot ser lenta en "
 "ordinadors lents.</span></p></body></html>"
@@ -42703,7 +42708,7 @@ msgstr "Catàleg d'objectes:"
 #: fitsviewer/opsfits.ui:440 indi/opsindi.ui:204 kstarslite/qml/main.qml:162
 #, kde-format, kde-kuit-format
 msgid "Sky Map"
-msgstr "Mapa celest"
+msgstr "Mapa celeste"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AutoHFR)
 #: fitsviewer/opsfits.ui:455
@@ -42871,7 +42876,7 @@ msgid ""
 "Set the approximate RA/DEC positions using the center position of the SkyMap."
 msgstr ""
 "Establix les posicions aproximades AR/Dec emprant la posició central del "
-"mapa celest."
+"mapa celeste."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, FitsSolverAngleLabel)
 #. i18n: ectx: property (toolTip), widget (QLabel, FitsSolverAngle)
@@ -43935,22 +43940,22 @@ msgstr "Modifica l'amfitrió"
 #: indi/indidustcap.cpp:59
 #, kde-format
 msgid "Dust Cap is parked"
-msgstr "La tapa per la pols està aparcada"
+msgstr "La tapa contra la pols està aparcada"
 
 #: indi/indidustcap.cpp:67
 #, kde-format
 msgid "Dust Cap is unparked"
-msgstr "La tapa per la pols està desaparcada"
+msgstr "La tapa contra la pols està desaparcada"
 
 #: indi/indidustcap.cpp:78
 #, kde-format
 msgid "Dust Cap is parking"
-msgstr "S'està aparcant la tapa per la pols"
+msgstr "S'està aparcant la tapa contra la pols"
 
 #: indi/indidustcap.cpp:86 indi/indidustcap.cpp:171
 #, kde-format
 msgid "Dust Cap is unparking"
-msgstr "S'està desaparcant la tapa per la pols"
+msgstr "S'està desaparcant la tapa contra la pols"
 
 #: indi/indielement.cpp:351
 #, kde-format
@@ -44231,7 +44236,7 @@ msgstr "Carpeta predeterminada de FITS:"
 #: indi/opsindi.ui:222
 #, kde-format
 msgid "External Sky Map (experimental)"
-msgstr "Mapa celest extern (experimental)"
+msgstr "Mapa celeste extern (experimental)"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (whatsThis), widget (QGroupBox, indiServerGroup)
@@ -44267,7 +44272,7 @@ msgstr "Fins al port:"
 #: indi/opsindi.ui:376
 #, kde-format
 msgid "Display the telescope position on the sky map"
-msgstr "Mostra la posició del telescopi sobre el mapa celest."
+msgstr "Mostra la posició del telescopi sobre el mapa celeste."
 
 #. i18n: ectx: property (statusTip), widget (QCheckBox, kcfg_showTargetCrosshair)
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_showTargetCrosshair)
@@ -44277,7 +44282,7 @@ msgid ""
 "Display a telescope marker on the sky map in order to track the telescope "
 "motion across the sky."
 msgstr ""
-"Mostra una marca de telescopi en el mapa celest per tal de seguir el "
+"Mostra una marca de telescopi en el mapa celeste per tal de seguir el "
 "moviment del telescopi a través del cel."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_showTargetCrosshair)
@@ -45406,7 +45411,7 @@ msgstr ""
 #: kstars.kcfg:101
 #, kde-format
 msgid "Display CCD sensor angular size on the sky map?"
-msgstr "Voleu que es mostre la mida angular del sensor CCD en el mapa celest?"
+msgstr "Voleu que es mostre la mida angular del sensor CCD en el mapa celeste?"
 
 #. i18n: ectx: label, entry (WindowWidth), group (GUI)
 #: kstars.kcfg:105
@@ -45497,7 +45502,7 @@ msgid ""
 msgstr ""
 "Els noms dels objectes introduïts en el diàleg «Busca» es resolen emprant "
 "els serveis en línia i s'emmagatzemen en la base de dades. Esta opció també "
-"activa i desactiva la visualització dels objectes resolts en el mapa celest."
+"activa i desactiva la visualització dels objectes resolts en el mapa celeste."
 
 #. i18n: ectx: label, entry (DSOCachePercentage), group (Catalogs)
 #: kstars.kcfg:145
@@ -45582,7 +45587,7 @@ msgstr ""
 msgid "Draw crosshairs at telescope position in the sky map?"
 msgstr ""
 "Voleu que es dibuixe un punt de mira en la posició del telescopi sobre el "
-"mapa celest?"
+"mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (showTargetCrosshair), group (indi)
 #: kstars.kcfg:196
@@ -45592,7 +45597,7 @@ msgid ""
 "KStars sky map."
 msgstr ""
 "Mostra o oculta el punt de mira centrat a la posició apuntada pel telescopi "
-"en el mapa celest de KStars."
+"en el mapa celeste de KStars."
 
 #. i18n: ectx: label, entry (showINDIMessages), group (indi)
 #: kstars.kcfg:200
@@ -45804,7 +45809,7 @@ msgstr "Activa el registre INDI de l'auxiliar"
 #: kstars.kcfg:310
 #, kde-format
 msgid "Enable INDI Rotator logging"
-msgstr "Activa el registre INDI del rotor"
+msgstr "Activa el registre INDI del rotador"
 
 #. i18n: ectx: label, entry (INDIGPSLogging), group (indi)
 #: kstars.kcfg:314
@@ -45949,20 +45954,20 @@ msgid ""
 "If true, clicking on the skymap will select the closest object and "
 "highlights it."
 msgstr ""
-"Si és cert, clicant damunt del mapa celest se seleccionarà i es ressaltarà "
+"Si és cert, clicant damunt del mapa celeste se seleccionarà i es ressaltarà "
 "l'objecte més proper."
 
 #. i18n: ectx: label, entry (DefaultCursor), group (View)
 #: kstars.kcfg:376
 #, kde-format
 msgid "Select default Skymap cursor?"
-msgstr "Voleu seleccionar el cursor predeterminat del mapa celest?"
+msgstr "Voleu seleccionar el cursor predeterminat del mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (DefaultCursor), group (View)
 #: kstars.kcfg:377
 #, kde-format
 msgid "Type of cursor when exploring the sky map."
-msgstr "Tipus de cursor en explorar el mapa celest."
+msgstr "Tipus de cursor en explorar el mapa celeste."
 
 #. i18n: ectx: label, entry (FOVNames), group (View)
 #: kstars.kcfg:381
@@ -46010,7 +46015,7 @@ msgid ""
 "The right ascension of the initial focus position of the sky map, in decimal "
 "hours. This value is volatile; it is reset whenever the program shuts down."
 msgstr ""
-"L'ascensió recta de la posició inicial de l'enfocament del mapa celest en "
+"L'ascensió recta de la posició inicial de l'enfocament del mapa celeste en "
 "hores decimals. Este valor és volàtil; es restablix quan el programa s'apaga."
 
 #. i18n: ectx: label, entry (FocusDec), group (View)
@@ -46026,8 +46031,8 @@ msgid ""
 "The declination of the initial focus position of the sky map, in decimal "
 "degrees. This value is volatile; it is reset whenever the program shuts down."
 msgstr ""
-"La declinació de la posició inicial de l'enfocament del mapa celest en graus "
-"decimals. Este valor és volàtil; es restablix quan el programa s'apaga."
+"La declinació de la posició inicial de l'enfocament del mapa celeste en "
+"graus decimals. Este valor és volàtil; es restablix quan el programa s'apaga."
 
 #. i18n: ectx: label, entry (FocusObject), group (View)
 #: kstars.kcfg:401
@@ -46060,7 +46065,7 @@ msgid ""
 "True if the skymap should track on its initial position on startup. This "
 "value is volatile; it is reset whenever the program shuts down."
 msgstr ""
-"Cert si el mapa celest ha de seguir la seua posició inicial durant l'inici. "
+"Cert si el mapa celeste ha de seguir la seua posició inicial durant l'inici. "
 "Este valor és volàtil. Es restablirà quan s'apague el programa."
 
 #. i18n: ectx: label, entry (HideOnSlew), group (View)
@@ -46239,19 +46244,19 @@ msgstr ""
 #: kstars.kcfg:466
 #, kde-format
 msgid "Draw asteroids in the sky map?"
-msgstr "Voleu que es dibuixen els asteroides en el mapa celest?"
+msgstr "Voleu que es dibuixen els asteroides en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowAsteroids), group (View)
 #: kstars.kcfg:467
 #, kde-format
 msgid "Toggle whether asteroids are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran els asteroides en el mapa celest."
+msgstr "Canvia quan es dibuixaran els asteroides en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowAsteroidNames), group (View)
 #: kstars.kcfg:471
 #, kde-format
 msgid "Label asteroid names in the sky map?"
-msgstr "Voleu que es mostren els noms dels asteroides en el mapa celest?"
+msgstr "Voleu que es mostren els noms dels asteroides en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowAsteroidNames), group (View)
 #: kstars.kcfg:472
@@ -46259,7 +46264,7 @@ msgstr "Voleu que es mostren els noms dels asteroides en el mapa celest?"
 msgid "Toggle whether asteroid name labels are drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixaran les etiquetes dels noms dels asteroides en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: label, entry (OrbitalElementsAutoUpdate), group (View)
 #: kstars.kcfg:476
@@ -46275,31 +46280,31 @@ msgstr ""
 #: kstars.kcfg:480
 #, kde-format
 msgid "Draw comets in the sky map?"
-msgstr "Voleu que es dibuixen els cometes en el mapa celest?"
+msgstr "Voleu que es dibuixen els cometes en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowComets), group (View)
 #: kstars.kcfg:481
 #, kde-format
 msgid "Toggle whether comets are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran els cometes en el mapa celest."
+msgstr "Canvia quan es dibuixaran els cometes en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowCometComas), group (View)
 #: kstars.kcfg:485
 #, kde-format
 msgid "Draw comet comas in the sky map?"
-msgstr "Voleu que es dibuixen les comes dels cometes en el mapa celest?"
+msgstr "Voleu que es dibuixen les comes dels cometes en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowCometComas), group (View)
 #: kstars.kcfg:486
 #, kde-format
 msgid "Toggle whether comet comas are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran les comes dels cometes en el mapa celest."
+msgstr "Canvia quan es dibuixaran les comes dels cometes en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowCometNames), group (View)
 #: kstars.kcfg:490
 #, kde-format
 msgid "Label comet names in the sky map?"
-msgstr "Voleu que es mostren els noms dels cometes en el mapa celest?"
+msgstr "Voleu que es mostren els noms dels cometes en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowCometNames), group (View)
 #: kstars.kcfg:491
@@ -46307,25 +46312,25 @@ msgstr "Voleu que es mostren els noms dels cometes en el mapa celest?"
 msgid "Toggle whether comet name labels are drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixaran les etiquetes de nom per als cometes en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: label, entry (ShowSupernovae), group (View)
 #: kstars.kcfg:495
 #, kde-format
 msgid "Draw supernovae in the sky map?"
-msgstr "Voleu que es dibuixen les supernoves en el mapa celest?"
+msgstr "Voleu que es dibuixen les supernoves en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowSupernovae), group (View)
 #: kstars.kcfg:496
 #, kde-format
 msgid "Toggle whether supernovae are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran les supernoves en el mapa celest."
+msgstr "Canvia quan es dibuixaran les supernoves en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowSupernovaNames), group (View)
 #: kstars.kcfg:500
 #, kde-format
 msgid "Label Supernova Names in the sky map?"
-msgstr "Voleu que es mostren els noms de les supernoves en el mapa celest?"
+msgstr "Voleu que es mostren els noms de les supernoves en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowSupernovaNames), group (View)
 #: kstars.kcfg:501
@@ -46333,14 +46338,15 @@ msgstr "Voleu que es mostren els noms de les supernoves en el mapa celest?"
 msgid "Toggle whether supernova name labels are drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixaran les etiquetes de nom per a les supernoves en el "
-"mapa celest."
+"mapa celeste."
 
 #. i18n: ectx: label, entry (MagnitudeLimitShowSupernovae), group (View)
 #: kstars.kcfg:505
 #, kde-format
 msgid "Set magnitude limit for supernovae to be shown on the skymap"
 msgstr ""
-"Establix el llindar de magnitud per a mostrar una supernova en el mapa celest"
+"Establix el llindar de magnitud per a mostrar una supernova en el mapa "
+"celeste"
 
 #. i18n: ectx: whatsthis, entry (MagnitudeLimitShowSupernovae), group (View)
 #: kstars.kcfg:506
@@ -46348,7 +46354,7 @@ msgstr ""
 msgid "Set magnitude limit for supernovae to be shown on the skymap."
 msgstr ""
 "Establix el llindar de magnitud per a mostrar una supernova en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: label, entry (SupernovaDetectionAge), group (View)
 #. i18n: ectx: label, entry (SupernovaDownloadUrl), group (View)
@@ -46432,7 +46438,7 @@ msgstr "Establix el llindar de magnitud per a alertar o no de les supernoves."
 #, kde-format
 msgid "Draw constellation boundaries in the sky map?"
 msgstr ""
-"Voleu que es dibuixen els límits de les constel·lacions en el mapa celest?"
+"Voleu que es dibuixen els límits de les constel·lacions en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowCBounds), group (View)
 #: kstars.kcfg:547
@@ -46440,7 +46446,7 @@ msgstr ""
 msgid "Toggle whether constellation boundaries are drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixaran els límits de les constel·lacions en el mapa "
-"celest."
+"celeste."
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: label, entry (ShowHighlightedCBound), group (View)
@@ -46448,7 +46454,7 @@ msgstr ""
 #, kde-format
 msgid "Highlight the central constellation boundary in the sky map?"
 msgstr ""
-"Voleu que es ressalte en el mapa celest el límit de la constel·lació "
+"Voleu que es ressalte en el mapa celeste el límit de la constel·lació "
 "centrada?"
 
 #. i18n: ectx: whatsthis, entry (ShowHighlightedCBound), group (View)
@@ -46459,14 +46465,14 @@ msgid ""
 "highlighted in the sky map."
 msgstr ""
 "Canvia quan es ressaltarà el límit de la constel·lació que conté el punt "
-"d'enfocament en el mapa celest."
+"d'enfocament en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowCLines), group (View)
 #: kstars.kcfg:556
 #, kde-format
 msgid "Draw constellation lines in the sky map?"
 msgstr ""
-"Voleu que es dibuixen les línies de les constel·lacions en el mapa celest?"
+"Voleu que es dibuixen les línies de les constel·lacions en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowCLines), group (View)
 #: kstars.kcfg:557
@@ -46474,27 +46480,27 @@ msgstr ""
 msgid "Toggle whether constellation lines are drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixaran les línies de les constel·lacions en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: label, entry (ShowConstellationArt), group (View)
 #: kstars.kcfg:561
 #, kde-format
 msgid "Draw constellation art in the sky map?"
-msgstr "Voleu que es dibuixe l'art de les constel·lacions en el mapa celest?"
+msgstr "Voleu que es dibuixe l'art de les constel·lacions en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowConstellationArt), group (View)
 #: kstars.kcfg:562
 #, kde-format
 msgid "Toggle whether constellation art drawn in the sky map."
 msgstr ""
-"Canvia quan es dibuixarà l'art de les constel·lacions en el mapa celest."
+"Canvia quan es dibuixarà l'art de les constel·lacions en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowCNames), group (View)
 #: kstars.kcfg:566
 #, kde-format
 msgid "Draw constellation names in the sky map?"
 msgstr ""
-"Voleu que es dibuixen els noms de les constel·lacions en el mapa celest?"
+"Voleu que es dibuixen els noms de les constel·lacions en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowCNames), group (View)
 #: kstars.kcfg:567
@@ -46502,44 +46508,45 @@ msgstr ""
 msgid "Toggle whether constellation name labels are drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixaran les etiquetes de nom per a les constel·lacions en "
-"el mapa celest."
+"el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowDeepSky), group (View)
 #: kstars.kcfg:571
 #, kde-format
 msgid "Draw \"deep sky\" objects in the sky map?"
-msgstr "Voleu que es dibuixen els objectes de «cel profund» en el mapa celest?"
+msgstr ""
+"Voleu que es dibuixen els objectes de «cel profund» en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowDeepSky), group (View)
 #: kstars.kcfg:572
 #, kde-format
 msgid "Toggle whether deep-sky objects are drawn in the sky map."
 msgstr ""
-"Canvia quan es dibuixaran els objectes del cel profund en el mapa celest."
+"Canvia quan es dibuixaran els objectes del cel profund en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowEcliptic), group (View)
 #: kstars.kcfg:576
 #, kde-format
 msgid "Draw ecliptic line in the sky map?"
-msgstr "Voleu que es dibuixe la línia de l'eclíptica en el mapa celest?"
+msgstr "Voleu que es dibuixe la línia de l'eclíptica en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowEcliptic), group (View)
 #: kstars.kcfg:577
 #, kde-format
 msgid "Toggle whether the ecliptic line is drawn in the sky map."
-msgstr "Mostra o oculta la línia de l'eclíptica en el mapa celest."
+msgstr "Mostra o oculta la línia de l'eclíptica en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowEquator), group (View)
 #: kstars.kcfg:581
 #, kde-format
 msgid "Draw equator line in the sky map?"
-msgstr "Voleu que es dibuixe la línia de l'equador en el mapa celest?"
+msgstr "Voleu que es dibuixe la línia de l'equador en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowEquator), group (View)
 #: kstars.kcfg:582
 #, kde-format
 msgid "Toggle whether the equator line is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà la línia de l'equador en el mapa celest."
+msgstr "Canvia quan es dibuixarà la línia de l'equador en el mapa celeste."
 
 #. i18n: ectx: label, entry (AutoSelectGrid), group (View)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AutoSelectGrid)
@@ -46565,7 +46572,7 @@ msgstr ""
 msgid "Draw equatorial coordinate grid in the sky map?"
 msgstr ""
 "Voleu que es dibuixe la quadrícula de coordenades equatorials en el mapa "
-"celest?"
+"celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowEquatorialGrid), group (View)
 #: kstars.kcfg:592
@@ -46573,7 +46580,7 @@ msgstr ""
 msgid "Toggle whether the equatorial coordinate grid is drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixarà la quadrícula de coordenades equatorials en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: label, entry (ShowHorizontalGrid), group (View)
 #: kstars.kcfg:596
@@ -46581,7 +46588,7 @@ msgstr ""
 msgid "Draw horizontal coordinate grid in the sky map?"
 msgstr ""
 "Voleu que es dibuixe la quadrícula de coordenades horitzontals en el mapa "
-"celest?"
+"celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowHorizontalGrid), group (View)
 #: kstars.kcfg:597
@@ -46589,25 +46596,25 @@ msgstr ""
 msgid "Toggle whether the horizontal coordinate grid is drawn in the sky map."
 msgstr ""
 "Canvia quan es dibuixarà la quadrícula de coordenades horitzontals en el "
-"mapa celest."
+"mapa celeste."
 
 #. i18n: ectx: label, entry (ShowLocalMeridian), group (View)
 #: kstars.kcfg:601
 #, kde-format
 msgid "Draw local meridian line in the sky map?"
-msgstr "Voleu que es dibuixe la línia del meridià local en el mapa celest?"
+msgstr "Voleu que es dibuixe la línia del meridià local en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowLocalMeridian), group (View)
 #: kstars.kcfg:602
 #, kde-format
 msgid "Toggle whether the local meridian line is drawn in the sky map."
-msgstr "Mostra o oculta la línia del meridià local en el mapa celest."
+msgstr "Mostra o oculta la línia del meridià local en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowGround), group (View)
 #: kstars.kcfg:606
 #, kde-format
 msgid "Draw opaque ground in the sky map?"
-msgstr "Voleu que es dibuixe el terra opac en el mapa celest?"
+msgstr "Voleu que es dibuixe el terra opac en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowGround), group (View)
 #: kstars.kcfg:607
@@ -46619,25 +46626,25 @@ msgstr "Canvia quan es farà opaca la regió davall l'horitzó."
 #: kstars.kcfg:611
 #, kde-format
 msgid "Draw horizon line in the sky map?"
-msgstr "Voleu que es dibuixe la línia de l'horitzó en el mapa celest?"
+msgstr "Voleu que es dibuixe la línia de l'horitzó en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowHorizon), group (View)
 #: kstars.kcfg:612
 #, kde-format
 msgid "Toggle whether the horizon line is drawn in the sky map."
-msgstr "Mostra o oculta la línia de l'horitzó en el mapa celest."
+msgstr "Mostra o oculta la línia de l'horitzó en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowFlags), group (View)
 #: kstars.kcfg:616
 #, kde-format
 msgid "Draw flags in the sky map?"
-msgstr "Voleu que es dibuixen els indicadors en el mapa celest?"
+msgstr "Voleu que es dibuixen els indicadors en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowFlags), group (View)
 #: kstars.kcfg:617
 #, kde-format
 msgid "Toggle whether flags are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran els indicadors en el mapa celest."
+msgstr "Canvia quan es dibuixaran els indicadors en el mapa celeste."
 
 #. i18n: ectx: label, entry (SimulateDaytime), group (View)
 #: kstars.kcfg:621
@@ -46657,26 +46664,26 @@ msgstr "Si està marcada, el cel serà brillant durant les hores diürnes."
 msgid "Draw extra deep-sky objects in the sky map?"
 msgstr ""
 "Voleu que es dibuixen els objectes addicionals del cel profund en el mapa "
-"celest?"
+"celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowOther), group (View)
 #: kstars.kcfg:627
 #, kde-format
 msgid "Toggle whether extra objects are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran els objectes addicionals en el mapa celest."
+msgstr "Canvia quan es dibuixaran els objectes addicionals en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowMilkyWay), group (View)
 #: kstars.kcfg:631
 #, kde-format
 msgid "Draw Milky Way contour in the sky map?"
-msgstr "Voleu que es dibuixe el contorn de la Via Làctia en el mapa celest?"
+msgstr "Voleu que es dibuixe el contorn de la Via Làctia en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowMilkyWay), group (View)
 #: kstars.kcfg:632
 #, kde-format
 msgid "Toggle whether the Milky Way contour is drawn in the sky map."
 msgstr ""
-"Canvia quan es dibuixarà el contorn de la Via Làctia en el mapa celest."
+"Canvia quan es dibuixarà el contorn de la Via Làctia en el mapa celeste."
 
 #. i18n: ectx: label, entry (FillMilkyWay), group (View)
 #: kstars.kcfg:636
@@ -46700,7 +46707,7 @@ msgstr ""
 #: kstars.kcfg:641
 #, kde-format
 msgid "Meta-option for all planets in the sky map."
-msgstr "Meta-opció per a tots els planetes en el mapa celest."
+msgstr "Meta-opció per a tots els planetes en el mapa celeste."
 
 #. i18n: ectx: whatsthis, entry (ShowSolarSystem), group (View)
 #: kstars.kcfg:642
@@ -46710,13 +46717,13 @@ msgid ""
 "drawn in the sky map."
 msgstr ""
 "Meta-opció per a controlar si es dibuixen o no tots els planetes principals "
-"(i el Sol i la Lluna) en el mapa celest."
+"(i el Sol i la Lluna) en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowPlanetImages), group (View)
 #: kstars.kcfg:646
 #, kde-format
 msgid "Draw planets as images in the sky map?"
-msgstr "Voleu que es dibuixen els planetes com a imatges en el mapa celest?"
+msgstr "Voleu que es dibuixen els planetes com a imatges en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowPlanetImages), group (View)
 #: kstars.kcfg:647
@@ -46726,13 +46733,13 @@ msgid ""
 "in the sky map."
 msgstr ""
 "Canvia quan s'hauran de renderitzar els planetes principals (inclosos el Sol "
-"i la Lluna) com a imatges en el mapa celest."
+"i la Lluna) com a imatges en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowPlanetNames), group (View)
 #: kstars.kcfg:651
 #, kde-format
 msgid "Label planet names in the sky map?"
-msgstr "Voleu que es mostren els noms dels planetes en el mapa celest?"
+msgstr "Voleu que es mostren els noms dels planetes en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowPlanetNames), group (View)
 #: kstars.kcfg:652
@@ -46742,19 +46749,19 @@ msgid ""
 "map."
 msgstr ""
 "Canvia quan s'hauran d'etiquetar els planetes principals (inclosos el Sol i "
-"la Lluna) en el mapa celest."
+"la Lluna) en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowSun), group (View)
 #: kstars.kcfg:656
 #, kde-format
 msgid "Draw Sun in the sky map?"
-msgstr "Voleu que es dibuixe el Sol en el mapa celest?"
+msgstr "Voleu que es dibuixe el Sol en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowSun), group (View)
 #: kstars.kcfg:657
 #, kde-format
 msgid "Toggle whether the Sun is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà el Sol en el mapa celest."
+msgstr "Canvia quan es dibuixarà el Sol en el mapa celeste."
 
 #. i18n: ectx: label, entry (SunScale), group (View)
 #: kstars.kcfg:661
@@ -46766,13 +46773,13 @@ msgstr "Augmenta la mida del Sol en este factor."
 #: kstars.kcfg:665
 #, kde-format
 msgid "Draw Moon in the sky map?"
-msgstr "Voleu que es dibuixe la Lluna en el mapa celest?"
+msgstr "Voleu que es dibuixe la Lluna en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowMoon), group (View)
 #: kstars.kcfg:666
 #, kde-format
 msgid "Toggle whether the Moon is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà la Lluna en el mapa celest."
+msgstr "Canvia quan es dibuixarà la Lluna en el mapa celeste."
 
 #. i18n: ectx: label, entry (MoonScale), group (View)
 #: kstars.kcfg:670
@@ -46784,115 +46791,115 @@ msgstr "Augmenta la mida de la Lluna en este factor."
 #: kstars.kcfg:674
 #, kde-format
 msgid "Draw Mercury in the sky map?"
-msgstr "Voleu que es dibuixe Mercuri en el mapa celest?"
+msgstr "Voleu que es dibuixe Mercuri en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowMercury), group (View)
 #: kstars.kcfg:675
 #, kde-format
 msgid "Toggle whether Mercury is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Mercuri en el mapa celest."
+msgstr "Canvia quan es dibuixarà Mercuri en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowVenus), group (View)
 #: kstars.kcfg:679
 #, kde-format
 msgid "Draw Venus in the sky map?"
-msgstr "Voleu que es dibuixe Venus en el mapa celest?"
+msgstr "Voleu que es dibuixe Venus en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowVenus), group (View)
 #: kstars.kcfg:680
 #, kde-format
 msgid "Toggle whether Venus is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Venus en el mapa celest."
+msgstr "Canvia quan es dibuixarà Venus en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowMars), group (View)
 #: kstars.kcfg:684
 #, kde-format
 msgid "Draw Mars in the sky map?"
-msgstr "Voleu que es dibuixe Mart en el mapa celest?"
+msgstr "Voleu que es dibuixe Mart en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowMars), group (View)
 #: kstars.kcfg:685
 #, kde-format
 msgid "Toggle whether Mars is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Mart en el mapa celest."
+msgstr "Canvia quan es dibuixarà Mart en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowJupiter), group (View)
 #: kstars.kcfg:689
 #, kde-format
 msgid "Draw Jupiter in the sky map?"
-msgstr "Voleu que es dibuixe Júpiter en el mapa celest?"
+msgstr "Voleu que es dibuixe Júpiter en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowJupiter), group (View)
 #: kstars.kcfg:690
 #, kde-format
 msgid "Toggle whether Jupiter is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Júpiter en el mapa celest."
+msgstr "Canvia quan es dibuixarà Júpiter en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowSaturn), group (View)
 #: kstars.kcfg:694
 #, kde-format
 msgid "Draw Saturn in the sky map?"
-msgstr "Voleu que es dibuixe Saturn en el mapa celest?"
+msgstr "Voleu que es dibuixe Saturn en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowSaturn), group (View)
 #: kstars.kcfg:695
 #, kde-format
 msgid "Toggle whether Saturn is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Saturn en el mapa celest."
+msgstr "Canvia quan es dibuixarà Saturn en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowUranus), group (View)
 #: kstars.kcfg:699
 #, kde-format
 msgid "Draw Uranus in the sky map?"
-msgstr "Voleu que es dibuixe Urà en el mapa celest?"
+msgstr "Voleu que es dibuixe Urà en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowUranus), group (View)
 #: kstars.kcfg:700
 #, kde-format
 msgid "Toggle whether Uranus is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Urà en el mapa celest."
+msgstr "Canvia quan es dibuixarà Urà en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowNeptune), group (View)
 #: kstars.kcfg:704
 #, kde-format
 msgid "Draw Neptune in the sky map?"
-msgstr "Voleu que es dibuixe Neptú en el mapa celest?"
+msgstr "Voleu que es dibuixe Neptú en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowNeptune), group (View)
 #: kstars.kcfg:705
 #, kde-format
 msgid "Toggle whether Neptune is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Neptú en el mapa celest."
+msgstr "Canvia quan es dibuixarà Neptú en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowPluto), group (View)
 #: kstars.kcfg:709
 #, kde-format
 msgid "Draw Pluto in the sky map?"
-msgstr "Voleu que es dibuixe Plutó en el mapa celest?"
+msgstr "Voleu que es dibuixe Plutó en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowPluto), group (View)
 #: kstars.kcfg:710
 #, kde-format
 msgid "Toggle whether Pluto is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà Plutó en el mapa celest."
+msgstr "Canvia quan es dibuixarà Plutó en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowStars), group (View)
 #: kstars.kcfg:714
 #, kde-format
 msgid "Draw stars in the sky map?"
-msgstr "Voleu que es dibuixen les estreles en el mapa celest?"
+msgstr "Voleu que es dibuixen les estreles en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowStars), group (View)
 #: kstars.kcfg:715
 #, kde-format
 msgid "Toggle whether stars are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran les estreles en el mapa celest."
+msgstr "Canvia quan es dibuixaran les estreles en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowStarMagnitudes), group (View)
 #: kstars.kcfg:719
 #, kde-format
 msgid "Label star magnitudes in the sky map?"
-msgstr "Voleu que es mostren les magnituds de les estreles en el mapa celest?"
+msgstr "Voleu que es mostren les magnituds de les estreles en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowStarMagnitudes), group (View)
 #: kstars.kcfg:720
@@ -46900,7 +46907,7 @@ msgstr "Voleu que es mostren les magnituds de les estreles en el mapa celest?"
 msgid ""
 "Toggle whether star magnitude (brightness) labels are shown in the sky map."
 msgstr ""
-"Canvia quan es mostraran en el mapa celest les etiquetes de la magnitud "
+"Canvia quan es mostraran en el mapa celeste les etiquetes de la magnitud "
 "(brillantor) de les estreles."
 
 #. i18n: ectx: label, entry (ShowStarsOverHIPS), group (View)
@@ -46914,7 +46921,7 @@ msgstr "Visualitza el catàleg d'estreles quan es mostre HiPS."
 #: kstars.kcfg:729
 #, kde-format
 msgid "Label star names in the sky map?"
-msgstr "Voleu que es mostren els noms de les estreles en el mapa celest?"
+msgstr "Voleu que es mostren els noms de les estreles en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowStarNames), group (View)
 #: kstars.kcfg:730
@@ -46922,7 +46929,7 @@ msgstr "Voleu que es mostren els noms de les estreles en el mapa celest?"
 msgid "Toggle whether star name labels are shown in the sky map."
 msgstr ""
 "Canvia quan es mostraran les etiquetes de nom per a les estreles en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: label, entry (ShowDeepSkyMagnitudes), group (View)
 #: kstars.kcfg:734
@@ -46930,7 +46937,7 @@ msgstr ""
 msgid "Label deep-sky object magnitudes in the sky map?"
 msgstr ""
 "Voleu que s'etiqueten les magnituds dels objectes del cel profund en el mapa "
-"celest?"
+"celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowDeepSkyMagnitudes), group (View)
 #: kstars.kcfg:735
@@ -46939,14 +46946,14 @@ msgid ""
 "Toggle whether deep-sky object magnitude (brightness) labels are shown in "
 "the sky map."
 msgstr ""
-"Canvia quan es mostraran en el mapa celest les etiquetes de les magnituds "
+"Canvia quan es mostraran en el mapa celeste les etiquetes de les magnituds "
 "(brillantor) dels objectes del cel profund."
 
 #. i18n: ectx: label, entry (ShowDeepSkyNames), group (View)
 #: kstars.kcfg:739
 #, kde-format
 msgid "Label deep-sky objects in the sky map?"
-msgstr "Voleu que s'etiqueten els objectes del cel profund en el mapa celest?"
+msgstr "Voleu que s'etiqueten els objectes del cel profund en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowDeepSkyNames), group (View)
 #: kstars.kcfg:740
@@ -46954,19 +46961,19 @@ msgstr "Voleu que s'etiqueten els objectes del cel profund en el mapa celest?"
 msgid "Toggle whether deep-sky object name labels are shown in the sky map."
 msgstr ""
 "Canvia quan es mostraran les etiquetes de nom per als objectes del cel "
-"profund en el mapa celest."
+"profund en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowMosaicPanel), group (View)
 #: kstars.kcfg:744
 #, kde-format
 msgid "Draw Mosaic Panel in the sky map?"
-msgstr "Voleu que es dibuixe el quadro del mosaic en el mapa celest?"
+msgstr "Voleu que es dibuixe el quadro del mosaic en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowMosaicPanel), group (View)
 #: kstars.kcfg:745
 #, kde-format
 msgid "Toggle whether the Mosaic Panel are drawn in the sky map."
-msgstr "Canvia quan es dibuixarà el quadro del mosaic en el mapa celest."
+msgstr "Canvia quan es dibuixarà el quadro del mosaic en el mapa celeste."
 
 #. i18n: ectx: label, entry (SlewTimeScale), group (View)
 #: kstars.kcfg:749
@@ -47191,7 +47198,7 @@ msgstr "El nivell d'ampliació, mesurat en píxels per radiant."
 #: kstars.kcfg:821
 #, kde-format
 msgid "Angle by which the sky map is rotated"
-msgstr "L'angle amb el qual es roda el mapa celest"
+msgstr "L'angle amb el qual es fa girar el mapa celeste"
 
 #. i18n: ectx: whatsthis, entry (SkyRotation), group (View)
 #: kstars.kcfg:822
@@ -47201,7 +47208,7 @@ msgid ""
 "(north up if using equatorial coordinates, zenith up if using horizontal "
 "coordinates)."
 msgstr ""
-"L'angle amb el qual es roda el mapa celest des de la seua orientació "
+"L'angle amb el qual es fa girar el mapa celeste des de la seua orientació "
 "estàndard («El nord a dalt» si s'utilitzen les coordenades equatorials, «El "
 "zenit a dalt» si s'utilitzen les coordenades horitzontals)."
 
@@ -47209,7 +47216,7 @@ msgstr ""
 #: kstars.kcfg:828
 #, kde-format
 msgid "Mirrors the sky map"
-msgstr "Emmiralla el mapa celest"
+msgstr "Emmiralla el mapa celeste"
 
 #. i18n: ectx: whatsthis, entry (MirrorSkyMap), group (View)
 #: kstars.kcfg:829
@@ -47218,15 +47225,16 @@ msgid ""
 "Enable this if you want the sky map to be mirrored left-right, e.g. to match "
 "the view through an erecting prism."
 msgstr ""
-"Trieu esta opció si voleu que el mapa celest s'emmiralle d'esquerra a dreta, "
-"p. ex., perquè coincidisca amb la vista a través d'un prisma redreçador."
+"Trieu esta opció si voleu que el mapa celeste s'emmiralle d'esquerra a "
+"dreta, p. ex., perquè coincidisca amb la vista a través d'un prisma "
+"redreçador."
 
 #. i18n: ectx: label, entry (ErectObserverCorrection), group (View)
 #: kstars.kcfg:833
 #, kde-format
 msgid "Orients the sky-map to account for an erect observer at the eyepiece"
 msgstr ""
-"Apunta el mapa celest per a tindre en compte un observador dret a l'ocular"
+"Apunta el mapa celeste per a tindre en compte un observador dret a l'ocular"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: whatsthis, entry (ErectObserverCorrection), group (View)
@@ -47244,10 +47252,10 @@ msgstr ""
 "Trieu esta opció si utilitzeu el vostre ull a l'ocular en un telescopi "
 "newtonià muntat en altazimutal. Açò té en compte el fet que l'observador "
 "roman dret mentre el telescopi es mou cap amunt i cap avall, de manera que "
-"l'orientació del mapa celest farà un seguiment del que es veja a l'ocular "
-"una vegada estiga configurat correctament. Trieu la mà de la correcció "
-"segons en quin costat del telescopi apareix l'ocular en mirar des de la part "
-"posterior del telescopi."
+"l'orientació del mapa celeste farà un seguiment del que es veja a l'ocular "
+"una vegada estiga configurat correctament. Trieu la quiralitat de la "
+"correcció segons en quin costat del telescopi apareix l'ocular en mirar des "
+"de la part posterior del telescopi."
 
 #. i18n: ectx: label, entry (ErectObserverCorrection), group (View)
 #: kstars.kcfg:840
@@ -47494,7 +47502,7 @@ msgstr "Mida de la lletra de l'etiqueta"
 msgid "Set this to adjust the font-size of labels placed on the sky map"
 msgstr ""
 "Establiu-la per a ajustar la mida del tipus de lletra de les etiquetes "
-"situades en el mapa celest."
+"situades en el mapa celeste."
 
 #. i18n: ectx: label, entry (MaxRadCometName), group (View)
 #: kstars.kcfg:933
@@ -47858,7 +47866,7 @@ msgstr ""
 #: kstars.kcfg:1102
 #, kde-format
 msgid "Slew to selected objects on the SkyMap."
-msgstr "Apunta cap als objectes seleccionats al mapa celest."
+msgstr "Apunta cap als objectes seleccionats al mapa celeste."
 
 #. i18n: ectx: label, entry (ImagingPlannerIndependentWindow), group (ImagingPlanner)
 #: kstars.kcfg:1106
@@ -49051,7 +49059,7 @@ msgstr ""
 #: kstars.kcfg:1554
 #, kde-format
 msgid "Draw satellites in the sky map?"
-msgstr "Voleu que es dibuixen els satèl·lits en el mapa celest?"
+msgstr "Voleu que es dibuixen els satèl·lits en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowSatellites), group (Satellites)
 #. i18n: ectx: whatsthis, entry (ShowVisibleSatellites), group (Satellites)
@@ -49059,13 +49067,13 @@ msgstr "Voleu que es dibuixen els satèl·lits en el mapa celest?"
 #, kde-format
 msgid "Toggle whether satellite tracks are drawn in the sky map."
 msgstr ""
-"Canvia quan es dibuixaran les traces dels satèl·lits en el mapa celest."
+"Canvia quan es dibuixaran les traces dels satèl·lits en el mapa celeste."
 
 #. i18n: ectx: label, entry (ShowVisibleSatellites), group (Satellites)
 #: kstars.kcfg:1559
 #, kde-format
 msgid "Draw only visible satellites in the sky map"
-msgstr "Mostra únicament els satèl·lits visibles en el mapa celest"
+msgstr "Mostra únicament els satèl·lits visibles en el mapa celeste"
 
 #. i18n: ectx: label, entry (DrawSatellitesLikeStars), group (Satellites)
 #. i18n: ectx: whatsthis, entry (DrawSatellitesLikeStars), group (Satellites)
@@ -49089,7 +49097,7 @@ msgstr "Voleu que es mostren les etiquetes dels satèl·lits?"
 #, kde-format
 msgid "Toggle whether satellite labels are drawn in the sky map."
 msgstr ""
-"Canvia quan es dibuixaran les etiquetes dels satèl·lits en el mapa celest."
+"Canvia quan es dibuixaran les etiquetes dels satèl·lits en el mapa celeste."
 
 #. i18n: ectx: label, entry (SelectedSatellites), group (Satellites)
 #: kstars.kcfg:1574
@@ -50208,7 +50216,7 @@ msgstr "Nom complet de l'observador predeterminat."
 msgid "Sync FOV indicator Position Angle with Rotator Settings Position Angle"
 msgstr ""
 "Sincronitza l'angle de posició de l'indicador CDV amb l'angle de posició en "
-"la configuració del rotor"
+"la configuració del rotador"
 
 #. i18n: ectx: label, entry (PAMultiplier), group (Capture)
 #: kstars.kcfg:2221
@@ -51629,7 +51637,7 @@ msgstr "Utilitza el filtre seleccionat en el mode Alineació."
 #: kstars.kcfg:2945
 #, kde-format
 msgid "Use rotator when performing load and slew."
-msgstr "Utilitza el rotor quan es realitze la càrrega i l'apuntament."
+msgstr "Utilitza el rotador quan es realitze la càrrega i l'apuntament."
 
 #. i18n: ectx: whatsthis, entry (AstrometryRotatorThreshold), group (Align)
 #: kstars.kcfg:2949
@@ -51646,8 +51654,8 @@ msgstr ""
 #, kde-format
 msgid "PA 180° rotation for rotator is accepted after mount flip."
 msgstr ""
-"La rotació de 180° de l'AP del rotor s'ha acceptat després de la inversió de "
-"la muntura."
+"La rotació de 180° de l'AP del rotador s'ha acceptat després de la inversió "
+"de la muntura."
 
 #. i18n: ectx: whatsthis, entry (RotatorParityReversed), group (Align)
 #: kstars.kcfg:2957
@@ -51657,7 +51665,7 @@ msgid ""
 "angle math assumes. Learned automatically the first time the auto-reverse "
 "wrong-direction check confirms it, or can be set manually."
 msgstr ""
-"El rotor gira físicament en la direcció oposada que assumixen les "
+"El rotador gira físicament en la direcció oposada que assumixen les "
 "matemàtiques d'angle de posició de KStars. S'aprendrà automàticament la "
 "primera vegada que ho confirme la comprovació automàtica de la direcció "
 "incorrecta o bé es pot establir manualment."
@@ -51669,8 +51677,8 @@ msgid ""
 "On an Alt-Az mount, turn the rotator while the mount tracks to keep the "
 "camera position angle constant."
 msgstr ""
-"En una muntura altazimutal, gira el rotor mentre la muntura fa el seguiment "
-"per a mantindre constant l'angle de posició de la càmera."
+"En una muntura altazimutal, gira el rotador mentre la muntura fa el "
+"seguiment per a mantindre constant l'angle de posició de la càmera."
 
 #. i18n: ectx: whatsthis, entry (RotatorDerotationThreshold), group (Align)
 #: kstars.kcfg:2965
@@ -51698,7 +51706,7 @@ msgstr ""
 msgid "Display received FITS images unto solver FOV rectangle in the sky map."
 msgstr ""
 "Mostra les imatges FITS rebudes davall un rectangle CDV del mòdul de "
-"resolució en el mapa celest."
+"resolució en el mapa celeste."
 
 #. i18n: ectx: label, entry (AstrometryDifferentialSlewing), group (Align)
 #: kstars.kcfg:2979
@@ -52612,10 +52620,10 @@ msgid ""
 "plate-solved position angle (covers both electronic rotator moves and manual "
 "camera rotation)."
 msgstr ""
-"Restablix un calibratge del guiatge emmagatzemat quan es faça rodar el camp, "
-"es detecta a partir de l'angle de posició obtingut per la placa resolta "
-"(inclou tant els moviments del rotor electrònic, com la rotació manual de la "
-"càmera)."
+"Restablix un calibratge del guiatge emmagatzemat quan es fa la rotació del "
+"camp, es detecta a partir de l'angle de posició obtingut per la placa "
+"resolta (inclou tant els moviments del rotador electrònic, com la rotació "
+"manual de la càmera)."
 
 #. i18n: ectx: label, entry (GuideCalibrationRotationThreshold), group (Scheduler)
 #: kstars.kcfg:3547
@@ -53285,7 +53293,7 @@ msgstr ""
 #: kstars.kcfg:3890
 #, kde-format
 msgid "Show HiPS grid on the sky map."
-msgstr "Mostra la quadrícula de HiPS en el mapa celest."
+msgstr "Mostra la quadrícula de HiPS en el mapa celeste."
 
 #. i18n: ectx: label, entry (HIPSPanning), group (HIPS)
 #: kstars.kcfg:3894
@@ -53297,13 +53305,13 @@ msgstr "Torna a dibuixar HiPS mentre es fa la panoràmica."
 #: kstars.kcfg:3898
 #, kde-format
 msgid "Draw HiPS sources in the sky map?"
-msgstr "Voleu que es dibuixen els orígens de HiPS en el mapa celest?"
+msgstr "Voleu que es dibuixen els orígens de HiPS en el mapa celeste?"
 
 #. i18n: ectx: whatsthis, entry (ShowHIPS), group (HIPS)
 #: kstars.kcfg:3899
 #, kde-format
 msgid "Toggle whether the HIPS sources are drawn in the sky map."
-msgstr "Canvia quan es dibuixaran els orígens de HiPS en el mapa celest."
+msgstr "Canvia quan es dibuixaran els orígens de HiPS en el mapa celeste."
 
 #. i18n: ectx: label, entry (HIPSUseOfflineSource), group (HIPS)
 #: kstars.kcfg:3903
@@ -53390,7 +53398,7 @@ msgstr "Dibuixa el terreny"
 #: kstars.kcfg:3938
 #, kde-format
 msgid "Toggle whether the terrain is drawn in the sky map."
-msgstr "Canvia quan es dibuixarà el terreny en el mapa celest."
+msgstr "Canvia quan es dibuixarà el terreny en el mapa celeste."
 
 #. i18n: ectx: label, entry (TerrainSkipSpeedup), group (Terrain)
 #: kstars.kcfg:3942
@@ -53448,7 +53456,7 @@ msgstr "Mostra les superposicions d'imatges davall dels catàlegs."
 #, kde-format
 msgid "Center SkyMap over selected image overlay."
 msgstr ""
-"Centra el mapa celest damunt de la superposició d'imatges seleccionada."
+"Centra el mapa celeste damunt de la superposició d'imatges seleccionada."
 
 #. i18n: ectx: whatsthis, entry (ShowSelectedImageOverlay), group (ImageOverlay)
 #: kstars.kcfg:3970
@@ -53457,7 +53465,7 @@ msgid ""
 "Center SkyMap over the selected overlay image in the image overlay table (if "
 "it's solved)."
 msgstr ""
-"Centra el mapa celest damunt de la imatge superposada seleccionada en la "
+"Centra el mapa celeste damunt de la imatge superposada seleccionada en la "
 "taula de superposició d'imatges (si està resolta)."
 
 #. i18n: ectx: label, entry (ImageOverlayMaxDimension), group (ImageOverlay)
@@ -87989,7 +87997,7 @@ msgstr "Superposició de tot el cel de HiPS"
 #: kstarsinit.cpp:422
 #, kde-format
 msgid "Skymap Orientation"
-msgstr "Orientació del mapa celest"
+msgstr "Orientació del mapa celeste"
 
 #: kstarsinit.cpp:428
 #, kde-format
@@ -88449,8 +88457,8 @@ msgid ""
 "This would be the natural choice for an erect image finder scope or naked-"
 "eye view."
 msgstr ""
-"Trieu esta opció per a una vista del mapa celest estant dret, on el nord (en "
-"el mode Coordenades equatorials) o el zenit (en el mode Coordenades "
+"Trieu esta opció per a una vista del mapa celeste estant dret, on el nord "
+"(en el mode Coordenades equatorials) o el zenit (en el mode Coordenades "
 "horitzontals) estan verticalment cap amunt. Esta seria l'elecció natural per "
 "a un instrument de visió de busca d'imatges o a simple vista estant dret."
 
@@ -88463,7 +88471,7 @@ msgid ""
 "down. This would be the natural choice for an inverted image finder scope, "
 "refractor/cassegrain without erector prism, or Dobsonian."
 msgstr ""
-"Trieu esta opció per a una vista invertida del mapa celest, on el nord (en "
+"Trieu esta opció per a una vista invertida del mapa celeste, on el nord (en "
 "el mode Coordenades equatorials) o el zenit (en el mode Coordenades "
 "horitzontals) estan verticalment cap avall. Esta seria l'elecció natural per "
 "a un instrument de visió de busca d'imatges capgirades, refractor o de "
@@ -88485,8 +88493,8 @@ msgid ""
 "using Shift + Drag mouse action, to inform you that the orientation is "
 "arbitrary"
 msgstr ""
-"Este mode se selecciona automàticament si heu fet rodar manualment el mapa "
-"celest mitjançant l'acció del ratolí «Majús+Arrossega», per a informar-us "
+"Este mode se selecciona automàticament si heu fet girar manualment el mapa "
+"celeste mitjançant l'acció del ratolí «Majús+Arrossega», per a informar-us "
 "que l'orientació és arbitrària."
 
 #: kstarsinit.cpp:793
@@ -88504,7 +88512,7 @@ msgid ""
 "display mounted on your telescope"
 msgstr ""
 "Trieu esta opció si esteu emprant una càmera en el telescopi o si teniu "
-"muntada la pantalla del mapa celest en el telescopi."
+"muntada la pantalla del mapa celeste al telescopi."
 
 #: kstarsinit.cpp:803
 #, kde-format
@@ -88527,7 +88535,7 @@ msgid ""
 msgstr ""
 "Trieu esta opció si esteu observant visualment amb un telescopi de Dobson "
 "que té l'enfocador al costat esquerre quan es mira des de la part superior "
-"del tub. Esta característica corregirà l'orientació del mapa celest per a "
+"del tub. Esta característica corregirà l'orientació del mapa celeste per a "
 "tindre en compte que l'observador roman dret mentre el telescopi es mou "
 "verticalment, a diferència d'una càmera que faria la rotació amb el "
 "telescopi. Normalment té sentit combinar esta opció amb l'orientació «El "
@@ -88554,8 +88562,8 @@ msgid ""
 msgstr ""
 "Trieu esta opció si esteu observant visualment amb un telescopi de Dobson "
 "que té l'enfocador al costat dret quan es mira des de la part superior del "
-"tub. Esta característica corregirà l'orientació del mapa celest per a tindre "
-"en compte que l'observador roman dret mentre el telescopi es mou "
+"tub. Esta característica corregirà l'orientació del mapa celeste per a "
+"tindre en compte que l'observador roman dret mentre el telescopi es mou "
 "verticalment, a diferència d'una càmera que faria la rotació amb el "
 "telescopi. Normalment té sentit combinar esta opció amb l'orientació «El "
 "zenit a baix»."
@@ -89656,8 +89664,8 @@ msgid ""
 "related to Sky Map. This menu is available only on Sky Map."
 msgstr ""
 "Si passeu el dit de dreta a esquerra podreu accedir al menú lateral de "
-"context amb funcions relacionades amb el mapa celest. Este menú només estarà "
-"disponible en el mapa celest."
+"context amb funcions relacionades amb el mapa celeste. Este menú només "
+"estarà disponible en el mapa celeste."
 
 #: kstarslite/qml/modules/tutorial/TutorialStep3.qml:30
 #, kde-kuit-format
@@ -90474,7 +90482,7 @@ msgstr "Duració (s)"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "Dust Cover"
-msgstr "Funda de protecció"
+msgstr "Tapa contra la pols"
 
 #: libindi_strings.cpp:125
 #, kde-kuit-format
@@ -90672,7 +90680,7 @@ msgstr "Retroalimentació"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "Field De-rotator"
-msgstr "Desrotor de camp"
+msgstr "Desrotador de camp"
 
 #: libindi_strings.cpp:157
 #, kde-kuit-format
@@ -94132,8 +94140,8 @@ msgid ""
 msgstr ""
 "L'atmosfera desvia els raigs de llum que la travessen, com una lent. Si està "
 "marcada esta opció, esta «refracció atmosfèrica» se simularà en el mapa "
-"celest. Cal tindre present que esta correcció només s'aplica quan s'utilitza "
-"el sistema de coordenades horitzontals."
+"celeste. Cal tindre present que esta correcció només s'aplica quan "
+"s'utilitza el sistema de coordenades horitzontals."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseRefraction)
 #: options/opsadvanced.ui:71
@@ -94281,7 +94289,7 @@ msgstr "Voleu que es mostren imatges incrustades en el cel?"
 #: options/opsadvanced.ui:537
 #, kde-format
 msgid "If checked, inline images will be shown on the skymap."
-msgstr "Si està marcada, es mostraran imatges incrustades en el mapa celest."
+msgstr "Si està marcada, es mostraran imatges incrustades en el mapa celeste."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowInlineImages)
 #: options/opsadvanced.ui:540
@@ -94356,7 +94364,7 @@ msgstr "Utilitza l'apuntament animat"
 #: options/opsadvanced.ui:603
 #, kde-format
 msgid "Font size of sky map labels:"
-msgstr "Mida de la lletra de les etiquetes en el mapa celest:"
+msgstr "Mida de la lletra de les etiquetes en el mapa celeste:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, hideObjectsWhileSlewing)
 #: options/opsadvanced.ui:628
@@ -95152,7 +95160,7 @@ msgstr "Voleu que es mostren les línies de les constel·lacions?"
 msgid "If checked, constellation lines will be drawn on the sky map."
 msgstr ""
 "Si està marcada, es dibuixaran les línies de les constel·lacions en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowCLines)
 #: options/opsguides.ui:29
@@ -95210,7 +95218,7 @@ msgstr "Voleu que es dibuixen els noms de les constel·lacions?"
 msgid "If checked, constellation names will be drawn on the sky map."
 msgstr ""
 "Si està marcada, es dibuixaran els noms de les constel·lacions en el mapa "
-"celest."
+"celeste."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowCNames)
 #: options/opsguides.ui:94
@@ -95238,7 +95246,7 @@ msgstr "Utilitza els noms en llatí de les constel·lacions."
 msgid "Select this to use Latin constellation names on the sky map"
 msgstr ""
 "Trieu esta opció per a utilitzar els noms en llatí de les constel·lacions en "
-"el mapa celest."
+"el mapa celeste."
 
 #. i18n: ectx: property (text), widget (QRadioButton, kcfg_UseLatinConstellNames)
 #: options/opsguides.ui:133
@@ -95308,7 +95316,7 @@ msgid ""
 "great circle on the sky that the Sun appears to follow over the course of "
 "one year.  All other solar system bodies roughly follow the ecliptic as well."
 msgstr ""
-"Si està marcada, es dibuixarà l'eclíptica en el mapa celest. L'eclíptica és "
+"Si està marcada, es dibuixarà l'eclíptica en el mapa celeste. L'eclíptica és "
 "un cercle màxim en el cel que el Sol aparenta seguir durant el transcurs "
 "d'un any. La resta de cossos del sistema solar també seguixen aproximadament "
 "l'eclíptica."
@@ -95348,7 +95356,7 @@ msgid ""
 "If checked, a line representing the local horizon will be drawn on the map."
 msgstr ""
 "Si està marcada, es dibuixa una línia que representa l'horitzó local en el "
-"mapa celest."
+"mapa celeste."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowHorizon)
 #: options/opsguides.ui:236
@@ -95370,7 +95378,7 @@ msgid ""
 "If checked, a contour representing the Milky Way will be drawn on the sky map"
 msgstr ""
 "Si està marcada, es dibuixa un contorn que representa la Via Làctia en el "
-"mapa celest."
+"mapa celeste."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowMilkyWay)
 #: options/opsguides.ui:252
@@ -95405,7 +95413,7 @@ msgstr "Voleu que es dibuixen els indicadors?"
 #: options/opsguides.ui:281
 #, kde-format
 msgid "If checked, flags will be drawn on the sky map"
-msgstr "Si està marcada, es dibuixaran els indicadors en el mapa celest."
+msgstr "Si està marcada, es dibuixaran els indicadors en el mapa celeste."
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SimulateDaytime)
@@ -95499,7 +95507,7 @@ msgstr "Voleu que es dibuixe l'equador celeste?"
 #: options/opsguides.ui:361
 #, kde-format
 msgid "If checked, the celestial equator will be drawn in the sky map."
-msgstr "Si està marcada, es dibuixarà l'equador celeste en el mapa celest."
+msgstr "Si està marcada, es dibuixarà l'equador celeste en el mapa celeste."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowEquator)
 #: options/opsguides.ui:364
@@ -95532,14 +95540,14 @@ msgid ""
 "Center SkyMap over the selected overlay image in the table below (if it's "
 "solved)."
 msgstr ""
-"Centra el mapa celest damunt de la imatge superposada seleccionada en la "
+"Centra el mapa celeste damunt de la imatge superposada seleccionada en la "
 "taula de davall (si està resolta)."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowSelectedImageOverlay)
 #: options/opsimageoverlay.ui:74
 #, kde-format
 msgid "Center SkyMap on selection"
-msgstr "Centra el mapa celest en la selecció"
+msgstr "Centra el mapa celeste a la selecció"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowImageOverlaysBelowCatalogs)
 #: options/opsimageoverlay.ui:84
@@ -96810,7 +96818,7 @@ msgid ""
 "<p>Press <b>Next</b> when done.</p>"
 msgstr ""
 "<p>En el mètode manual de captura del camp de visió, l'usuari centra el mapa "
-"celest en un punt d'interés i llavors captura instantànies de fragments de "
+"celeste en un punt d'interés i llavors captura instantànies de fragments de "
 "cel dins del símbol de CDV actiu.</p>\n"
 "<p>Quan esteu en el mode Captura del camp de visió, premeu <b>Re Pàg</b> i "
 "<b>Av Pàg</b> per a alternar entre els símbols de CDV. Podeu capturar les "
@@ -96859,7 +96867,7 @@ msgstr "Tria l'objecte de la llista"
 #: printing/pwizfovsh.ui:158 printing/pwizobjectselection.ui:156
 #, kde-format
 msgid "Point object on sky map"
-msgstr "Assenyala l'objecte en el mapa celest"
+msgstr "Assenyala l'objecte en el mapa celeste"
 
 #. i18n: ectx: property (text), widget (QPushButton, detailsButton)
 #: printing/pwizfovsh.ui:205 printing/pwizobjectselection.ui:232
@@ -96900,7 +96908,7 @@ msgid ""
 msgstr ""
 "<p>Tria el mètode de captura del camp de visió. Hi ha dos mètodes: manual i "
 "basat en el salt d'estreles.</p>\n"
-"<p>En el <b>mètode manual</b> navegueu pel mapa celest fins trobar els "
+"<p>En el <b>mètode manual</b> navegueu pel mapa celeste fins trobar els "
 "objectes d'interés i tot seguit captureu múltiples representacions del camp "
 "de visió.</p>\n"
 "<p>El <b>mètode basat en el salt d'estreles</b> captura automàticament "
@@ -96947,8 +96955,8 @@ msgid ""
 msgstr ""
 "<p>Trieu l'objecte celeste observat. Podeu seleccionar-lo de la llista "
 "d'objectes clicant damunt del botó <b>Tria l'objecte de la llista</b> o "
-"assenyalar-lo en el mapa celest prement <b>Assenyala l'objecte del mapa "
-"celest</b>. Una vegada s'haja localitzat l'objecte, cliqueu-hi amb el botó "
+"assenyalar-lo en el mapa celeste prement <b>Assenyala l'objecte del mapa "
+"celeste</b>. Una vegada s'haja localitzat l'objecte, cliqueu-hi amb el botó "
 "dret del ratolí i trieu l'opció <b>Tria este objecte</b> del menú contextual."
 "</p>\n"
 "<p>Quan estiga fet, premeu el botó <b>Següent</b>.</p>"
@@ -98235,7 +98243,7 @@ msgid ""
 "\t\t</p>\n"
 "\t\n"
 msgstr ""
-"\t\t<p>Cliqueu i arrossegueu amb el cursor per a desplaçar el mapa celest "
+"\t\t<p>Cliqueu i arrossegueu amb el cursor per a desplaçar el mapa celeste "
 "cap a\n"
 "\t\t\tuna posició nova en el cel.\n"
 "\t\t</p>\n"
@@ -98754,7 +98762,7 @@ msgstr ""
 "«Guarda la imatge del cel»\n"
 "\t\t\tdel menú Fitxer, o bé prement «Ctrl+I». A més, podeu executar KStars "
 "des d'un\n"
-"\t\t\tindicador d'ordres amb l'argument «--dump» per a guardar en el disc "
+"\t\t\tindicació d'ordres amb l'argument «--dump» per a guardar en el disc "
 "una imatge\n"
 "\t\t\tdel cel sense necessitat d'obrir la finestra del programa. Açò es pot "
 "utilitzar\n"
@@ -99082,7 +99090,7 @@ msgid ""
 msgstr ""
 "\t\t<p>Podeu simular la famosa prova experimental de la relativitat general "
 "en KStars -- KStars pot calcular la curvatura de la llum de l'estrela al "
-"voltant del sol. Senzillament, centreu en el Sol, feu zoom al mapa celest i "
+"voltant del sol. Senzillament, centreu en el Sol, feu zoom al mapa celeste i "
 "canvieu les correccions prement la tecla «R».\n"
 "\t\t</p>\n"
 "\t\n"
@@ -99260,7 +99268,7 @@ msgstr ""
 "cada regió del cel, efectuades amb el telescopi Oschin Schmidt en la "
 "muntanya Palomar i el telescopi UK Schmidt. Des de KStars es pot accedir a "
 "les imatges DSS de quasi qualsevol regió del cel clicant amb el botó dret "
-"damunt del mapa celest i seleccionant «Mostra la imatge DSS».\n"
+"damunt del mapa celeste i seleccionant «Mostra la imatge DSS».\n"
 "\t\t</p>\n"
 "\t\n"
 
@@ -100214,7 +100222,7 @@ msgstr "Conjuncions / Oposicions"
 #: tools/eclipsetool.cpp:135
 #, kde-format
 msgid "View in SkyMap"
-msgstr "Visualitza en el mapa celest"
+msgstr "Visualitza en el mapa celeste"
 
 #: tools/eclipsetool.cpp:144
 #, kde-format
@@ -100501,7 +100509,7 @@ msgstr "Neteja tots els punts."
 #: tools/horizonmanager.ui:353
 #, kde-format
 msgid "Select points from the sky map"
-msgstr "Trieu els punts des del mapa celest."
+msgstr "Trieu els punts des del mapa celeste."
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: tools/horizonmanager.ui:400
@@ -100544,7 +100552,7 @@ msgid ""
 "import region buttons.</li></ul></body></html>"
 msgstr ""
 "<html><head/><body><p>L'horitzó artificial s'utilitza per a definir <span "
-"style=\"font-weight:600;\">regions</span> del mapa celest que estan <span "
+"style=\"font-weight:600;\">regions</span> del mapa celeste que estan <span "
 "style=\"font-style:italic;\">tapades</span> en la vista des del vostre punt "
 "de vista (p. ex., per arbres alts o edificis). Les regions poden ser àrees "
 "per damunt o per davall de segments de línies que introduïu.</p><ul style="
@@ -100563,14 +100571,14 @@ msgstr ""
 "weight:600;\">part tapada sobre</span> les línies.</li><li style=\"margin-"
 "top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-"
 "indent:0; text-indent:0px;\">Afegiu manualment els punts, o amb preferència "
-"seleccionant-los en el mapa celest després de clicar damunt del botó <span "
+"seleccionant-los en el mapa celeste després de clicar damunt del botó <span "
 "style=\"font-style:italic;\">Trieu els punts</span>.</li></ul><li style="
 "\"margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-"
 "block-indent:0; text-indent:0px;\">Activeu una regió <span style=\"font-"
 "style:italic;\">marcant el seu quadro</span>.</li><li style=\"margin-"
 "top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-"
 "indent:0; text-indent:0px;\">En seleccionar una regió es mostren els seus "
-"punts en el mapa celest.</li><li style=\"margin-top:0px; margin-bottom:0px; "
+"punts en el mapa celeste.</li><li style=\"margin-top:0px; margin-bottom:0px; "
 "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 "\">Quan estiga fet, cliqueu damunt <span style=\"font-style:italic;"
 "\">Aplica</span>.</li><li style=\"margin-top:0px; margin-bottom:0px; margin-"
@@ -100850,7 +100858,7 @@ msgstr "Ignora %1"
 #: tools/imagingplanner.cpp:3503
 #, kde-format
 msgid "Center %1 on SkyMap"
-msgstr "Centra %1 en el mapa celest"
+msgstr "Centra %1 en el mapa celeste"
 
 #: tools/imagingplanner.cpp:3505
 #, kde-format
@@ -100859,7 +100867,7 @@ msgid ""
 "SkyMap"
 msgstr ""
 "Fa una captura de pantalla d'una imatge de %1, la resol i la col·loca "
-"temporalment en el mapa celest"
+"temporalment en el mapa celeste"
 
 #: tools/imagingplanner.cpp:3645
 #, kde-format
@@ -101602,14 +101610,14 @@ msgid ""
 "<html><head/><body><p>Slew to selected objects on the SkyMap.</p></body></"
 "html>"
 msgstr ""
-"<html><head/><body><p>Apunta cap als objectes seleccionats al mapa celest.</"
+"<html><head/><body><p>Apunta cap als objectes seleccionats al mapa celeste.</"
 "p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, CenterOnSkyMapCB)
 #: tools/imagingplanneroptions.ui:20
 #, kde-format
 msgid "Center selected object on SkyMap"
-msgstr "Centra l'objecte seleccionat en el mapa celest"
+msgstr "Centra l'objecte seleccionat en el mapa celeste"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, IndependentWindowCB)
 #: tools/imagingplanneroptions.ui:27
@@ -104296,7 +104304,7 @@ msgstr "Voleu que s'oculte la quadrícula de coordenades durant el moviment?"
 #: tools/scriptbuilder.cpp:635
 #, kde-format
 msgid "Skymap Options"
-msgstr "Opcions del mapa celest"
+msgstr "Opcions del mapa celeste"
 
 #: tools/scriptbuilder.cpp:636
 #, kde-format
@@ -104550,7 +104558,7 @@ msgid ""
 "the Script Builder tool so that the Sky map is visible."
 msgstr ""
 "S'executarà l'script en la finestra principal de KStars. Potser voldreu "
-"tornar a posicionar l'eina «Constructor de scripts» a fi que el mapa celest "
+"tornar a posicionar l'eina «Constructor de scripts» a fi que el mapa celeste "
 "siga visible."
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
@@ -105310,7 +105318,7 @@ msgstr ""
 #: tools/wutdialog.ui:333
 #, no-c-format, kde-format
 msgid "Moon illum: 42%"
-msgstr "Llum de la Lluna: 42%"
+msgstr "Llum de la Lluna: 42 %"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel15)
 #: tools/wutdialog.ui:356
