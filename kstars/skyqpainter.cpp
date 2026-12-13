@@ -1194,6 +1194,42 @@ void SkyQPainter::drawDeepSkySymbol(const QPointF &pos, int type, float size, fl
             setBrush(tempBrush);
             break;
         }
+        case SkyObject::MULT_STAR: // Multiple star - circle with horizontal bar
+        {
+            if (size < 2.)
+                size = 2.;
+            const float rx = 0.5f * size;
+            const float ry = 0.5f * e * size;
+            save();
+            translate(x, y);
+            rotate(positionAngle);
+            lambdaDrawEllipse(-rx, -ry, size, e * size);
+            lambdaDrawLine(-rx * 1.4f, 0.f, rx * 1.4f, 0.f);
+            restore();
+            break;
+        }
+        case SkyObject::RADIO_SOURCE: // Radio source - circle with 4 diagonal radiating ticks
+        {
+            if (size < 4.)
+                size = 4.;
+            const float rx          = 0.5f * size;
+            const float ry          = 0.5f * e * size;
+            constexpr float invSqrt2 = 0.70710678f;
+            const float innerX      = rx * invSqrt2;
+            const float innerY      = ry * invSqrt2;
+            const float outerX      = 1.65f * innerX;
+            const float outerY      = 1.65f * innerY;
+            save();
+            translate(x, y);
+            rotate(positionAngle);
+            lambdaDrawEllipse(-rx, -ry, size, e * size);
+            lambdaDrawLine(innerX, innerY, outerX, outerY);
+            lambdaDrawLine(-innerX, innerY, -outerX, outerY);
+            lambdaDrawLine(-innerX, -innerY, -outerX, -outerY);
+            lambdaDrawLine(innerX, -innerY, outerX, -outerY);
+            restore();
+            break;
+        }
             default
 : // Unknown object or something we don't know how to draw. Just draw an ellipse with a ?-mark
             color = pen().color().name();

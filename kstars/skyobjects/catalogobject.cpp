@@ -36,7 +36,9 @@ double CatalogObject::labelOffset() const
     double major_axis = m_major_axis;
     double minor_axis = m_minor_axis;
 
-    if (major_axis == 0.0 && type() == 1) //catalog stars
+    if (major_axis == 0.0 && (type() == SkyObject::CATALOG_STAR ||
+                              type() == SkyObject::MULT_STAR ||
+                              type() == SkyObject::RADIO_SOURCE))
     {
         major_axis = 1.0;
         minor_axis = 1.0;
@@ -44,6 +46,9 @@ double CatalogObject::labelOffset() const
 
     double size =
         ((major_axis + minor_axis) / 2.0) * dms::PI * Options::zoomFactor() / 10800.0;
+
+    if (type() == SkyObject::RADIO_SOURCE && size < 4.0)
+        size = 4.0;
 
     return 0.5 * size + 4.;
 }

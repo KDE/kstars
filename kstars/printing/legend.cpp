@@ -70,7 +70,7 @@ QSize Legend::calculateSize()
 
                 case LT_SYMBOLS_ONLY:
                 {
-                    width  = 7 * m_XSymbolSpacing;
+                    width  = 8 * m_XSymbolSpacing;
                     height = 20 + m_SymbolSize + m_BRectHeight;
                     break;
                 }
@@ -84,7 +84,7 @@ QSize Legend::calculateSize()
 
                 case LT_FULL:
                 {
-                    width  = 7 * m_XSymbolSpacing;
+                    width  = 8 * m_XSymbolSpacing;
                     height = 20 + m_SymbolSize + m_BRectHeight + 70;
                     break;
                 }
@@ -117,7 +117,7 @@ QSize Legend::calculateSize()
                 case LT_SYMBOLS_ONLY:
                 {
                     width  = 120;
-                    height = 7 * m_YSymbolSpacing;
+                    height = 8 * m_YSymbolSpacing;
                     break;
                 }
 
@@ -131,7 +131,7 @@ QSize Legend::calculateSize()
                 case LT_FULL:
                 {
                     width  = 120;
-                    height = 100 + 7 * m_YSymbolSpacing + m_MaxVScalePixels;
+                    height = 100 + 8 * m_YSymbolSpacing + m_MaxVScalePixels;
                     break;
                 }
 
@@ -286,8 +286,8 @@ void Legend::paintLegend(SkyQPainter *painter)
                 case LT_FULL:
                 {
                     paintSymbols(QPointF(30, 20));
-                    paintMagnitudes(QPointF(7, 30 + 7 * m_YSymbolSpacing));
-                    paintScale(QPointF(20, 90 + 7 * m_YSymbolSpacing));
+                    paintMagnitudes(QPointF(7, 30 + 8 * m_YSymbolSpacing));
+                    paintScale(QPointF(20, 90 + 8 * m_YSymbolSpacing));
                     break;
                 }
 
@@ -371,6 +371,10 @@ void Legend::paintSymbols(QPointF pos)
 
             // paint Galaxy Cluster
             paintSymbol(QPointF(x, y), 14, 1, 0, i18n("Galactic Cluster"));
+            x += m_XSymbolSpacing;
+
+            // paint Radio Source
+            paintSymbol(QPointF(x, y), SkyObject::RADIO_SOURCE, 1, 0, i18n("Radio Source"));
 
             break;
         }
@@ -406,6 +410,10 @@ void Legend::paintSymbols(QPointF pos)
 
             // paint Galaxy Cluster
             paintSymbol(QPointF(x, y), 14, 1, 0, i18n("Galactic Cluster"));
+            y += m_YSymbolSpacing;
+
+            // paint Radio Source
+            paintSymbol(QPointF(x, y), SkyObject::RADIO_SOURCE, 1, 0, i18n("Radio Source"));
 
             break;
         }
