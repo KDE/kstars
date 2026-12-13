@@ -230,9 +230,16 @@ void KSPopupMenu::createCatalogObjectMenu(CatalogObject *obj)
     QString name     = getObjectName(obj);
     QString typeName = obj->typeName();
 
-    QString info = QString("%1<br>Catalog: %2")
-                   .arg(magToStr(obj->mag()))
-                   .arg(obj->getCatalog().name);
+    QString brightness = magToStr(obj->mag());
+    if (obj->type() == SkyObject::RADIO_SOURCE && obj->flux() > 0.0f && !std::isnan(obj->flux()))
+    {
+        const QString fluxStr = CatalogsDB::format_flux(obj->flux());
+        brightness = brightness.isEmpty() ? fluxStr : QString("%1, %2").arg(brightness, fluxStr);
+    }
+
+    QString info = brightness.isEmpty()
+                   ? i18n("Catalog: %1", obj->getCatalog().name)
+                   : QString("%1<br>%2").arg(brightness, i18n("Catalog: %1", obj->getCatalog().name));
 
     if (obj->a() > 0)
     {

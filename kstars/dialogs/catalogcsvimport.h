@@ -96,7 +96,11 @@ class CatalogCSVImport : public QDialog
         {
             return m_objects;
         };
-    private Q_SLOTS:
+
+        /** Loads a CSV file into the dialog and initializes column selectors. */
+        bool loadFile(const QString &fileName);
+
+    public Q_SLOTS:
         /** Selects a CSV file and opens it. Calls `init_mapping_selectors`. */
         void select_file();
 

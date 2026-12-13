@@ -70,3 +70,9 @@ target_include_directories( testfinddialog PRIVATE ${CMAKE_SOURCE_DIR}/kstars/di
 TARGET_LINK_LIBRARIES( testfinddialog ${TEST_LIBRARIES} )
 ADD_TEST( NAME FindDialogTest COMMAND testfinddialog )
 SET_TESTS_PROPERTIES( FindDialogTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
+ADD_EXECUTABLE( testradiosources testradiosources.cpp )
+target_include_directories( testradiosources PRIVATE ${CMAKE_SOURCE_DIR}/kstars ${CMAKE_SOURCE_DIR}/kstars/dialogs ${CMAKE_SOURCE_DIR}/kstars/printing )
+TARGET_LINK_LIBRARIES( testradiosources ${TEST_LIBRARIES} )
+ADD_TEST( NAME RadioSourcesTest COMMAND testradiosources )
+SET_TESTS_PROPERTIES( RadioSourcesTest PROPERTIES LABELS "stable" TIMEOUT 600 )

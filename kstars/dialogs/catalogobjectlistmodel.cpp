@@ -6,6 +6,8 @@
 
 #include "catalogobjectlistmodel.h"
 
+#include <cmath>
+
 CatalogObjectListModel::CatalogObjectListModel(QObject *parent,
         std::vector<CatalogObject> objects)
     : QAbstractTableModel{ parent }, m_objects{ std::move(objects) } {};
@@ -26,7 +28,8 @@ QVariant CatalogObjectListModel::data(const QModelIndex &index, int role) const
         case 2:
             return obj.dec().toDMSString();
         case 3:
-            return obj.mag();
+            return std::isnan(obj.mag()) ? QVariant(QStringLiteral("--"))
+                   : QVariant(obj.mag());
         case 4:
             return obj.name();
         case 5:

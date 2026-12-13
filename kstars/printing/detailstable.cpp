@@ -51,7 +51,8 @@ void DetailsTable::createGeneralTable(SkyObject *obj)
     QString pname, oname;
 
     QString objNamesVal, objTypeVal, objDistVal, objSizeVal, objMagVal, objBvVal, objIllumVal;
-    QString objSizeLabel, objMagLabel;
+    QString objSizeLabel;
+    QString objMagLabel = i18n("Magnitude:");
 
     switch (obj->type())
     {
@@ -244,23 +245,19 @@ void DetailsTable::createGeneralTable(SkyObject *obj)
 
             objTypeVal = dso->typeName();
 
-            if (dso->type() == SkyObject::RADIO_SOURCE)
+            if (dso->type() == SkyObject::RADIO_SOURCE && dso->flux() > 0.0f && !std::isnan(dso->flux()))
             {
-                objMagLabel =
-                    i18nc("integrated flux at a frequency", "Flux(%1):", CatalogsDB::flux_frequency);
-                objMagVal = i18nc("integrated flux value", "%1 %2", QLocale().toString(dso->flux(), 1),
-                                  CatalogsDB::flux_unit); //show to tenths place
+                objMagLabel = i18nc("integrated radio flux", "Flux:");
+                objMagVal   = CatalogsDB::format_flux(dso->flux());
             }
-
-            if (dso->mag() > 90.0)
+            else if (std::isnan(dso->mag()) || dso->mag() > 90.0f)
             {
                 objMagVal = "--";
             }
-
             else
             {
                 objMagVal =
-                    i18nc("number in magnitudes", "%1 mag", QLocale().toString(dso->mag(), 1)); //show to tenths place
+                    i18nc("number in magnitudes", "%1 mag", QLocale().toString(dso->mag(), 'f', 1)); //show to tenths place
             }
 
             //No distances at this point...
@@ -328,7 +325,7 @@ void DetailsTable::createGeneralTable(SkyObject *obj)
     table->cellAt(4, 0).firstCursorPosition().setBlockFormat(centered);
     table->cellAt(4, 1).firstCursorPosition().insertText(objSizeVal, m_ItemValueCharFormat);
 
-    table->cellAt(2, 2).firstCursorPosition().insertText(i18n("Magnitude:"), m_ItemNameCharFormat);
+    table->cellAt(2, 2).firstCursorPosition().insertText(objMagLabel, m_ItemNameCharFormat);
     table->cellAt(2, 2).firstCursorPosition().setBlockFormat(centered);
     table->cellAt(2, 3).firstCursorPosition().insertText(objMagVal, m_ItemValueCharFormat);
 

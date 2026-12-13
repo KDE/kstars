@@ -366,15 +366,12 @@ void DetailDialog::createGeneralTab()
 
             objecttyp = dso->typeName();
 
-            if (dso->type() == SkyObject::RADIO_SOURCE)
+            if (dso->type() == SkyObject::RADIO_SOURCE && dso->flux() > 0.0f && !std::isnan(dso->flux()))
             {
-                Data->MagLabel->setText(
-                    i18nc("integrated flux at a frequency", "Flux(%1):", 1));
-                Data->Magnitude->setText(i18nc("integrated flux value", "%1 %2",
-                                               QLocale().toString(dso->flux(), 'f', 1),
-                                               "obs")); //show to tenths place
+                Data->MagLabel->setText(i18nc("integrated radio flux", "Flux:"));
+                Data->Magnitude->setText(CatalogsDB::format_flux(dso->flux()));
             }
-            else if (std::isnan(dso->mag()))
+            else if (std::isnan(dso->mag()) || dso->mag() > 90.0f)
             {
                 Data->Magnitude->setText("--");
             }

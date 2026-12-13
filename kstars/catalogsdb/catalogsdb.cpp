@@ -9,6 +9,7 @@
 #include <QSqlDriver>
 #include <QSqlRecord>
 #include <QMutexLocker>
+#include <QLocale>
 #include <QTemporaryDir>
 #include <qsqldatabase.h>
 #include "cachingdms.h"
@@ -1010,6 +1011,13 @@ int DBManager::find_suitable_catalog_id()
 
     return std::max(CatalogsDB::custom_cat_min_id,
                     (element == cats.cend() ? cats.back().id : element->id) + 1);
+}
+
+QString CatalogsDB::format_flux(const float flux)
+{
+    const int precision = (std::abs(flux) < 1.0f) ? 3 : 1;
+    return i18nc("integrated flux value", "%1 %2", QLocale().toString(flux, 'f', precision),
+                 flux_unit);
 }
 
 QString CatalogsDB::dso_db_path()

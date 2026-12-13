@@ -24,14 +24,14 @@ const std::vector<std::pair<QString, std::tuple<QString, QString, bool>>> fields
     { "Type", { "", "", true } },
     { "Right Ascension", { "", "", false } },
     { "Declination", { "", "", false } },
-    { "Magnitude", { "", "", false } },
+    { "Magnitude", { "", "", true } },
     { "Name", { "", "", false } },
     { "Long Name", { "", "", true } },
     { "Identifier", { "", "", true } },
     { "Major Axis", { "", "arcmin", true } },
     { "Minor Axis", { "", "arcmin", true } },
     { "Position Angle", { "", "°", true } },
-    { "Flux", { "", "", true } },
+    { "Flux", { "", "Jy", true } },
 };
 
 QWidget *type_selector_widget()
@@ -113,14 +113,18 @@ void CatalogCSVImport::select_file()
         return;
 
     const auto &fileName = dialog.selectedUrls().value(0).toLocalFile();
+    loadFile(fileName);
+};
 
+bool CatalogCSVImport::loadFile(const QString &fileName)
+{
     if (!QFile::exists(fileName))
     {
         reset_mapping();
         QMessageBox::warning(this, i18n("Warning"),
                              i18n("Could not open the csv file.<br>It does not exist."));
 
-        return;
+        return false;
     }
 
     if (ui->separator->text().length() < 1)
@@ -130,7 +134,7 @@ void CatalogCSVImport::select_file()
 
     if (ui->comment_prefix->text().length() < 1)
     {
-        ui->separator->setText(QString(default_separator));
+        ui->comment_prefix->setText(QString(default_comment));
     }
 
     const auto &separator      = ui->separator->text();
@@ -144,6 +148,7 @@ void CatalogCSVImport::select_file()
                rapidcsv::LineReaderParams(true, comment_prefix[0].toLatin1()));
 
     init_mapping_selectors();
+    return true;
 };
 
 void CatalogCSVImport::reset_mapping()
@@ -166,7 +171,7 @@ void CatalogCSVImport::init_mapping_selectors()
 
         selector->clear();
 
-        selector->setMaxCount(columns.size() + (can_be_ignored ? 0 : 1));
+        selector->setMaxCount(columns.size() + (can_be_ignored ? 2 : 1));
 
         if (can_be_ignored)
             selector->addItem(i18n("Ignore"), -2);

@@ -126,8 +126,13 @@ constexpr int application_id    = 0x4d515158;
 constexpr int custom_cat_min_id = 1000;
 constexpr int user_catalog_id   = 0;
 constexpr float default_maglim  = 99;
-const QString flux_unit         = "mag";
-const QString flux_frequency    = "400 nm";
+const QString flux_unit         = "Jy";
+const QString flux_frequency    = "";
+
+/**
+ * \returns a locale-formatted radio flux string with unit (e.g. "42.5 Jy" or "0.015 Jy").
+ */
+QString format_flux(const float flux);
 using CatalogColorMap           = std::map<QString, QColor>;
 using ColorMap                  = std::map<int, CatalogColorMap>;
 using CatalogObjectList         = std::list<CatalogObject>;
@@ -306,8 +311,8 @@ class DBManager
          * \return a list of matching objects
          */
         CatalogObjectList find_objects_by_name_and_type(const QString &name,
-                                                        SkyObject::TYPE type,
-                                                        const int limit = -1);
+                SkyObject::TYPE type,
+                const int limit = -1);
 
         /**
          * \brief Find an objects by searching the name four wildcard. See

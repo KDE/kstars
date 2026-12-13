@@ -63,6 +63,7 @@ class TestNameResolver : public QObject
         void cleanup();
 
         void testParseResolvedReply();
+        void testParseRadioAndPulsarTypes();
         void testParseNotFoundReply();
         void testParseInvalidReply_data();
         void testParseInvalidReply();
@@ -95,6 +96,53 @@ void TestNameResolver::testParseResolvedReply()
     QCOMPARE(result.second.mag(), 3.44f);
     QCOMPARE(result.second.catalogIdentifier(), QString("M  31"));
     QCOMPARE(result.second.type(), static_cast<int>(SkyObject::GALAXY));
+}
+
+void TestNameResolver::testParseRadioAndPulsarTypes()
+{
+    const QByteArray psrReply =
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        "<Sesame>\n"
+        "<Target option=\"SNV\">\n"
+        "  <name>PSR B0329+54</name>\n"
+        "  <Resolver name=\"Sc=Simbad\">\n"
+        "    <otype>Psr</otype>\n"
+        "    <jradeg>53.2475</jradeg>\n"
+        "    <jdedeg>54.5786</jdedeg>\n"
+        "    <oname>PSR B0329+54</oname>\n"
+        "  </Resolver>\n"
+        "</Target>\n"
+        "</Sesame>\n";
+
+    bool wellFormed = false;
+    const auto psrResult =
+        NameResolver::NameResolverInternals::parseSesameReply(psrReply, "PSR B0329+54", &wellFormed);
+    QVERIFY(wellFormed);
+    QVERIFY(psrResult.first);
+    QCOMPARE(psrResult.second.type(), static_cast<int>(SkyObject::RADIO_SOURCE));
+
+    const QByteArray radWithBMagReply =
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        "<Sesame>\n"
+        "<Target option=\"SNV\">\n"
+        "  <name>Cyg A</name>\n"
+        "  <Resolver name=\"Sc=Simbad\">\n"
+        "    <otype>Rad</otype>\n"
+        "    <jradeg>299.8681</jradeg>\n"
+        "    <jdedeg>40.7339</jdedeg>\n"
+        "    <mag band=\"B\"><v>16.2</v></mag>\n"
+        "    <oname>3C 405</oname>\n"
+        "  </Resolver>\n"
+        "</Target>\n"
+        "</Sesame>\n";
+
+    wellFormed = false;
+    const auto radResult =
+        NameResolver::NameResolverInternals::parseSesameReply(radWithBMagReply, "Cyg A", &wellFormed);
+    QVERIFY(wellFormed);
+    QVERIFY(radResult.first);
+    QCOMPARE(radResult.second.type(), static_cast<int>(SkyObject::RADIO_SOURCE));
+    QCOMPARE(radResult.second.flux(), 0.0f);
 }
 
 void TestNameResolver::testParseNotFoundReply()

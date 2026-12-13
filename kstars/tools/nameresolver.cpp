@@ -232,7 +232,8 @@ NameResolver::NameResolverInternals::parseSesameReply(const QByteArray &reply, c
                         }
                         else if (band == 'B')
                         {
-                            data.setFlux(mag); // FIXME: This is bad
+                            if (data.type() != SkyObject::RADIO_SOURCE)
+                                data.setFlux(mag); // FIXME: This is bad
                             if (std::isnan(data.mag()))
                                 data.setMag(mag); // FIXME: This is bad too
                         }
@@ -352,7 +353,8 @@ SkyObject::TYPE NameResolver::NameResolverInternals::interpretObjectType(const Q
                      << "smm"
                      << "HI"
                      << "rB"
-                     << "Mas";
+                     << "Mas"
+                     << "Psr";
 
     if (galaxyTypes.contains(s, cs))
         return SkyObject::GALAXY;
