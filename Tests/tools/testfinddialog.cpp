@@ -73,7 +73,8 @@ void TestFindDialog::testFilterCategoriesPresent()
     FindDialog dialog(nullptr);
     QCoreApplication::processEvents();
 
-    const QList<FindDialog::FilterCategory> expectedCategories = {
+    const QList<FindDialog::FilterCategory> expectedCategories =
+    {
         FindDialog::FilterAny,
         FindDialog::FilterStars,
         FindDialog::FilterSolarSystem,
@@ -112,17 +113,17 @@ void TestFindDialog::testBrowseAndSearchRadioSources()
 
         const QString radioName = QStringLiteral("PSR Bug385327 Radio");
         const auto radio1       = db.add_object(
-            CatalogsDB::user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 12.34 }, dms{ 45.67 },
-            radioName, qQNaN(), QStringLiteral("Test Pulsar Without Mag"),
-            QStringLiteral("PSR"), 0.0f, 0.0f, 0.0, 55.0f);
+                                      CatalogsDB::user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 12.34 }, dms{ 45.67 },
+                                      radioName, qQNaN(), QStringLiteral("Test Pulsar Without Mag"),
+                                      QStringLiteral("PSR"), 0.0f, 0.0f, 0.0, 55.0f);
         QVERIFY(radio1.first);
         insertedNames.append(radioName);
 
         const QString galaxyName = QStringLiteral("Bug385327 Bright Galaxy");
         const auto galaxy1       = db.add_object(
-            CatalogsDB::user_catalog_id, SkyObject::GALAXY, dms{ 13.0 }, dms{ 20.0 },
-            galaxyName, 9.5f, QStringLiteral("Control Galaxy"),
-            QStringLiteral("NGC"), 1.0f, 1.0f, 0.0, 0.0f);
+                                       CatalogsDB::user_catalog_id, SkyObject::GALAXY, dms{ 13.0 }, dms{ 20.0 },
+                                       galaxyName, 9.5f, QStringLiteral("Control Galaxy"),
+                                       QStringLiteral("NGC"), 1.0f, 1.0f, 0.0, 0.0f);
         QVERIFY(galaxy1.first);
         insertedNames.append(galaxyName);
 
@@ -130,17 +131,17 @@ void TestFindDialog::testBrowseAndSearchRadioSources()
         {
             const QString fillerName = QStringLiteral("DenseBug385327 G%1").arg(i, 2, 10, QLatin1Char('0'));
             const auto fillerGalaxy  = db.add_object(
-                CatalogsDB::user_catalog_id, SkyObject::GALAXY, dms{ 15.0 + i * 0.1 }, dms{ 25.0 },
-                fillerName, 10.0f, QString(), QString(), 1.0f, 1.0f, 0.0, 0.0f);
+                                           CatalogsDB::user_catalog_id, SkyObject::GALAXY, dms{ 15.0 + i * 0.1 }, dms{ 25.0 },
+                                           fillerName, 10.0f, QString(), QString(), 1.0f, 1.0f, 0.0, 0.0f);
             QVERIFY(fillerGalaxy.first);
             insertedNames.append(fillerName);
         }
 
         const QString denseRadioName = QStringLiteral("DenseBug385327 Pulsar");
         const auto denseRadio        = db.add_object(
-            CatalogsDB::user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 18.5 }, dms{ 30.0 },
-            denseRadioName, qQNaN(), QStringLiteral("Dense Prefix Pulsar"),
-            QStringLiteral("PSR"), 0.0f, 0.0f, 0.0, 12.3f);
+                                           CatalogsDB::user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 18.5 }, dms{ 30.0 },
+                                           denseRadioName, qQNaN(), QStringLiteral("Dense Prefix Pulsar"),
+                                           QStringLiteral("PSR"), 0.0f, 0.0f, 0.0, 12.3f);
         QVERIFY(denseRadio.first);
         insertedNames.append(denseRadioName);
     }

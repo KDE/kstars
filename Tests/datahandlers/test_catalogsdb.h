@@ -633,21 +633,21 @@ class TestCatalogsDB_DBManager : public QObject
         void query_objects_by_type_without_maglim()
         {
             const auto addedRadioNoMag = m_manager.add_object(
-                user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 12.34 }, dms{ 45.67 },
-                "PSR B1919+21", qQNaN(), "Bug385327 Test Pulsar", "PSR", 0.0f, 0.0f, 0.0,
-                42.5f);
+                                             user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 12.34 }, dms{ 45.67 },
+                                             "PSR B1919+21", qQNaN(), "Bug385327 Test Pulsar", "PSR", 0.0f, 0.0f, 0.0,
+                                             42.5f);
             QVERIFY(addedRadioNoMag.first);
 
             const auto addedRadioWithMag = m_manager.add_object(
-                user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 13.0 }, dms{ 20.0 },
-                "3C 273 Radio", 12.0f, "Bug385327 Radio Bright", "3C", 0.0f, 0.0f, 0.0,
-                5.0f);
+                                               user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 13.0 }, dms{ 20.0 },
+                                               "3C 273 Radio", 12.0f, "Bug385327 Radio Bright", "3C", 0.0f, 0.0f, 0.0,
+                                               5.0f);
             QVERIFY(addedRadioWithMag.first);
 
             const auto addedQuasar = m_manager.add_object(
-                user_catalog_id, SkyObject::QUASAR, dms{ 14.0 }, dms{ 25.0 },
-                "QSO Bug385327", qQNaN(), "Bug385327 Test Quasar", "QSO", 0.0f, 0.0f, 0.0,
-                0.0f);
+                                         user_catalog_id, SkyObject::QUASAR, dms{ 14.0 }, dms{ 25.0 },
+                                         "QSO Bug385327", qQNaN(), "Bug385327 Test Quasar", "QSO", 0.0f, 0.0f, 0.0,
+                                         0.0f);
             QVERIFY(addedQuasar.first);
 
             // Magnitude-limited queries intentionally exclude objects without a magnitude.
@@ -687,8 +687,10 @@ class TestCatalogsDB_DBManager : public QObject
             }));
 
             for (const QString &name :
-                 { QStringLiteral("PSR B1919+21"), QStringLiteral("3C 273 Radio"),
-                   QStringLiteral("QSO Bug385327") })
+                    {
+                        QStringLiteral("PSR B1919+21"), QStringLiteral("3C 273 Radio"),
+                        QStringLiteral("QSO Bug385327")
+                    })
             {
                 const auto matches = m_manager.find_objects_by_name(user_catalog_id, name, 1);
                 QCOMPARE(matches.size(), 1);
@@ -699,15 +701,15 @@ class TestCatalogsDB_DBManager : public QObject
         void find_objects_by_name_and_type()
         {
             const auto addedRadio = m_manager.add_object(
-                user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 10.0 }, dms{ 15.0 },
-                "Bug385327 Match Radio", qQNaN(), "Bug385327 Common LongName", "PSR",
-                0.0f, 0.0f, 0.0, 18.0f);
+                                        user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 10.0 }, dms{ 15.0 },
+                                        "Bug385327 Match Radio", qQNaN(), "Bug385327 Common LongName", "PSR",
+                                        0.0f, 0.0f, 0.0, 18.0f);
             QVERIFY(addedRadio.first);
 
             const auto addedGalaxy = m_manager.add_object(
-                user_catalog_id, SkyObject::GALAXY, dms{ 11.0 }, dms{ 16.0 },
-                "Bug385327 Match Galaxy", 11.5f, "Bug385327 Common LongName", "NGC",
-                1.0f, 1.0f, 0.0, 0.0f);
+                                         user_catalog_id, SkyObject::GALAXY, dms{ 11.0 }, dms{ 16.0 },
+                                         "Bug385327 Match Galaxy", 11.5f, "Bug385327 Common LongName", "NGC",
+                                         1.0f, 1.0f, 0.0, 0.0f);
             QVERIFY(addedGalaxy.first);
 
             const auto radioMatches =
@@ -728,7 +730,9 @@ class TestCatalogsDB_DBManager : public QObject
             QCOMPARE(longNameRadioMatches.front().name(), QStringLiteral("Bug385327 Match Radio"));
 
             for (const QString &name :
-                 { QStringLiteral("Bug385327 Match Radio"), QStringLiteral("Bug385327 Match Galaxy") })
+                    {
+                        QStringLiteral("Bug385327 Match Radio"), QStringLiteral("Bug385327 Match Galaxy")
+                    })
             {
                 const auto matches = m_manager.find_objects_by_name(user_catalog_id, name, 1);
                 QCOMPARE(matches.size(), 1);

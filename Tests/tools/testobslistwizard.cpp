@@ -63,7 +63,8 @@ void TestObsListWizard::testTypeListContainsAllCatalogTypes()
 {
     ObsListWizard wizard(nullptr);
 
-    const QStringList expectedTypes = {
+    const QStringList expectedTypes =
+    {
         i18n("Stars"),
         i18n("Open clusters"),
         i18n("Globular clusters"),
@@ -117,25 +118,25 @@ void TestObsListWizard::testFilterRadioAndDsoTypes()
 
         const QString radioName = QStringLiteral("PSR Bug385327 WizRadio");
         const auto radioObj     = db.add_object(
-            CatalogsDB::user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 12.34 }, dms{ 45.67 },
-            radioName, qQNaN(), QStringLiteral("Wizard Test Pulsar"),
-            QStringLiteral("PSR"), 0.0f, 0.0f, 0.0, 33.0f);
+                                      CatalogsDB::user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 12.34 }, dms{ 45.67 },
+                                      radioName, qQNaN(), QStringLiteral("Wizard Test Pulsar"),
+                                      QStringLiteral("PSR"), 0.0f, 0.0f, 0.0, 33.0f);
         QVERIFY(radioObj.first);
         insertedNames.append(radioName);
 
         const QString quasarName = QStringLiteral("QSO Bug385327 WizQuasar");
         const auto quasarObj     = db.add_object(
-            CatalogsDB::user_catalog_id, SkyObject::QUASAR, dms{ 14.0 }, dms{ 20.0 },
-            quasarName, 15.5f, QStringLiteral("Wizard Test Quasar"),
-            QStringLiteral("QSO"), 0.0f, 0.0f, 0.0, 0.0f);
+                                       CatalogsDB::user_catalog_id, SkyObject::QUASAR, dms{ 14.0 }, dms{ 20.0 },
+                                       quasarName, 15.5f, QStringLiteral("Wizard Test Quasar"),
+                                       QStringLiteral("QSO"), 0.0f, 0.0f, 0.0, 0.0f);
         QVERIFY(quasarObj.first);
         insertedNames.append(quasarName);
 
         const QString darkName = QStringLiteral("LDN Bug385327 WizDark");
         const auto darkObj     = db.add_object(
-            CatalogsDB::user_catalog_id, SkyObject::DARK_NEBULA, dms{ 16.0 }, dms{ -10.0 },
-            darkName, qQNaN(), QStringLiteral("Wizard Test Dark Nebula"),
-            QStringLiteral("LDN"), 5.0f, 5.0f, 0.0, 0.0f);
+                                     CatalogsDB::user_catalog_id, SkyObject::DARK_NEBULA, dms{ 16.0 }, dms{ -10.0 },
+                                     darkName, qQNaN(), QStringLiteral("Wizard Test Dark Nebula"),
+                                     QStringLiteral("LDN"), 5.0f, 5.0f, 0.0, 0.0f);
         QVERIFY(darkObj.first);
         insertedNames.append(darkName);
     }

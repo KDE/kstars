@@ -38,7 +38,8 @@ struct FilterEntry
 
 const FilterEntry *findFilterEntry(FindDialog::FilterCategory category)
 {
-    static const FilterEntry kEntries[] = {
+    static const FilterEntry kEntries[] =
+    {
         { FindDialog::FilterStars, { SkyObject::STAR, SkyObject::CATALOG_STAR }, false },
         { FindDialog::FilterSolarSystem, { SkyObject::PLANET, SkyObject::COMET, SkyObject::ASTEROID, SkyObject::MOON }, false },
         { FindDialog::FilterOpenClusters, { SkyObject::OPEN_CLUSTER }, true },
@@ -76,7 +77,7 @@ FindDialogUI::FindDialogUI(QWidget *parent) : QFrame(parent)
 {
     setupUi(this);
 
-    const auto addFilter = [this](const QString &label, ::FindDialog::FilterCategory category)
+    const auto addFilter = [this](const QString & label, ::FindDialog::FilterCategory category)
     {
         FilterType->addItem(label, static_cast<int>(category));
     };
@@ -297,8 +298,8 @@ void FindDialog::loadCatalogObjectsForTypes(const QList<SkyObject::TYPE> &types,
     for (SkyObject::TYPE type : types)
     {
         const auto objs = searchText.isEmpty()
-                              ? m_dbManager.get_objects_by_type(type, 100)
-                              : m_dbManager.find_objects_by_name_and_type(searchText, type, 10);
+                          ? m_dbManager.get_objects_by_type(type, 100)
+                          : m_dbManager.find_objects_by_name_and_type(searchText, type, 10);
         for (const auto &obj : objs)
         {
             catalogs->insertStaticObject(obj);
@@ -365,8 +366,8 @@ void FindDialog::filterList()
         const auto objs = m_dbManager.find_objects_by_name(SearchText, 10);
 
         exactMatchExists = objs.size() > 0
-                               ? (QString::compare(objs.front().name(), SearchText, Qt::CaseInsensitive) == 0)
-                               : false;
+                           ? (QString::compare(objs.front().name(), SearchText, Qt::CaseInsensitive) == 0)
+                           : false;
 
         for (const auto &obj : objs)
         {
