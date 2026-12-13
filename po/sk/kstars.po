@@ -26946,6 +26946,8 @@ msgstr "Binning navádzania %1x%1 nie je podporovaný. Maximum je %2x%2."
 #, kde-format
 msgid "Guide camera size changed to %1 x %2 pixels, using the full frame."
 msgstr ""
+"Veľkosť navádzacej kamery sa zmenila na %1 x %2 pixelov, použije sa celý "
+"snímok."
 
 #: ekos/guide/guide.cpp:2513
 #, kde-format
@@ -26953,6 +26955,8 @@ msgid ""
 "The guide calibration may no longer match the new camera size. Calibrate "
 "again if guiding becomes unstable."
 msgstr ""
+"Kalibrácia navádzania už nemusí zodpovedať novej veľkosti kamery. Ak sa "
+"navádzanie stane nestabilným, kalibrujte znova."
 
 #: ekos/guide/guide.cpp:2530
 #, kde-format
