@@ -112,6 +112,9 @@
 #include <kns3/downloaddialog.h>
 #endif
 
+#include <QFileDialog>
+#include <QImageWriter>
+#include <QMimeDatabase>
 #include <QQuickWindow>
 #include <QQuickView>
 
@@ -1401,14 +1404,32 @@ void KStars::slotExportImage()
     //QFileInfo::absolutePath: QFileInfo::absolutePath: Constructed with empty filename
     //As of 2014-07-19
     //QUrl fileURL = KFileDialog::getSaveUrl( QDir::homePath(), "image/png image/jpeg image/gif image/x-portable-pixmap image/bmp image/svg+xml" );
-    QUrl fileURL =
-        QFileDialog::getSaveFileUrl(KStars::Instance(), i18nc("@title:window", "Export Image"), QUrl(),
-                                    "Images (*.png *.jpeg *.gif *.bmp *.svg)");
+
+    // One MIME type per format the exporter can write. The file dialog lists them by name and gives the file the
+    // extension of the selected one.
+    QStringList mimeTypes { QStringLiteral("image/png"), QStringLiteral("image/jpeg"), QStringLiteral("image/svg+xml"),
+                            QStringLiteral("image/bmp") };
+    // Qt has no GIF writer of its own: only offer the format when an image plugin can write it.
+    if (QImageWriter::supportedMimeTypes().contains("image/gif"))
+        mimeTypes.append(QStringLiteral("image/gif"));
+
+    QFileDialog dialog(KStars::Instance(), i18nc("@title:window", "Export Image"));
+    dialog.setAcceptMode(QFileDialog::AcceptSave);
+    dialog.setMimeTypeFilters(mimeTypes);
 
     //User cancelled file selection dialog - abort image export
-    if (fileURL.isEmpty())
+    if (dialog.exec() != QDialog::Accepted || dialog.selectedUrls().isEmpty())
     {
         return;
+    }
+
+    QUrl fileURL = dialog.selectedUrls().constFirst();
+
+    // The exporter picks the format from the extension, and not every platform's dialog adds one to a bare name.
+    if (QFileInfo(fileURL.fileName()).suffix().isEmpty())
+    {
+        const QString suffix = QMimeDatabase().mimeTypeForName(dialog.selectedMimeTypeFilter()).preferredSuffix();
+        fileURL.setPath(fileURL.path() + QLatin1Char('.') + (suffix.isEmpty() ? QStringLiteral("png") : suffix));
     }
 
     //Warn user if file exists!
