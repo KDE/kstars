@@ -1,4 +1,3 @@
 usr/bin/kstars
-usr/lib
 usr/share/*/org.kde.kstars.appdata.xml
 usr/share/applications/org.kde.kstars.desktop
