@@ -720,11 +720,14 @@ const QSharedPointer<FITSViewer> &KStars::createFITSViewer(const bool forceCreat
         m_FITSViewers.append(newFITSViewer);
         connect(newFITSViewer.get(), &FITSViewer::terminated, this, [this]()
         {
+            // A viewer closed twice (clearAllViewers() then its owner) is no
+            // longer listed: removeIf() is then a no-op, where erasing
+            // remove_if()'s end() would assert.
             auto rawPointer = dynamic_cast<FITSViewer*>(sender());
-            m_FITSViewers.erase(std::remove_if(m_FITSViewers.begin(), m_FITSViewers.end(), [rawPointer](auto & viewer)
+            m_FITSViewers.removeIf([rawPointer](const auto & viewer)
             {
                 return viewer.get() == rawPointer;
-            }));
+            });
         });
         connect(newFITSViewer.get(), &FITSViewer::fileLoaded, this, &KStars::addToRecentFiles);
         return m_FITSViewers.constLast();
@@ -751,7 +754,10 @@ const QSharedPointer<FITSViewer> &KStars::genericFITSViewer()
 
 void KStars::clearAllViewers()
 {
-    for (auto &fv : m_FITSViewers)
+    // Closing a viewer removes it from m_FITSViewers (its terminated()
+    // handler), so walk a copy.
+    const auto viewers = m_FITSViewers;
+    for (auto &fv : viewers)
         if (fv)
             fv->close();
 
