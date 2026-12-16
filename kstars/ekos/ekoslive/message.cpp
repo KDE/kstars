@@ -238,8 +238,6 @@ Message::Message(Ekos::Manager *manager, QVector<QSharedPointer<NodeManager >> &
         }
     });
 
-    m_ThrottleTS = QDateTime::currentDateTime();
-
     m_PendingPropertiesTimer.setInterval(500);
     connect(&m_PendingPropertiesTimer, &QTimer::timeout, this, &Message::sendPendingProperties);
 
@@ -1663,6 +1661,13 @@ void Message::setEkosStatingStatus(Ekos::CommunicationStatus status)
     if (status == Ekos::Pending)
         return;
 
+    // Ekos stopped: the last mount's coordinates are not the next profile's.
+    if (status != Ekos::Success)
+    {
+        m_MountCoords = QJsonObject();
+        m_MountThrottle.clear();
+    }
+
     QJsonObject connectionState =
     {
         {"connected", true},
@@ -2824,17 +2829,27 @@ void Message::autofocusAborted()
 ///////////////////////////////////////////////////////////////////////////////////////////
 void Message::updateMountStatus(const QJsonObject &status, bool throttle)
 {
+    // Keep the coordinates even when throttled: a tracking mount's do not change, so they
+    // are not sent again, and clients that connect later get them from the mount's state.
+    if (status.contains("ra"))
+    {
+        for (auto it = status.constBegin(); it != status.constEnd(); ++it)
+            m_MountCoords.insert(it.key(), it.value());
+    }
+
     if (throttle)
     {
-        QDateTime now = QDateTime::currentDateTime();
-        if (m_ThrottleTS.msecsTo(now) >= THROTTLE_INTERVAL)
-        {
-            m_ThrottleTS = now;
-            sendResponse(commands[NEW_MOUNT_STATE], status);
-        }
+        // Each kind of update has its own interval, so one sent often (the meridian flip
+        // countdown, every second) does not stop the others (the coordinates) going out.
+        const QString kind = status.keys().join(',');
+        const QDateTime now = QDateTime::currentDateTime();
+        auto last = m_MountThrottle.constFind(kind);
+        if (last != m_MountThrottle.constEnd() && last.value().msecsTo(now) < THROTTLE_INTERVAL)
+            return;
+        m_MountThrottle.insert(kind, now);
     }
-    else
-        sendResponse(commands[NEW_MOUNT_STATE], status);
+
+    sendResponse(commands[NEW_MOUNT_STATE], status);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -2972,6 +2987,9 @@ void Message::sendStates()
             {"slewRate", m_Manager->mountModule()->slewRate()},
             {"pierSide", m_Manager->mountModule()->pierSide()}
         };
+        // With the last coordinates: a tracking mount's are not sent again until they change.
+        for (auto it = m_MountCoords.constBegin(); it != m_MountCoords.constEnd(); ++it)
+            mountState.insert(it.key(), it.value());
 
         sendResponse(commands[NEW_MOUNT_STATE], mountState);
     }
@@ -3237,6 +3255,9 @@ void Message::sendModuleState(const QString &name)
             {"slewRate", m_Manager->mountModule()->slewRate()},
             {"pierSide", m_Manager->mountModule()->pierSide()}
         };
+        // With the last coordinates: a tracking mount's are not sent again until they change.
+        for (auto it = m_MountCoords.constBegin(); it != m_MountCoords.constEnd(); ++it)
+            mountState.insert(it.key(), it.value());
 
         sendResponse(commands[NEW_MOUNT_STATE], mountState);
     }
