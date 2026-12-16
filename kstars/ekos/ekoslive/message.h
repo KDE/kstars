@@ -454,7 +454,7 @@ class Message : public QObject
         // When each kind of throttled mount update was last sent, by its keys ("ra,de,..."
         // for coordinates, "meridianFlipText" for the flip countdown): one shared timestamp
         // let the countdown, sent every second, starve the coordinates.
-        QHash<QString, QDateTime> m_MountThrottle;
+        QHash < QString, QDateTime > m_MountThrottle;
         // The latest mount coordinates, sent or not, for clients that connect later.
         QJsonObject m_MountCoords;
         CatalogsDB::DBManager m_DSOManager;
