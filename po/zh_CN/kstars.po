@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-23 03:05+0000\n"
+"POT-Creation-Date: 2026-12-16 02:44+0000\n"
 "PO-Revision-Date: 2024-04-22 16:05\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -27,7 +27,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "kde-china@kde.org"
 
-#: auxiliary/colorscheme.cpp:29 kstars.cpp:63
+#: auxiliary/colorscheme.cpp:29 kstars.cpp:65
 #, kde-format
 msgid "Sky"
 msgstr "天空"
@@ -183,7 +183,7 @@ msgstr "可见卫星"
 
 #: auxiliary/colorscheme.cpp:60 data/qml/whatisinteresting/wiview.qml:243
 #: data/qml/whatisinteresting/wiview.qml:255 dialogs/finddialog.cpp:48
-#: dialogs/skyobjectsearchadapter.cpp:107 kstarsactions.cpp:1148
+#: dialogs/skyobjectsearchadapter.cpp:107 kstarsactions.cpp:1151
 #: kstarslite/dialogs/finddialoglite.cpp:37
 #: kstarslite/qml/modules/TopMenu.qml:178
 #, kde-format, kde-kuit-format
@@ -197,7 +197,7 @@ msgstr "卫星标签"
 
 #: auxiliary/colorscheme.cpp:62 data/qml/whatisinteresting/wiview.qml:528
 #: data/qml/whatisinteresting/wiview.qml:540 dialogs/finddialog.cpp:47
-#: dialogs/skyobjectsearchadapter.cpp:106 kstarsactions.cpp:1151
+#: dialogs/skyobjectsearchadapter.cpp:106 kstarsactions.cpp:1154
 #: kstarslite/dialogs/finddialoglite.cpp:36
 #: kstarslite/qml/modules/TopMenu.qml:169
 #, kde-format, kde-kuit-format
@@ -414,8 +414,8 @@ msgstr "反转图像颜色。需要加强对比时该功能会比较有用。该
 #. i18n: ectx: property (text), widget (QPushButton, AddDSLRLens)
 #. i18n: ectx: property (text), widget (QPushButton, SavePreset)
 #: auxiliary/imageviewer.cpp:135 ekos/align/mountmodel.cpp:392
-#: ekos/auxiliary/buildfilteroffsets.cpp:484 ekos/capture/camera_jobs.cpp:418
-#: ekos/scheduler/scheduler.cpp:2275
+#: ekos/auxiliary/buildfilteroffsets.cpp:516 ekos/capture/camera_jobs.cpp:418
+#: ekos/scheduler/scheduler.cpp:2277
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:111
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:73
 #: kstarslite/qml/dialogs/helpers/DetailsAddLink.qml:88
@@ -471,14 +471,14 @@ msgid "Save Image"
 msgstr "保存图像"
 
 #: auxiliary/imageviewer.cpp:321 ekos/align/align_solution.cpp:443
-#: ekos/guide/guidedriftgraph.cpp:492 kstarsactions.cpp:1419
+#: ekos/guide/guidedriftgraph.cpp:492 kstarsactions.cpp:1440
 #: printing/pwizprint.cpp:77 tools/scriptbuilder.cpp:880
 #, kde-format
 msgid "A file named \"%1\" already exists. Overwrite it?"
 msgstr "名为“%1”的文件已经存在。覆盖吗？"
 
 #: auxiliary/imageviewer.cpp:324 ekos/align/align_solution.cpp:446
-#: ekos/guide/guidedriftgraph.cpp:495 kstarsactions.cpp:1420
+#: ekos/guide/guidedriftgraph.cpp:495 kstarsactions.cpp:1441
 #: printing/pwizprint.cpp:78 tools/scriptbuilder.cpp:883
 #, kde-format
 msgid "Overwrite File?"
@@ -588,7 +588,7 @@ msgstr "取消"
 #: ekos/align/opsastrometryindexfiles.cpp:731
 #: ekos/align/opsastrometryindexfiles.cpp:742 ekos/capture/sequencejob.cpp:36
 #: ekos/manager.cpp:1628 ekos/manager.cpp:1643 ekos/manager.cpp:1659
-#: ekos/scheduler/scheduler.cpp:1794
+#: ekos/scheduler/scheduler.cpp:1796
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:409
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:419
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:783
@@ -600,7 +600,7 @@ msgstr "取消"
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:977
 #: fitsviewer/solveInfo.ui:86 indi/indidome.cpp:23 indi/indidustcap.cpp:18
 #: indi/indilightbox.cpp:20 indi/indimount.cpp:32 indi/indipac.cpp:17
-#: kstarsactions.cpp:510 kstarsactions.cpp:518 kstarsactions.cpp:528
+#: kstarsactions.cpp:513 kstarsactions.cpp:521 kstarsactions.cpp:531
 #: skycomponents/imageoverlaycomponent.cpp:561
 #, kde-format
 msgid "Error"
@@ -763,7 +763,7 @@ msgstr "Astrometry 配置文件读取错误。"
 msgid "Internal Astrometry Configuration File Write Error."
 msgstr "内部 Astrometry 配置文件写错误。"
 
-#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4043
+#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4110
 #, kde-format
 msgid ""
 "Unable to find dcraw and cjpeg. Please install the required tools to convert "
@@ -1059,12 +1059,12 @@ msgstr "XPlanet 太阳系模拟器: %1"
 #: data/qml/whatisinteresting/wiview.qml:146
 #: data/qml/whatisinteresting/wiview.qml:158 dialogs/detaildialog.cpp:212
 #: dialogs/detaildialog.cpp:270 dialogs/detaildialog.cpp:1124
-#: indi/indimount.cpp:832 indi/indimount.cpp:847 options/opssolarsystem.ui:158
+#: indi/indimount.cpp:835 indi/indimount.cpp:850 options/opssolarsystem.ui:158
 #: printing/detailstable.cpp:140 printing/detailstable.cpp:187
 #: printing/pwizobjectselection.cpp:119
 #: skycomponents/planetmoonscomponent.cpp:59
 #: skycomponents/skymapcomposite.cpp:598 skyglpainter.cpp:289
-#: skymapdrawabstract.cpp:446 skyobjects/ksplanet.cpp:179
+#: skymapdrawabstract.cpp:451 skyobjects/ksplanet.cpp:179
 #: skyobjects/ksplanetbase.cpp:270 skyobjects/kssun.cpp:17
 #: skyobjects/satellite.cpp:1473 skyobjects/skyobject.cpp:287
 #: skyobjects/skypoint.cpp:436 skyqpainter.cpp:524 skyqpainter.cpp:548
@@ -1086,7 +1086,7 @@ msgstr "太阳"
 #: auxiliary/xplanetimageviewer.cpp:204
 #: kstarslite/skyitems/skynodes/planetnode.cpp:30 options/opssolarsystem.ui:264
 #: skycomponents/skymapcomposite.cpp:600 skyglpainter.cpp:297
-#: skymapdrawabstract.cpp:448 skyobjects/ksplanet.cpp:124
+#: skymapdrawabstract.cpp:453 skyobjects/ksplanet.cpp:124
 #: skyobjects/ksplanet.cpp:159 skyobjects/ksplanet.cpp:363
 #: skyobjects/ksplanet.cpp:405 skyobjects/ksplanetbase.cpp:146
 #: skyqpainter.cpp:534 tools/conjunctions.cpp:50 tools/ksconjunct.cpp:71
@@ -1102,7 +1102,7 @@ msgstr "水星"
 #. i18n: ectx: property (text), item, widget (QComboBox, PlanetComboBoxBatch)
 #. i18n: ectx: property (text), widget (QCheckBox, checkBox_Venus)
 #: auxiliary/xplanetimageviewer.cpp:204 options/opssolarsystem.ui:140
-#: skycomponents/skymapcomposite.cpp:602 skymapdrawabstract.cpp:450
+#: skycomponents/skymapcomposite.cpp:602 skymapdrawabstract.cpp:455
 #: skyobjects/ksplanet.cpp:127 skyobjects/ksplanet.cpp:161
 #: skyobjects/ksplanet.cpp:369 skyobjects/ksplanet.cpp:409
 #: skyobjects/ksplanetbase.cpp:146 tools/conjunctions.cpp:51
@@ -1139,7 +1139,7 @@ msgstr "地球"
 #: options/opssolarsystem.ui:220 printing/detailstable.cpp:145
 #: printing/detailstable.cpp:163 printing/detailstable.cpp:174
 #: printing/detailstable.cpp:187 printing/pwizobjectselection.cpp:124
-#: skycomponents/skymapcomposite.cpp:604 skymapdrawabstract.cpp:452
+#: skycomponents/skymapcomposite.cpp:604 skymapdrawabstract.cpp:457
 #: skyobjects/ksmoon.cpp:64 skyobjects/ksplanet.cpp:177
 #: skyobjects/ksplanetbase.cpp:204 skyobjects/ksplanetbase.cpp:270
 #: skyobjects/skyobject.cpp:287 skyobjects/skyobject.cpp:367
@@ -1165,7 +1165,7 @@ msgstr "月球"
 #: auxiliary/xplanetimageviewer.cpp:208
 #: kstarslite/skyitems/skynodes/planetnode.cpp:26 options/opssolarsystem.ui:85
 #: skycomponents/skymapcomposite.cpp:606 skyglpainter.cpp:293
-#: skymapdrawabstract.cpp:454 skyobjects/ksplanet.cpp:130
+#: skymapdrawabstract.cpp:459 skyobjects/ksplanet.cpp:130
 #: skyobjects/ksplanet.cpp:163 skyobjects/ksplanet.cpp:373
 #: skyobjects/ksplanet.cpp:417 skyobjects/ksplanetbase.cpp:146
 #: skyqpainter.cpp:530 tools/conjunctions.cpp:52 tools/ksconjunct.cpp:68
@@ -1193,7 +1193,7 @@ msgstr "火卫二 (戴摩斯)"
 #: auxiliary/xplanetimageviewer.cpp:210
 #: kstarslite/skyitems/skynodes/planetnode.cpp:30 options/opssolarsystem.ui:202
 #: skycomponents/skymapcomposite.cpp:608 skyglpainter.cpp:297
-#: skymapdrawabstract.cpp:456 skyobjects/ksplanet.cpp:133
+#: skymapdrawabstract.cpp:461 skyobjects/ksplanet.cpp:133
 #: skyobjects/ksplanet.cpp:165 skyobjects/ksplanet.cpp:377
 #: skyobjects/ksplanet.cpp:421 skyobjects/ksplanetbase.cpp:146
 #: skyqpainter.cpp:534 tools/conjunctions.cpp:53 tools/jmoontool.cpp:107
@@ -1231,7 +1231,7 @@ msgstr "木卫二（欧罗巴）"
 #: auxiliary/xplanetimageviewer.cpp:212
 #: kstarslite/skyitems/skynodes/planetnode.cpp:30 options/opssolarsystem.ui:56
 #: skycomponents/skymapcomposite.cpp:610 skyglpainter.cpp:298 skymap.cpp:1432
-#: skymapdrawabstract.cpp:458 skyobjects/ksplanet.cpp:136
+#: skymapdrawabstract.cpp:463 skyobjects/ksplanet.cpp:136
 #: skyobjects/ksplanet.cpp:167 skyobjects/ksplanet.cpp:381
 #: skyobjects/ksplanet.cpp:425 skyobjects/ksplanetbase.cpp:147
 #: skyobjects/ksplanetbase.cpp:276 skyqpainter.cpp:535
@@ -1293,7 +1293,7 @@ msgstr "土卫九 (菲比)"
 #. i18n: ectx: property (text), item, widget (QComboBox, PlanetComboBoxBatch)
 #. i18n: ectx: property (text), widget (QCheckBox, checkBox_Uranus)
 #: auxiliary/xplanetimageviewer.cpp:216 options/opssolarsystem.ui:312
-#: skycomponents/skymapcomposite.cpp:612 skymapdrawabstract.cpp:460
+#: skycomponents/skymapcomposite.cpp:612 skymapdrawabstract.cpp:465
 #: skyobjects/ksplanet.cpp:139 skyobjects/ksplanet.cpp:169
 #: skyobjects/ksplanet.cpp:391 skyobjects/ksplanet.cpp:429
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:55
@@ -1334,7 +1334,7 @@ msgstr "天卫四 (奥伯龙)"
 #. i18n: ectx: property (text), item, widget (QComboBox, PlanetComboBoxBatch)
 #. i18n: ectx: property (text), widget (QCheckBox, checkBox_Neptune)
 #: auxiliary/xplanetimageviewer.cpp:220 options/opssolarsystem.ui:280
-#: skycomponents/skymapcomposite.cpp:614 skymapdrawabstract.cpp:462
+#: skycomponents/skymapcomposite.cpp:614 skymapdrawabstract.cpp:467
 #: skyobjects/ksplanet.cpp:142 skyobjects/ksplanet.cpp:171
 #: skyobjects/ksplanet.cpp:395 skyobjects/ksplanet.cpp:433
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:56
@@ -1437,7 +1437,7 @@ msgstr "最优化天体的视场，无需指定视场大小。注意：如果悬
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel_4)
 #. i18n: ectx: property (text), widget (QLabel, rotationLabel)
-#: auxiliary/xplanetimageviewer.cpp:352 dialogs/newfov.ui:1095
+#: auxiliary/xplanetimageviewer.cpp:352 dialogs/newfov.ui:1190
 #: indi/collimationOptions.ui:462
 #, kde-format
 msgid "Rotation:"
@@ -2032,20 +2032,20 @@ msgstr "状态："
 #. i18n: ectx: property (text), widget (QLabel, guideStatus)
 #. i18n: ectx: property (text), widget (QLabel, jobStatus)
 #: data/qml/mount/mountbox.qml:1073 ekos/align/polaralignmentassistant.cpp:28
-#: ekos/analyze/analyze.cpp:4483 ekos/auxiliary/buildfilteroffsets.cpp:277
+#: ekos/analyze/analyze.cpp:4483 ekos/auxiliary/buildfilteroffsets.cpp:300
 #: ekos/auxiliary/darklibrary.cpp:89 ekos/auxiliary/ledstatuswidget.cpp:19
 #: ekos/auxiliary/ledstatuswidget.cpp:30 ekos/capture/sequencejob.cpp:36
 #: ekos/ekos.h:20 ekos/ekos.h:71 ekos/ekos.h:118 ekos/ekos.h:138
 #: ekos/ekos.h:161 ekos/ekos.h:198 ekos/guide/guidestatewidget.cpp:178
 #: ekos/guide/guidestatewidget.cpp:185 ekos/guide/guidestatewidget.ui:38
 #: ekos/manager.cpp:1153 ekos/manager/guidemanager.cpp:135
-#: ekos/manager/guidemanager.ui:117 ekos/scheduler/scheduler.cpp:1787
-#: ekos/scheduler/scheduler.cpp:2434 ekos/scheduler/scheduler.cpp:2605
-#: ekos/scheduler/scheduler.cpp:2613 ekos/scheduler/scheduler.cpp:2623
+#: ekos/manager/guidemanager.ui:117 ekos/scheduler/scheduler.cpp:1789
+#: ekos/scheduler/scheduler.cpp:2436 ekos/scheduler/scheduler.cpp:2607
+#: ekos/scheduler/scheduler.cpp:2615 ekos/scheduler/scheduler.cpp:2625
 #: ekos/scheduler/scheduler.ui:1362
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1015
 #: indi/indidome.cpp:21 indi/indidustcap.cpp:17 indi/indimount.cpp:30
-#: indi/indimount.cpp:1619 indi/indipac.cpp:17
+#: indi/indimount.cpp:1622 indi/indipac.cpp:17
 #, kde-format, kde-kuit-format
 msgid "Idle"
 msgstr "空闲"
@@ -2405,8 +2405,8 @@ msgid "Check if magnitude is unknown"
 msgstr "检查星等是否未知"
 
 #. i18n: ectx: property (text), widget (QCheckBox, magUnknown)
-#: dialogs/addcatalogobject.ui:113 ekos/scheduler/scheduler.cpp:1795
-#: ekos/scheduler/scheduler.cpp:2449
+#: dialogs/addcatalogobject.ui:113 ekos/scheduler/scheduler.cpp:1797
+#: ekos/scheduler/scheduler.cpp:2451
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:272
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:655
 #: fitsviewer/fitshistogram.cpp:781 fitsviewer/fitshistogramcommand.cpp:267
@@ -2650,8 +2650,8 @@ msgstr "该 URL 无效。您是否想要打开浏览器窗口用 Google 搜索�
 #: dialogs/addlinkdialog.cpp:60 ekos/align/align_solution.cpp:454
 #: ekos/align/mountmodel.cpp:273 ekos/align/mountmodel.cpp:399
 #: ekos/capture/camera_jobs.cpp:341 ekos/capture/camera_jobs.cpp:427
-#: ekos/guide/guidedriftgraph.cpp:503 ekos/scheduler/scheduler.cpp:2175
-#: ekos/scheduler/scheduler.cpp:2285 fitsviewer/fitstab.cpp:1625
+#: ekos/guide/guidedriftgraph.cpp:503 ekos/scheduler/scheduler.cpp:2177
+#: ekos/scheduler/scheduler.cpp:2287 fitsviewer/fitstab.cpp:1625
 #: tools/scriptbuilder.cpp:833 tools/scriptbuilder.cpp:931
 #, kde-format
 msgid "Invalid URL"
@@ -2765,7 +2765,7 @@ msgstr "找不到 ID 为%1 的星表。"
 #: dialogs/catalogcoloreditor.cpp:109
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:441
 #: ekos/scheduler/scheduler.ui:552 ekos/scheduler/schedulermodulestate.cpp:63
-#: ekos/scheduler/schedulerprocess.cpp:2121
+#: ekos/scheduler/schedulerprocess.cpp:2127
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:210
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:469
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1197
@@ -3167,7 +3167,7 @@ msgstr "创建或编辑星表"
 #. i18n: ectx: property (text), widget (QLabel, colourLabel)
 #. i18n: ectx: property (text), widget (QLabel, label_12)
 #. i18n: ectx: property (text), widget (QLabel, textLabelXplanetColor)
-#: dialogs/catalogeditform.ui:79 dialogs/newfov.ui:1246
+#: dialogs/catalogeditform.ui:79 dialogs/newfov.ui:1341
 #: indi/collimationOptions.ui:234 oal/equipmentwriter.ui:987
 #: xplanet/opsxplanet.ui:666
 #, kde-format
@@ -3388,7 +3388,7 @@ msgid "Clone..."
 msgstr "复制..."
 
 #. i18n: ectx: property (text), widget (QPushButton, colorButton)
-#: dialogs/catalogsdbui.ui:113 kstarsactions.cpp:1166
+#: dialogs/catalogsdbui.ui:113 kstarsactions.cpp:1169
 #, kde-format
 msgid "Colors"
 msgstr "颜色"
@@ -3688,7 +3688,7 @@ msgstr "链接"
 msgid "Could not add the link."
 msgstr "未能添加该链接。"
 
-#: dialogs/detaildialog.cpp:766 kstarsactions.cpp:1193
+#: dialogs/detaildialog.cpp:766 kstarsactions.cpp:1196
 #, kde-format
 msgid "Advanced"
 msgstr "高级"
@@ -3741,7 +3741,7 @@ msgid "Could not update the user log."
 msgstr "未能更新用户日志。"
 
 #: dialogs/detaildialog.cpp:1104 dialogs/detaildialog.cpp:1136
-#: kstarsactions.cpp:326 tools/flagmanager.cpp:269 tools/flagmanager.cpp:294
+#: kstarsactions.cpp:329 tools/flagmanager.cpp:269 tools/flagmanager.cpp:294
 #: tools/observinglist.cpp:690 tools/observinglist.cpp:712
 #: tools/whatsinteresting/wiview.cpp:343 tools/whatsinteresting/wiview.cpp:368
 #, kde-format
@@ -3749,7 +3749,7 @@ msgid "No connected mounts found."
 msgstr "未找到已连接的支架。"
 
 #: dialogs/detaildialog.cpp:1115 fitsviewer/fitslabel.cpp:495
-#: kstarsactions.cpp:311 tools/observinglist.cpp:701
+#: kstarsactions.cpp:314 tools/observinglist.cpp:701
 #: tools/whatsinteresting/wiview.cpp:354
 #, kde-format
 msgid "Mount %1 is offline. Please connect and retry again."
@@ -3862,7 +3862,7 @@ msgstr "0.0 秒差距"
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
 #: ekos/capture/sequenceeditor.cpp:141 ekos/capture/sequenceeditor.cpp:144
 #: ekos/focus/focus.cpp:455 ekos/focus/focus.ui:1054 ekos/focus/focus.ui:1068
-#: ekos/focus/focus.ui:1082 ekos/guide/guide.cpp:762 ekos/guide/guide.ui:644
+#: ekos/focus/focus.ui:1082 ekos/guide/guide.cpp:771 ekos/guide/guide.ui:644
 #: ekos/guide/guide.ui:768 indi/streamform.ui:447 oal/equipmentwriter.ui:1157
 #, kde-format
 msgid "--"
@@ -4353,7 +4353,7 @@ msgid "Any"
 msgstr "任意"
 
 #: dialogs/finddialog.cpp:38 dialogs/skyobjectsearchadapter.cpp:97
-#: kstarsactions.cpp:1145 kstarsinit.cpp:522
+#: kstarsactions.cpp:1148 kstarsinit.cpp:522
 #: kstarslite/dialogs/finddialoglite.cpp:27
 #: kstarslite/qml/modules/TopMenu.qml:159 tools/astrocalc.cpp:166
 #: tools/conjunctions.cpp:101
@@ -4612,128 +4612,128 @@ msgctxt "@title:window"
 msgid "Set FOV Indicator"
 msgstr "设定视场指示器"
 
-#: dialogs/fovdialog.cpp:180
+#: dialogs/fovdialog.cpp:226
 #, kde-format
 msgctxt "@title:window"
 msgid "New FOV Indicator"
 msgstr "新建视场指示器"
 
-#: dialogs/fovdialog.cpp:238
+#: dialogs/fovdialog.cpp:284
 #, kde-format
 msgctxt "Specify the apparent field of view (AFOV) manually"
 msgid "Specify AFOV"
 msgstr "指定表观视场(AFOV)"
 
-#: dialogs/fovdialog.cpp:239
+#: dialogs/fovdialog.cpp:285
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Ramsden (Typical)"
 msgstr "Ramsden (Typical)"
 
-#: dialogs/fovdialog.cpp:240
+#: dialogs/fovdialog.cpp:286
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Orthoscopic (Typical)"
 msgstr "Orthoscopic (Typical)"
 
-#: dialogs/fovdialog.cpp:241
+#: dialogs/fovdialog.cpp:287
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Ploessl (Typical)"
 msgstr "Ploessl (Typical)"
 
-#: dialogs/fovdialog.cpp:242
+#: dialogs/fovdialog.cpp:288
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Erfle (Typical)"
 msgstr "Erfle (Typical)"
 
-#: dialogs/fovdialog.cpp:243
+#: dialogs/fovdialog.cpp:289
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Radian"
 msgstr "Tele Vue Radian"
 
-#: dialogs/fovdialog.cpp:244
+#: dialogs/fovdialog.cpp:290
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Baader Hyperion"
 msgstr "Baader Hyperion"
 
-#: dialogs/fovdialog.cpp:245
+#: dialogs/fovdialog.cpp:291
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Panoptic"
 msgstr "Tele Vue Panoptic"
 
-#: dialogs/fovdialog.cpp:246
+#: dialogs/fovdialog.cpp:292
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Delos"
 msgstr "Tele Vue Delos"
 
-#: dialogs/fovdialog.cpp:247
+#: dialogs/fovdialog.cpp:293
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Meade UWA"
 msgstr "Meade UWA"
 
-#: dialogs/fovdialog.cpp:248
+#: dialogs/fovdialog.cpp:294
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Nagler"
 msgstr "Tele Vue Nagler"
 
-#: dialogs/fovdialog.cpp:249
+#: dialogs/fovdialog.cpp:295
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Ethos (Typical)"
 msgstr "Tele Vue Ethos (Typical)"
 
-#: dialogs/fovdialog.cpp:253
+#: dialogs/fovdialog.cpp:299
 #, kde-format
 msgid "1000 yards"
 msgstr "一千码"
 
-#: dialogs/fovdialog.cpp:254
+#: dialogs/fovdialog.cpp:300
 #, kde-format
 msgid "1000 meters"
 msgstr "一千米"
 
 #. i18n: ectx: property (text), widget (QLabel, LabelUnits)
-#: dialogs/fovdialog.cpp:262 dialogs/newfov.ui:732
+#: dialogs/fovdialog.cpp:308 dialogs/newfov.ui:827
 #, kde-format
 msgid "feet"
 msgstr "英尺"
 
-#: dialogs/fovdialog.cpp:262
+#: dialogs/fovdialog.cpp:308
 #, kde-format
 msgid "meters"
 msgstr "米"
 
-#: dialogs/fovdialog.cpp:399
+#: dialogs/fovdialog.cpp:452
 #, kde-format
 msgctxt "@title:window"
 msgid "Telescope Focal Length Calculator"
 msgstr "望远镜焦距计算器"
 
-#: dialogs/fovdialog.cpp:416
+#: dialogs/fovdialog.cpp:469
 #, kde-format
 msgctxt "millimeters"
 msgid "mm"
 msgstr "毫米"
 
-#: dialogs/fovdialog.cpp:417
+#: dialogs/fovdialog.cpp:470
 #, kde-format
 msgid "inch"
 msgstr "英寸"
 
-#: dialogs/fovdialog.cpp:419
+#: dialogs/fovdialog.cpp:472
 #, kde-format
 msgid "Aperture diameter: "
 msgstr "口径："
 
-#: dialogs/fovdialog.cpp:422
+#: dialogs/fovdialog.cpp:475
 #, kde-format
 msgctxt "F-Number or F-Ratio of optical system"
 msgid "F-Number: "
@@ -4790,6 +4790,38 @@ msgstr "删除高亮的视场符号"
 #, kde-format
 msgid "Press this button to remove the highlighted FOV symbol from the list."
 msgstr "按此按钮从列表中删除高亮的视场符号"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, MoveUpButton)
+#: dialogs/fovdialog.ui:112
+#, fuzzy, kde-format
+#| msgid "Modify the highlighted FOV symbol"
+msgid "Move the selected FOV symbol up"
+msgstr "编辑高亮的视场符号"
+
+#. i18n: ectx: property (text), widget (QPushButton, MoveUpButton)
+#. i18n: ectx: property (toolTip), widget (QPushButton, UpButton)
+#: dialogs/fovdialog.ui:115
+#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:138
+#: tools/scriptbuilder.ui:382
+#, kde-format
+msgid "Move Up"
+msgstr "上移(&U)"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, MoveDownButton)
+#: dialogs/fovdialog.ui:125
+#, fuzzy, kde-format
+#| msgid "Modify the highlighted FOV symbol"
+msgid "Move the selected FOV symbol down"
+msgstr "编辑高亮的视场符号"
+
+#. i18n: ectx: property (text), widget (QPushButton, MoveDownButton)
+#. i18n: ectx: property (toolTip), widget (QPushButton, DownButton)
+#: dialogs/fovdialog.ui:128
+#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:139
+#: tools/scriptbuilder.ui:404
+#, kde-format
+msgid "Move Down"
+msgstr "向下移动"
 
 #: dialogs/locationdialog.cpp:53
 #, kde-format
@@ -5096,8 +5128,8 @@ msgstr "望远镜焦距："
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, TLength2)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, LinearFOV)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, RTDiameter)
-#: dialogs/newfov.ui:103 dialogs/newfov.ui:453 dialogs/newfov.ui:698
-#: dialogs/newfov.ui:839
+#: dialogs/newfov.ui:103 dialogs/newfov.ui:512 dialogs/newfov.ui:793
+#: dialogs/newfov.ui:934
 #, kde-format
 msgid "Telescope focal length, in millimeters"
 msgstr "望远镜焦距(毫米)"
@@ -5123,7 +5155,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, label_17)
 #. i18n: ectx: property (text), widget (QLabel, label_29)
 #. i18n: ectx: property (text), widget (QLabel, binoApertureUnit)
-#: dialogs/newfov.ui:134 dialogs/newfov.ui:193 dialogs/newfov.ui:477
+#: dialogs/newfov.ui:134 dialogs/newfov.ui:193 dialogs/newfov.ui:536
 #: oal/equipmentwriter.ui:176 oal/equipmentwriter.ui:232
 #: oal/equipmentwriter.ui:445 oal/equipmentwriter.ui:584
 #: tools/whatsinteresting/wiequipsettings.ui:213
@@ -5156,26 +5188,48 @@ msgstr ""
 "\n"
 "这是定义一个视场符号必需的数据项，它必须与望远镜目镜的视场相吻合。"
 
+#. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorLabel)
+#: dialogs/newfov.ui:218
+#, fuzzy, kde-format
+#| msgid "Barlow Lens"
+msgid "Barlow:"
+msgstr "巴洛镜"
+
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, EyeBarlowFactor)
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, CameraBarlowFactor)
+#: dialogs/newfov.ui:227 dialogs/newfov.ui:550
+#, fuzzy, kde-format
+#| msgid "Focal length:"
+msgid "Focal length multiplier"
+msgstr "焦距:"
+
+#. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorUnit)
+#. i18n: ectx: property (text), widget (QLabel, CameraBarlowFactorUnit)
+#: dialogs/newfov.ui:252 dialogs/newfov.ui:572
+#, kde-format
+msgid "×"
+msgstr ""
+
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel8_2)
-#: dialogs/newfov.ui:224
+#: dialogs/newfov.ui:283
 #, kde-format
 msgid "Enter the eyepiece's Apparent field-of-view"
 msgstr "输入目镜表观视场"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel8_2)
-#: dialogs/newfov.ui:227
+#: dialogs/newfov.ui:286
 #, kde-format
 msgid "Eyepiece AFOV:"
 msgstr "目镜表观视场："
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, EyeFOV)
-#: dialogs/newfov.ui:272
+#: dialogs/newfov.ui:331
 #, kde-format
 msgid "field-of-view of the eyepiece, in arcminutes"
 msgstr "目镜视场（角分）"
 
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, EyeFOV)
-#: dialogs/newfov.ui:277
+#: dialogs/newfov.ui:336
 #, kde-format
 msgid ""
 "Enter the eyepiece field-of-view angle, in arcminutes.\n"
@@ -5190,20 +5244,20 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_2_2)
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #. i18n: ectx: property (text), widget (QLabel, AngDistLabel_4)
-#: dialogs/newfov.ui:297 ekos/guide/opscalibration.ui:261
+#: dialogs/newfov.ui:356 ekos/guide/opscalibration.ui:261
 #: tools/modcalcangdist.ui:331
 #, kde-format
 msgid "degrees"
 msgstr "度数"
 
 #. i18n: ectx: property (text), widget (QPushButton, ComputeTLengthFromFNum1)
-#: dialogs/newfov.ui:328
+#: dialogs/newfov.ui:387
 #, kde-format
 msgid "or compute from F-Number"
 msgstr "或者根据 F 值计算"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: dialogs/newfov.ui:359
+#: dialogs/newfov.ui:418
 #, kde-format
 msgid ""
 "Note: Panoptic, Nagler, Radian, Delos and Ethos are trademarks of Tele Vue "
@@ -5215,13 +5269,13 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeEyeFOV)
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeCameraFOV)
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeBinocularFOV)
-#: dialogs/newfov.ui:415 dialogs/newfov.ui:629 dialogs/newfov.ui:799
+#: dialogs/newfov.ui:474 dialogs/newfov.ui:724 dialogs/newfov.ui:894
 #, kde-format
 msgid "Compute field-of-view from above data fields"
 msgstr "用以上数据计算视场"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeEyeFOV)
-#: dialogs/newfov.ui:420
+#: dialogs/newfov.ui:479
 #, kde-format
 msgid ""
 "This button will compute the field-of-view (FOV) angle for a specific "
@@ -5240,16 +5294,16 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, ComputeEyeFOV)
 #. i18n: ectx: property (text), widget (QPushButton, ComputeCameraFOV)
 #. i18n: ectx: property (text), widget (QPushButton, ComputeBinocularFOV)
-#: dialogs/newfov.ui:423 dialogs/newfov.ui:637 dialogs/newfov.ui:807
+#: dialogs/newfov.ui:482 dialogs/newfov.ui:732 dialogs/newfov.ui:902
 #, kde-format
 msgid "Compute FOV"
 msgstr "计算视场"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab2)
 #. i18n: ectx: property (text), widget (QLabel, indiCameraLabel)
-#: dialogs/newfov.ui:433 ekos/align/aligndiagnosis.cpp:557
+#: dialogs/newfov.ui:492 ekos/align/aligndiagnosis.cpp:557
 #: ekos/align/aligndiagnosis.cpp:1327 ekos/analyze/analyze.cpp:2807
-#: ekos/auxiliary/opticaltrainmanager.cpp:1414
+#: ekos/auxiliary/opticaltrainmanager.cpp:1422
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:169
 #: ekos/focus/focusdiagnosis.cpp:429 ekos/manager.cpp:2594
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:487
@@ -5258,7 +5312,7 @@ msgid "Camera"
 msgstr "相机"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel5_2)
-#: dialogs/newfov.ui:443
+#: dialogs/newfov.ui:502
 #, kde-format
 msgid "Telescope Focal length:"
 msgstr "望远镜焦距："
@@ -5266,7 +5320,7 @@ msgstr "望远镜焦距："
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, TLength2)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, LinearFOV)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, RTDiameter)
-#: dialogs/newfov.ui:458 dialogs/newfov.ui:703 dialogs/newfov.ui:844
+#: dialogs/newfov.ui:517 dialogs/newfov.ui:798 dialogs/newfov.ui:939
 #, kde-format
 msgid ""
 "Enter the telescope focal length, in millimeters.\n"
@@ -5278,8 +5332,15 @@ msgstr ""
 "\n"
 "这是计算相机安装在望远镜上的视场必需的数据项。"
 
+#. i18n: ectx: property (text), widget (QLabel, CameraBarlowFactorLabel)
+#. i18n: ectx: property (text), widget (QLabel, reducerLabel)
+#: dialogs/newfov.ui:543 ekos/auxiliary/opticaltrains.ui:232
+#, kde-format
+msgid "Reducer/Barlow:"
+msgstr "减焦镜/巴洛镜:"
+
 #. i18n: ectx: property (text), widget (QLabel, label_8)
-#: dialogs/newfov.ui:484
+#: dialogs/newfov.ui:579
 #, kde-format
 msgid "Camera W:"
 msgstr "相机宽："
@@ -5288,7 +5349,7 @@ msgstr "相机宽："
 #. i18n: ectx: property (text), widget (QLabel, label_11)
 #. i18n: ectx: property (text), widget (QLabel, textLabel1_16)
 #. i18n: ectx: property (text), widget (QLabel, captureBinXLabel)
-#: dialogs/newfov.ui:504 dialogs/newfov.ui:559 ekos/capture/camera.ui:485
+#: dialogs/newfov.ui:599 dialogs/newfov.ui:654 ekos/capture/camera.ui:485
 #: ekos/capture/camera.ui:609
 #, kde-format
 msgid "H:"
@@ -5300,7 +5361,7 @@ msgstr "高:"
 #. i18n: ectx: property (text), widget (QLabel, l_22)
 #. i18n: ectx: property (text), widget (QLabel, label_7)
 #. i18n: ectx: property (text), widget (QLabel, label_21)
-#: dialogs/newfov.ui:521 ekos/capture/limits.ui:384
+#: dialogs/newfov.ui:616 ekos/capture/limits.ui:384
 #: ekos/guide/manualdither.ui:48 ekos/guide/opsdither.ui:109
 #: ekos/guide/opsdither.ui:133 ekos/guide/opsguide.ui:667
 #: xplanet/opsxplanet.ui:140
@@ -5309,7 +5370,7 @@ msgid "pixels"
 msgstr "像素"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel9)
-#: dialogs/newfov.ui:528
+#: dialogs/newfov.ui:623
 #, kde-format
 msgid "Pixel W:"
 msgstr "像素宽："
@@ -5317,7 +5378,7 @@ msgstr "像素宽："
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, cameraPixelSizeW)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, cameraPixelSizeH)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, WaveLength)
-#: dialogs/newfov.ui:538 dialogs/newfov.ui:569 dialogs/newfov.ui:894
+#: dialogs/newfov.ui:633 dialogs/newfov.ui:664 dialogs/newfov.ui:989
 #, kde-format
 msgid "Size of chip or film, in millimeters"
 msgstr "芯片或胶片的大小(毫米)"
@@ -5325,7 +5386,7 @@ msgstr "芯片或胶片的大小(毫米)"
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, cameraPixelSizeW)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, cameraPixelSizeH)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, WaveLength)
-#: dialogs/newfov.ui:543 dialogs/newfov.ui:574 dialogs/newfov.ui:899
+#: dialogs/newfov.ui:638 dialogs/newfov.ui:669 dialogs/newfov.ui:994
 #, kde-format
 msgid ""
 "Enter the physical size of the CCD chip or film negative.\n"
@@ -5338,13 +5399,13 @@ msgstr ""
 "这是计算相机安装在望远镜上视场必需的数据项。"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_3_2)
-#: dialogs/newfov.ui:590
+#: dialogs/newfov.ui:685
 #, kde-format
 msgid "µm"
 msgstr "微米"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeCameraFOV)
-#: dialogs/newfov.ui:634
+#: dialogs/newfov.ui:729
 #, kde-format
 msgid ""
 "This button will compute the field-of-view (FOV) angle for a specific camera/"
@@ -5360,31 +5421,31 @@ msgstr ""
 "计算出的视场大小 (FOV) (以角分为单位) 将会显示于“视场”编辑框内。"
 
 #. i18n: ectx: property (text), widget (QPushButton, DetectFromINDI)
-#: dialogs/newfov.ui:650
+#: dialogs/newfov.ui:745
 #, kde-format
 msgid "Detect from Ekos"
 msgstr "从 Ekos 检测"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab3)
-#: dialogs/newfov.ui:676
+#: dialogs/newfov.ui:771
 #, kde-format
 msgid "Binocular"
 msgstr "双筒望远镜"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel15_3)
-#: dialogs/newfov.ui:686
+#: dialogs/newfov.ui:781
 #, kde-format
 msgid "Field of View:"
 msgstr "视场："
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel9_31)
-#: dialogs/newfov.ui:741
+#: dialogs/newfov.ui:836
 #, kde-format
 msgid "At a distance of:"
 msgstr "距离为："
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeBinocularFOV)
-#: dialogs/newfov.ui:804
+#: dialogs/newfov.ui:899
 #, kde-format
 msgid ""
 "This button will compute the field-of-view (FOV) angle for a binocular.  You "
@@ -5399,44 +5460,44 @@ msgstr ""
 "计算出的视场大小（FOV）（以角分为单位）将会显示于\"视场\"编辑框内。"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab4)
-#: dialogs/newfov.ui:817
+#: dialogs/newfov.ui:912
 #, kde-format
 msgid "Radio Telescope"
 msgstr "射电望远镜"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel5_2_3)
-#: dialogs/newfov.ui:827
+#: dialogs/newfov.ui:922
 #, kde-format
 msgid "Radio Telescope diameter:"
 msgstr "射电望远镜直径："
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_3_4)
-#: dialogs/newfov.ui:873
+#: dialogs/newfov.ui:968
 #, kde-format
 msgid "m"
 msgstr "米"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel9_3)
 #. i18n: ectx: property (text), widget (QLabel, label_23)
-#: dialogs/newfov.ui:882 oal/equipmentwriter.ui:1129
+#: dialogs/newfov.ui:977 oal/equipmentwriter.ui:1129
 #, kde-format
 msgid "Wavelength:"
 msgstr "波长："
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_3_2_3)
-#: dialogs/newfov.ui:916
+#: dialogs/newfov.ui:1011
 #, kde-format
 msgid "cm"
 msgstr "厘米"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeHPBW)
-#: dialogs/newfov.ui:991
+#: dialogs/newfov.ui:1086
 #, kde-format
 msgid "Compute radiotelescope HPBW from above data fields"
 msgstr "根据以上数据计算射电望远镜的半功率波束宽"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeHPBW)
-#: dialogs/newfov.ui:996
+#: dialogs/newfov.ui:1091
 #, kde-format
 msgid ""
 "This button will compute the Half Power Beam Width (HPBW) angle for a "
@@ -5453,7 +5514,7 @@ msgstr ""
 "计算出的半功率波束宽(以角分为单位) 将会显示于“视场”编辑框内。"
 
 #. i18n: ectx: property (text), widget (QPushButton, ComputeHPBW)
-#: dialogs/newfov.ui:999
+#: dialogs/newfov.ui:1094
 #, kde-format
 msgid "Compute HPBW"
 msgstr "计算半功率波束宽"
@@ -5463,20 +5524,20 @@ msgstr "计算半功率波束宽"
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #. i18n: ectx: property (text), widget (QLabel, labelSuccessThresholdUnit)
-#: dialogs/newfov.ui:1017 dialogs/newfov.ui:1027 dialogs/newfov.ui:1034
-#: dialogs/newfov.ui:1061 ekos/align/opsalign.ui:329 ekos/align/opsalign.ui:456
+#: dialogs/newfov.ui:1112 dialogs/newfov.ui:1122 dialogs/newfov.ui:1129
+#: dialogs/newfov.ui:1156 ekos/align/opsalign.ui:329 ekos/align/opsalign.ui:456
 #, kde-format
 msgid "arcmin"
 msgstr "角分"
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel)
-#: dialogs/newfov.ui:1041
+#: dialogs/newfov.ui:1136
 #, kde-format
 msgid "Field of view:"
 msgstr "视场："
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditRotation)
-#: dialogs/newfov.ui:1048
+#: dialogs/newfov.ui:1143
 #, kde-format
 msgid ""
 "<p>Frame rotation with respect to Celestial Pole. Zero degrees indicates "
@@ -5501,7 +5562,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLineEdit, deOffset)
 #. i18n: ectx: property (text), widget (QLabel, ImageSNR)
 #. i18n: ectx: property (text), widget (QLabel, PositionAngle)
-#: dialogs/newfov.ui:1054 dialogs/newfov.ui:1074 dialogs/newfov.ui:1137
+#: dialogs/newfov.ui:1149 dialogs/newfov.ui:1169 dialogs/newfov.ui:1232
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:641
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:692
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:702
@@ -5517,31 +5578,31 @@ msgid "0"
 msgstr "0"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditOffsetY)
-#: dialogs/newfov.ui:1068
+#: dialogs/newfov.ui:1163
 #, kde-format
 msgid "Desired vertical offset in arcminutes"
 msgstr "所需的垂直偏移量（角分）"
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel_3)
-#: dialogs/newfov.ui:1081
+#: dialogs/newfov.ui:1176
 #, kde-format
 msgid "Offset Y:"
 msgstr "Y 偏移："
 
 #. i18n: ectx: property (text), widget (QLabel, label_7)
-#: dialogs/newfov.ui:1088
+#: dialogs/newfov.ui:1183
 #, kde-format
 msgid "Degrees E of N"
 msgstr "北偏东"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditX)
-#: dialogs/newfov.ui:1102
+#: dialogs/newfov.ui:1197
 #, kde-format
 msgid "Desired field-of-view size, in arcminutes"
 msgstr "获得的视场大小(角分)"
 
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, FOVEditX)
-#: dialogs/newfov.ui:1107
+#: dialogs/newfov.ui:1202
 #, kde-format
 msgid ""
 "Enter the desired angular size for the field-of-view (FOV) symbol.\n"
@@ -5555,55 +5616,55 @@ msgstr ""
 "的视场大小。"
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel_2)
-#: dialogs/newfov.ui:1114
+#: dialogs/newfov.ui:1209
 #, kde-format
 msgid "Offset X:"
 msgstr "X 偏移："
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: dialogs/newfov.ui:1121
+#: dialogs/newfov.ui:1216
 #, kde-format
 msgid " x "
 msgstr " x "
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditOffsetX)
-#: dialogs/newfov.ui:1131
+#: dialogs/newfov.ui:1226
 #, kde-format
 msgid "Desired horizontal offset in arcminutes"
 msgstr "所需的水平偏移量（角分）"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, FOVLockCP)
-#: dialogs/newfov.ui:1144
+#: dialogs/newfov.ui:1239
 #, kde-format
 msgid "Rotation is performed with respect to the celestial pole."
 msgstr "相对天极点进行旋转。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, FOVLockCP)
-#: dialogs/newfov.ui:1150
+#: dialogs/newfov.ui:1245
 #, kde-format
 msgid "Lock to Celestial Pole"
 msgstr "锁定天体"
 
 #. i18n: ectx: property (toolTip), widget (KColorButton, ColorButton)
-#: dialogs/newfov.ui:1226
+#: dialogs/newfov.ui:1321
 #, kde-format
 msgid "Select color for the field-of-view symbol"
 msgstr "选择视场符号颜色"
 
 #. i18n: ectx: property (whatsThis), widget (KColorButton, ColorButton)
-#: dialogs/newfov.ui:1229
+#: dialogs/newfov.ui:1324
 #, kde-format
 msgid "Select a color for the field-of-view (FOV) symbol."
 msgstr "选择视场符号的颜色"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1253
+#: dialogs/newfov.ui:1348
 #, kde-format
 msgid "Select a shape for the field-of-view symbol"
 msgstr "选择视场符号的形状"
 
 #. i18n: ectx: property (whatsThis), widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1258
+#: dialogs/newfov.ui:1353
 #, kde-format
 msgid ""
 "Select a shape for the field-of-view (FOV) symbol.  The possible shapes "
@@ -5616,7 +5677,7 @@ msgstr ""
 "圆形，矩形，十字准线，红心。"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1262
+#: dialogs/newfov.ui:1357
 #, kde-format
 msgid "Rectangle"
 msgstr "矩形"
@@ -5624,32 +5685,32 @@ msgstr "矩形"
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
 #. i18n: ectx: property (text), item, widget (QComboBox, apertureShape)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_DefaultCursor)
-#: dialogs/newfov.ui:1267 ekos/auxiliary/stellarsolverprofileeditor.ui:514
+#: dialogs/newfov.ui:1362 ekos/auxiliary/stellarsolverprofileeditor.ui:514
 #: options/opsadvanced.ui:558
 #, kde-format
 msgid "Circle"
 msgstr "圆圈"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1272
+#: dialogs/newfov.ui:1367
 #, kde-format
 msgid "Crosshairs"
 msgstr "十字准线"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1277
+#: dialogs/newfov.ui:1372
 #, kde-format
 msgid "Bullseye"
 msgstr "牛眼（同心圆）"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1282
+#: dialogs/newfov.ui:1377
 #, kde-format
 msgid "Semitransparent circle"
 msgstr "半透明圆圈"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel7)
-#: dialogs/newfov.ui:1290
+#: dialogs/newfov.ui:1385
 #, kde-format
 msgid "Shape:"
 msgstr "形状："
@@ -6138,9 +6199,9 @@ msgstr ""
 
 #: ekos/align/align.cpp:277 ekos/analyze/analyze.cpp:5141
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
-#: ekos/guide/guide.cpp:1529 ekos/manager.cpp:2542 ekos/mount/mount.cpp:780
+#: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2542 ekos/mount/mount.cpp:780
 #: ekos/observatory/observatory.cpp:1048
-#: ekos/scheduler/schedulerprocess.cpp:3940
+#: ekos/scheduler/schedulerprocess.cpp:3946
 #, kde-format
 msgctxt "log entry; %1 is the date, %2 is the text"
 msgid "%1 %2"
@@ -6187,7 +6248,7 @@ msgstr "加载并转动"
 #. i18n: ectx: property (text), widget (QPushButton, stopButton)
 #: ekos/align/align.ui:148 ekos/align/polaralignmentassistant.ui:823
 #: ekos/align/polaralignmentassistant.ui:826
-#: ekos/auxiliary/buildfilteroffsets.cpp:245 ekos/auxiliary/darklibrary.ui:585
+#: ekos/auxiliary/buildfilteroffsets.cpp:255 ekos/auxiliary/darklibrary.ui:585
 #: ekos/focus/focus.ui:173 ekos/guide/aiguidewizard.cpp:340
 #: ekos/guide/aiguidewizard.cpp:500 ekos/guide/aiguidewizard.cpp:519
 #: ekos/guide/aiguidewizard.ui:233 ekos/guide/guide.ui:270 ekos/manager.cpp:286
@@ -6703,7 +6764,7 @@ msgstr "防尘盖去归位，恢复拍摄和解析中。"
 msgid "Dustcap error detected. Aborting alignment."
 msgstr "检测到防尘盖错误，中止对齐中。"
 
-#: ekos/align/align_devices.cpp:354 ekos/focus/focus.cpp:6026
+#: ekos/align/align_devices.cpp:354 ekos/focus/focus.cpp:6047
 #, kde-format
 msgid "Dustcap device %1 removed."
 msgstr "防尘盖 %1 已移除。"
@@ -6866,7 +6927,7 @@ msgstr ""
 msgid "The default solver profile was not found."
 msgstr ""
 
-#: ekos/align/align_fov.cpp:106
+#: ekos/align/align_fov.cpp:101
 #, kde-format
 msgid ""
 "Effective telescope focal length is updated to %1 mm (FL: %2 Reducer: %3 W: "
@@ -6875,14 +6936,14 @@ msgstr ""
 "有效的望远镜焦距已更新为 %1 毫米(FL: %2 Reducer: %3 W: %4 Pitch: %5 FOVW: "
 "%6)。"
 
-#: ekos/align/align_fov.cpp:154
+#: ekos/align/align_fov.cpp:150
 #, kde-format
 msgid ""
 "Warning! The calculated field of view (%1) is out of bounds. Ensure the "
 "telescope focal length and camera pixel size are correct."
 msgstr "警告！计算所得视野已经超界 (%1)，请确保望远镜焦距和相机像素大小正确。"
 
-#: ekos/align/align_fov.cpp:193
+#: ekos/align/align_fov.cpp:164
 #, kde-format
 msgid ""
 "<p>Effective field of view size in arcminutes.</p><p>Please capture and "
@@ -6892,12 +6953,12 @@ msgstr ""
 "<p>以角分为单位的有效视场。</p><p>请拍摄并解析一次以测量有效视场或手动输入其"
 "值。</p><p>计算出的视场： %1</p>"
 
-#: ekos/align/align_fov.cpp:202
+#: ekos/align/align_fov.cpp:175
 #, kde-format
 msgid "<p>Effective field of view size in arcminutes.</p>"
 msgstr "<p>以角分为单位的有效视场大小</p>"
 
-#: ekos/align/align_fov.cpp:550
+#: ekos/align/align_fov.cpp:563
 #, kde-format
 msgid "Invalid FOV."
 msgstr "无效的视场。"
@@ -7076,7 +7137,7 @@ msgid "dDE (arcsec)"
 msgstr "赤纬误差(角秒)"
 
 #: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:723
-#: ekos/focus/focus.cpp:6106
+#: ekos/focus/focus.cpp:6127
 #, kde-format
 msgid "Filter operation failed."
 msgstr "滤镜操作失败。"
@@ -7086,7 +7147,7 @@ msgstr "滤镜操作失败。"
 msgid "Changing focus offset by %1 steps..."
 msgstr "更改焦点偏移 %1 步..."
 
-#: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:631
+#: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:638
 #: ekos/capture/camera.cpp:592
 #, kde-format
 msgid "Changing filter to %1..."
@@ -7127,7 +7188,7 @@ msgstr "导出已解析的点"
 #: ekos/align/align_solution.cpp:453 ekos/align/mountmodel.cpp:272
 #: ekos/align/mountmodel.cpp:398 ekos/capture/camera_jobs.cpp:340
 #: ekos/capture/camera_jobs.cpp:426 ekos/guide/guidedriftgraph.cpp:502
-#: ekos/scheduler/scheduler.cpp:2174 ekos/scheduler/scheduler.cpp:2284
+#: ekos/scheduler/scheduler.cpp:2176 ekos/scheduler/scheduler.cpp:2286
 #: fitsviewer/fitstab.cpp:1624 tools/scriptbuilder.cpp:833
 #: tools/scriptbuilder.cpp:930
 #, kde-format
@@ -7136,8 +7197,8 @@ msgstr "无效的网址：%1"
 
 #: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:409
 #: ekos/capture/sequencequeue.cpp:259 ekos/guide/guidedriftgraph.cpp:511
-#: ekos/scheduler/schedulerprocess.cpp:3280
-#: ekos/scheduler/schedulerprocess.cpp:4932
+#: ekos/scheduler/schedulerprocess.cpp:3286
+#: ekos/scheduler/schedulerprocess.cpp:4940
 #, kde-format
 msgid "Unable to write to file %1"
 msgstr "无法写入到文件 %1"
@@ -7145,11 +7206,11 @@ msgstr "无法写入到文件 %1"
 #: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:292
 #: ekos/align/mountmodel.cpp:410 ekos/capture/camera_jobs.cpp:356
 #: ekos/capture/cameraprocess.cpp:3332 ekos/capture/sequencequeue.cpp:33
-#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3281
-#: ekos/scheduler/schedulerprocess.cpp:3763
-#: ekos/scheduler/schedulerprocess.cpp:4933
-#: ekos/scheduler/schedulerprocess.cpp:4948 indi/drivermanager.cpp:1589
-#: indi/indidriver.cpp:921 kstarsactions.cpp:1468 oal/execute.cpp:321
+#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3287
+#: ekos/scheduler/schedulerprocess.cpp:3769
+#: ekos/scheduler/schedulerprocess.cpp:4941
+#: ekos/scheduler/schedulerprocess.cpp:4956 indi/drivermanager.cpp:1589
+#: indi/indidriver.cpp:921 kstarsactions.cpp:1489 oal/execute.cpp:321
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
 #: tools/modcalcgalcoord.cpp:191 tools/modcalcgeodcoord.cpp:231
@@ -7193,7 +7254,7 @@ msgstr "设置目标为 RA:%1 DEC:%2"
 msgid "Error: No camera detected."
 msgstr "错误：未检测到相机。"
 
-#: ekos/align/align_solver.cpp:97 ekos/guide/guide.cpp:893
+#: ekos/align/align_solver.cpp:97 ekos/guide/guide.cpp:902
 #, kde-format
 msgid "Error: lost connection to camera."
 msgstr "错误：相机连接中断。"
@@ -7237,7 +7298,7 @@ msgid "Error: image transfer is disabled for camera %1."
 msgstr ""
 
 #: ekos/align/align_solver.cpp:182 ekos/capture/cameraprocess.cpp:296
-#: ekos/capture/cameraprocess.cpp:740 ekos/focus/focus.cpp:6225
+#: ekos/capture/cameraprocess.cpp:740 ekos/focus/focus.cpp:6246
 #, kde-format
 msgid ""
 "Image transfer is disabled for this camera. Would you like to enable it?"
@@ -7303,7 +7364,7 @@ msgid "Capturing image..."
 msgstr "拍摄图像中..."
 
 #: ekos/align/align_solver.cpp:464 ekos/auxiliary/ledstatuswidget.cpp:74
-#: ekos/focus/focus.cpp:3263
+#: ekos/focus/focus.cpp:3307
 #, kde-format
 msgid "Image received."
 msgstr "图像已接收。"
@@ -7471,19 +7532,19 @@ msgstr ""
 "件。 在设置标签页 -> 日志中启用校准日志以获取关于失败的详细信息。"
 
 #: ekos/align/align_solver.cpp:1368 ekos/capture/cameraprocess.cpp:2317
-#: ekos/focus/focus.cpp:6280
+#: ekos/focus/focus.cpp:6301
 #, kde-format
 msgid "Exposure timeout. Aborting..."
 msgstr "曝光超时。终止..."
 
-#: ekos/align/align_solver.cpp:1378 ekos/focus/focus.cpp:6287
-#: ekos/guide/guide.cpp:1237
+#: ekos/align/align_solver.cpp:1378 ekos/focus/focus.cpp:6308
+#: ekos/guide/guide.cpp:1246
 #, kde-format
 msgid "Exposure timeout. Too many. Restarting driver."
 msgstr "曝光超时。过多次数。重启驱动。"
 
 #: ekos/align/align_solver.cpp:1398 ekos/capture/cameraprocess.cpp:2351
-#: ekos/focus/focus.cpp:6301 ekos/guide/guide.cpp:1200
+#: ekos/focus/focus.cpp:6322 ekos/guide/guide.cpp:1209
 #, kde-format
 msgid "Exposure timeout. Restarting exposure..."
 msgstr "曝光超时。重新启动曝光..."
@@ -8058,7 +8119,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, mountLabel)
 #: ekos/align/aligndiagnosis.cpp:561 ekos/align/pushtoassistant.ui:206
 #: ekos/analyze/analyze.cpp:2918 ekos/auxiliary/opslogs.ui:77
-#: ekos/auxiliary/opslogs.ui:413 ekos/auxiliary/opticaltrainmanager.cpp:1413
+#: ekos/auxiliary/opslogs.ui:413 ekos/auxiliary/opticaltrainmanager.cpp:1421
 #: ekos/manager.cpp:2883 ekos/manager.ui:778
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:485
 #, kde-format
@@ -8776,8 +8837,8 @@ msgstr "打开 Ekos 校准列表"
 
 #: ekos/align/mountmodel.cpp:291 ekos/capture/camera_jobs.cpp:355
 #: ekos/capture/cameraprocess.cpp:3331 ekos/capture/sequencequeue.cpp:32
-#: ekos/scheduler/schedulerprocess.cpp:3762
-#: ekos/scheduler/schedulerprocess.cpp:4947
+#: ekos/scheduler/schedulerprocess.cpp:3768
+#: ekos/scheduler/schedulerprocess.cpp:4955
 #, kde-format
 msgid "Unable to open file %1"
 msgstr "无法打开文件 %1"
@@ -11212,6 +11273,72 @@ msgstr "API Key"
 msgid "API Key:"
 msgstr "API Key："
 
+#: ekos/align/paccorrectionplanner.cpp:53
+#, kde-format
+msgid "PAC: Az error increase confirmed (%1' → %2') – reversing Az direction."
+msgstr "PAC：确认方位角 (Az) 误差增大 (%1' → %2') — 正在反转方位角方向。"
+
+#: ekos/align/paccorrectionplanner.cpp:59
+#, kde-format
+msgid ""
+"PAC: Az error increase not confirmed (likely noise) – keeping original "
+"direction."
+msgstr "PAC：未确认方位角 (Az) 误差增大 (可能为噪声干扰) — 保持原方向。"
+
+#: ekos/align/paccorrectionplanner.cpp:66
+#, kde-format
+msgid ""
+"PAC: Alt error increase confirmed (%1' → %2') – reversing Alt direction."
+msgstr "PAC：确认高度角 (Alt) 误差增大 (%1' → %2') — 正在反转高度角方向。"
+
+#: ekos/align/paccorrectionplanner.cpp:72
+#, kde-format
+msgid ""
+"PAC: Alt error increase not confirmed (likely noise) – keeping original "
+"direction."
+msgstr "PAC：未确认高度角 (Alt) 误差增大 (可能为噪声干扰) — 保持原方向。"
+
+#: ekos/align/paccorrectionplanner.cpp:97
+#, kde-format
+msgid ""
+"PAC: No improvement for %1 consecutive iteration(s) (best: %2', current: "
+"%3')."
+msgstr "PAC：连续 %1 次迭代无改善 (最佳：%2'，当前：%3') 。"
+
+#: ekos/align/paccorrectionplanner.cpp:103
+#, kde-format
+msgid ""
+"PAC: No improvement after %1 consecutive iterations. Best error reached: "
+"%2'. Stopping polar alignment."
+msgstr ""
+"PAC：连续 %1 次迭代后仍无改善。已达到的最佳误差为：%2'。正在停止极轴对齐。"
+
+#: ekos/align/paccorrectionplanner.cpp:120
+#, kde-format
+msgid ""
+"PAC: Az error increased (%1' → %2') – re-solving to confirm before direction "
+"change."
+msgstr ""
+"PAC：方位角 (Az) 误差增大 (%1' → %2') — 正在重新解算以确认，随后再更改方向。"
+
+#: ekos/align/paccorrectionplanner.cpp:127
+#, kde-format
+msgid ""
+"PAC: Alt error increased (%1' → %2') – re-solving to confirm before "
+"direction change."
+msgstr ""
+"PAC：高度角 (Alt) 误差增大 (%1' → %2') — 正在重新解算以确认，随后再更改方向。"
+
+#: ekos/align/paccorrectionplanner.cpp:158
+#, kde-format
+msgid "PAC: Az error %1' is below %2', not correcting azimuth."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:165
+#, kde-format
+msgid "PAC: Alt error %1' is below %2', not correcting altitude."
+msgstr ""
+
 #: ekos/align/polaralignmentassistant.cpp:29
 #, kde-format
 msgid "First Capture"
@@ -11383,40 +11510,40 @@ msgstr "第一次手动旋转完成。"
 msgid "Second manual rotation done."
 msgstr "第二次手动旋转完成。"
 
-#: ekos/align/polaralignmentassistant.cpp:1143
+#: ekos/align/polaralignmentassistant.cpp:1134
 #, kde-format
 msgid ""
 "Mount is synced to celestial pole. You can now continue Polar Alignment "
 "Assistant procedure."
 msgstr "赤道仪已被同步至天极。您现在可以继续运行极轴校准助手。"
 
-#: ekos/align/polaralignmentassistant.cpp:1162
+#: ekos/align/polaralignmentassistant.cpp:1153
 #, kde-format
 msgid "Please wait while WCS data is processed..."
 msgstr "WCS 数据正在处理，请稍候..."
 
-#: ekos/align/polaralignmentassistant.cpp:1193
+#: ekos/align/polaralignmentassistant.cpp:1184
 #, kde-format
 msgid "WCS data processing is complete."
 msgstr "WCS 数据处理完毕。"
 
-#: ekos/align/polaralignmentassistant.cpp:1202
+#: ekos/align/polaralignmentassistant.cpp:1193
 #, kde-format
 msgid "WCS info is now valid. Capturing next frame..."
 msgstr "WCS 信息有效。拍摄下一帧..."
 
-#: ekos/align/polaralignmentassistant.cpp:1244
+#: ekos/align/polaralignmentassistant.cpp:1235
 #, kde-format
 msgid "Failed to process World Coordinate System: %1. Try again."
 msgstr "无法处理世界坐标系统： %1。再试一次。"
 
-#: ekos/align/polaralignmentassistant.cpp:1262
+#: ekos/align/polaralignmentassistant.cpp:1253
 #, kde-format
 msgid "PAA: Failed to find the RA axis. Quitting."
 msgstr "PAA：找不到赤经轴。退出。"
 
 #. i18n: ectx: property (text), widget (QLabel, PAHMessageText)
-#: ekos/align/polaralignmentassistant.cpp:1293
+#: ekos/align/polaralignmentassistant.cpp:1284
 #: ekos/align/polaralignmentassistant.ui:216
 #, kde-format
 msgid ""
@@ -11424,59 +11551,59 @@ msgid ""
 "capturing the first image...</p>"
 msgstr "<p>助手需要三张图像才能定位。Ekos 现在正在抓取第一张图像...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1295
+#: ekos/align/polaralignmentassistant.cpp:1286
 #, kde-format
 msgid "<p>Solving the <i>first</i> image...</p>"
 msgstr "<p>解析<i>第y一张</i>图像中...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1297
+#: ekos/align/polaralignmentassistant.cpp:1288
 #, kde-format
 msgid "<p>Executing the <i>first</i> mount rotation...</p>"
 msgstr "<p>正在执行 <i>第一次</i> 支架旋转...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1299
+#: ekos/align/polaralignmentassistant.cpp:1290
 #, kde-format
 msgid "<p>Settling after the <i>first</i> mount rotation.</p>"
 msgstr "<p>等待安定于<i>第一次</i> 赤道仪旋转后...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1301
+#: ekos/align/polaralignmentassistant.cpp:1292
 #, kde-format
 msgid "<p>Settling after the <i>second</i> mount rotation.</p>"
 msgstr "<p>等待安定于<i>第二次</i> 赤道仪旋转后...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1303
+#: ekos/align/polaralignmentassistant.cpp:1294
 #, kde-format
 msgid "<p>Capturing the second image...</p>"
 msgstr "<p>拍摄第二张图像中...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1305
+#: ekos/align/polaralignmentassistant.cpp:1296
 #, kde-format
 msgid "<p>Solving the <i>second</i> image...</p>"
 msgstr "<p>解析<i>第二张</i>图像中...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1307
+#: ekos/align/polaralignmentassistant.cpp:1298
 #, kde-format
 msgid "<p>Executing the <i>second</i> mount rotation...</p>"
 msgstr "<p>执行 <i>第二次 </i>支架旋转中...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1309
+#: ekos/align/polaralignmentassistant.cpp:1300
 #, kde-format
 msgid "<p>Capturing the <i>third</i> and final image...</p>"
 msgstr "<p>拍摄 <i>第三张</i> 及最后图像中...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1311
+#: ekos/align/polaralignmentassistant.cpp:1302
 #, kde-format
 msgid "<p>Solving the <i>third</i> image...</p>"
 msgstr "<p>解析<i>第三张</i>图像中...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1314
+#: ekos/align/polaralignmentassistant.cpp:1305
 #, kde-format
 msgid ""
 "<p>Choose your exposure time & select an adjustment method. Then click "
 "<i>refresh</i> to begin adjustments.</p>"
 msgstr "<p>旋转你的曝光时间 & 选择调节方法。然后点击 <i>刷新</i> 开始调节</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1316
+#: ekos/align/polaralignmentassistant.cpp:1307
 #, kde-format
 msgid ""
 "<p>Choose your exposure time & select an adjustment method. Click "
@@ -11488,7 +11615,7 @@ msgstr ""
 "已在上面画出。 <i>放大并选中一个亮星</i> 来重置校正向量。 使用 <i>移动星点 & "
 "计算误差</i> 方法估计剩余的误差。</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1319
+#: ekos/align/polaralignmentassistant.cpp:1310
 #, kde-format
 msgid ""
 "<p>Adjust mount's <i>Altitude and Azimuth knobs</i> to reduce the polar "
@@ -11500,7 +11627,7 @@ msgstr ""
 "节旋钮会影响平面解析。考虑使用两张图像后的结果。点击 <i>停止</i> 当你已完成。"
 "</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1321
+#: ekos/align/polaralignmentassistant.cpp:1312
 #, kde-format
 msgid ""
 "<p>Adjust mount's <i>Altitude knob</i> to move the star along the yellow "
@@ -11512,109 +11639,43 @@ msgstr ""
 "i> 使之沿着绿线移动，直到选中星点居中十字丝。</p><p>点击 <i>停止</i> 当星点居"
 "中时</p><i>"
 
-#: ekos/align/polaralignmentassistant.cpp:1337
+#: ekos/align/polaralignmentassistant.cpp:1328
 #, kde-format
 msgid "Cannot change to MoveStar algorithm once refresh has begun"
 msgstr "刷新开始后无法切换到 MoveStar 算法"
 
-#: ekos/align/polaralignmentassistant.cpp:1371
+#: ekos/align/polaralignmentassistant.cpp:1362
 #, kde-format
 msgid "PAC: Polar Alignment Corrector connected."
 msgstr "PAC：极轴校准控制器已连接。"
 
-#: ekos/align/polaralignmentassistant.cpp:1384
+#: ekos/align/polaralignmentassistant.cpp:1375
 #, kde-format
 msgid "PAC: Correction in progress – adjusting azimuth and altitude axes..."
 msgstr "PAC：校准中 - 正在调节方位轴与高度轴..."
 
-#: ekos/align/polaralignmentassistant.cpp:1391
+#: ekos/align/polaralignmentassistant.cpp:1382
 #, kde-format
 msgid "PAC: Correction applied. Capturing next image to verify alignment..."
 msgstr "PAC：校准已应用。正在拍摄下一张图片以验证校准结果..."
 
-#: ekos/align/polaralignmentassistant.cpp:1397
+#: ekos/align/polaralignmentassistant.cpp:1388
 #, kde-format
 msgid "PAC: Correction failed. Stopping polar alignment."
 msgstr "PAC：校准失败。正在停止极轴校准。"
 
-#: ekos/align/polaralignmentassistant.cpp:1428
+#: ekos/align/polaralignmentassistant.cpp:1419
 #, kde-format
 msgid ""
 "PAC: Polar alignment successful! Total error %1' is within threshold %2'."
 msgstr "PAC：极轴校准成功！总误差 %1' 在阈值 %2' 内。"
 
-#: ekos/align/polaralignmentassistant.cpp:1439
+#: ekos/align/polaralignmentassistant.cpp:1430
 #, kde-format
 msgid "PAC: Correction timeout (%1s) reached. Total error is %2'. Stopping."
 msgstr "PAC：校准超时，已经 (%1s)。总误差 %2'，正在停止。"
 
-#: ekos/align/polaralignmentassistant.cpp:1469
-#, kde-format
-msgid "PAC: Az error increase confirmed (%1' → %2') – reversing Az direction."
-msgstr "PAC：确认方位角 (Az) 误差增大 (%1' → %2') — 正在反转方位角方向。"
-
-#: ekos/align/polaralignmentassistant.cpp:1475
-#, kde-format
-msgid ""
-"PAC: Az error increase not confirmed (likely noise) – keeping original "
-"direction."
-msgstr "PAC：未确认方位角 (Az) 误差增大 (可能为噪声干扰) — 保持原方向。"
-
-#: ekos/align/polaralignmentassistant.cpp:1482
-#, kde-format
-msgid ""
-"PAC: Alt error increase confirmed (%1' → %2') – reversing Alt direction."
-msgstr "PAC：确认高度角 (Alt) 误差增大 (%1' → %2') — 正在反转高度角方向。"
-
-#: ekos/align/polaralignmentassistant.cpp:1488
-#, kde-format
-msgid ""
-"PAC: Alt error increase not confirmed (likely noise) – keeping original "
-"direction."
-msgstr "PAC：未确认高度角 (Alt) 误差增大 (可能为噪声干扰) — 保持原方向。"
-
-#: ekos/align/polaralignmentassistant.cpp:1513
-#, kde-format
-msgid ""
-"PAC: No improvement for %1 consecutive iteration(s) (best: %2', current: "
-"%3')."
-msgstr "PAC：连续 %1 次迭代无改善 (最佳：%2'，当前：%3') 。"
-
-#: ekos/align/polaralignmentassistant.cpp:1519
-#, kde-format
-msgid ""
-"PAC: No improvement after %1 consecutive iterations. Best error reached: "
-"%2'. Stopping polar alignment."
-msgstr ""
-"PAC：连续 %1 次迭代后仍无改善。已达到的最佳误差为：%2'。正在停止极轴对齐。"
-
-#: ekos/align/polaralignmentassistant.cpp:1536
-#, kde-format
-msgid ""
-"PAC: Az error increased (%1' → %2') – re-solving to confirm before direction "
-"change."
-msgstr ""
-"PAC：方位角 (Az) 误差增大 (%1' → %2') — 正在重新解算以确认，随后再更改方向。"
-
-#: ekos/align/polaralignmentassistant.cpp:1543
-#, kde-format
-msgid ""
-"PAC: Alt error increased (%1' → %2') – re-solving to confirm before "
-"direction change."
-msgstr ""
-"PAC：高度角 (Alt) 误差增大 (%1' → %2') — 正在重新解算以确认，随后再更改方向。"
-
-#: ekos/align/polaralignmentassistant.cpp:1574
-#, kde-format
-msgid "PAC: Az error %1' is below %2', not correcting azimuth."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1581
-#, kde-format
-msgid "PAC: Alt error %1' is below %2', not correcting altitude."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1596
+#: ekos/align/polaralignmentassistant.cpp:1460
 #, kde-format
 msgid "PAC: Commanding corrector – Az: %1'  Alt: %2'  Total: %3'"
 msgstr "PAC：正在发送指令到校准控制器 – 方位角：%1'  高度角：%2'  共计：%3'"
@@ -11926,7 +11987,7 @@ msgstr "拍摄"
 #. i18n: ectx: property (text), widget (QPushButton, SolveButton)
 #. i18n: ectx: property (text), widget (QPushButton, solveButton)
 #: ekos/align/polaralignwidget.ui:77 ekos/align/polaralignwidget.ui:197
-#: ekos/align/polaralignwidget.ui:317 fitsviewer/platesolve.cpp:333
+#: ekos/align/polaralignwidget.ui:317 fitsviewer/platesolve.cpp:334
 #: fitsviewer/platesolve.ui:50 options/opsimageoverlay.ui:253
 #: skycomponents/imageoverlaycomponent.cpp:355
 #: skycomponents/imageoverlaycomponent.cpp:748
@@ -12212,7 +12273,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIFocuserLogging)
 #. i18n: ectx: property (title), widget (QGroupBox, focuserGroup)
 #: ekos/analyze/analyze.cpp:2815 ekos/auxiliary/opslogs.ui:380
-#: ekos/auxiliary/opticaltrainmanager.cpp:1415 ekos/focus/focus.ui:134
+#: ekos/auxiliary/opticaltrainmanager.cpp:1423 ekos/focus/focus.ui:134
 #: ekos/focus/focusdiagnosis.cpp:432
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:491
 #, kde-format
@@ -12285,7 +12346,7 @@ msgstr ""
 #: ekos/analyze/analyze.cpp:4485 ekos/auxiliary/ledstatuswidget.cpp:81
 #: ekos/capture/sequencejob.cpp:36 ekos/ekos.h:21 ekos/ekos.h:72
 #: ekos/ekos.h:119 ekos/ekos.h:139 ekos/ekos.h:199
-#: ekos/scheduler/scheduler.cpp:1793
+#: ekos/scheduler/scheduler.cpp:1795
 #, kde-format
 msgid "Aborted"
 msgstr "中止"
@@ -12302,7 +12363,7 @@ msgid "Disconnected"
 msgstr "已断开连接"
 
 #: ekos/analyze/analyze.cpp:4491 ekos/auxiliary/ledstatuswidget.cpp:71
-#: ekos/ekos.h:24 ekos/ekos.h:71 ekos/scheduler/scheduler.cpp:2448
+#: ekos/ekos.h:24 ekos/ekos.h:71 ekos/scheduler/scheduler.cpp:2450
 #, kde-format
 msgid "Capturing"
 msgstr "正在捕获"
@@ -12344,7 +12405,7 @@ msgstr "已校准"
 
 #. i18n("Calibrating");
 #: ekos/analyze/analyze.cpp:4507 ekos/ekos.h:32
-#: ekos/scheduler/scheduler.cpp:2446
+#: ekos/scheduler/scheduler.cpp:2448
 #, kde-format
 msgid "Guiding"
 msgstr "导星中"
@@ -13265,7 +13326,7 @@ msgstr "更改"
 msgid "Use Default Limits"
 msgstr "使用默认限制"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:240
+#: ekos/auxiliary/buildfilteroffsets.cpp:250
 #, kde-format
 msgid "Are you sure you want to quit?"
 msgstr "您确定退出吗？"
@@ -13273,7 +13334,7 @@ msgstr "您确定退出吗？"
 #. i18n: ectx: property (text), widget (QLabel, runningStateLabel)
 #. i18n: ectx: property (text), widget (QPushButton, runButtonBatch)
 #. i18n: ectx: property (text), widget (QPushButton, RunButtonBatch)
-#: ekos/auxiliary/buildfilteroffsets.cpp:244 ekos/focus/focusadvisor.cpp:85
+#: ekos/auxiliary/buildfilteroffsets.cpp:254 ekos/focus/focusadvisor.cpp:85
 #: ekos/guide/guidestatewidget.cpp:180 ekos/guide/guidestatewidget.ui:64
 #: tools/modcalcangdist.ui:666 tools/modcalcapcoord.ui:720
 #: tools/modcalcgalcoord.ui:418 tools/modcalcgeod.ui:572
@@ -13282,17 +13343,28 @@ msgstr "您确定退出吗？"
 msgid "Run"
 msgstr "运行"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:248
+#: ekos/auxiliary/buildfilteroffsets.cpp:256
+#, fuzzy, kde-format
+#| msgid "Resume Clock"
+msgid "Resume"
+msgstr "恢复时钟"
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:259
 #, kde-format
 msgid "Run Build Filter Offsets utility"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:249
+#: ekos/auxiliary/buildfilteroffsets.cpp:260
 #, kde-format
 msgid "Interrupt processing when utility is running"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:250
+#: ekos/auxiliary/buildfilteroffsets.cpp:261
+#, kde-format
+msgid "Continue processing where it was stopped"
+msgstr ""
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:262
 #, kde-format
 msgid "Save New Offsets"
 msgstr ""
@@ -13300,7 +13372,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
 #. i18n: ectx: property (text), widget (QPushButton, filterPB)
 #. i18n: ectx: attribute (title), widget (QWidget, Filter)
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #: ekos/auxiliary/filtermanager.cpp:119 ekos/capture/camera.ui:2303
 #: fitsviewer/catalogobject.ui:63 oal/equipmentwriter.ui:912
 #, kde-format
@@ -13308,40 +13380,40 @@ msgid "Filter"
 msgstr "滤镜"
 
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #: ekos/auxiliary/filtermanager.cpp:125 ekos/capture/camera.ui:2333
 #: ekos/scheduler/scheduler.cpp:591
 #, kde-format
 msgid "Offset"
 msgstr "偏移量"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #: ekos/auxiliary/filtermanager.cpp:133
 #, kde-format
 msgid "Lock Filter"
 msgstr "锁定滤镜"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #, kde-format
 msgid "# Focus Runs"
 msgstr "# 对焦运行"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:307
+#: ekos/auxiliary/buildfilteroffsets.cpp:330
 #, kde-format
 msgid "Filter. * indicates reference filter. Double click to change"
 msgstr "滤镜.* 表示参考滤镜。双击以更改"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:309
+#: ekos/auxiliary/buildfilteroffsets.cpp:332
 #, kde-format
 msgid "# Focus Runs. Set per filter. 0 to ignore"
 msgstr "# 对焦运行。设置每片滤镜。设 0 忽略。"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:463
+#: ekos/auxiliary/buildfilteroffsets.cpp:495
 #, kde-format
 msgid "AF Run %1"
 msgstr "自动对焦运行 %1"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:466
+#: ekos/auxiliary/buildfilteroffsets.cpp:498
 #, kde-format
 msgid ""
 "AF Run %1. Calculated automatically but can be edited. Set to 0 to exclude "
@@ -13351,55 +13423,44 @@ msgstr "自动对焦运行 %1。自动计算但可以编辑。设置为 0 排除
 #. i18n: ectx: property (text), item, widget (QComboBox, combinAlgorithmCombo)
 #. i18n: ectx: property (currentText), widget (QComboBox, StackingMethod)
 #. i18n: ectx: property (text), item, widget (QComboBox, StackingMethod)
-#: ekos/auxiliary/buildfilteroffsets.cpp:472 ekos/auxiliary/darklibrary.ui:221
+#: ekos/auxiliary/buildfilteroffsets.cpp:504 ekos/auxiliary/darklibrary.ui:221
 #: fitsviewer/livestacking.ui:1134 fitsviewer/livestacking.ui:1141
 #, kde-format
 msgid "Average"
 msgstr "平均"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:474
+#: ekos/auxiliary/buildfilteroffsets.cpp:506
 #, kde-format
 msgid "AF Average (mean)."
 msgstr "自动对焦均值。"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:477
+#: ekos/auxiliary/buildfilteroffsets.cpp:509
 #, kde-format
 msgid "New Offset"
 msgstr "新偏置"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:480
+#: ekos/auxiliary/buildfilteroffsets.cpp:512
 #, kde-format
 msgid "New Offset. Calculated relative to Filter with *. Can be edited."
 msgstr "新偏移。相对于标*的滤镜。可以编辑。"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:487
+#: ekos/auxiliary/buildfilteroffsets.cpp:519
 #, kde-format
 msgid "Save. Check to save the New Offset for the associated Filter."
 msgstr "保存。选中以保存关联滤镜的新偏置。"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:508
+#: ekos/auxiliary/buildfilteroffsets.cpp:540
 #, kde-format
 msgid "Starting Build Filter Offsets..."
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:522
-#: ekos/auxiliary/buildfilteroffsets.cpp:552
-#: ekos/auxiliary/buildfilteroffsets.cpp:573 ekos/ekos.h:220
+#: ekos/auxiliary/buildfilteroffsets.cpp:558
+#: ekos/auxiliary/buildfilteroffsets.cpp:947 ekos/ekos.h:220
 #, kde-format
 msgid "Stopped"
 msgstr "已终止"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:527
-#, kde-format
-msgid "Are you sure you want to stop Build Filter Offsets?"
-msgstr "您确定要停止构建滤镜偏置吗？"
-
-#: ekos/auxiliary/buildfilteroffsets.cpp:527
-#, kde-format
-msgid "Stop Build Filter Offsets"
-msgstr "停止构建滤镜偏置"
-
-#: ekos/auxiliary/buildfilteroffsets.cpp:560
+#: ekos/auxiliary/buildfilteroffsets.cpp:569
 #, kde-format
 msgid ""
 "An unexpected problem occurred.\n"
@@ -13408,43 +13469,43 @@ msgstr ""
 "发生了未预期的问题。\n"
 "停止构建滤镜偏置，还是取消以重试？"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:561
+#: ekos/auxiliary/buildfilteroffsets.cpp:570
 #, kde-format
 msgid "Build Filter Offsets Unexpected Problem"
 msgstr "构建滤镜偏置未预期问题"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:615
+#: ekos/auxiliary/buildfilteroffsets.cpp:622
 #, kde-format
 msgid "Processing complete."
 msgstr "处理完成。"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:637
+#: ekos/auxiliary/buildfilteroffsets.cpp:644
 #, kde-format
 msgid "Problem changing filter to %1..."
 msgstr "更改滤镜至 %1 出现问题..."
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:646
+#: ekos/auxiliary/buildfilteroffsets.cpp:653
 #, kde-format
 msgid "Running Autofocus on %1 (%2/%3)..."
 msgstr "运行自动聚焦于 %1 (%2/%3)..."
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:776
+#: ekos/auxiliary/buildfilteroffsets.cpp:785
 #, kde-format
 msgid "(ΔT=%1)"
 msgstr "(ΔT=%1)"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:777
-#: ekos/auxiliary/buildfilteroffsets.cpp:780
+#: ekos/auxiliary/buildfilteroffsets.cpp:786
+#: ekos/auxiliary/buildfilteroffsets.cpp:789
 #, kde-format
 msgid "(%1 ticks)"
 msgstr "(%1 刻度)"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:779
+#: ekos/auxiliary/buildfilteroffsets.cpp:788
 #, kde-format
 msgid "(ΔAlt=%1)"
 msgstr "(Δ高度角=%1)"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:786
+#: ekos/auxiliary/buildfilteroffsets.cpp:795
 #, kde-format
 msgctxt ""
 "Graphics tooltip; column 1 is a header, column 2 is focus position, column 3 "
@@ -13471,10 +13532,22 @@ msgstr ""
 "td><td>%4 %5</td></tr><tr><th>适配量</th><td>%6</td><td>%7</td><td>%8</td></"
 "tr><tr><th>适配后位置</th><td>%9</td></tr></table></body>"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:899
+#: ekos/auxiliary/buildfilteroffsets.cpp:923
 #, kde-format
 msgid "Aborting Autofocus..."
 msgstr "自动对焦中断中..."
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:944
+#, fuzzy, kde-format
+#| msgid "Processing complete."
+msgid "Processing stopped."
+msgstr "处理完成。"
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:970
+#, fuzzy, kde-format
+#| msgid "Build Filter Offsets"
+msgid "Resuming Build Filter Offsets"
+msgstr "构建滤镜偏置"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, buildOffsetsDialog)
 #: ekos/auxiliary/buildfilteroffsets.ui:23
@@ -14588,7 +14661,7 @@ msgid "Log INDI devices activity"
 msgstr "记录 INDI 设备活动"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDILogging)
-#: ekos/auxiliary/opslogs.ui:189 kstarsactions.cpp:1177
+#: ekos/auxiliary/opslogs.ui:189 kstarsactions.cpp:1180
 #, kde-format
 msgid "INDI"
 msgstr "INDI"
@@ -14602,7 +14675,7 @@ msgstr "记录 FITS 处理的活动"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_FITSLogging)
 #. i18n: ectx: property (text), item, widget (QComboBox, captureEncodingS)
 #: ekos/auxiliary/opslogs.ui:202 ekos/capture/camera.ui:308
-#: kstarsactions.cpp:1171
+#: kstarsactions.cpp:1174
 #, kde-format
 msgid "FITS"
 msgstr "FITS"
@@ -14742,7 +14815,7 @@ msgstr "记录 Ekos 聚焦模块活动。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIRotatorLogging)
 #. i18n: ectx: property (text), widget (QLabel, rotatorLabel)
-#: ekos/auxiliary/opslogs.ui:390 ekos/auxiliary/opticaltrainmanager.cpp:1417
+#: ekos/auxiliary/opslogs.ui:390 ekos/auxiliary/opticaltrainmanager.cpp:1425
 #: ekos/capture/camera.ui:1158
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:509
 #, kde-format
@@ -14795,62 +14868,62 @@ msgstr "在状态栏中显示 INDI 消息(&B)"
 msgid "Open Logs Directory..."
 msgstr "打开日志目录..."
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:149
+#: ekos/auxiliary/opticaltrainmanager.cpp:150
 #, kde-format
 msgid "New Train"
 msgstr "新的 Train"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:508
+#: ekos/auxiliary/opticaltrainmanager.cpp:509
 #, kde-format
 msgid "Primary"
 msgstr "主要"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:511
+#: ekos/auxiliary/opticaltrainmanager.cpp:512
 #, kde-format
 msgid "Secondary"
 msgstr "次要的"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:514
+#: ekos/auxiliary/opticaltrainmanager.cpp:515
 #, kde-format
 msgid "Tertiary"
 msgstr "Tertiary"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1308
+#: ekos/auxiliary/opticaltrainmanager.cpp:1316
 #, kde-format
 msgid ""
 "Missing device detected (%1). Please reconfigure the optical trains before "
 "proceeding any further."
 msgstr "检测到设备丢失(%1)。请在继续操作之前重新配置 optical trains。"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1315
+#: ekos/auxiliary/opticaltrainmanager.cpp:1323
 #, kde-format
 msgid ""
 "Missing devices detected (%1). Please reconfigure the optical trains before "
 "proceeding any further."
 msgstr "检测到设备丢失(%1)。请在继续操作之前重新配置 optical trains。"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1416
+#: ekos/auxiliary/opticaltrainmanager.cpp:1424
 #, kde-format
 msgid "Filter wheel"
 msgstr ""
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1418
+#: ekos/auxiliary/opticaltrainmanager.cpp:1426
 #, kde-format
 msgid "Dust cap"
 msgstr ""
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1419
+#: ekos/auxiliary/opticaltrainmanager.cpp:1427
 #, kde-format
 msgid "Light box"
 msgstr ""
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1420
+#: ekos/auxiliary/opticaltrainmanager.cpp:1428
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:489
 #, kde-format
 msgid "Guider"
 msgstr "导星"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1438
+#: ekos/auxiliary/opticaltrainmanager.cpp:1446
 #, kde-format
 msgid "%1 - %2"
 msgstr ""
@@ -14966,12 +15039,6 @@ msgstr ""
 "font-weight:600;\">减焦镜:</span> 如果值小于1.0x，此元件当成减焦镜（焦距按此"
 "因子缩短）</p><p><span style=\" font-weight:600;\">巴洛镜</span>: 如果值大于 "
 "1.0x，此元件当成巴洛镜（焦距按此因子增长）。</p></body></html>"
-
-#. i18n: ectx: property (text), widget (QLabel, reducerLabel)
-#: ekos/auxiliary/opticaltrains.ui:232
-#, kde-format
-msgid "Reducer/Barlow:"
-msgstr "减焦镜/巴洛镜:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lightBoxLabel)
 #: ekos/auxiliary/opticaltrains.ui:262
@@ -16335,7 +16402,7 @@ msgstr "拍摄序列编辑器：%1"
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, label_7)
 #: ekos/capture/camera.cpp:84 ekos/capture/limits.ui:180
-#: ekos/guide/opsdither.ui:170 ekos/scheduler/opsalignmentsettings.ui:82
+#: ekos/guide/opsdither.ui:170 ekos/scheduler/opsalignmentsettings.ui:88
 #, kde-format
 msgid "frames"
 msgstr "帧"
@@ -17408,7 +17475,7 @@ msgstr "重置任务状态"
 msgid "Editing job #%1..."
 msgstr "编辑任务 #%1..."
 
-#: ekos/capture/camera_jobs.cpp:248 ekos/scheduler/scheduler.cpp:1519
+#: ekos/capture/camera_jobs.cpp:248 ekos/scheduler/scheduler.cpp:1521
 #, kde-format
 msgid "Apply job changes."
 msgstr "应用作业更改。"
@@ -18233,7 +18300,7 @@ msgstr "全部"
 #: ekos/capture/capturecountswidget.ui:41
 #: ekos/capture/capturepreviewwidget.ui:38 ekos/manager.ui:38
 #: ekos/manager/focusprogresswidget.ui:41 ekos/manager/guidemanager.ui:41
-#: kstarsactions.cpp:1181 kstarsinit.cpp:500
+#: kstarsactions.cpp:1184 kstarsinit.cpp:500
 #, kde-format
 msgid "Ekos"
 msgstr "Ekos"
@@ -18414,23 +18481,23 @@ msgstr "下一自动对焦"
 msgid "Dithering..."
 msgstr "像素偏移..."
 
-#: ekos/capture/capturepreviewwidget.cpp:186 ekos/focus/focus.cpp:1117
+#: ekos/capture/capturepreviewwidget.cpp:190 ekos/focus/focus.cpp:1117
 #, kde-format
 msgid "Delete directly, do not move to trash."
 msgstr "直接删除，不移动到回收站。"
 
-#: ekos/capture/capturepreviewwidget.cpp:244
+#: ekos/capture/capturepreviewwidget.cpp:248
 #, kde-format
 msgid "Do you really want to delete %1 from the file system?"
 msgstr "您确定要从文件系统中删除 %1 吗？"
 
-#: ekos/capture/capturepreviewwidget.cpp:246
+#: ekos/capture/capturepreviewwidget.cpp:250
 #, kde-format
 msgid "Delete %1"
 msgstr "删除 %1"
 
 #. i18n: ectx: property (text), widget (QPushButton, delButton)
-#: ekos/capture/capturepreviewwidget.cpp:246
+#: ekos/capture/capturepreviewwidget.cpp:250
 #: kstarslite/qml/dialogs/menus/DetailsLinkMenu.qml:54
 #: kstarslite/qml/dialogs/menus/LocationsGeoMenu.qml:82
 #: tools/flagmanager.ui:223
@@ -19839,7 +19906,7 @@ msgid "In Progress"
 msgstr "进行中"
 
 #: ekos/capture/sequencejob.cpp:37 ekos/ekos.h:75 ekos/ekos.h:118
-#: ekos/ekos.h:138 ekos/scheduler/scheduler.cpp:1792
+#: ekos/ekos.h:138 ekos/scheduler/scheduler.cpp:1794
 #, kde-format
 msgid "Complete"
 msgstr "完成"
@@ -20116,7 +20183,7 @@ msgstr "等待"
 msgid "Image Received"
 msgstr "图像已接收"
 
-#: ekos/ekos.h:73 ekos/scheduler/scheduler.cpp:2438
+#: ekos/ekos.h:73 ekos/scheduler/scheduler.cpp:2440
 #, kde-format
 msgid "Focusing"
 msgstr "对焦"
@@ -20146,7 +20213,7 @@ msgstr "设置温度"
 msgid "Setting Rotator"
 msgstr "设置场旋器"
 
-#: ekos/ekos.h:74 ekos/scheduler/scheduler.cpp:2441
+#: ekos/ekos.h:74 ekos/scheduler/scheduler.cpp:2443
 #, kde-format
 msgid "Aligning"
 msgstr "对准"
@@ -20183,8 +20250,8 @@ msgstr "成功"
 msgid "Syncing"
 msgstr "正在同步"
 
-#: ekos/ekos.h:140 ekos/scheduler/scheduler.cpp:2435 indi/indimount.cpp:30
-#: indi/indimount.cpp:1625
+#: ekos/ekos.h:140 ekos/scheduler/scheduler.cpp:2437 indi/indimount.cpp:30
+#: indi/indimount.cpp:1628
 #, kde-format
 msgid "Slewing"
 msgstr "旋转"
@@ -20204,7 +20271,7 @@ msgstr "对焦偏移"
 msgid "Startup"
 msgstr "开始"
 
-#: ekos/ekos.h:198 ekos/scheduler/scheduler.cpp:1790
+#: ekos/ekos.h:198 ekos/scheduler/scheduler.cpp:1792
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:647
 #, kde-format
 msgid "Running"
@@ -20315,12 +20382,12 @@ msgstr "在线"
 msgid "Offline"
 msgstr "离线"
 
-#: ekos/ekoslive/message.cpp:1004
+#: ekos/ekoslive/message.cpp:1017
 #, kde-format
 msgid "target"
 msgstr "目标"
 
-#: ekos/ekoslive/message.cpp:1331
+#: ekos/ekoslive/message.cpp:1344
 #, kde-format
 msgid "Mosaic import failed."
 msgstr "Mosaic 导入失败。"
@@ -21270,7 +21337,7 @@ msgstr "删除对焦帧吗？"
 msgid "No Focuser connected."
 msgstr "未连接到电调"
 
-#: ekos/focus/focus.cpp:1179 ekos/focus/focus.cpp:5177
+#: ekos/focus/focus.cpp:1179 ekos/focus/focus.cpp:5198
 #, kde-format
 msgid "No camera connected."
 msgstr "相机未连接。"
@@ -21296,16 +21363,16 @@ msgstr "构建偏移量已经在运行，自动对焦被拒绝。"
 msgid "In Focus Loop, Autofocus rejected."
 msgstr "在对焦轮询中，自动对焦被拒绝。"
 
-#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5604
-#: ekos/focus/focus.cpp:5884
+#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5625
+#: ekos/focus/focus.cpp:5905
 #, kde-format
 msgid "Adjust Focus"
 msgstr "调整对焦"
 
 #. i18n: ectx: property (title), widget (QGroupBox, adaptiveFocusGroup)
 #. i18n: ectx: property (text), widget (QCheckBox, focusAdaptive)
-#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5606
-#: ekos/focus/focus.cpp:5884 ekos/focus/opsfocussettings.ui:503
+#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5627
+#: ekos/focus/focus.cpp:5905 ekos/focus/opsfocussettings.ui:503
 #: ekos/focus/opsfocussettings.ui:583
 #, kde-format
 msgid "Adaptive Focus"
@@ -21503,291 +21570,291 @@ msgstr "安定%1s 中..."
 msgid "Settling complete."
 msgstr "安定完成"
 
-#: ekos/focus/focus.cpp:2962
+#: ekos/focus/focus.cpp:2958
 #, kde-format
 msgid "Autofocus failed, moving back to initial focus position %1."
 msgstr "自动对焦失败，移动回初始对焦位置 %1。"
 
-#: ekos/focus/focus.cpp:2995
+#: ekos/focus/focus.cpp:2992 ekos/focus/focus.cpp:4987
+#: ekos/focus/focus.cpp:5069 ekos/focus/focus.cpp:5110
+#, kde-format
+msgid "Restarting autofocus process..."
+msgstr "重启自动对焦过程..."
+
+#: ekos/focus/focus.cpp:3039
 #, kde-format
 msgid "FITS received. No stars detected."
 msgstr "FITS 接收完毕。未检测到星点。"
 
-#: ekos/focus/focus.cpp:3328
+#: ekos/focus/focus.cpp:3372
 #, kde-format
 msgid "Capture complete. Select a region of interest."
 msgstr "拍摄完成。选择感兴趣区域。"
 
-#: ekos/focus/focus.cpp:3373
+#: ekos/focus/focus.cpp:3417
 #, kde-format
 msgid "Failed to automatically select a star. Please select a star manually."
 msgstr "自动选择星点失败，请手动选择。"
 
-#: ekos/focus/focus.cpp:3469
+#: ekos/focus/focus.cpp:3513
 #, kde-format
 msgid "Capture complete. Select a star to focus."
 msgstr "拍摄完毕。请选择星点来进行对焦。"
 
-#: ekos/focus/focus.cpp:3502
+#: ekos/focus/focus.cpp:3546
 #, kde-format
 msgid "No stars detected while testing HFR, capturing again..."
 msgstr "测试 HFR 时未检测到任何星点，正在重新拍摄..."
 
-#: ekos/focus/focus.cpp:3523
+#: ekos/focus/focus.cpp:3567
 #, kde-format
 msgid "HFR %1 > Limit %2"
 msgstr "HFR %1 > 约束 %2"
 
-#: ekos/focus/focus.cpp:3665
+#: ekos/focus/focus.cpp:3709
 #, kde-format
 msgid "Autofocus failed: exceeded max iterations %1"
 msgstr "自动对焦失败：超过最大迭代数 %1"
 
-#: ekos/focus/focus.cpp:3676 ekos/focus/focus.cpp:3953
-#: ekos/focus/focus.cpp:4568
+#: ekos/focus/focus.cpp:3720 ekos/focus/focus.cpp:3997
+#: ekos/focus/focus.cpp:4612
 #, kde-format
 msgid "No stars detected, capturing again..."
 msgstr "未检测到星点，正在重新拍摄图像..."
 
-#: ekos/focus/focus.cpp:3682 ekos/focus/focus.cpp:4574
+#: ekos/focus/focus.cpp:3726 ekos/focus/focus.cpp:4618
 #, kde-format
 msgid "Failed to detect any stars at position %1. Continuing..."
 msgstr "未能在位置 %1 检测到任何星点。正在继续..."
 
-#: ekos/focus/focus.cpp:3688 ekos/focus/focus.cpp:4580
+#: ekos/focus/focus.cpp:3732 ekos/focus/focus.cpp:4624
 #, kde-format
 msgid "Failed to detect any stars. Reset frame and try again."
 msgstr "自动选择星点失败，请手动选择。"
 
-#: ekos/focus/focus.cpp:3875
+#: ekos/focus/focus.cpp:3919
 #, kde-format
 msgid "Unable to launch Aberration Inspector run %1..."
 msgstr "无法启动像差检查运行 %1..."
 
-#: ekos/focus/focus.cpp:3910
+#: ekos/focus/focus.cpp:3954
 #, kde-format
 msgid "Launching Aberration Inspector run %1..."
 msgstr "正在启动像差检查运行 %1..."
 
-#: ekos/focus/focus.cpp:3936
+#: ekos/focus/focus.cpp:3980
 #, kde-format
 msgid "Starting scan for initial focuser position."
 msgstr "正在开始扫描电调初始位置。"
 
-#: ekos/focus/focus.cpp:3937
+#: ekos/focus/focus.cpp:3981
 #, kde-format
 msgid "Scanning for starting position..."
 msgstr "正在扫描开始位置..."
 
-#: ekos/focus/focus.cpp:3959
+#: ekos/focus/focus.cpp:4003
 #, kde-format
 msgid "Failed to detect any stars. Aborting..."
 msgstr "未检测到任何星点。正在中止..."
 
-#: ekos/focus/focus.cpp:3968
+#: ekos/focus/focus.cpp:4012
 #, kde-format
 msgid "Scan Start Pos: exceeded max iterations %1"
 msgstr "扫描起始位置：超过最大迭代数 %1"
 
-#: ekos/focus/focus.cpp:3987
+#: ekos/focus/focus.cpp:4031
 #, kde-format
 msgid "Scanning for starting position %1/%2"
 msgstr "正在扫描开始位置 %1/%2"
 
-#: ekos/focus/focus.cpp:4001
+#: ekos/focus/focus.cpp:4045
 #, kde-format
 msgid "No scan minimum - widening search..."
 msgstr "未扫描到最小值 - 正在扩大搜索..."
 
-#: ekos/focus/focus.cpp:4014
+#: ekos/focus/focus.cpp:4058
 #, kde-format
 msgid "Scan Start Position %1 Found"
 msgstr "扫描起点位置， 已发现 %1 "
 
-#: ekos/focus/focus.cpp:4015
+#: ekos/focus/focus.cpp:4059
 #, kde-format
 msgid "Scan Start Position %1 found"
 msgstr "扫描起点位置， 已发现 %1 "
 
-#: ekos/focus/focus.cpp:4088
+#: ekos/focus/focus.cpp:4132
 #, kde-format
 msgid "Curve Fit check failed R2=%1 focusR2Limit=%2 retrying..."
 msgstr "Curve Fit check failed R2=%1 focusR2Limit=%2 retrying..."
 
-#: ekos/focus/focus.cpp:4090
+#: ekos/focus/focus.cpp:4134
 #, kde-format
 msgid "R2=%1 < Limit=%2"
 msgstr "R2=%1 < 约束=%2"
 
-#: ekos/focus/focus.cpp:4098
+#: ekos/focus/focus.cpp:4142
 #, kde-format
 msgid "Curve Fit check failed again R2=%1 focusR2Limit=%2 but continuing..."
 msgstr "Curve Fit check failed again R2=%1 focusR2Limit=%2 but continuing..."
 
-#: ekos/focus/focus.cpp:4111
+#: ekos/focus/focus.cpp:4155
 #, kde-format
 msgid "Linear autofocus algorithm aborted: %1"
 msgstr "线性自动对焦算法已中止: %1"
 
-#: ekos/focus/focus.cpp:4146
+#: ekos/focus/focus.cpp:4190
 #, kde-format
 msgid "FITS received. HFR %1 @ %2. Delta (%3%)"
 msgstr "FITS 接收完毕。 HFR %1 @ %2。 Delta (%3%)"
 
-#: ekos/focus/focus.cpp:4148
+#: ekos/focus/focus.cpp:4192
 #, kde-format
 msgid "FITS received. HFR %1 @ %2."
 msgstr "收到 FITS。HFR %1 @ %2。"
 
-#: ekos/focus/focus.cpp:4209
+#: ekos/focus/focus.cpp:4253
 #, kde-format
 msgid ""
 "Change in HFR is too small. Try increasing the step size or decreasing the "
 "tolerance."
 msgstr "HFR 的值变化太小。请增大单步大小或减小容忍值。"
 
-#: ekos/focus/focus.cpp:4216
+#: ekos/focus/focus.cpp:4260
 #, kde-format
 msgid "Failed to detect focus star in frame. Capture and select a focus star."
 msgstr "在帧中未能检测到对焦星。重新拍摄并选择一颗对焦星。"
 
-#: ekos/focus/focus.cpp:4322
+#: ekos/focus/focus.cpp:4366
 #, kde-format
 msgid "Found polynomial solution @ %1"
 msgstr "找到多项式解 @ %1"
 
-#: ekos/focus/focus.cpp:4386
+#: ekos/focus/focus.cpp:4430
 #, kde-format
 msgid "Focuser cannot move further, device limits reached. Autofocus aborted."
 msgstr "电调无法进一步移动，已达设备极限。自动对焦已中止。"
 
-#: ekos/focus/focus.cpp:4397
+#: ekos/focus/focus.cpp:4441
 #, kde-format
 msgid ""
 "Unstable fluctuations. Try increasing initial step size or exposure time."
 msgstr "不稳定的波动。请尝试增加初始步长或曝光时间。"
 
-#: ekos/focus/focus.cpp:4407
+#: ekos/focus/focus.cpp:4451
 #, kde-format
 msgid "Deadlock reached. Please try again with different settings."
 msgstr "遇到死锁。请尝试使用不同的设置。"
 
-#: ekos/focus/focus.cpp:4436
+#: ekos/focus/focus.cpp:4480
 #, kde-format
 msgid "Maximum travel limit reached. Autofocus aborted."
 msgstr "已达最大行程。自动对焦已中止。"
 
-#: ekos/focus/focus.cpp:4553
+#: ekos/focus/focus.cpp:4597
 #, kde-format
 msgid "FITS received. HFR %1. Delta (%2%) Min HFR (%3)"
 msgstr "FITS 已接收：HFR %1。 Delta(%2%) 最小 HFR (%3)"
 
-#: ekos/focus/focus.cpp:4557
+#: ekos/focus/focus.cpp:4601
 #, kde-format
 msgid ""
 "Autofocus failed to reach proper focus. Try adjusting the tolerance value."
 msgstr "自动对焦无法到达合适的焦点。请尝试调节容忍值。"
 
-#: ekos/focus/focus.cpp:4671 ekos/focus/focus.cpp:4694
-#: ekos/focus/focus.cpp:4892 ekos/focus/focus.cpp:4985
-#: ekos/focus/focus.cpp:5067 ekos/focus/focus.cpp:5152
+#: ekos/focus/focus.cpp:4715 ekos/focus/focus.cpp:4738
+#: ekos/focus/focus.cpp:4913 ekos/focus/focus.cpp:5006
+#: ekos/focus/focus.cpp:5088 ekos/focus/focus.cpp:5173
 #, kde-format
 msgid "Focuser error, check INDI panel."
 msgstr "调焦器错误，请检查 INDI 面板。"
 
-#: ekos/focus/focus.cpp:4755 ekos/focus/focus.cpp:4908
+#: ekos/focus/focus.cpp:4799 ekos/focus/focus.cpp:4929
 #, kde-format
 msgid "Simulate focuser comms failure..."
 msgstr "模拟电调命令失败..."
 
-#: ekos/focus/focus.cpp:4869 ekos/focus/focus.cpp:4966
-#: ekos/focus/focus.cpp:5048 ekos/focus/focus.cpp:5089
-#, kde-format
-msgid "Restarting autofocus process..."
-msgstr "重启自动对焦过程..."
-
-#: ekos/focus/focus.cpp:5193
+#: ekos/focus/focus.cpp:5214
 #, kde-format
 msgid "Starting continuous exposure..."
 msgstr "开始连续曝光..."
 
-#: ekos/focus/focus.cpp:5574
+#: ekos/focus/focus.cpp:5595
 #, kde-format
 msgid "Disabling Auto Star Selection as star selection box was moved manually."
 msgstr "禁用自动选星因为选框已被手动移动。"
 
-#: ekos/focus/focus.cpp:5580
+#: ekos/focus/focus.cpp:5601
 #, kde-format
 msgid "Focus star is selected."
 msgstr "对焦星已选择。"
 
-#: ekos/focus/focus.cpp:5582
+#: ekos/focus/focus.cpp:5603
 #, kde-format
 msgid "Region of interest is selected."
 msgstr "已选择感兴趣区域。"
 
-#: ekos/focus/focus.cpp:5602
+#: ekos/focus/focus.cpp:5623
 #, kde-format
 msgid "Autofocus"
 msgstr "自动对焦"
 
-#: ekos/focus/focus.cpp:5610
+#: ekos/focus/focus.cpp:5631
 #, kde-format
 msgid "Check focus request - Waiting 10sec for %1 to complete."
 msgstr "对焦检查请求—等待 10 秒以完成 %1。"
 
-#: ekos/focus/focus.cpp:5618
+#: ekos/focus/focus.cpp:5639
 #, kde-format
 msgid "Discarding Check Focus request - %1 in progress."
 msgstr "丢弃检查对焦请求 - %1 进行中。"
 
-#: ekos/focus/focus.cpp:5635
+#: ekos/focus/focus.cpp:5656
 #, kde-format
 msgid "Check Focus ignored - Star Measure must be star based"
 msgstr "已忽略对焦检查 - 星点测量必须以星点为基础"
 
-#: ekos/focus/focus.cpp:5640
+#: ekos/focus/focus.cpp:5661
 #, kde-format
 msgid "Capturing to check HFR..."
 msgstr "正在拍摄以检查 HFR..."
 
-#: ekos/focus/focus.cpp:5770
+#: ekos/focus/focus.cpp:5791
 #, kde-format
 msgid "No star was selected. Using last known position..."
 msgstr "没有星星被选择。使用最后一个已知位置......"
 
-#: ekos/focus/focus.cpp:5776
+#: ekos/focus/focus.cpp:5797
 #, kde-format
 msgid "No star was selected. Aborting..."
 msgstr "没有对焦星被选中。中止..."
 
-#: ekos/focus/focus.cpp:5787
+#: ekos/focus/focus.cpp:5808
 #, kde-format
 msgid "Focuser already at %1..."
 msgstr "电调已在 %1..."
 
-#: ekos/focus/focus.cpp:5887
+#: ekos/focus/focus.cpp:5908
 #, kde-format
 msgid "Adjust focus request - Waiting 10sec for %1 to complete."
 msgstr "调整对焦请求—等待 10 秒以完成 %1。"
 
-#: ekos/focus/focus.cpp:5921
+#: ekos/focus/focus.cpp:5942
 #, kde-format
 msgctxt "@title:window"
 msgid "Focus Frame"
 msgstr "对焦帧"
 
-#: ekos/focus/focus.cpp:6325
+#: ekos/focus/focus.cpp:6346
 #, kde-format
 msgid "Failed to save image. Aborting..."
 msgstr "保存图像失败。中止中..."
 
-#: ekos/focus/focus.cpp:6340 ekos/focus/focus.cpp:6365
+#: ekos/focus/focus.cpp:6361 ekos/focus/focus.cpp:6386
 #, kde-format
 msgid "Exposure failure. Aborting..."
 msgstr "曝光失败，中止中..."
 
-#: ekos/focus/focus.cpp:6694
+#: ekos/focus/focus.cpp:6715
 #, kde-format
 msgctxt "@title:window"
 msgid "Relative Profile"
@@ -25709,242 +25776,263 @@ msgstr ""
 msgid "Connection to the guide camera is lost."
 msgstr "与导星相机的连接丢失。"
 
-#: ekos/guide/guide.cpp:1000
+#: ekos/guide/guide.cpp:1009
 #, kde-format
 msgid "Guide streaming started."
 msgstr "导星数据流已启动。"
 
-#: ekos/guide/guide.cpp:1020
+#: ekos/guide/guide.cpp:1029
 #, kde-format
 msgid "Guide streaming stopped."
 msgstr "导星数据流已停止。"
 
-#: ekos/guide/guide.cpp:1194
+#: ekos/guide/guide.cpp:1203
 #, kde-format
 msgid "Exposure timeout, but suspended. Ignoring..."
 msgstr "曝光超时，但暂停。正在忽略..."
 
-#: ekos/guide/guide.cpp:1222
+#: ekos/guide/guide.cpp:1231
 #, kde-format
 msgid "Exposure timeout. Aborting Autoguide."
 msgstr "曝光超时。中止自动导星。"
 
-#: ekos/guide/guide.cpp:1224
+#: ekos/guide/guide.cpp:1233
 #, kde-format
 msgid "Exposure timeout. Aborting Dithering."
 msgstr "曝光超时。中止像素偏移。"
 
-#: ekos/guide/guide.cpp:1226
+#: ekos/guide/guide.cpp:1235
 #, kde-format
 msgid "Exposure timeout. Aborting Calibration."
 msgstr "曝光超时。中止校准。"
 
-#: ekos/guide/guide.cpp:1283
+#: ekos/guide/guide.cpp:1292
 #, kde-format
 msgid "Failed to reconnect camera after driver restart."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1591
+#: ekos/guide/guide.cpp:1600
 #, kde-format
 msgid "AI Free Drift active. Suppressed multi-pulse (RA: %1ms, DEC: %2ms)."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1655
+#: ekos/guide/guide.cpp:1664
 #, kde-format
 msgid "AI Free Drift active. Suppressed single pulse (%1ms)."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1714
+#: ekos/guide/guide.cpp:1723
 #, kde-format
 msgid "No camera detected. Check camera in optical trains."
 msgstr "未检测到相机，请检查 optical train 内相机。"
 
-#: ekos/guide/guide.cpp:1720
+#: ekos/guide/guide.cpp:1729
 #, kde-format
 msgid "No guider detected. Check guide-via in optical trains."
 msgstr "未检测到导星镜，请 optical train 中“导星自”选项。"
 
-#: ekos/guide/guide.cpp:1815
+#: ekos/guide/guide.cpp:1831
 #, kde-format
 msgid "The mount is parked. Unpark to start guiding."
 msgstr "支架已归位，请解除归位以开始导星。"
 
-#: ekos/guide/guide.cpp:1936
+#: ekos/guide/guide.cpp:1952
 #, kde-format
 msgid "Pier side change detected. Clearing calibration."
 msgstr "检测到立柱偏向改变。正在清除校准数据。"
 
-#: ekos/guide/guide.cpp:1950
+#: ekos/guide/guide.cpp:1966
 #, kde-format
 msgid "Mount is moving. Resetting calibration..."
 msgstr "赤道仪正在移动，正在重置校准..."
 
-#: ekos/guide/guide.cpp:1967
+#: ekos/guide/guide.cpp:1983
 #, kde-format
 msgid "Mount is parking. Aborting guide..."
 msgstr "赤道仪正在归位，中止导星..."
 
-#: ekos/guide/guide.cpp:1969
+#: ekos/guide/guide.cpp:1985
 #, kde-format
 msgid "Mount is slewing. Aborting guide..."
 msgstr "赤道仪正在转动，中止导星..."
 
-#: ekos/guide/guide.cpp:1982
+#: ekos/guide/guide.cpp:1998
 #, kde-format
 msgid ""
 "Mount reports an error while guiding is active. Guide corrections may not "
 "reach the mount."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1983
+#: ekos/guide/guide.cpp:1999
 #, kde-format
 msgid ""
 "Mount has stopped tracking while guiding is active. Guide corrections cannot "
 "compensate for lost tracking."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2090
+#: ekos/guide/guide.cpp:2108
 #, kde-format
 msgid "Calibration is cleared."
 msgstr "校准已清除。"
 
-#: ekos/guide/guide.cpp:2162
+#: ekos/guide/guide.cpp:2180
 #, kde-format
 msgid "Field rotated %1° since guide calibration. Clearing calibration."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2230
+#: ekos/guide/guide.cpp:2248
 #, kde-format
 msgid "External guider connected."
 msgstr "外部导星器连接成功。"
 
-#: ekos/guide/guide.cpp:2248
+#: ekos/guide/guide.cpp:2266
 #, kde-format
 msgid "External guider disconnected."
 msgstr "外部到星期连接断开。"
 
-#: ekos/guide/guide.cpp:2265
+#: ekos/guide/guide.cpp:2283
 #, kde-format
 msgid "Calibration completed."
 msgstr "校准完毕。"
 
-#: ekos/guide/guide.cpp:2295
+#: ekos/guide/guide.cpp:2315
 #, kde-format
 msgid "Calibration started."
 msgstr "校准开始。"
 
-#: ekos/guide/guide.cpp:2309
+#: ekos/guide/guide.cpp:2329
 #, kde-format
 msgid "Guiding resumed."
 msgstr "自动导星已经恢复。"
 
-#: ekos/guide/guide.cpp:2313
+#: ekos/guide/guide.cpp:2333
 #, kde-format
 msgid "Autoguiding running."
 msgstr "自动导星运行中。"
 
-#: ekos/guide/guide.cpp:2342
+#: ekos/guide/guide.cpp:2362
 #, kde-format
 msgid "Autoguiding aborted."
 msgstr "自动导星已中止。"
 
-#: ekos/guide/guide.cpp:2353
+#: ekos/guide/guide.cpp:2373
 #, kde-format
 msgid "Guiding suspended."
 msgstr "自动导星暂停。"
 
-#: ekos/guide/guide.cpp:2362
+#: ekos/guide/guide.cpp:2382
 #, kde-format
 msgid "Manual dithering in progress."
 msgstr "手动抖动中"
 
-#: ekos/guide/guide.cpp:2366
+#: ekos/guide/guide.cpp:2386
 #, kde-format
 msgid "Dithering in progress."
 msgstr "正在进行像素偏移。"
 
-#: ekos/guide/guide.cpp:2370
+#: ekos/guide/guide.cpp:2390
 #, kde-format
 msgid "Post-dither settling for %1 second..."
 msgid_plural "Post-dither settling for %1 seconds..."
 msgstr[0] "抖动后安定 %1 秒中..."
 
-#: ekos/guide/guide.cpp:2375
+#: ekos/guide/guide.cpp:2395
 #, kde-format
 msgid "Dithering failed."
 msgstr "像素偏移失败。"
 
-#: ekos/guide/guide.cpp:2386
+#: ekos/guide/guide.cpp:2406
 #, kde-format
 msgid "Dithering completed successfully."
 msgstr "像素偏移成功完成。"
 
-#: ekos/guide/guide.cpp:2444
+#: ekos/guide/guide.cpp:2464
 #, kde-format
 msgid "%1x%1 guide binning is not supported. Maximum is %2x%2."
 msgstr ""
 
 #. i18n() would add digit grouping (6,224)
-#: ekos/guide/guide.cpp:2507
+#: ekos/guide/guide.cpp:2527
 #, kde-format
 msgid "Guide camera size changed to %1 x %2 pixels, using the full frame."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2513
+#: ekos/guide/guide.cpp:2557
 #, kde-format
 msgid ""
-"The guide calibration may no longer match the new camera size. Calibrate "
-"again if guiding becomes unstable."
+"The guide calibration was made with other optics (%1). It will be redone "
+"when guiding starts again."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2530
+#: ekos/guide/guide.cpp:2563
+#, fuzzy, kde-format
+#| msgid "Pier side change detected. Clearing calibration."
+msgid ""
+"The guide calibration was made with other optics (%1). Clearing calibration."
+msgstr "检测到立柱偏向改变。正在清除校准数据。"
+
+#: ekos/guide/guide.cpp:2586
+#, kde-format
+msgid ""
+"The saved guide calibration was made with other optics (%1). It will not be "
+"reused, guiding will calibrate first."
+msgstr ""
+
+#: ekos/guide/guide.cpp:2589
+#, kde-format
+msgid ""
+"The saved guide calibration matches the guide optics again and will be "
+"reused."
+msgstr ""
+
+#: ekos/guide/guide.cpp:2604
 #, kde-format
 msgid "Exposure failed. Restarting exposure..."
 msgstr "曝光失败。重新启动曝光..."
 
-#: ekos/guide/guide.cpp:2687
+#: ekos/guide/guide.cpp:2761
 #, kde-format
 msgid "Cannot change guider type while active."
 msgstr "激活后无法改变导星器类型。"
 
-#: ekos/guide/guide.cpp:2786
+#: ekos/guide/guide.cpp:2860
 #, kde-format
 msgid ""
 "Warning: Reset Guiding Calibration is enabled. It is recommended to turn "
 "this option off for PHD2."
 msgstr "警告：已启用导星校准重置。建议关闭此 PHD2 选项。"
 
-#: ekos/guide/guide.cpp:3241
+#: ekos/guide/guide.cpp:3315
 #, kde-format
 msgid "Calibration failed to start."
 msgstr "校准启动失败。"
 
-#: ekos/guide/guide.cpp:3400
+#: ekos/guide/guide.cpp:3474
 #, kde-format
 msgid "Auto star selected."
 msgstr "自动选中被导星。"
 
-#: ekos/guide/guide.cpp:3404
+#: ekos/guide/guide.cpp:3478
 #, kde-format
 msgid "Failed to select an auto star."
 msgstr "自动选择被导星失败。"
 
-#: ekos/guide/guide.cpp:3417
+#: ekos/guide/guide.cpp:3491
 #, kde-format
 msgid "Select a guide star to calibrate."
 msgstr "选择一颗被导星来进行校准。"
 
-#: ekos/guide/guide.cpp:3679
+#: ekos/guide/guide.cpp:3760
 #, kde-format
 msgid "dx (pixels)"
 msgstr "dx( 像素 )"
 
-#: ekos/guide/guide.cpp:3680
+#: ekos/guide/guide.cpp:3761
 #, kde-format
 msgid "dy (pixels)"
 msgstr "dy (像素)"
 
-#: ekos/guide/guide.cpp:3823 ekos/guide/guide.cpp:3975
+#: ekos/guide/guide.cpp:3910 ekos/guide/guide.cpp:4062
 #, kde-format
 msgid ""
 "The PHD2 camera is not available to Ekos, so you cannot see the captured "
@@ -25953,7 +26041,7 @@ msgstr ""
 "PHD2 的相机在 Ekos 不可用，所以您未能看到拍摄的图像。 但您在导星时仍可看到被"
 "导星图像。"
 
-#: ekos/guide/guide.cpp:3827 ekos/guide/guide.cpp:3979
+#: ekos/guide/guide.cpp:3914 ekos/guide/guide.cpp:4066
 #, kde-format
 msgid ""
 "To receive PHD2 images other than the Guide Star Image, SubFrame must be "
@@ -25963,61 +26051,61 @@ msgstr ""
 "为了接收 PHD2 图像而不是被导星图像，必须取消勾选截幅。 请现在取消勾选以拍摄图"
 "像。您可以在导星前重新启用它。"
 
-#: ekos/guide/guide.cpp:3908
+#: ekos/guide/guide.cpp:3995
 #, kde-format
 msgid "AI Guiding Assistant..."
 msgstr ""
 
-#: ekos/guide/guide.cpp:3916
+#: ekos/guide/guide.cpp:4003
 #, kde-format
 msgid "Load Weights..."
 msgstr ""
 
-#: ekos/guide/guide.cpp:4022 ekos/guide/guide.cpp:4027
+#: ekos/guide/guide.cpp:4109 ekos/guide/guide.cpp:4114
 #, kde-format
 msgid "EkosLive AI training failed: %1"
 msgstr ""
 
-#: ekos/guide/guide.cpp:4023 ekos/guide/guide.cpp:4028
+#: ekos/guide/guide.cpp:4110 ekos/guide/guide.cpp:4115
 #, kde-format
 msgid "unknown error"
 msgstr ""
 
-#: ekos/guide/guide.cpp:4042
+#: ekos/guide/guide.cpp:4129
 #, kde-format
 msgid "Failed to save AI weights to %1"
 msgstr ""
 
-#: ekos/guide/guide.cpp:4052
+#: ekos/guide/guide.cpp:4139
 #, kde-format
 msgid ""
 "AI training complete. Weights saved to %1 and set as the active AI weights."
 msgstr ""
 
-#: ekos/guide/guide.cpp:4056
+#: ekos/guide/guide.cpp:4143
 #, kde-format
 msgid "AI training complete. Weights saved to %1."
 msgstr ""
 
-#: ekos/guide/guide.cpp:4062
+#: ekos/guide/guide.cpp:4149
 #, kde-format
 msgctxt "@title:window"
 msgid "Load AI Guider Weights"
 msgstr ""
 
-#: ekos/guide/guide.cpp:4063
+#: ekos/guide/guide.cpp:4150
 #, kde-format
 msgid "AI Weights (*.json)"
 msgstr ""
 
-#: ekos/guide/guide.cpp:4067
+#: ekos/guide/guide.cpp:4154
 #, kde-format
 msgid ""
 "AI Guider weights set to %1. They will be applied the next time guiding "
 "starts."
 msgstr ""
 
-#: ekos/guide/guide.cpp:4245
+#: ekos/guide/guide.cpp:4332
 #, kde-format
 msgid "Cannot change active optical train while PHD2 is connected"
 msgstr "不能更改 optical train 当已连上 PHD2 时"
@@ -27269,7 +27357,7 @@ msgstr ""
 
 #: ekos/guide/guidedriftgraph.cpp:305 ekos/guide/guidetargetplot.cpp:203
 #: kstarslite/skyitems/horizonitem.cpp:29
-#: skycomponents/horizoncomponent.cpp:118 skymapdrawabstract.cpp:386
+#: skycomponents/horizoncomponent.cpp:118 skymapdrawabstract.cpp:391
 #, kde-format
 msgctxt "North"
 msgid "N"
@@ -27293,7 +27381,7 @@ msgstr "西"
 
 #: ekos/guide/guidedriftgraph.cpp:329 ekos/guide/guidetargetplot.cpp:227
 #: kstarslite/skyitems/horizonitem.cpp:23
-#: skycomponents/horizoncomponent.cpp:112 skymapdrawabstract.cpp:387
+#: skycomponents/horizoncomponent.cpp:112 skymapdrawabstract.cpp:392
 #, kde-format
 msgctxt "East"
 msgid "E"
@@ -27319,6 +27407,26 @@ msgstr ""
 #: ekos/guide/guidestatewidget.cpp:187
 #, kde-format
 msgid "Active"
+msgstr ""
+
+#: ekos/guide/internalguide/calibration.cpp:103
+#, kde-format
+msgid "camera %1 instead of %2"
+msgstr ""
+
+#: ekos/guide/internalguide/calibration.cpp:107
+#, kde-format
+msgid "camera size %1 x %2 instead of %3 x %4 pixels"
+msgstr ""
+
+#: ekos/guide/internalguide/calibration.cpp:112
+#, kde-format
+msgid "pixel size %1 x %2 instead of %3 x %4 µm"
+msgstr ""
+
+#: ekos/guide/internalguide/calibration.cpp:119
+#, kde-format
+msgid "focal length %1 mm instead of %2 mm"
 msgstr ""
 
 #: ekos/guide/internalguide/calibrationprocess.cpp:185
@@ -27541,39 +27649,46 @@ msgstr "缺少的信息"
 msgid "Guiding calibration restored"
 msgstr "已复用导星校准"
 
-#: ekos/guide/internalguide/internalguider.cpp:798
+#: ekos/guide/internalguide/internalguider.cpp:799
 #, kde-format
 msgid ""
 "Lost track of the guide star. Try increasing binning, square size or "
 "reducing pulse duration."
 msgstr "丢失导星星。请尝试提高像素合并、增大方框尺寸或缩短脉冲时长。"
 
-#: ekos/guide/internalguide/internalguider.cpp:802
+#: ekos/guide/internalguide/internalguider.cpp:803
 #, kde-format
 msgid "Guide Star lost."
 msgstr "被导星已丢失。"
 
-#: ekos/guide/internalguide/internalguider.cpp:855
+#: ekos/guide/internalguide/internalguider.cpp:856
 #, kde-format
 msgid "Guiding calibration failed"
 msgstr "导星校准失败"
 
-#: ekos/guide/internalguide/internalguider.cpp:862
+#: ekos/guide/internalguide/internalguider.cpp:863
 #, kde-format
 msgid "Guiding calibration completed successfully"
 msgstr "已成功完成导星校准"
 
-#: ekos/guide/internalguide/internalguider.cpp:1244
+#: ekos/guide/internalguide/internalguider.cpp:931
+#, kde-format
+msgid ""
+"The saved guide calibration was made with other optics (%1). Calibrating "
+"again."
+msgstr ""
+
+#: ekos/guide/internalguide/internalguider.cpp:1302
 #, kde-format
 msgid "Lost track of the guide star. Searching for guide stars..."
 msgstr "丢失被导星。正在搜索被导星..."
 
-#: ekos/guide/internalguide/internalguider.cpp:1246
+#: ekos/guide/internalguide/internalguider.cpp:1304
 #, kde-format
 msgid "Delta RMS threshold value exceeded. Searching for guide stars..."
 msgstr "Delta RMS 超出阈值。正在搜索被导星..."
 
-#: ekos/guide/internalguide/internalguider.cpp:1439
+#: ekos/guide/internalguide/internalguider.cpp:1497
 #, kde-format
 msgid "Failed to find any suitable guide stars. Aborting..."
 msgstr "找不到合适的导星目标。正在中止..."
@@ -29383,17 +29498,17 @@ msgstr "为%1重新启用调试日志"
 msgid "Re-disabling debug logging for %1..."
 msgstr "为%1重新禁用调试日志"
 
-#: ekos/manager.cpp:4554
+#: ekos/manager.cpp:4556
 #, kde-format
 msgid "Preview source set to external"
 msgstr "预览源设置为外部"
 
-#: ekos/manager.cpp:4561
+#: ekos/manager.cpp:4563
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr "预览源重置为内部"
 
-#: ekos/manager.cpp:4568
+#: ekos/manager.cpp:4570
 #, kde-format
 msgid "Received external preview file"
 msgstr "收到外部预览文件"
@@ -30034,7 +30149,7 @@ msgstr "启动"
 
 #. i18n: ectx: property (text), widget (QLabel, trackingLabel)
 #: ekos/mount/mount.ui:783 indi/indidome.cpp:22 indi/indimount.cpp:31
-#: indi/indimount.cpp:1629
+#: indi/indimount.cpp:1632
 #, kde-format
 msgid "Tracking"
 msgstr "跟踪"
@@ -30201,7 +30316,7 @@ msgstr "关闭中"
 
 #: ekos/observatory/observatory.cpp:350 ekos/observatory/observatory.cpp:366
 #: indi/indidome.cpp:22 indi/indidustcap.cpp:17 indi/indimount.cpp:31
-#: indi/indimount.cpp:1623
+#: indi/indimount.cpp:1626
 #, kde-format
 msgid "Parking"
 msgstr "归位中"
@@ -30254,7 +30369,7 @@ msgid "Open"
 msgstr "打开"
 
 #: ekos/observatory/observatory.cpp:423 indi/indidome.cpp:22
-#: indi/indidustcap.cpp:18 indi/indimount.cpp:31 indi/indimount.cpp:1621
+#: indi/indidustcap.cpp:18 indi/indimount.cpp:31 indi/indimount.cpp:1624
 #, kde-format
 msgid "Parked"
 msgstr "已归位"
@@ -30590,7 +30705,7 @@ msgstr "关闭快门"
 #. i18n: ectx: property (text), widget (QCheckBox, weatherAlertSchedulerCB)
 #. i18n: ectx: property (text), widget (QCheckBox, weatherWarningSchedulerCB)
 #: ekos/observatory/observatory.ui:951 ekos/observatory/observatory.ui:1086
-#: ekos/scheduler/scheduler.cpp:2553
+#: ekos/scheduler/scheduler.cpp:2555
 #, kde-format
 msgid "Stop Scheduler"
 msgstr "停止调度程序"
@@ -32655,32 +32770,34 @@ msgstr "对不起，未来3天内没有可以运行的作业。"
 msgid "Job '%1' has no more batches remaining."
 msgstr "任务“%1”没有尚未完成的批量任务。"
 
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_AlignCheckThreshold)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_8)
-#. i18n: ectx: label, entry (AlignCheckThreshold), group (Scheduler)
-#: ekos/scheduler/opsalignmentsettings.ui:48 kstars.kcfg:3629
+#: ekos/scheduler/opsalignmentsettings.ui:38
+#: ekos/scheduler/opsalignmentsettings.ui:51
 #, kde-format
 msgid ""
-"If captured position exceeds target position by more this many arcminutes, "
-"abort capture and reschedule the pipeline."
-msgstr "如果拍摄位置超过目标位置很多角分，中止拍摄并重新调度工作流。"
+"If a checked frame is more than this many arcminutes off target, stop "
+"capturing, re-align, then continue."
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
-#: ekos/scheduler/opsalignmentsettings.ui:51
+#: ekos/scheduler/opsalignmentsettings.ui:54
 #, kde-format
 msgid "Reset pipeline if verified image delta exceeds:"
 msgstr "重置工作流如果验证图像误差超过："
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_6)
-#. i18n: ectx: label, entry (AlignCheckFrequency), group (Scheduler)
-#: ekos/scheduler/opsalignmentsettings.ui:58 kstars.kcfg:3625
+#. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_AlignCheckFrequency)
+#: ekos/scheduler/opsalignmentsettings.ui:61
+#: ekos/scheduler/opsalignmentsettings.ui:71
 #, kde-format
 msgid ""
-"When calculating position after captures, compute it every Nth capture. Set "
-"to 0 to disable."
-msgstr "每隔 N 拍摄后计算位置。设置为 0 以禁用。"
+"Plate-solve every Nth light frame (N is this number) to check the target is "
+"still centered. 0 turns the check off. Only for jobs with the Align step."
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
-#: ekos/scheduler/opsalignmentsettings.ui:61
+#: ekos/scheduler/opsalignmentsettings.ui:64
 #, kde-format
 msgid "Verify captured image position every:"
 msgstr "Verify captured image position every:"
@@ -32688,54 +32805,67 @@ msgstr "Verify captured image position every:"
 #. i18n: ectx: property (text), widget (QLabel, label_10)
 #. i18n: ectx: property (text), widget (QLabel, DefaultDSSImageSizeUnitLabel)
 #. i18n: ectx: property (text), widget (QLabel, DSSPaddingUnitLabel)
-#: ekos/scheduler/opsalignmentsettings.ui:75 options/opsadvanced.ui:163
+#: ekos/scheduler/opsalignmentsettings.ui:81 options/opsadvanced.ui:163
 #: options/opsadvanced.ui:205
 #, kde-format
 msgid "arcminutes"
 msgstr "角分"
 
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ResetMountModelOnAlignFail)
+#: ekos/scheduler/opsalignmentsettings.ui:95
+#, kde-format
+msgid ""
+"If alignment keeps failing for a job, clear the sync points stored in the "
+"mount before the last try. Old or wrong syncs can keep sending the mount to "
+"the wrong spot."
+msgstr ""
+
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelOnAlignFail)
-#: ekos/scheduler/opsalignmentsettings.ui:89
+#: ekos/scheduler/opsalignmentsettings.ui:98
 #, kde-format
 msgid "Reset mount model on alignment failure"
 msgstr "校准失败时重置支架模型"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_RealignAfterCalibrationFailure)
-#: ekos/scheduler/opsalignmentsettings.ui:96
+#: ekos/scheduler/opsalignmentsettings.ui:105
 #, kde-format
 msgid ""
-"<html><head/><body><p>If guiding calibration fails then restart alignment "
-"process before proceeding to guiding recalibration process again. This can "
-"help recenter the target object in the field of view if the calibration "
-"process strayed too far off.</p></body></html>"
+"If guiding calibration fails, plate-solve and re-center the target before "
+"trying calibration again. Helps when calibration moved the target out of "
+"view."
 msgstr ""
-"<html><head/><body><p>如果导星校准失败，将重启对齐校准，然后再开始导星校准。 "
-"但校准过程偏离太远，这将有助于居中视野里的目标对象。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RealignAfterCalibrationFailure)
-#: ekos/scheduler/opsalignmentsettings.ui:99
+#: ekos/scheduler/opsalignmentsettings.ui:108
 #, kde-format
 msgid "Restart alignment on guiding calibration failure"
 msgstr "导星失败时重启校准"
 
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ResetMountModelBeforeJob)
+#: ekos/scheduler/opsalignmentsettings.ui:115
+#, kde-format
+msgid ""
+"Clear the sync points stored in the mount before slewing to each job's "
+"target, so syncs made on an earlier target don't affect the slew."
+msgstr ""
+
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelBeforeJob)
-#: ekos/scheduler/opsalignmentsettings.ui:106
+#: ekos/scheduler/opsalignmentsettings.ui:118
 #, kde-format
 msgid "Reset mount model before starting each job:"
 msgstr "启动每个任务前重置支架模型："
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ForceAlignmentBeforeJob)
-#: ekos/scheduler/opsalignmentsettings.ui:113
+#: ekos/scheduler/opsalignmentsettings.ui:125
 #, kde-format
 msgid ""
-"If Align is enabled, scheduler would initiate a realignment procedure before "
-"restarting any jobs even if guiding is active."
+"When a job continues or repeats its capture sequence, plate-solve and re-"
+"center the target first, even if guiding is still running. Only for jobs "
+"with the Align step."
 msgstr ""
-"如果启用校准，调度程序将在重新启动任何任务之前重新校准，即使导星处于活动状"
-"态。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ForceAlignmentBeforeJob)
-#: ekos/scheduler/opsalignmentsettings.ui:116
+#: ekos/scheduler/opsalignmentsettings.ui:128
 #, kde-format
 msgid "Force re-alignment before re-starting jobs"
 msgstr "每个任务重新开始前强制重新校准"
@@ -32744,12 +32874,10 @@ msgstr "每个任务重新开始前强制重新校准"
 #: ekos/scheduler/opsjobssettings.ui:38
 #, kde-format
 msgid ""
-"<html><head/><body><p>When processing a scheduled job, resume the sequence "
-"starting from the last image present in storage.</p></body></html>"
+"Count the images a job has already saved, so a restarted job (or one that "
+"continues the next night) only captures the images still missing instead of "
+"starting over."
 msgstr ""
-"<html><head/><body><p>处理调度任务时，从储存的最后一张图恢复序列。When "
-"processing a scheduled job, resume the sequence starting from the last image "
-"present in storage.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RememberJobProgress)
 #: ekos/scheduler/opsjobssettings.ui:41
@@ -32774,14 +32902,15 @@ msgid "Use greedy scheduling"
 msgstr "使用贪心调度"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, dawnOffsetLabel)
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_DawnOffset)
 #: ekos/scheduler/opsoffsetsettings.ui:35
+#: ekos/scheduler/opsoffsetsettings.ui:125
 #, kde-format
 msgid ""
-"<html><body><p>Offset astronomical dawn by this many hours. This positive or "
-"negative value adjusts the twilight restriction.</p></body></html>"
+"Moves the end of the night for jobs with the Twilight constraint, in hours. "
+"A positive value ends later: 0.5 keeps imaging until 30 minutes after "
+"astronomical dawn, useful with narrowband filters."
 msgstr ""
-"<html><body><p>偏移天文黎明的小时数。这个正值或负值调整黄昏限制。</p></"
-"body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, dawnOffsetLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:38
@@ -32789,77 +32918,69 @@ msgstr ""
 msgid "Dawn offset:"
 msgstr "黎明偏移："
 
-#. i18n: ectx: property (toolTip), widget (QLabel, leadTimeLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:58
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_DuskOffset)
+#. i18n: ectx: property (toolTip), widget (QLabel, duskOffsetLabel)
+#: ekos/scheduler/opsoffsetsettings.ui:45
+#: ekos/scheduler/opsoffsetsettings.ui:141
 #, kde-format
 msgid ""
-"<html><head/><body><p>Lead time is the minimum time in minutes between jobs. "
-"The scheduler starts execution of a job before its scheduled startup time by "
-"this lead time. Early execution is useful as focusing, alignment, and "
-"guiding procedures may take prolonged periods to time to complete.</p></"
-"body></html>"
+"Moves the start of the night for jobs with the Twilight constraint, in "
+"hours. A negative value starts earlier: -0.5 starts 30 minutes before "
+"astronomical dusk, useful with narrowband filters."
 msgstr ""
-"<html><head/><body><p>前置时间是作业间隔的最短时间（秒）。调度器会在计划的开"
-"始时间之前，提前前置时间去执行作业。 提前执行有助于聚焦，对齐和导星，因为这些"
-"可能花费较长时间。</p></body></html>"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, leadTimeLabel)
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_LeadTime)
+#: ekos/scheduler/opsoffsetsettings.ui:61
+#: ekos/scheduler/opsoffsetsettings.ui:81
+#, kde-format
+msgid ""
+"How early, in minutes, the scheduler may start a job. When the next job is "
+"due within this time, it starts right away, so slewing, focusing, alignment "
+"and guiding are done by the time imaging should begin. When it is due later, "
+"the scheduler waits, and parks the mount if the job uses the Track step."
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, leadTimeLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:61
+#: ekos/scheduler/opsoffsetsettings.ui:64
 #, kde-format
 msgid "Lead time:"
 msgstr "前置时间："
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreemptiveShutdown)
-#: ekos/scheduler/opsoffsetsettings.ui:68
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_PreemptiveShutdownTime)
+#: ekos/scheduler/opsoffsetsettings.ui:71
+#: ekos/scheduler/opsoffsetsettings.ui:88
 #, kde-format
 msgid ""
-"<html><head/><body><p>In case no scheduler job is scheduled for this many "
-"hours, perform a complete shutdown procedure and restart observatory "
-"operations once the next job is ready.</p></body></html>"
+"If the next job is more than this many hours away, shut the observatory down "
+"(park, close ...) and start it up again when the job is due."
 msgstr ""
-"<html><head/><body><p>若多个小时内没有安排调度器作业， 则执行完整的关机程序；"
-"并且一旦下一个任务准备好了，则重启观测台。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreemptiveShutdown)
-#: ekos/scheduler/opsoffsetsettings.ui:71
+#: ekos/scheduler/opsoffsetsettings.ui:74
 #, kde-format
 msgid "Pre-emptive shutdown:"
 msgstr "抢占式关机："
 
-#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_PreemptiveShutdownTime)
-#: ekos/scheduler/opsoffsetsettings.ui:81
-#, kde-format
-msgid "<html><head/><body><p>Pre-emptive shutdown hours</p></body></html>"
-msgstr "<html><head/><body><p>抢占式关机的小时数</p></body></html>"
-
 #. i18n: ectx: property (toolTip), widget (QLabel, preDawnLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:88
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_PreDawnTime)
+#: ekos/scheduler/opsoffsetsettings.ui:95
+#: ekos/scheduler/opsoffsetsettings.ui:105
 #, kde-format
 msgid ""
-"<html><head/><body><p>Do not permit jobs to be scheduled or executed past "
-"this many minutes before dawn.</p></body></html>"
+"Jobs with the Twilight constraint stop this many minutes before dawn, so the "
+"last images are not spoiled by the brightening sky."
 msgstr ""
-"<html><head/><body><p>不允许在黎明这么多分钟之前安排或执行作业。</p></body></"
-"html>"
 
 #. i18n: ectx: property (text), widget (QLabel, preDawnLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:91
+#: ekos/scheduler/opsoffsetsettings.ui:98
 #, kde-format
 msgid "Pre-dawn:"
 msgstr "拂晓前:"
 
-#. i18n: ectx: property (toolTip), widget (QLabel, duskOffsetLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:127
-#, kde-format
-msgid ""
-"<html><body><p>Offset astronomical dusk by this many hours. This positive or "
-"negative value adjusts the twilight restriction.</p></body></html>"
-msgstr ""
-"<html><body><p>偏移天文黄昏的小时数。这个正值或负值调整黄昏限制。</p></"
-"body></html>"
-
 #. i18n: ectx: property (text), widget (QLabel, duskOffsetLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:130
+#: ekos/scheduler/opsoffsetsettings.ui:144
 #, kde-format
 msgid "Dusk offset:"
 msgstr "黄昏偏移："
@@ -32867,8 +32988,10 @@ msgstr "黄昏偏移："
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_StopEkosAfterShutdown)
 #: ekos/scheduler/opsscriptssettings.ui:35
 #, kde-format
-msgid "After shutdown procedure is successfully executed, stop INDI and Ekos."
-msgstr "关闭流程成功执行后，停止 INDI 和 Ekos。"
+msgid ""
+"After the scheduler shuts the observatory down, also stop Ekos and "
+"disconnect from the equipment."
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_StopEkosAfterShutdown)
 #: ekos/scheduler/opsscriptssettings.ui:38
@@ -32895,7 +33018,10 @@ msgstr "关机脚本终止 INDI"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_CameraWarmupEnabled)
 #: ekos/scheduler/opsscriptssettings.ui:57
 #, kde-format
-msgid "Warm up the camera sensor before shutting down."
+msgid ""
+"At the end of the observatory shutdown, after parking, warm the camera up to "
+"20 °C. Warming slowly protects the sensor from thermal shock and "
+"condensation."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_CameraWarmupEnabled)
@@ -32907,7 +33033,7 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:67
 #, kde-format
-msgid "Temperature ramp rate for camera warmup in °C per minute."
+msgid "How fast the camera warms up, in °C per minute."
 msgstr ""
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CameraWarmupRamp)
@@ -32920,17 +33046,11 @@ msgstr ""
 #: ekos/scheduler/opsweathersettings.ui:43
 #, kde-format
 msgid ""
-"<html><head/><body><p><span style=\" font-weight:700;\">Enable Weather-Based "
-"Scheduling:</span> Prevents new jobs from starting during weather warnings "
-"or alerts. Existing jobs continue during warnings, but are aborted during "
-"alerts. System initiates a soft shutdown and waits for improved conditions "
-"or grace period expiration, after which the current job is terminated.</p></"
-"body></html>"
+"Let the weather station control imaging. During a weather warning no new job "
+"starts. During an alert the running job stops and the observatory parks. If "
+"the weather clears within the grace period, imaging resumes; otherwise the "
+"observatory shuts down fully and starts again once it is safe."
 msgstr ""
-"<html><head/><body><p><span style=\" font-weight:700;\">启用基于天气的调度："
-"</span> 天气预警和天气警报期间阻止新任务启动。现有任务在预警期间会继续执行，"
-"但在警报期间会被中止。系统会触发软关闭流程，等待天气条件改善或宽限期结束，宽"
-"限期结束后当前任务将被终止。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SchedulerWeather)
 #: ekos/scheduler/opsweathersettings.ui:46
@@ -32939,15 +33059,14 @@ msgid "Weather grace period"
 msgstr "天气宽限期"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SchedulerWeatherGracePeriod)
-#. i18n: ectx: label, entry (SchedulerWeatherGracePeriod), group (Scheduler)
-#: ekos/scheduler/opsweathersettings.ui:55 kstars.kcfg:3709
+#: ekos/scheduler/opsweathersettings.ui:55
 #, kde-format
 msgid ""
-"Wait this many minutes for the weather to improve before giving up. Set to 0 "
-"to wait indefinitely (scheduler keeps monitoring until weather improves)."
+"After a weather alert, wait this many minutes for the weather to clear. If "
+"it clears, imaging resumes; otherwise the observatory shuts down fully and "
+"starts again once it is safe. Set 0 to stay parked and keep waiting instead "
+"of shutting down."
 msgstr ""
-"在放弃前，请设置等待天气好转的分钟数。设置为 0 表示无限期等待 (调度器将持续监"
-"控，直到天气好转) 。"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label)
 #: ekos/scheduler/opsweathersettings.ui:96
@@ -33055,7 +33174,7 @@ msgstr ""
 "您可以指定固定时间来限制循环作业的持续时间。警告符号表示完成时的高度可能会导"
 "致作业在完成之前中止。\n"
 
-#: ekos/scheduler/scheduler.cpp:183 ekos/scheduler/scheduler.cpp:1921
+#: ekos/scheduler/scheduler.cpp:183 ekos/scheduler/scheduler.cpp:1923
 #, kde-format
 msgid ""
 "Count of captures stored for the job, based on its sequence job.\n"
@@ -33104,8 +33223,8 @@ msgstr ""
 "此操作会将落没目标优先于升起目标排序，有助于观测启动阶段的任务调度。\n"
 "请注意，该算法会先基于同一时间点计算所有目标的高度角，再对任务进行评估。"
 
-#: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2395
-#: ekos/scheduler/schedulerprocess.cpp:3849
+#: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2397
+#: ekos/scheduler/schedulerprocess.cpp:3855
 #, kde-format
 msgid ""
 "Warning: The Classic scheduler algorithm has been retired. Switching you to "
@@ -33208,86 +33327,86 @@ msgstr ""
 msgid "Skipped checking for duplicates."
 msgstr "跳过重复检查。"
 
-#: ekos/scheduler/scheduler.cpp:1408
+#: ekos/scheduler/scheduler.cpp:1410
 #, kde-format
 msgid "%1 %2 %3"
 msgstr "%1 %2 %3"
 
-#: ekos/scheduler/scheduler.cpp:1491
+#: ekos/scheduler/scheduler.cpp:1493
 #, kde-format
 msgid "Stop editing of job #%1, resetting to original value."
 msgstr "停止编辑作业 #%1，重置为原始值。"
 
-#: ekos/scheduler/scheduler.cpp:1513
+#: ekos/scheduler/scheduler.cpp:1515
 #, kde-format
 msgid "Use edition fields to create a new job in the observation list."
 msgstr "在观测列表中，使用编辑场创建新作业。"
 
-#: ekos/scheduler/scheduler.cpp:1788
+#: ekos/scheduler/scheduler.cpp:1790
 #, kde-format
 msgid "Evaluating"
 msgstr "评价"
 
-#: ekos/scheduler/scheduler.cpp:1789
+#: ekos/scheduler/scheduler.cpp:1791
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:645
 #, kde-format
 msgid "Scheduled"
 msgstr "已计划"
 
-#: ekos/scheduler/scheduler.cpp:1791
+#: ekos/scheduler/scheduler.cpp:1793
 #, kde-format
 msgid "Invalid"
 msgstr "无效"
 
-#: ekos/scheduler/scheduler.cpp:2077
+#: ekos/scheduler/scheduler.cpp:2079
 #, kde-format
 msgid "Scheduler pause planned..."
 msgstr "调度器暂停计划..."
 
-#: ekos/scheduler/scheduler.cpp:2081
+#: ekos/scheduler/scheduler.cpp:2083
 #, kde-format
 msgid "Resume Scheduler"
 msgstr "恢复调度程序"
 
-#: ekos/scheduler/scheduler.cpp:2096 ekos/scheduler/schedulerprocess.cpp:2261
+#: ekos/scheduler/scheduler.cpp:2098 ekos/scheduler/schedulerprocess.cpp:2267
 #, kde-format
 msgid "Observatory is in the shutdown process"
 msgstr "天文台处于关闭流程中"
 
-#: ekos/scheduler/scheduler.cpp:2126
+#: ekos/scheduler/scheduler.cpp:2128
 #, kde-format
 msgid "Scheduler aborted."
 msgstr "调度程序中止。"
 
-#: ekos/scheduler/scheduler.cpp:2132
+#: ekos/scheduler/scheduler.cpp:2134
 #, kde-format
 msgid "Scheduler is in shutdown until next job is ready"
 msgstr "调度程序挂起，直到下一份作业准备就绪"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, startB)
-#: ekos/scheduler/scheduler.cpp:2140 ekos/scheduler/scheduler.ui:1234
+#: ekos/scheduler/scheduler.cpp:2142 ekos/scheduler/scheduler.ui:1234
 #, kde-format
 msgid "Start Scheduler"
 msgstr "启动调度程序"
 
-#: ekos/scheduler/scheduler.cpp:2163
+#: ekos/scheduler/scheduler.cpp:2165
 #, kde-format
 msgctxt "@title:window"
 msgid "Open Ekos Scheduler List"
 msgstr "打开 Ekos 调度器列表"
 
-#: ekos/scheduler/scheduler.cpp:2256
+#: ekos/scheduler/scheduler.cpp:2258
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Ekos Scheduler List"
 msgstr "保存 Ekos 调度器列表"
 
-#: ekos/scheduler/scheduler.cpp:2275
+#: ekos/scheduler/scheduler.cpp:2277
 #, kde-format
 msgid "Failed to save scheduler list"
 msgstr "未能保存计划列表"
 
-#: ekos/scheduler/scheduler.cpp:2413
+#: ekos/scheduler/scheduler.cpp:2415
 #, kde-format
 msgid ""
 "Turning off astronomical twilight check may cause the observatory to run "
@@ -33296,62 +33415,62 @@ msgstr ""
 "关闭天文晨昏检查可能会导致观测台在白天运行。这可能会对您的设备造成不可逆转的"
 "损坏！"
 
-#: ekos/scheduler/scheduler.cpp:2436
+#: ekos/scheduler/scheduler.cpp:2438
 #, kde-format
 msgid "Slew complete"
 msgstr "旋转完成"
 
-#: ekos/scheduler/scheduler.cpp:2440
+#: ekos/scheduler/scheduler.cpp:2442
 #, kde-format
 msgid "Focus complete"
 msgstr "对焦完成"
 
-#: ekos/scheduler/scheduler.cpp:2442
+#: ekos/scheduler/scheduler.cpp:2444
 #, kde-format
 msgid "Align complete"
 msgstr "对齐完成"
 
-#: ekos/scheduler/scheduler.cpp:2443
+#: ekos/scheduler/scheduler.cpp:2445
 #, kde-format
 msgid "Repositioning"
 msgstr "重新定位"
 
-#: ekos/scheduler/scheduler.cpp:2444
+#: ekos/scheduler/scheduler.cpp:2446
 #, kde-format
 msgid "Repositioning complete"
 msgstr "重新定位完成"
 
-#: ekos/scheduler/scheduler.cpp:2447
+#: ekos/scheduler/scheduler.cpp:2449
 #, kde-format
 msgid "Guiding complete"
 msgstr "导星完毕"
 
-#: ekos/scheduler/scheduler.cpp:2484
+#: ekos/scheduler/scheduler.cpp:2486
 #, kde-format
 msgid "Safety conditions are OK."
 msgstr "安全条件具备。"
 
-#: ekos/scheduler/scheduler.cpp:2488
+#: ekos/scheduler/scheduler.cpp:2490
 #, kde-format
 msgid "Warning: safety conditions are in the WARNING zone."
 msgstr "警告：安全条件在警告区。"
 
-#: ekos/scheduler/scheduler.cpp:2492
+#: ekos/scheduler/scheduler.cpp:2494
 #, kde-format
 msgid "Caution: safety conditions are in the DANGER zone!"
 msgstr "注意：安全条件处于危险区！"
 
-#: ekos/scheduler/scheduler.cpp:2510
+#: ekos/scheduler/scheduler.cpp:2512
 #, kde-format
 msgid "Safety conditions in warning zone"
 msgstr "安全条件在警告区"
 
-#: ekos/scheduler/scheduler.cpp:2519
+#: ekos/scheduler/scheduler.cpp:2521
 #, kde-format
 msgid "Safety conditions are critical. Observatory shutdown is imminent"
 msgstr "安全条件恶劣。天文台立即停机"
 
-#: ekos/scheduler/scheduler.cpp:2541
+#: ekos/scheduler/scheduler.cpp:2543
 #, kde-format
 msgid "Scheduler is in sleep mode"
 msgstr "调度器处于睡眠模式"
@@ -34024,12 +34143,12 @@ msgstr "暗平场"
 msgid "images"
 msgstr "图像"
 
-#: ekos/scheduler/schedulermodulestate.cpp:204
+#: ekos/scheduler/schedulermodulestate.cpp:211
 #, kde-format
 msgid "Cannot delete currently running job '%1'."
 msgstr "不能删除当前运行的作业 '%1'。"
 
-#: ekos/scheduler/schedulermodulestate.cpp:210
+#: ekos/scheduler/schedulermodulestate.cpp:217
 #, kde-format
 msgid "Cannot delete job. Scheduler state: %1"
 msgstr "不能删除作业。调度器状态：%1"
@@ -34273,130 +34392,130 @@ msgstr "导星已为 %1 运行，正在开始下一个调度器动作..."
 msgid "Starting guiding procedure for %1 ..."
 msgstr "正在启动 %1 的导星程序..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1481
+#: ekos/scheduler/schedulerprocess.cpp:1487
 #, kde-format
 msgid "Ekos job (%1) - Capture started"
 msgstr "Ekos 作业 (%1) - 拍摄已启动"
 
-#: ekos/scheduler/schedulerprocess.cpp:1484
+#: ekos/scheduler/schedulerprocess.cpp:1490
 #, kde-format
 msgid "Job '%1' capture is in progress (batch #%2)..."
 msgstr "作业%1的拍摄进行中（脚本 #%2）..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1487
+#: ekos/scheduler/schedulerprocess.cpp:1493
 #, kde-format
 msgid "Job '%1' capture is in progress..."
 msgstr "任务“%1”正在拍摄..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1630
+#: ekos/scheduler/schedulerprocess.cpp:1636
 #, kde-format
 msgid "Ekos started."
 msgstr "Ekos 已启动。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1639
+#: ekos/scheduler/schedulerprocess.cpp:1645
 #, kde-format
 msgid "Starting Ekos failed. Retrying..."
 msgstr "启动 Ekos 失败，正在重试..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1644
+#: ekos/scheduler/schedulerprocess.cpp:1650
 #, kde-format
 msgid "Starting Ekos failed."
 msgstr "启动 Ekos 失败。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1655
+#: ekos/scheduler/schedulerprocess.cpp:1661
 #, kde-format
 msgid "Starting Ekos timed out. Retrying..."
 msgstr "启动 Ekos 超时，正在重试..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1665
+#: ekos/scheduler/schedulerprocess.cpp:1671
 #, kde-format
 msgid "Starting Ekos timed out."
 msgstr "启动 Ekos 超时。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1676
+#: ekos/scheduler/schedulerprocess.cpp:1682
 #, kde-format
 msgid "Ekos stopped."
 msgstr "Ekos 已停止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1719
+#: ekos/scheduler/schedulerprocess.cpp:1725
 #, kde-format
 msgid "INDI devices connected."
 msgstr "INDI 设备已连接。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1726
+#: ekos/scheduler/schedulerprocess.cpp:1732
 #, kde-format
 msgid "One or more INDI devices failed to connect. Retrying..."
 msgstr "一个或多个 INDI 设备连接失败。正在重试..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1731
+#: ekos/scheduler/schedulerprocess.cpp:1737
 #, kde-format
 msgid ""
 "One or more INDI devices failed to connect. Check INDI control panel for "
 "details."
 msgstr "一个或多个 INDI 设备连接失败，请检查 INDI 控制面板以了解详情。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1740
+#: ekos/scheduler/schedulerprocess.cpp:1746
 #, kde-format
 msgid "One or more INDI devices timed out. Retrying..."
 msgstr "一个或多个 INDI 设备连接超时，正在重试..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1746
+#: ekos/scheduler/schedulerprocess.cpp:1752
 #, kde-format
 msgid ""
 "One or more INDI devices timed out. Check INDI control panel for details."
 msgstr "一个或多个 INDI 设备连接超时，请检查 INDI 控制面板以了解详情。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1757
+#: ekos/scheduler/schedulerprocess.cpp:1763
 #, kde-format
 msgid "INDI devices disconnected."
 msgstr "INDI 设备已断开连接。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1807
+#: ekos/scheduler/schedulerprocess.cpp:1813
 #, kde-format
 msgid "INDI devices ready. Proceeding to post-startup phase..."
 msgstr "INDI 设备已就绪。正在进入启动后阶段..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1882
+#: ekos/scheduler/schedulerprocess.cpp:1888
 #, kde-format
 msgid "Executing post-shutdown tasks from %1..."
 msgstr "正在从 %1 执行后关机任务……"
 
-#: ekos/scheduler/schedulerprocess.cpp:1890
+#: ekos/scheduler/schedulerprocess.cpp:1896
 #, kde-format
 msgid "Post-shutdown queue is empty, shutdown complete."
 msgstr "关闭后队列为空，停机完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1896
+#: ekos/scheduler/schedulerprocess.cpp:1902
 #, kde-format
 msgid "Failed to load post-shutdown queue from %1"
 msgstr "从 %1 加载后关机队列失败"
 
-#: ekos/scheduler/schedulerprocess.cpp:1914
+#: ekos/scheduler/schedulerprocess.cpp:1920
 #, kde-format
 msgid "Shutdown complete."
 msgstr "关闭完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:1916
+#: ekos/scheduler/schedulerprocess.cpp:1922
 #, kde-format
 msgid "Shutdown procedure failed, aborting..."
 msgstr "关机过程失败，中止..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1922
+#: ekos/scheduler/schedulerprocess.cpp:1928
 #, kde-format
 msgid "Entering weather monitoring mode. Waiting for weather to improve..."
 msgstr "正在进入天气监控模式。等待天气改善..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1946
+#: ekos/scheduler/schedulerprocess.cpp:1952
 #, kde-format
 msgid "Shutdown procedure failed: %1"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1986
+#: ekos/scheduler/schedulerprocess.cpp:1992
 #, kde-format
 msgid "The mount no longer reports tracking."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1992
+#: ekos/scheduler/schedulerprocess.cpp:1998
 #, kde-format
 msgid ""
 "Warning: the mount still reports tracking after %1 second, it may keep "
@@ -34406,97 +34525,97 @@ msgid_plural ""
 "tracking after the shutdown."
 msgstr[0] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2009
+#: ekos/scheduler/schedulerprocess.cpp:2015
 #, kde-format
 msgid ""
 "Warning: the mount is not parked, switching tracking off before "
 "disconnecting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2011
+#: ekos/scheduler/schedulerprocess.cpp:2017
 #, kde-format
 msgid "Warning: the mount is not parked, switching tracking off."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2017
+#: ekos/scheduler/schedulerprocess.cpp:2023
 #, kde-format
 msgid ""
 "Warning: tracking can't be switched off, the mount may keep tracking after "
 "the shutdown."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2116
+#: ekos/scheduler/schedulerprocess.cpp:2122
 #, kde-format
 msgid "Observatory is in the startup process"
 msgstr "天文台处于启动流程中"
 
-#: ekos/scheduler/schedulerprocess.cpp:2136
+#: ekos/scheduler/schedulerprocess.cpp:2142
 #, kde-format
 msgid "Executing pre-startup tasks from %1..."
 msgstr "正在从 %1 执行预启动任务……"
 
-#: ekos/scheduler/schedulerprocess.cpp:2144
+#: ekos/scheduler/schedulerprocess.cpp:2150
 #, kde-format
 msgid "Failed to load pre-startup queue from %1"
 msgstr "从 %1 加载启动前队列失败"
 
-#: ekos/scheduler/schedulerprocess.cpp:2150
+#: ekos/scheduler/schedulerprocess.cpp:2156
 #, kde-format
 msgid "No pre-startup tasks, pre-startup phase complete. Starting Ekos..."
 msgstr "没有预启动任务，预启动阶段完成。启动 Ekos 中……"
 
-#: ekos/scheduler/schedulerprocess.cpp:2174
+#: ekos/scheduler/schedulerprocess.cpp:2180
 #, kde-format
 msgid "Executing post-startup tasks from %1..."
 msgstr "正在从 %1 执行后启动任务……"
 
-#: ekos/scheduler/schedulerprocess.cpp:2182
+#: ekos/scheduler/schedulerprocess.cpp:2188
 #, kde-format
 msgid "Failed to load post-startup tasks from %1"
 msgstr "未能从 %1 中启动后启动任务"
 
-#: ekos/scheduler/schedulerprocess.cpp:2188
+#: ekos/scheduler/schedulerprocess.cpp:2194
 #, kde-format
 msgid "No post-startup tasks, startup complete."
 msgstr "无后启动任务，启动完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2274
+#: ekos/scheduler/schedulerprocess.cpp:2280
 #, kde-format
 msgid "Observatory was not started, skipping shutdown procedure."
 msgstr "观察站没有启动，跳过关闭程序。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2287
+#: ekos/scheduler/schedulerprocess.cpp:2293
 #, kde-format
 msgid "Executing pre-shutdown tasks from %1..."
 msgstr "正在从 %1 执行预关机任务……"
 
-#: ekos/scheduler/schedulerprocess.cpp:2295
+#: ekos/scheduler/schedulerprocess.cpp:2301
 #, kde-format
 msgid "Failed to load pre-shutdown queue from %1"
 msgstr "从 %1 加载关机前队列失败"
 
-#: ekos/scheduler/schedulerprocess.cpp:2315
+#: ekos/scheduler/schedulerprocess.cpp:2321
 #, kde-format
 msgid ""
 "No pre-shutdown tasks during weather grace period; soft shutdown complete."
 msgstr "天气宽限期内没有预关闭任务；软关闭完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2326
+#: ekos/scheduler/schedulerprocess.cpp:2332
 #, kde-format
 msgid "No pre-shutdown tasks, proceeding to stop Ekos/INDI."
 msgstr "没有关闭前任务，继续停止 Ekos / INDI。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2378
+#: ekos/scheduler/schedulerprocess.cpp:2384
 #, kde-format
 msgid "Waiting for the meridian flip to finish before parking the mount..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2392
+#: ekos/scheduler/schedulerprocess.cpp:2398
 #, kde-format
 msgid "Waiting for the mount to stop slewing before parking..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2422
+#: ekos/scheduler/schedulerprocess.cpp:2428
 #, kde-format
 msgid ""
 "Safety alert: waiting at most %1 minute for the mount, then continuing the "
@@ -34506,423 +34625,423 @@ msgid_plural ""
 "shutdown."
 msgstr[0] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2430
+#: ekos/scheduler/schedulerprocess.cpp:2436
 #, kde-format
 msgid "Warning: the mount is still busy after %1 minute, continuing."
 msgid_plural "Warning: the mount is still busy after %1 minutes, continuing."
 msgstr[0] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2464
+#: ekos/scheduler/schedulerprocess.cpp:2470
 #, kde-format
 msgid "Park/unpark procedure failed, aborting..."
 msgstr "泊位 / 取消泊位等待进程失败，终止中..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2477
+#: ekos/scheduler/schedulerprocess.cpp:2483
 #, kde-format
 msgid "Scheduler paused."
 msgstr "调度程序暂停。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2520
+#: ekos/scheduler/schedulerprocess.cpp:2526
 #, kde-format
 msgid "No jobs left in the scheduler queue after evaluating."
 msgstr "在估计后，调度队列中没有留下任何作业。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2530
+#: ekos/scheduler/schedulerprocess.cpp:2536
 #, kde-format
 msgid ""
 "Only aborted jobs left in the scheduler queue after evaluating, rescheduling "
 "those."
 msgstr "评估后，调度器队列中只剩下中断的作业，正在重新安排这些作业。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2544
+#: ekos/scheduler/schedulerprocess.cpp:2550
 #, kde-format
 msgid "No jobs scheduled."
 msgstr "未安排作业。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2693
+#: ekos/scheduler/schedulerprocess.cpp:2699
 #, kde-format
 msgid "No jobs left to run while waiting for safety to improve."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2720
+#: ekos/scheduler/schedulerprocess.cpp:2726
 #, kde-format
 msgid "Starting job sequence iteration #%1"
 msgstr "开始作业序列迭代 #%1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2738
+#: ekos/scheduler/schedulerprocess.cpp:2744
 #, kde-format
 msgid "No executable jobs found. Stopping scheduler."
 msgstr "未找到可执行任务。正在停止调度器。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2806
+#: ekos/scheduler/schedulerprocess.cpp:2812
 #, kde-format
 msgid "Guiding already running, directly start capturing."
 msgstr "导星已经在运行，直接开始拍摄。"
 
-#: ekos/scheduler/schedulerprocess.cpp:2818
+#: ekos/scheduler/schedulerprocess.cpp:2824
 #, kde-format
 msgid ""
 "Job '%1' is proceeding directly to capture stage because only calibration "
 "frames are pending."
 msgstr "由于仅待处理的是校准帧，因此作业“%1”将直接进入拍摄阶段。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3039
-#: ekos/scheduler/schedulerprocess.cpp:4008
+#: ekos/scheduler/schedulerprocess.cpp:3045
+#: ekos/scheduler/schedulerprocess.cpp:4014
 #, kde-format
 msgid "Warning: job '%1' alignment procedure failed, marking aborted."
 msgstr "警告：任务“%1”的对齐校准失败，标记已中止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3065
+#: ekos/scheduler/schedulerprocess.cpp:3071
 #, kde-format
 msgid "Warning: job '%1' capture procedure failed, marking aborted."
 msgstr "警告：任务“%1”的拍摄失败，标记为已中止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3111
+#: ekos/scheduler/schedulerprocess.cpp:3117
 #, kde-format
 msgid "Warning: job '%1' focusing procedure failed, marking aborted."
 msgstr "警告：任务“%1”的对焦失败，标记已中止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3127
+#: ekos/scheduler/schedulerprocess.cpp:3133
 #, kde-format
 msgid ""
 "Warning: job '%1' guiding stage exceeded operations timeout (%2 seconds), "
 "marking aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3148
-#: ekos/scheduler/schedulerprocess.cpp:4081
+#: ekos/scheduler/schedulerprocess.cpp:3154
+#: ekos/scheduler/schedulerprocess.cpp:4087
 #, kde-format
 msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgstr "警告：任务“%1”的导星失败，标记已中止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3172
+#: ekos/scheduler/schedulerprocess.cpp:3178
 #, kde-format
 msgid ""
 "Warning: job '%1' lost connection to the mount, attempting to reconnect."
 msgstr "警告：任务“%1”断开了与支架的连接，正在尝试重新连接。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3189
+#: ekos/scheduler/schedulerprocess.cpp:3195
 #, kde-format
 msgid "Warning: job '%1' lost connection to the dome, attempting to reconnect."
 msgstr "警告：任务“%1”断开了连接圆顶的连接，正在尝试重新连接。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3266
+#: ekos/scheduler/schedulerprocess.cpp:3272
 #, kde-format
 msgid "Ekos job started (%1)"
 msgstr "Ekos 作业开始 (%1)"
 
-#: ekos/scheduler/schedulerprocess.cpp:3459
+#: ekos/scheduler/schedulerprocess.cpp:3465
 #, kde-format
 msgid "Scheduler list saved to %1"
 msgstr "计划列表保存到 %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3567
+#: ekos/scheduler/schedulerprocess.cpp:3573
 #, kde-format
 msgid "Solver timed out: %1s %2"
 msgstr "解析器超时：%1s %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3569
+#: ekos/scheduler/schedulerprocess.cpp:3575
 #, kde-format
 msgid "Solver failed: %1s %2"
 msgstr "解析器失败: %1s %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3614
+#: ekos/scheduler/schedulerprocess.cpp:3620
 #, kde-format
 msgid "Captured frame is %1 arcminutes away from target, re-aligning..."
 msgstr "拍摄的图像距离目标 %1角分 ，正在重新对齐..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3626
+#: ekos/scheduler/schedulerprocess.cpp:3632
 #, kde-format
 msgid "Pre-startup queue completed successfully. Starting Ekos..."
 msgstr "启动前队列成功完成。正在启动 Ekos..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3634
+#: ekos/scheduler/schedulerprocess.cpp:3640
 #, kde-format
 msgid "Post-startup queue completed successfully."
 msgstr "启动后队列已成功完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3641
+#: ekos/scheduler/schedulerprocess.cpp:3647
 #, kde-format
 msgid "Resuming scheduler after safety recovery startup tasks..."
 msgstr "安全恢复任务后恢复调度器中..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3657
+#: ekos/scheduler/schedulerprocess.cpp:3663
 #, kde-format
 msgid "Pre-shutdown queue completed successfully."
 msgstr "关闭前队列已成功完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3688
+#: ekos/scheduler/schedulerprocess.cpp:3694
 #, kde-format
 msgid "Post-shutdown queue completed successfully."
 msgstr "关闭后队列已成功完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3709
+#: ekos/scheduler/schedulerprocess.cpp:3715
 #, kde-format
 msgctxt "name of the failed task, then its error message"
 msgid "%1: %2"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3717
+#: ekos/scheduler/schedulerprocess.cpp:3723
 #, kde-format
 msgid "Startup queue failed: %1"
 msgstr "启动队列失败：%1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3724
+#: ekos/scheduler/schedulerprocess.cpp:3730
 #, kde-format
 msgid "Pre-shutdown queue failed: %1"
 msgstr "关闭前队列失败：%1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3733
+#: ekos/scheduler/schedulerprocess.cpp:3739
 #, kde-format
 msgid "Post-shutdown queue failed: %1"
 msgstr "关闭后队列失败：%1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3746
+#: ekos/scheduler/schedulerprocess.cpp:3752
 #, kde-format
 msgid "Warning: task failed during job '%1': %2. Marking job aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3812
+#: ekos/scheduler/schedulerprocess.cpp:3818
 #, kde-format
 msgid "Warning: train name is empty, selecting \"%1\"."
 msgstr "警告：train 名字为空，选择 %1。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3813
+#: ekos/scheduler/schedulerprocess.cpp:3819
 #, kde-format
 msgid "Warning: train name %2 does not exist, selecting \"%1\"."
 msgstr "警告：train 名字 %2 不存在，选择 \"%1\"。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3815
-#: ekos/scheduler/schedulerprocess.cpp:3827
+#: ekos/scheduler/schedulerprocess.cpp:3821
+#: ekos/scheduler/schedulerprocess.cpp:3833
 #, kde-format
 msgid "Select optical train"
 msgstr "选择 optical train"
 
-#: ekos/scheduler/schedulerprocess.cpp:3824
+#: ekos/scheduler/schedulerprocess.cpp:3830
 #, kde-format
 msgid ""
 "Warning: no available train name for scheduler job, select the optical train "
 "name manually."
 msgstr "警告：调度器作业没有可用的 train 名称，请手动选择 optical train 名称。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3974
+#: ekos/scheduler/schedulerprocess.cpp:3980
 #, kde-format
 msgid "Job '%1' alignment is complete."
 msgstr "任务“%1”的对齐校准已完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3993
+#: ekos/scheduler/schedulerprocess.cpp:3999
 #, kde-format
 msgid "Warning: job '%1' alignment failed."
 msgstr "警告：任务“%1”的对齐校准失败。"
 
-#: ekos/scheduler/schedulerprocess.cpp:3999
+#: ekos/scheduler/schedulerprocess.cpp:4005
 #, kde-format
 msgid ""
 "Warning: job '%1' forcing mount model reset after failing alignment #%2."
 msgstr "警告：任务“%1”在校准失败后强制重置赤道仪模型 #%2。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4003
-#: ekos/scheduler/schedulerprocess.cpp:4069
+#: ekos/scheduler/schedulerprocess.cpp:4009
+#: ekos/scheduler/schedulerprocess.cpp:4075
 #, kde-format
 msgid "Restarting %1 alignment procedure..."
 msgstr "重启 %1 对准流程..."
 
-#: ekos/scheduler/schedulerprocess.cpp:4039
+#: ekos/scheduler/schedulerprocess.cpp:4045
 #, kde-format
 msgid "Job '%1' guiding is in progress."
 msgstr "任务“%1”的导星进行中。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4053
+#: ekos/scheduler/schedulerprocess.cpp:4059
 #, kde-format
 msgid "Warning: job '%1' guiding failed."
 msgstr "警告：任务“%1”的导星失败。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4055
+#: ekos/scheduler/schedulerprocess.cpp:4061
 #, kde-format
 msgid "Warning: job '%1' calibration failed."
 msgstr "警告：任务“%1”的校准失败。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4074
+#: ekos/scheduler/schedulerprocess.cpp:4080
 #, kde-format
 msgid "Job '%1' is guiding, guiding procedure will be restarted in %2 seconds."
 msgstr "任务“%1”正在导星，导星过程将在 %2 秒后重启。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4137
+#: ekos/scheduler/schedulerprocess.cpp:4143
 #, kde-format
 msgid "[%2] Warning: job '%1' failed to capture target."
 msgstr "[%2]警告：作业 “'%1”拍摄目标失败。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4155
+#: ekos/scheduler/schedulerprocess.cpp:4161
 #, kde-format
 msgid ""
 "[%2] Job '%1' is capturing, is restarting its guiding procedure (attempt #%3 "
 "of %4)."
 msgstr "[%2]作业“%1”正在拍摄，且正在重新启动其导星程序 (尝试 #%3 of %4)。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4164
+#: ekos/scheduler/schedulerprocess.cpp:4172
 #, kde-format
 msgid "Warning: job '%1' failed its capture procedure, restarting capture."
 msgstr "警告：任务“%1”的拍摄过程失败，正在重启拍摄。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4170
+#: ekos/scheduler/schedulerprocess.cpp:4178
 #, kde-format
 msgid "[%2] Warning: job '%1' failed its capture procedure, marking aborted."
 msgstr "[%2]警告：作业“%1”的拍摄过程失败，标记为已中止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4183
+#: ekos/scheduler/schedulerprocess.cpp:4191
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted, is restarting."
 msgstr "[%2] 跟随作业 '%1'已经中止，正在重启。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4189
+#: ekos/scheduler/schedulerprocess.cpp:4197
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted."
 msgstr "[%2] 跟随作业 '%1'已经中止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4197
+#: ekos/scheduler/schedulerprocess.cpp:4205
 #, kde-format
 msgid "[%2] Job (%1) - Capture finished"
 msgstr "[%2] 作业 (%1) - 拍摄完成"
 
-#: ekos/scheduler/schedulerprocess.cpp:4273
+#: ekos/scheduler/schedulerprocess.cpp:4281
 #, kde-format
 msgid "Job '%1' focusing train '%2' is complete."
 msgstr "任务“%1”光学系统“%2”对焦完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4285
+#: ekos/scheduler/schedulerprocess.cpp:4293
 #, kde-format
 msgid "Warning: job '%1' focusing failed."
 msgstr "警告：任务“%1”对焦失败。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4289
+#: ekos/scheduler/schedulerprocess.cpp:4297
 #, kde-format
 msgid "Job '%1' for train '%2' is restarting its focusing procedure."
 msgstr "任务“%1”光学系统“%2”正在重启对焦流程。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4294
+#: ekos/scheduler/schedulerprocess.cpp:4302
 #, kde-format
 msgid ""
 "Warning: job '%1' on train '%2' focusing procedure failed, marking aborted."
 msgstr "警告：光学系统“%2”的任务“%1”对焦流程执行失败，标记为中止状态。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4327
+#: ekos/scheduler/schedulerprocess.cpp:4335
 #, kde-format
 msgid "Job '%1' slew is complete."
 msgstr "任务“%1”的转动已完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4334
+#: ekos/scheduler/schedulerprocess.cpp:4342
 #, kde-format
 msgid "Warning: job '%1' slew failed, marking terminated due to errors."
 msgstr "警告：任务“%1”的转动失败，标记为因错误而终止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4345
+#: ekos/scheduler/schedulerprocess.cpp:4353
 #, kde-format
 msgid ""
 "Warning: job '%1' is still not slewing after several restarts, marking "
 "terminated due to errors."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4351
+#: ekos/scheduler/schedulerprocess.cpp:4359
 #, kde-format
 msgid "Warning: job '%1' found not slewing, restarting."
 msgstr "警告：任务“%1”发现未在转动，正在重启。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4364
+#: ekos/scheduler/schedulerprocess.cpp:4372
 #, kde-format
 msgid "Job '%1' repositioning is complete."
 msgstr "任务“%1”的重新定位已完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4370
+#: ekos/scheduler/schedulerprocess.cpp:4378
 #, kde-format
 msgid ""
 "Warning: job '%1' repositioning failed, marking terminated due to errors."
 msgstr "警告：任务“%1”重新定位失败，标记为因错误而终止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4376
+#: ekos/scheduler/schedulerprocess.cpp:4384
 #, kde-format
 msgid "Warning: job '%1' found not repositioning, restarting."
 msgstr "警告：任务“%1”发现未在移位，正在重启。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4390
-#: ekos/scheduler/schedulerprocess.cpp:4401
+#: ekos/scheduler/schedulerprocess.cpp:4398
+#: ekos/scheduler/schedulerprocess.cpp:4409
 #, kde-format
 msgid ""
 "Warning: Mount is parked while scheduler for job '%1' is active. Aborting."
 msgstr "警告：调度器运行作业'%1'但支架已归位。正在中止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4467
+#: ekos/scheduler/schedulerprocess.cpp:4475
 #, kde-format
 msgid "Safety has improved. Resuming operations."
 msgstr "安全条件有所改善，恢复操作。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4482
+#: ekos/scheduler/schedulerprocess.cpp:4490
 #, kde-format
 msgid "Safety alert detected. Starting soft shutdown procedure in %1 seconds."
 msgstr "检测到安全警报。在 %1 秒内启动软关闭流程。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4513
+#: ekos/scheduler/schedulerprocess.cpp:4521
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown. Monitoring weather indefinitely "
 "until safety improves."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4515
+#: ekos/scheduler/schedulerprocess.cpp:4523
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown until safety improves or until %1."
 msgstr "计划软关闭天文台直到安全条件改善或直到 %1。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4543
+#: ekos/scheduler/schedulerprocess.cpp:4551
 #, kde-format
 msgid "Manual shutdown procedure completed successfully."
 msgstr "手动关闭过程已成功完成。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4549
+#: ekos/scheduler/schedulerprocess.cpp:4557
 #, kde-format
 msgid "Manual shutdown procedure terminated due to errors."
 msgstr "手动关闭过程因错误而终止。"
 
-#: ekos/scheduler/schedulerprocess.cpp:4598
+#: ekos/scheduler/schedulerprocess.cpp:4606
 #, kde-format
 msgid "Warning: job '%1': the mount didn't start tracking."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4615
+#: ekos/scheduler/schedulerprocess.cpp:4623
 #, kde-format
 msgid ""
 "Job '%1': the mount reached the target without tracking, switching tracking "
 "on."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4749
+#: ekos/scheduler/schedulerprocess.cpp:4757
 #, kde-format
 msgid ""
 "Sleeping for %1 on simulation clock update until next observation job is "
 "ready..."
 msgstr "休眠 %1 模拟时钟更新直到下一个观察任务准备好..."
 
-#: ekos/scheduler/schedulerprocess.cpp:5051
+#: ekos/scheduler/schedulerprocess.cpp:5059
 #, kde-format
 msgid "Warning: job '%1' has inaccessible sequence '%2', marking invalid."
 msgstr "警告：任务“%1”含不可访问序列“%2”，标记为无效。"
 
-#: ekos/scheduler/schedulerprocess.cpp:5141
+#: ekos/scheduler/schedulerprocess.cpp:5149
 #, kde-format
 msgid "Safety monitor initialized with connection string: %1"
 msgstr "安全条件监视器已通过连接字符串：%1 初始化"
 
-#: ekos/scheduler/schedulerprocess.cpp:5179
+#: ekos/scheduler/schedulerprocess.cpp:5187
 #, kde-format
 msgid "Unknown error occurred during startup queue execution."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:5182
+#: ekos/scheduler/schedulerprocess.cpp:5190
 #, kde-format
 msgid "Startup Queue Failed"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:5183
+#: ekos/scheduler/schedulerprocess.cpp:5191
 #, kde-format
 msgid ""
 "The scheduler startup queue has failed:\n"
@@ -35058,17 +35177,17 @@ msgstr ""
 msgid "Job '%1' %2x%3\" %4"
 msgstr "任务“%1”%2x%3\" %4"
 
-#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:97
+#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:98
 #, kde-format
 msgid "Starting task queue with %1 items"
 msgstr "开始任务队列，共 %1 项"
 
-#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:270
+#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:277
 #, kde-format
 msgid "No connected device found with required interfaces"
 msgstr "未在请求的接口上找到连接的设备"
 
-#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:323
+#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:330
 #, kde-format
 msgid "Skipping %1: %2 does not support %3"
 msgstr ""
@@ -35645,20 +35764,6 @@ msgstr "进度"
 msgid "Created"
 msgstr "已创建"
 
-#. i18n: ectx: property (toolTip), widget (QPushButton, UpButton)
-#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:138
-#: tools/scriptbuilder.ui:382
-#, kde-format
-msgid "Move Up"
-msgstr "上移(&U)"
-
-#. i18n: ectx: property (toolTip), widget (QPushButton, DownButton)
-#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:139
-#: tools/scriptbuilder.ui:404
-#, kde-format
-msgid "Move Down"
-msgstr "向下移动"
-
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:150
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:517
 #, kde-format
@@ -35965,25 +36070,25 @@ msgstr "删除失败"
 msgid "Failed to delete template."
 msgstr "模板删除失败"
 
-#: fitsviewer/bayerparameters.cpp:19
+#: fitsviewer/bayerparameters.cpp:21
 #, kde-format
 msgctxt "@item:inlistbox Debayer engine"
 msgid "DC1394"
 msgstr "DC1394"
 
-#: fitsviewer/bayerparameters.cpp:21
+#: fitsviewer/bayerparameters.cpp:23
 #, kde-format
 msgctxt "@item:inlistbox Debayer engine"
 msgid "OpenCV"
 msgstr "OpenCV"
 
-#: fitsviewer/bayerparameters.cpp:25
+#: fitsviewer/bayerparameters.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox Debayer engine"
 msgid "Unknown"
 msgstr "未知"
 
-#: fitsviewer/bayerparameters.cpp:31
+#: fitsviewer/bayerparameters.cpp:33
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -35995,31 +36100,31 @@ msgstr ""
 "><br/><b>OpenCV</b>：基于 OpenCV 的实验性解拜耳引擎<br/>• 速度快于 "
 "libdc1394<br/>• 对图像边缘的处理效果更优"
 
-#: fitsviewer/bayerparameters.cpp:45
+#: fitsviewer/bayerparameters.cpp:47
 #, kde-format
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "Bilinear"
 msgstr "双线性"
 
-#: fitsviewer/bayerparameters.cpp:47
+#: fitsviewer/bayerparameters.cpp:49
 #, kde-format
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "VNG"
 msgstr "VNG"
 
-#: fitsviewer/bayerparameters.cpp:49
+#: fitsviewer/bayerparameters.cpp:51
 #, kde-format
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "Edge-Aware"
 msgstr "边缘感知"
 
-#: fitsviewer/bayerparameters.cpp:53
+#: fitsviewer/bayerparameters.cpp:55
 #, kde-format
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "Unknown"
 msgstr "未知"
 
-#: fitsviewer/bayerparameters.cpp:59
+#: fitsviewer/bayerparameters.cpp:61
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -36032,49 +36137,49 @@ msgstr ""
 "b>：可变梯度数值插值算法<br/>• 色彩还原效果更好<br/>• 仅支持 8 位深度图像<br/"
 "><br/><b>边缘感知</b>：边缘感知型插值算法<br/>• 画质优异且速度极快"
 
-#: fitsviewer/bayerparameters.cpp:74
+#: fitsviewer/bayerparameters.cpp:76
 #, kde-format
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Nearest"
 msgstr "最近邻"
 
-#: fitsviewer/bayerparameters.cpp:76
+#: fitsviewer/bayerparameters.cpp:78
 #, kde-format
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Simple"
 msgstr "简单"
 
-#: fitsviewer/bayerparameters.cpp:78
+#: fitsviewer/bayerparameters.cpp:80
 #, kde-format
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Bilinear"
 msgstr "双线性"
 
-#: fitsviewer/bayerparameters.cpp:80
+#: fitsviewer/bayerparameters.cpp:82
 #, kde-format
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "HQ Linear"
 msgstr "HQ Linear"
 
-#: fitsviewer/bayerparameters.cpp:82
+#: fitsviewer/bayerparameters.cpp:84
 #, kde-format
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Edge Sense"
 msgstr "边缘感知"
 
-#: fitsviewer/bayerparameters.cpp:84
+#: fitsviewer/bayerparameters.cpp:86
 #, kde-format
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "VNG"
 msgstr "VNG"
 
-#: fitsviewer/bayerparameters.cpp:88 fitsviewer/bayerparameters.cpp:201
+#: fitsviewer/bayerparameters.cpp:90 fitsviewer/bayerparameters.cpp:203
 #, kde-format
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Unknown"
 msgstr "未知"
 
-#: fitsviewer/bayerparameters.cpp:94
+#: fitsviewer/bayerparameters.cpp:96
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -36090,7 +36195,7 @@ msgstr ""
 "b>画质最佳，速度最慢"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, filterCombo)
-#: fitsviewer/bayerparameters.cpp:118 fitsviewer/fitsdebayer.ui:112
+#: fitsviewer/bayerparameters.cpp:120 fitsviewer/fitsdebayer.ui:112
 #, kde-format
 msgid "RGGB"
 msgstr "RGGB"
@@ -36157,216 +36262,216 @@ msgstr "天体类型描述"
 msgid "Object Type Comments"
 msgstr "天体类型备注"
 
-#: fitsviewer/fitsdata.cpp:2987
+#: fitsviewer/fitsdata.cpp:3003
 #, kde-format
 msgid "Error reading fits buffer: %1."
 msgstr "读取 fits 文件缓存出错: %1"
 
-#: fitsviewer/fitsdata.cpp:2996
+#: fitsviewer/fitsdata.cpp:3012
 #, kde-format
 msgid "Failed to unpack compressed fits"
 msgstr "解包压缩的 fits 文件失败"
 
-#: fitsviewer/fitsdata.cpp:3026
+#: fitsviewer/fitsdata.cpp:3042
 #, kde-format
 msgid "Error opening fits file %1 : %2"
 msgstr "打开 fits 文件 %1 出错：%2"
 
-#: fitsviewer/fitsdata.cpp:3041
+#: fitsviewer/fitsdata.cpp:3057
 #, kde-format
 msgid "Error reading fits buffer: %1"
 msgstr "读取 fits 文件缓存出错: %1"
 
-#: fitsviewer/fitsdata.cpp:3055
+#: fitsviewer/fitsdata.cpp:3071
 #, kde-format
 msgid "Could not locate image HDU: %1"
 msgstr "无法定位图像 HDU：%1"
 
-#: fitsviewer/fitsdata.cpp:3065
+#: fitsviewer/fitsdata.cpp:3081
 #, kde-format
 msgid "FITS file open error (fits_get_img_param): %1"
 msgstr "FITS 文件打开错误(fits_get_img_param): %1"
 
-#: fitsviewer/fitsdata.cpp:3079
+#: fitsviewer/fitsdata.cpp:3095
 #, kde-format
 msgid "1D FITS images are not supported in KStars."
 msgstr "KStars 不支持 1D FITS 图像。"
 
-#: fitsviewer/fitsdata.cpp:3127 fitsviewer/fitsdata.cpp:3872
+#: fitsviewer/fitsdata.cpp:3143 fitsviewer/fitsdata.cpp:3939
 #, kde-format
 msgid "Bit depth %1 is not supported."
 msgstr "不支持位深 %1。"
 
-#: fitsviewer/fitsdata.cpp:3137
+#: fitsviewer/fitsdata.cpp:3153
 #, kde-format
 msgid "Image has invalid dimensions %1x%2"
 msgstr "图像尺寸无效 %1x%2"
 
-#: fitsviewer/fitsdata.cpp:3191
+#: fitsviewer/fitsdata.cpp:3215
 #, kde-format
 msgid "Error reading image: %1"
 msgstr "读取图像错误：%1"
 
-#: fitsviewer/fitsdata.cpp:3598 fitsviewer/fitsdata.cpp:3832
+#: fitsviewer/fitsdata.cpp:3654 fitsviewer/fitsdata.cpp:3899
 #, kde-format
 msgid "XISF file open error: "
 msgstr "XISF 文件打开错误："
 
-#: fitsviewer/fitsdata.cpp:3746
+#: fitsviewer/fitsdata.cpp:3802
 #, kde-format
 msgid "File contain no images"
 msgstr "文件不包含图像"
 
-#: fitsviewer/fitsdata.cpp:3775
+#: fitsviewer/fitsdata.cpp:3831
 #, kde-format
 msgid "Sample format %1 is not supported."
 msgstr "不支持样本格式 %1。"
 
-#: fitsviewer/fitsdata.cpp:3910
+#: fitsviewer/fitsdata.cpp:3977
 #, kde-format
 msgid "Error saving XISF image"
 msgstr "保存 XISF 图像错误"
 
-#: fitsviewer/fitsdata.cpp:4002 fitsviewer/fitsdata.cpp:4118
+#: fitsviewer/fitsdata.cpp:4069 fitsviewer/fitsdata.cpp:4185
 #, kde-format
 msgid ""
 "FITSData: Not enough memory for image_buffer channel. Requested: %1 bytes "
 msgstr "FITSData: image_buffer 通道内存不足。 已请求的: %1 bytes "
 
-#: fitsviewer/fitsdata.cpp:4057
+#: fitsviewer/fitsdata.cpp:4124
 #, kde-format
 msgid "Cannot open file %1: %2"
 msgstr "无法打开文件 %1：%2"
 
-#: fitsviewer/fitsdata.cpp:4070
+#: fitsviewer/fitsdata.cpp:4137
 #, kde-format
 msgid "Cannot open buffer: %1"
 msgstr "无法打开缓冲： %1"
 
-#: fitsviewer/fitsdata.cpp:4081
+#: fitsviewer/fitsdata.cpp:4148
 #, kde-format
 msgid "Cannot unpack_thumb: %1"
 msgstr "无法解压缩略图： %1"
 
-#: fitsviewer/fitsdata.cpp:4088
+#: fitsviewer/fitsdata.cpp:4155
 #, kde-format
 msgid "Cannot dcraw_process: %1"
 msgstr "无法 dcraw_process: %1"
 
-#: fitsviewer/fitsdata.cpp:4096
+#: fitsviewer/fitsdata.cpp:4163
 #, kde-format
 msgid "Cannot load to memory: %1"
 msgstr "无法加载到内存： %1"
 
-#: fitsviewer/fitsdata.cpp:4243
+#: fitsviewer/fitsdata.cpp:4310
 #, kde-format
 msgid "Saving compressed files is not supported."
 msgstr "不支持保存为压缩文件。"
 
-#: fitsviewer/fitsdata.cpp:4307
+#: fitsviewer/fitsdata.cpp:4374
 #, kde-format
 msgid "Failed to create file: %1"
 msgstr "未能创建文件: %1"
 
-#: fitsviewer/fitsdata.cpp:4329
+#: fitsviewer/fitsdata.cpp:4396
 #, kde-format
 msgid "Failed to create image: %1"
 msgstr "未能创建图像: %1"
 
-#: fitsviewer/fitsdata.cpp:4338 fitsviewer/fitsdata.cpp:4345
+#: fitsviewer/fitsdata.cpp:4405 fitsviewer/fitsdata.cpp:4412
 #, kde-format
 msgid "Failed to update key: %1"
 msgstr "未能更新密钥: %1"
 
-#: fitsviewer/fitsdata.cpp:4478
+#: fitsviewer/fitsdata.cpp:4545
 #, kde-format
 msgid "Failed to update date: %1"
 msgstr "未能更新日期: %1"
 
-#: fitsviewer/fitsdata.cpp:4487
+#: fitsviewer/fitsdata.cpp:4554
 #, kde-format
 msgid "Failed to update history: %1"
 msgstr "未能更新历史: %1"
 
-#: fitsviewer/fitsdata.cpp:4509
+#: fitsviewer/fitsdata.cpp:4576
 #, kde-format
 msgid "Failed to write image: %1"
 msgstr "写入图像失败： %1"
 
-#: fitsviewer/fitsdata.cpp:6362 fitsviewer/fitsdata.cpp:6388
-#: fitsviewer/fitsdata.cpp:6414 fitsviewer/fitsdata.cpp:6450
-#: fitsviewer/fitsdata.cpp:6584
+#: fitsviewer/fitsdata.cpp:6438 fitsviewer/fitsdata.cpp:6464
+#: fitsviewer/fitsdata.cpp:6490 fitsviewer/fitsdata.cpp:6526
+#: fitsviewer/fitsdata.cpp:6660
 #, kde-format
 msgid "No world coordinate systems found."
 msgstr "未能找到世界坐标系统。"
 
-#: fitsviewer/fitsdata.cpp:6836 fitsviewer/fitsdata.cpp:6973
+#: fitsviewer/fitsdata.cpp:6914 fitsviewer/fitsdata.cpp:7051
 #, kde-format
 msgid "Error querying Simbad"
 msgstr "查询 Simbad 时出错"
 
-#: fitsviewer/fitsdata.cpp:6869
+#: fitsviewer/fitsdata.cpp:6947
 #, kde-format
 msgid "Simbad query timed out"
 msgstr "Simbad 查询超时"
 
-#: fitsviewer/fitsdata.cpp:7861 fitsviewer/fitsdata.cpp:7974
+#: fitsviewer/fitsdata.cpp:7940 fitsviewer/fitsdata.cpp:8053
 #, kde-format
 msgid "Only 8 and 16 bits bayered images supported."
 msgstr "只支持 8 和 16 位拜耳图像。"
 
-#: fitsviewer/fitsdata.cpp:7869 fitsviewer/fitsdata.cpp:7980
+#: fitsviewer/fitsdata.cpp:7948 fitsviewer/fitsdata.cpp:8059
 #, kde-format
 msgid "Unknown bayer pattern %1"
 msgstr "未知拜耳模式 %1"
 
-#: fitsviewer/fitsdata.cpp:7893 fitsviewer/fitsdata.cpp:7919
+#: fitsviewer/fitsdata.cpp:7972 fitsviewer/fitsdata.cpp:7998
 #, kde-format
 msgid "Unsupported bayer pattern %1"
 msgstr "不支持的拜耳模式 %1"
 
-#: fitsviewer/fitsdata.cpp:7927
+#: fitsviewer/fitsdata.cpp:8006
 #, kde-format
 msgid "Unsupported bayer offsets %1 %2."
 msgstr "不支持的拜耳偏移 %1 %2。"
 
-#: fitsviewer/fitsdata.cpp:7938 fitsviewer/fitsdata.cpp:7991
+#: fitsviewer/fitsdata.cpp:8017 fitsviewer/fitsdata.cpp:8070
 #, kde-format
 msgid "Invalid dc1394 debayer parameters."
 msgstr "无效的 dc1394 解拜耳参数。"
 
-#: fitsviewer/fitsdata.cpp:7949 fitsviewer/fitsdata.cpp:8002
+#: fitsviewer/fitsdata.cpp:8028 fitsviewer/fitsdata.cpp:8081
 #, kde-format
 msgid "Invalid OpenCV debayer parameters."
 msgstr "无效的 OpenCV 解拜耳参数。"
 
-#: fitsviewer/fitsdata.cpp:7958 fitsviewer/fitsdata.cpp:8011
+#: fitsviewer/fitsdata.cpp:8037 fitsviewer/fitsdata.cpp:8090
 #, kde-format
 msgid "Invalid debayer engine"
 msgstr "无效的解拜耳引擎"
 
-#: fitsviewer/fitsdata.cpp:8265
+#: fitsviewer/fitsdata.cpp:8412
 #, kde-format
 msgid "debayer_8bit called with invalid debayer parameters"
 msgstr "无效的 8 位解拜耳调用参数"
 
-#: fitsviewer/fitsdata.cpp:8281 fitsviewer/fitsdata.cpp:8327
-#: fitsviewer/fitsdata.cpp:8385 fitsviewer/fitsdata.cpp:8431
+#: fitsviewer/fitsdata.cpp:8428 fitsviewer/fitsdata.cpp:8474
+#: fitsviewer/fitsdata.cpp:8532 fitsviewer/fitsdata.cpp:8578
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer: %1"
 msgstr "无法为临时拜耳缓冲区分配内存：%1"
 
-#: fitsviewer/fitsdata.cpp:8291 fitsviewer/fitsdata.cpp:8395
+#: fitsviewer/fitsdata.cpp:8438 fitsviewer/fitsdata.cpp:8542
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer."
 msgstr "无法为临时拜耳缓冲区分配内存。"
 
-#: fitsviewer/fitsdata.cpp:8310 fitsviewer/fitsdata.cpp:8414
+#: fitsviewer/fitsdata.cpp:8457 fitsviewer/fitsdata.cpp:8561
 #, kde-format
 msgid "Debayer failed (%1)"
 msgstr "解拜耳失败 (%1)"
 
-#: fitsviewer/fitsdata.cpp:8370
+#: fitsviewer/fitsdata.cpp:8517
 #, kde-format
 msgid "debayer_16bit called with invalid debayer parameters"
 msgstr "无效的 16 位解拜耳参数调用"
@@ -37446,27 +37551,27 @@ msgstr "RGB"
 msgid "LRGB"
 msgstr "LRGB"
 
-#: fitsviewer/fitstab.cpp:1907
+#: fitsviewer/fitstab.cpp:1918
 #, kde-format
 msgid "(%1) Stopped Watching"
 msgstr "(%1) 停止监控"
 
-#: fitsviewer/fitstab.cpp:1908
+#: fitsviewer/fitstab.cpp:1919
 #, kde-format
 msgid "(%1) Watching"
 msgstr "(%1) 监控中"
 
-#: fitsviewer/fitstab.cpp:1909 fitsviewer/fitstab.cpp:1915
+#: fitsviewer/fitstab.cpp:1920 fitsviewer/fitstab.cpp:1926
 #, kde-format
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: fitsviewer/fitstab.cpp:1913
+#: fitsviewer/fitstab.cpp:1924
 #, kde-format
 msgid "(%1) Stopped"
 msgstr "(%1) 已停止"
 
-#: fitsviewer/fitstab.cpp:1914
+#: fitsviewer/fitstab.cpp:1925
 #, kde-format
 msgid "(%1)"
 msgstr "(%1)"
@@ -37498,69 +37603,69 @@ msgstr "SCP"
 msgid "Finding stars..."
 msgstr "查找星点..."
 
-#: fitsviewer/fitsview.cpp:2909
+#: fitsviewer/fitsview.cpp:2942
 #, kde-format
 msgid "Zoom In"
 msgstr "放大"
 
-#: fitsviewer/fitsview.cpp:2912
+#: fitsviewer/fitsview.cpp:2945
 #, kde-format
 msgid "Zoom Out"
 msgstr "缩小"
 
-#: fitsviewer/fitsview.cpp:2915
+#: fitsviewer/fitsview.cpp:2948
 #, kde-format
 msgid "Default Zoom"
 msgstr "默认缩放"
 
-#: fitsviewer/fitsview.cpp:2918
+#: fitsviewer/fitsview.cpp:2951
 #, kde-format
 msgid "Zoom to Fit"
 msgstr "缩放以适应"
 
-#: fitsviewer/fitsview.cpp:2921
+#: fitsviewer/fitsview.cpp:2954
 #, kde-format
 msgid "Toggle Stretch"
 msgstr "切换图像拉伸"
 
-#: fitsviewer/fitsview.cpp:2929 fitsviewer/fitsviewer.cpp:243
+#: fitsviewer/fitsview.cpp:2962 fitsviewer/fitsviewer.cpp:243
 #, kde-format
 msgid "Show Cross Hairs"
 msgstr "显示十字线"
 
-#: fitsviewer/fitsview.cpp:2933 fitsviewer/fitsviewer.cpp:256
+#: fitsviewer/fitsview.cpp:2966 fitsviewer/fitsviewer.cpp:256
 #, kde-format
 msgid "Show Pixel Gridlines"
 msgstr "显示像素网格线"
 
-#: fitsviewer/fitsview.cpp:2938 fitsviewer/fitsview.cpp:3047
+#: fitsviewer/fitsview.cpp:2971 fitsviewer/fitsview.cpp:3080
 #, kde-format
 msgid "Detect Stars in Image"
 msgstr "检测图像中的星点"
 
-#: fitsviewer/fitsview.cpp:2944
+#: fitsviewer/fitsview.cpp:2977
 #, kde-format
 msgid "View Star Profile..."
 msgstr "查看星点资料..."
 
-#: fitsviewer/fitsview.cpp:2954 fitsviewer/fitsviewer.cpp:262
+#: fitsviewer/fitsview.cpp:2987 fitsviewer/fitsviewer.cpp:262
 #: fitsviewer/fitsviewer.cpp:1566
 #, kde-format
 msgid "Show Equatorial Gridlines"
 msgstr "显示赤道网格线"
 
-#: fitsviewer/fitsview.cpp:2960 fitsviewer/fitsviewer.cpp:269
+#: fitsviewer/fitsview.cpp:2993 fitsviewer/fitsviewer.cpp:269
 #: fitsviewer/fitsviewer.cpp:1568
 #, kde-format
 msgid "Show Objects in Image"
 msgstr "使用图像来显示对象"
 
-#: fitsviewer/fitsview.cpp:2966
+#: fitsviewer/fitsview.cpp:2999
 #, kde-format
 msgid "Center Telescope"
 msgstr "居中望远镜"
 
-#: fitsviewer/fitsview.cpp:2972 fitsviewer/fitsviewer.cpp:276
+#: fitsviewer/fitsview.cpp:3005 fitsviewer/fitsviewer.cpp:276
 #, kde-format
 msgid "Show HiPS Overlay"
 msgstr "叠加 HiPS 图层"
@@ -37701,7 +37806,7 @@ msgstr "标记星点"
 msgid "View 3D Graph"
 msgstr "查看 3D 图像"
 
-#: fitsviewer/fitsviewer.cpp:370 fitsviewer/fitsviewer.cpp:1169 kstars.cpp:66
+#: fitsviewer/fitsviewer.cpp:370 fitsviewer/fitsviewer.cpp:1169 kstars.cpp:68
 #, kde-format
 msgctxt "@title:window"
 msgid "KStars Live Stacker"
@@ -39463,37 +39568,37 @@ msgstr "正在解压..."
 msgid "Solving..."
 msgstr "解析中..."
 
-#: fitsviewer/platesolve.cpp:319
+#: fitsviewer/platesolve.cpp:320
 #, kde-format
 msgid "Extractor timed out: %1s"
 msgstr "提取器超时： %1s"
 
-#: fitsviewer/platesolve.cpp:329
+#: fitsviewer/platesolve.cpp:330
 #, kde-format
 msgid "Extractor failed: %1s"
 msgstr "提取器失败: %1s"
 
-#: fitsviewer/platesolve.cpp:339
+#: fitsviewer/platesolve.cpp:340
 #, kde-format
 msgid "Extracted %1 stars (%2 unfiltered) in %3s"
 msgstr "提取 %1 星 (%2 unfiltered) 在 %3s"
 
-#: fitsviewer/platesolve.cpp:423
+#: fitsviewer/platesolve.cpp:424
 #, kde-format
 msgid "Solver timed out: %1s"
 msgstr "解析器超时：%1s"
 
-#: fitsviewer/platesolve.cpp:429
+#: fitsviewer/platesolve.cpp:430
 #, kde-format
 msgid "Solver failed: %1s"
 msgstr "解析器失败： %1s"
 
-#: fitsviewer/platesolve.cpp:791
+#: fitsviewer/platesolve.cpp:792
 #, kde-format
 msgid "Warning! This tool only supports the internal StellarSolver solver."
 msgstr "警告！这个工具只支持内部 StellarSolver 解析器。"
 
-#: fitsviewer/platesolve.cpp:792
+#: fitsviewer/platesolve.cpp:793
 #, kde-format
 msgid "Change to that in the Ekos Align options menu."
 msgstr "在 Ekos 对齐选项菜单中更改为此选项。"
@@ -40594,7 +40699,7 @@ msgstr "没有足够的内存用于文件 %1"
 msgid "INDI Server Message"
 msgstr "INDI 服务器消息"
 
-#: indi/indimount.cpp:30 indi/indimount.cpp:1627
+#: indi/indimount.cpp:30 indi/indimount.cpp:1630
 #, kde-format
 msgid "Moving"
 msgstr "移动中"
@@ -40634,46 +40739,46 @@ msgstr "赤道仪归零失败"
 msgid "Mount parking failed"
 msgstr "赤道仪归位失败"
 
-#: indi/indimount.cpp:530
+#: indi/indimount.cpp:534
 #, kde-format
 msgid "Mount parking is in progress"
 msgstr "正在归位赤道仪"
 
-#: indi/indimount.cpp:538
+#: indi/indimount.cpp:542
 #, kde-format
 msgid "Mount unparking is in progress"
 msgstr "正在启动赤道仪"
 
-#: indi/indimount.cpp:545
+#: indi/indimount.cpp:549
 #, kde-format
 msgid "Mount parked"
 msgstr "赤道仪归位完毕"
 
-#: indi/indimount.cpp:564
+#: indi/indimount.cpp:567
 #, kde-format
 msgid "Mount unparked"
 msgstr "赤道仪启动完毕"
 
-#: indi/indimount.cpp:861
+#: indi/indimount.cpp:864
 #, kde-format
 msgid ""
 "Warning! Looking at the Sun without proper protection can lead to "
 "irreversible eye damage!"
 msgstr "警告！没有适当保护的情况下看太阳会不可逆转地伤害眼睛！"
 
-#: indi/indimount.cpp:862
+#: indi/indimount.cpp:865
 #, kde-format
 msgid "Sun Warning"
 msgstr "太阳警告"
 
-#: indi/indimount.cpp:880
+#: indi/indimount.cpp:883
 #, kde-format
 msgid ""
 "Requested altitude %1 is outside the specified altitude limit boundary (%2,"
 "%3)."
 msgstr "请求的高度角 %1 超出了指定的高度角限制 (%2,%3)。"
 
-#: indi/indimount.cpp:914
+#: indi/indimount.cpp:917
 #, kde-format
 msgid ""
 "Requested altitude is below the horizon. Are you sure you want to proceed?"
@@ -40681,7 +40786,7 @@ msgstr ""
 "请求的位置低于地平线。\n"
 "您仍然要前往该地点吗？"
 
-#: indi/indimount.cpp:915
+#: indi/indimount.cpp:918
 #, kde-format
 msgid "Telescope Motion"
 msgstr "望远镜动作"
@@ -41661,39 +41766,39 @@ msgstr "Goto 并设为归位位置"
 msgid "Find Telescope"
 msgstr "寻找望远镜"
 
-#: kstars.cpp:66
+#: kstars.cpp:68
 #, kde-format
 msgctxt "@title:window"
 msgid "KStars"
 msgstr "KStars"
 
-#: kstars.cpp:229 kstarslite/qml/dialogs/AboutDialog.qml:28 main.cpp:117
+#: kstars.cpp:269 kstarslite/qml/dialogs/AboutDialog.qml:28 main.cpp:117
 #: main.cpp:155
 #, kde-format, kde-kuit-format
 msgid "KStars"
 msgstr "KStars"
 
-#: kstars.cpp:230
+#: kstars.cpp:270
 #, kde-format
 msgid "KStars Live Stacker"
 msgstr "KStars 实时堆叠器"
 
-#: kstars.cpp:231
+#: kstars.cpp:271
 #, kde-format
 msgid "© 2025 KStars Team"
 msgstr "© 2025 KStars Team"
 
-#: kstars.cpp:359 kstarsactions.cpp:1685 skymap.cpp:464
+#: kstars.cpp:399 kstarsactions.cpp:1706 skymap.cpp:464
 #, kde-format
 msgid "Stop &Tracking"
 msgstr "停止跟踪(&T)"
 
-#: kstars.cpp:367 kstarsactions.cpp:1852 kstarsinit.cpp:292
+#: kstars.cpp:407 kstarsactions.cpp:1873 kstarsinit.cpp:292
 #, kde-format
 msgid "Switch to Star Globe View (Equatorial &Coordinates)"
 msgstr "切换天球仪视角（赤道坐标）(&C)"
 
-#: kstars.cpp:368 kstarsactions.cpp:1833 kstarsinit.cpp:293
+#: kstars.cpp:408 kstarsactions.cpp:1854 kstarsinit.cpp:293
 #, kde-format
 msgid "Switch to Horizontal View (Horizontal &Coordinates)"
 msgstr "切换至水平视角（地平坐标）(&C)"
@@ -48489,6 +48594,22 @@ msgstr "调度器在重新启动中止的任务或遇到错误的任务之前应
 msgid "Re-schedule jobs that ran into errors."
 msgstr "重新调度出现错误的作业。"
 
+#. i18n: ectx: label, entry (AlignCheckFrequency), group (Scheduler)
+#: kstars.kcfg:3625
+#, kde-format
+msgid ""
+"When calculating position after captures, compute it every Nth capture. Set "
+"to 0 to disable."
+msgstr "每隔 N 拍摄后计算位置。设置为 0 以禁用。"
+
+#. i18n: ectx: label, entry (AlignCheckThreshold), group (Scheduler)
+#: kstars.kcfg:3629
+#, kde-format
+msgid ""
+"If captured position exceeds target position by more this many arcminutes, "
+"abort capture and reschedule the pipeline."
+msgstr "如果拍摄位置超过目标位置很多角分，中止拍摄并重新调度工作流。"
+
 #. i18n: ectx: label, entry (SchedulerTrackStep), group (Scheduler)
 #: kstars.kcfg:3633
 #, kde-format
@@ -48644,6 +48765,16 @@ msgstr "调度器任务默认月亮高度约束。"
 #, kde-format
 msgid "Default scheduler checkbox for weather constraints."
 msgstr "调度器任务默认月亮高度约束。"
+
+#. i18n: ectx: label, entry (SchedulerWeatherGracePeriod), group (Scheduler)
+#: kstars.kcfg:3709
+#, kde-format
+msgid ""
+"Wait this many minutes for the weather to improve before giving up. Set to 0 "
+"to wait indefinitely (scheduler keeps monitoring until weather improves)."
+msgstr ""
+"在放弃前，请设置等待天气好转的分钟数。设置为 0 表示无限期等待 (调度器将持续监"
+"控，直到天气好转) 。"
 
 #. i18n: ectx: label, entry (SchedulerWeatherShutdownDelay), group (Scheduler)
 #: kstars.kcfg:3713
@@ -82808,45 +82939,45 @@ msgctxt "Advanced URLs: description or category"
 msgid "Other"
 msgstr "其他"
 
-#: kstarsactions.cpp:223
+#: kstarsactions.cpp:226
 #, kde-format
 msgid "Refraction effects disabled"
 msgstr "禁止折射效果"
 
-#: kstarsactions.cpp:224
+#: kstarsactions.cpp:227
 #, kde-format
 msgid ""
 "When the horizon is switched off, refraction effects are temporarily "
 "disabled."
 msgstr "当关闭地平线的时候，折射效应将临时不可用。"
 
-#: kstarsactions.cpp:511
+#: kstarsactions.cpp:514
 #, kde-format
 msgid "The catalog \"%1\" is corrupt."
 msgstr "星表 \"%1\" 已损坏。"
 
-#: kstarsactions.cpp:519
+#: kstarsactions.cpp:522
 #, kde-format
 msgid "The catalog \"%1\" is corrupt.<br>Expected id=%2 but got id=%3"
 msgstr "目录\"%1\" 已损坏。<br>期望 id=%2 但得到 id=%3"
 
-#: kstarsactions.cpp:529
+#: kstarsactions.cpp:532
 #, kde-format
 msgid "Could not import the catalog \"%1\"<br>%2"
 msgstr "无法导入星表 \"%1\"<br>%2"
 
-#: kstarsactions.cpp:586
+#: kstarsactions.cpp:589
 #, kde-format
 msgid "Light Pollution Settings"
 msgstr "光污染设置"
 
-#: kstarsactions.cpp:588
+#: kstarsactions.cpp:591
 #, kde-format
 msgid "Equipment Settings - Equipment Type and Parameters"
 msgstr "仪器设置 - 仪器类型与参数"
 
-#: kstarsactions.cpp:697 kstarsactions.cpp:734 kstarsactions.cpp:777
-#: kstarsactions.cpp:816
+#: kstarsactions.cpp:700 kstarsactions.cpp:737 kstarsactions.cpp:780
+#: kstarsactions.cpp:819
 #, kde-format
 msgid ""
 "Unable to find INDI server. Please make sure the package that provides the "
@@ -82854,7 +82985,7 @@ msgid ""
 msgstr ""
 "无法找到 INDI 服务器。请确认提供“indiserver”可执行文件的软件包已正确安装。"
 
-#: kstarsactions.cpp:751
+#: kstarsactions.cpp:754
 #, kde-format
 msgid ""
 "INDI Device Manager should only be used by advanced technical users. It "
@@ -82863,86 +82994,86 @@ msgstr ""
 "INDI 设备管理器只能被高级技术用户使用。 它不能与 Ekos一起使用。您仍然想打开 "
 "INDI 设备管理器吗？"
 
-#: kstarsactions.cpp:754
+#: kstarsactions.cpp:757
 #, kde-format
 msgid "INDI Device Manager"
 msgstr "INDI 设备管理器"
 
-#: kstarsactions.cpp:1142
+#: kstarsactions.cpp:1145
 #, kde-format
 msgid "Catalogs"
 msgstr "星表"
 
-#: kstarsactions.cpp:1154
+#: kstarsactions.cpp:1157
 #, kde-format
 msgid "Guides"
 msgstr "指南"
 
-#: kstarsactions.cpp:1157
+#: kstarsactions.cpp:1160
 #, kde-format
 msgid "Terrain"
 msgstr "地景"
 
 #. i18n: ectx: property (title), widget (QGroupBox, ImageOverlayTableBox)
-#: kstarsactions.cpp:1160 options/opsimageoverlay.ui:202
+#: kstarsactions.cpp:1163 options/opsimageoverlay.ui:202
 #, kde-format
 msgid "Image Overlays"
 msgstr " 图像叠层"
 
-#: kstarsactions.cpp:1190
+#: kstarsactions.cpp:1193
 #, kde-format
 msgid "Xplanet"
 msgstr "Xplanet"
 
-#: kstarsactions.cpp:1196
+#: kstarsactions.cpp:1199
 #, kde-format
 msgid "Developer"
 msgstr "开发者"
 
-#: kstarsactions.cpp:1214 kstarsactions.cpp:2115 kstarsinit.cpp:302
+#: kstarsactions.cpp:1217 kstarsactions.cpp:2134 kstarsinit.cpp:302
 #, kde-format
 msgid "Hide Terrain"
 msgstr "隐藏地景"
 
-#: kstarsactions.cpp:1214 kstarsactions.cpp:2115 kstarsinit.cpp:303
+#: kstarsactions.cpp:1217 kstarsactions.cpp:2134 kstarsinit.cpp:303
 #, kde-format
 msgid "Show Terrain"
 msgstr "显示地景"
 
-#: kstarsactions.cpp:1218 kstarsactions.cpp:2125 kstarsinit.cpp:307
+#: kstarsactions.cpp:1221 kstarsactions.cpp:2144 kstarsinit.cpp:307
 #, kde-format
 msgid "Hide Image Overlays"
 msgstr "隐藏图像图层"
 
-#: kstarsactions.cpp:1218 kstarsactions.cpp:2125 kstarsinit.cpp:308
+#: kstarsactions.cpp:1221 kstarsactions.cpp:2144 kstarsinit.cpp:308
 #, kde-format
 msgid "Show Image Overlays"
 msgstr "叠加图像图层"
 
-#: kstarsactions.cpp:1405
+#: kstarsactions.cpp:1416
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Image"
 msgstr "导出图像"
 
-#: kstarsactions.cpp:1451 tools/scriptbuilder.cpp:796
+#: kstarsactions.cpp:1472 tools/scriptbuilder.cpp:796
 #: tools/scriptbuilder.cpp:864
 #, kde-format
 msgctxt "Filter by file type: KStars Scripts."
 msgid "KStars Scripts (*.kstars)"
 msgstr "KStars 脚本 (*.kstars)"
 
-#: kstarsactions.cpp:1459
+#: kstarsactions.cpp:1480
 #, kde-format
 msgid "Executing remote scripts is not supported."
 msgstr "不支持执行远程脚本。"
 
-#: kstarsactions.cpp:1467 oal/execute.cpp:320 tools/observinglist.cpp:907
+#: kstarsactions.cpp:1488 oal/execute.cpp:320 tools/observinglist.cpp:907
 #, kde-format
 msgid "Could not open file %1"
 msgstr "无法打开文件 %1"
 
-#: kstarsactions.cpp:1492
+#: kstarsactions.cpp:1513
 #, kde-format
 msgid ""
 "The selected script contains unrecognized elements, indicating that it was "
@@ -82953,27 +83084,27 @@ msgstr ""
 "您选择的脚本还有难以识别的代码，这表明它不是使用 KStars 脚本编辑器编写的。这"
 "个脚本可能无法工作，甚至含有恶意代码。您是否坚决强制执行它？"
 
-#: kstarsactions.cpp:1497
+#: kstarsactions.cpp:1518
 #, kde-format
 msgid "Script Validation Failed"
 msgstr "脚本验证失败"
 
-#: kstarsactions.cpp:1497
+#: kstarsactions.cpp:1518
 #, kde-format
 msgid "Run Nevertheless"
 msgstr "强制执行"
 
-#: kstarsactions.cpp:1504
+#: kstarsactions.cpp:1525
 #, kde-format
 msgid "Running script: %1"
 msgstr "正运行脚本：%1"
 
-#: kstarsactions.cpp:1521
+#: kstarsactions.cpp:1542
 #, kde-format
 msgid "Script finished."
 msgstr "脚本完成。"
 
-#: kstarsactions.cpp:1533
+#: kstarsactions.cpp:1554
 #, kde-format
 msgid ""
 "You can save printer ink by using the \"Star Chart\" color scheme, which "
@@ -82983,84 +83114,84 @@ msgstr ""
 "您可以指定[星图]配色方案，以便使用白色背景节约打印机用墨。您想临时切换到[星"
 "图]配色方案打印吗？"
 
-#: kstarsactions.cpp:1538
+#: kstarsactions.cpp:1559
 #, kde-format
 msgid "Switch to Star Chart Colors?"
 msgstr "切换到恒星图配色吗？"
 
-#: kstarsactions.cpp:1539
+#: kstarsactions.cpp:1560
 #, kde-format
 msgid "Switch Color Scheme"
 msgstr "切换配色方案"
 
-#: kstarsactions.cpp:1539
+#: kstarsactions.cpp:1560
 #, kde-format
 msgid "Do Not Switch"
 msgstr "不切换"
 
-#: kstarsactions.cpp:1600
+#: kstarsactions.cpp:1621
 #, kde-format
 msgid "Stop running clock in realtime"
 msgstr "实时停止运行中的时钟"
 
-#: kstarsactions.cpp:1618 kstarsinit.cpp:220
+#: kstarsactions.cpp:1639 kstarsinit.cpp:220
 #, kde-format
 msgid "Run clock in realtime"
 msgstr "实时运行时钟"
 
-#: kstarsactions.cpp:1662 kstarsinit.cpp:265
+#: kstarsactions.cpp:1683 kstarsinit.cpp:265
 #, kde-format
 msgid "Engage &Tracking"
 msgstr "启动跟踪(&T)"
 
-#: kstarsactions.cpp:1776
+#: kstarsactions.cpp:1797
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 degrees"
 msgstr "表观视场：%1 度"
 
-#: kstarsactions.cpp:1781
+#: kstarsactions.cpp:1802
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 arcminutes"
 msgstr "表观视场：%1 角分"
 
-#: kstarsactions.cpp:1787
+#: kstarsactions.cpp:1808
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 arcseconds"
 msgstr "表观视场：%1 角秒"
 
-#: kstarsactions.cpp:1804
+#: kstarsactions.cpp:1825
 #, kde-format
 msgctxt "The user should enter an angle for the field-of-view of the display"
 msgid "Enter Desired Field-of-View Angle"
 msgstr "输入希望的视场角度"
 
-#: kstarsactions.cpp:1805
+#: kstarsactions.cpp:1826
 #, kde-format
 msgid "Enter a field-of-view angle in degrees: "
 msgstr "输入视场角度（单位：度）： "
 
-#: kstarsactions.cpp:1836 kstarsinit.cpp:764
+#: kstarsactions.cpp:1857 kstarsinit.cpp:764
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "North &Up"
 msgstr "北方向上"
 
-#: kstarsactions.cpp:1839 kstarsinit.cpp:773
+#: kstarsactions.cpp:1860 kstarsinit.cpp:773
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "North &Down"
 msgstr "北方向下"
 
-#: kstarsactions.cpp:1855 kstarsinit.cpp:764
+#: kstarsactions.cpp:1876 kstarsinit.cpp:764
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "Zenith &Up"
 msgstr "天顶向上"
 
-#: kstarsactions.cpp:1858 kstarsinit.cpp:773
+#: kstarsactions.cpp:1879 kstarsinit.cpp:773
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "Zenith &Down"
@@ -92694,7 +92825,7 @@ msgstr "没有选中天体。"
 msgid "Object Details"
 msgstr "天体细节"
 
-#: skymapdrawabstract.cpp:388
+#: skymapdrawabstract.cpp:393
 #, kde-format
 msgctxt "Zenith"
 msgid "Z"
@@ -95542,28 +95673,28 @@ msgstr ""
 msgid "Succeeded marking %1 objects imaged. Failed with %2 including these: %3"
 msgstr ""
 
-#: tools/imagingplanner.cpp:3669 tools/imagingplanner.cpp:3919
+#: tools/imagingplanner.cpp:3669 tools/imagingplanner.cpp:3931
 #, kde-format
 msgid "Sorry, couldn't open file: \"%1\""
 msgstr ""
 
-#: tools/imagingplanner.cpp:3783
+#: tools/imagingplanner.cpp:3789
 #, kde-format
 msgid "Sorry, catalog file doesn't exist: \"%1\""
 msgstr ""
 
-#: tools/imagingplanner.cpp:3904
+#: tools/imagingplanner.cpp:3916
 #, kde-format
 msgid "%1/%2: Adding %3"
 msgstr ""
 
-#: tools/imagingplanner.cpp:3987
+#: tools/imagingplanner.cpp:3999
 #, kde-format
 msgctxt "@action:button"
 msgid "OK"
 msgstr "OK"
 
-#: tools/imagingplanner.cpp:3988
+#: tools/imagingplanner.cpp:4000
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
@@ -98832,24 +98963,24 @@ msgid "Could not parse script.  Line was: %1"
 msgstr "无法识别分析脚本。出错行为：%1"
 
 #: tools/scriptbuilder.cpp:1520 tools/scriptbuilder.cpp:1524
-#: tools/scriptbuilder.cpp:1578 tools/scriptbuilder.cpp:2004
-#: tools/scriptbuilder.cpp:2188 tools/scriptbuilder.cpp:2189
+#: tools/scriptbuilder.cpp:1578 tools/scriptbuilder.cpp:2006
+#: tools/scriptbuilder.cpp:2190 tools/scriptbuilder.cpp:2191
 #, kde-format
 msgid "true"
 msgstr "true"
 
-#: tools/scriptbuilder.cpp:1665
+#: tools/scriptbuilder.cpp:1667
 #, kde-format
 msgid "Function index out of bounds."
 msgstr "函数索引超出边界。"
 
-#: tools/scriptbuilder.cpp:2004 tools/scriptbuilder.cpp:2188
-#: tools/scriptbuilder.cpp:2189
+#: tools/scriptbuilder.cpp:2006 tools/scriptbuilder.cpp:2190
+#: tools/scriptbuilder.cpp:2191
 #, kde-format
 msgid "false"
 msgstr "false"
 
-#: tools/scriptbuilder.cpp:2831
+#: tools/scriptbuilder.cpp:2833
 #, kde-format
 msgid "Mismatch between function and Arg widget (expected %1.)"
 msgstr ""
@@ -100567,3 +100698,95 @@ msgstr "背景颜色："
 #, kde-format
 msgid "Set the color for the background."
 msgstr "设置背景颜色。"
+
+#~ msgid "Are you sure you want to stop Build Filter Offsets?"
+#~ msgstr "您确定要停止构建滤镜偏置吗？"
+
+#~ msgid "Stop Build Filter Offsets"
+#~ msgstr "停止构建滤镜偏置"
+
+#~ msgid ""
+#~ "<html><head/><body><p>If guiding calibration fails then restart alignment "
+#~ "process before proceeding to guiding recalibration process again. This "
+#~ "can help recenter the target object in the field of view if the "
+#~ "calibration process strayed too far off.</p></body></html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>如果导星校准失败，将重启对齐校准，然后再开始导星校"
+#~ "准。 但校准过程偏离太远，这将有助于居中视野里的目标对象。</p></body></"
+#~ "html>"
+
+#~ msgid ""
+#~ "If Align is enabled, scheduler would initiate a realignment procedure "
+#~ "before restarting any jobs even if guiding is active."
+#~ msgstr ""
+#~ "如果启用校准，调度程序将在重新启动任何任务之前重新校准，即使导星处于活动状"
+#~ "态。"
+
+#~ msgid ""
+#~ "<html><head/><body><p>When processing a scheduled job, resume the "
+#~ "sequence starting from the last image present in storage.</p></body></"
+#~ "html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>处理调度任务时，从储存的最后一张图恢复序列。When "
+#~ "processing a scheduled job, resume the sequence starting from the last "
+#~ "image present in storage.</p></body></html>"
+
+#~ msgid ""
+#~ "<html><body><p>Offset astronomical dawn by this many hours. This positive "
+#~ "or negative value adjusts the twilight restriction.</p></body></html>"
+#~ msgstr ""
+#~ "<html><body><p>偏移天文黎明的小时数。这个正值或负值调整黄昏限制。</p></"
+#~ "body></html>"
+
+#~ msgid ""
+#~ "<html><head/><body><p>Lead time is the minimum time in minutes between "
+#~ "jobs. The scheduler starts execution of a job before its scheduled "
+#~ "startup time by this lead time. Early execution is useful as focusing, "
+#~ "alignment, and guiding procedures may take prolonged periods to time to "
+#~ "complete.</p></body></html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>前置时间是作业间隔的最短时间（秒）。调度器会在计划的"
+#~ "开始时间之前，提前前置时间去执行作业。 提前执行有助于聚焦，对齐和导星，因"
+#~ "为这些可能花费较长时间。</p></body></html>"
+
+#~ msgid ""
+#~ "<html><head/><body><p>In case no scheduler job is scheduled for this many "
+#~ "hours, perform a complete shutdown procedure and restart observatory "
+#~ "operations once the next job is ready.</p></body></html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>若多个小时内没有安排调度器作业， 则执行完整的关机程"
+#~ "序；并且一旦下一个任务准备好了，则重启观测台。</p></body></html>"
+
+#~ msgid "<html><head/><body><p>Pre-emptive shutdown hours</p></body></html>"
+#~ msgstr "<html><head/><body><p>抢占式关机的小时数</p></body></html>"
+
+#~ msgid ""
+#~ "<html><head/><body><p>Do not permit jobs to be scheduled or executed past "
+#~ "this many minutes before dawn.</p></body></html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>不允许在黎明这么多分钟之前安排或执行作业。</p></"
+#~ "body></html>"
+
+#~ msgid ""
+#~ "<html><body><p>Offset astronomical dusk by this many hours. This positive "
+#~ "or negative value adjusts the twilight restriction.</p></body></html>"
+#~ msgstr ""
+#~ "<html><body><p>偏移天文黄昏的小时数。这个正值或负值调整黄昏限制。</p></"
+#~ "body></html>"
+
+#~ msgid ""
+#~ "After shutdown procedure is successfully executed, stop INDI and Ekos."
+#~ msgstr "关闭流程成功执行后，停止 INDI 和 Ekos。"
+
+#~ msgid ""
+#~ "<html><head/><body><p><span style=\" font-weight:700;\">Enable Weather-"
+#~ "Based Scheduling:</span> Prevents new jobs from starting during weather "
+#~ "warnings or alerts. Existing jobs continue during warnings, but are "
+#~ "aborted during alerts. System initiates a soft shutdown and waits for "
+#~ "improved conditions or grace period expiration, after which the current "
+#~ "job is terminated.</p></body></html>"
+#~ msgstr ""
+#~ "<html><head/><body><p><span style=\" font-weight:700;\">启用基于天气的调"
+#~ "度：</span> 天气预警和天气警报期间阻止新任务启动。现有任务在预警期间会继续"
+#~ "执行，但在警报期间会被中止。系统会触发软关闭流程，等待天气条件改善或宽限期"
+#~ "结束，宽限期结束后当前任务将被终止。</p></body></html>"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-23 03:05+0000\n"
+"POT-Creation-Date: 2026-12-16 02:44+0000\n"
 "PO-Revision-Date: 2020-05-14 11:43+0300\n"
 "Last-Translator: Marek Laane <qiilaq69@gmail.com>\n"
 "Language-Team: Estonian <kde-et@lists.linux.ee>\n"
@@ -30,7 +30,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "qiilaq69@gmail.com"
 
-#: auxiliary/colorscheme.cpp:29 kstars.cpp:63
+#: auxiliary/colorscheme.cpp:29 kstars.cpp:65
 #, kde-format
 msgid "Sky"
 msgstr "Taevas"
@@ -187,7 +187,7 @@ msgstr "Nähtavad satelliidid"
 
 #: auxiliary/colorscheme.cpp:60 data/qml/whatisinteresting/wiview.qml:243
 #: data/qml/whatisinteresting/wiview.qml:255 dialogs/finddialog.cpp:48
-#: dialogs/skyobjectsearchadapter.cpp:107 kstarsactions.cpp:1148
+#: dialogs/skyobjectsearchadapter.cpp:107 kstarsactions.cpp:1151
 #: kstarslite/dialogs/finddialoglite.cpp:37
 #: kstarslite/qml/modules/TopMenu.qml:178
 #, kde-format, kde-kuit-format
@@ -201,7 +201,7 @@ msgstr "Satelliitide nimed"
 
 #: auxiliary/colorscheme.cpp:62 data/qml/whatisinteresting/wiview.qml:528
 #: data/qml/whatisinteresting/wiview.qml:540 dialogs/finddialog.cpp:47
-#: dialogs/skyobjectsearchadapter.cpp:106 kstarsactions.cpp:1151
+#: dialogs/skyobjectsearchadapter.cpp:106 kstarsactions.cpp:1154
 #: kstarslite/dialogs/finddialoglite.cpp:36
 #: kstarslite/qml/modules/TopMenu.qml:169
 #, kde-format, kde-kuit-format
@@ -423,8 +423,8 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, AddDSLRLens)
 #. i18n: ectx: property (text), widget (QPushButton, SavePreset)
 #: auxiliary/imageviewer.cpp:135 ekos/align/mountmodel.cpp:392
-#: ekos/auxiliary/buildfilteroffsets.cpp:484 ekos/capture/camera_jobs.cpp:418
-#: ekos/scheduler/scheduler.cpp:2275
+#: ekos/auxiliary/buildfilteroffsets.cpp:516 ekos/capture/camera_jobs.cpp:418
+#: ekos/scheduler/scheduler.cpp:2277
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:111
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:73
 #: kstarslite/qml/dialogs/helpers/DetailsAddLink.qml:88
@@ -481,14 +481,14 @@ msgid "Save Image"
 msgstr "Pildi salvestamine"
 
 #: auxiliary/imageviewer.cpp:321 ekos/align/align_solution.cpp:443
-#: ekos/guide/guidedriftgraph.cpp:492 kstarsactions.cpp:1419
+#: ekos/guide/guidedriftgraph.cpp:492 kstarsactions.cpp:1440
 #: printing/pwizprint.cpp:77 tools/scriptbuilder.cpp:880
 #, kde-format
 msgid "A file named \"%1\" already exists. Overwrite it?"
 msgstr "Fail nimega \"%1\" on juba olemas. Kas kirjutada see üle?"
 
 #: auxiliary/imageviewer.cpp:324 ekos/align/align_solution.cpp:446
-#: ekos/guide/guidedriftgraph.cpp:495 kstarsactions.cpp:1420
+#: ekos/guide/guidedriftgraph.cpp:495 kstarsactions.cpp:1441
 #: printing/pwizprint.cpp:78 tools/scriptbuilder.cpp:883
 #, kde-format
 msgid "Overwrite File?"
@@ -598,7 +598,7 @@ msgstr "Loobu"
 #: ekos/align/opsastrometryindexfiles.cpp:731
 #: ekos/align/opsastrometryindexfiles.cpp:742 ekos/capture/sequencejob.cpp:36
 #: ekos/manager.cpp:1628 ekos/manager.cpp:1643 ekos/manager.cpp:1659
-#: ekos/scheduler/scheduler.cpp:1794
+#: ekos/scheduler/scheduler.cpp:1796
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:409
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:419
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:783
@@ -610,7 +610,7 @@ msgstr "Loobu"
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:977
 #: fitsviewer/solveInfo.ui:86 indi/indidome.cpp:23 indi/indidustcap.cpp:18
 #: indi/indilightbox.cpp:20 indi/indimount.cpp:32 indi/indipac.cpp:17
-#: kstarsactions.cpp:510 kstarsactions.cpp:518 kstarsactions.cpp:528
+#: kstarsactions.cpp:513 kstarsactions.cpp:521 kstarsactions.cpp:531
 #: skycomponents/imageoverlaycomponent.cpp:561
 #, kde-format
 msgid "Error"
@@ -775,7 +775,7 @@ msgstr "Astrometry seadistusfaili lugemise tõrge."
 msgid "Internal Astrometry Configuration File Write Error."
 msgstr "Sisemine Astrometry seadistusfaili kirjutamise tõrge."
 
-#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4043
+#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4110
 #, kde-format
 msgid ""
 "Unable to find dcraw and cjpeg. Please install the required tools to convert "
@@ -1084,12 +1084,12 @@ msgstr "XPlaneti Päikesesüsteemi matkur: %1"
 #: data/qml/whatisinteresting/wiview.qml:146
 #: data/qml/whatisinteresting/wiview.qml:158 dialogs/detaildialog.cpp:212
 #: dialogs/detaildialog.cpp:270 dialogs/detaildialog.cpp:1124
-#: indi/indimount.cpp:832 indi/indimount.cpp:847 options/opssolarsystem.ui:158
+#: indi/indimount.cpp:835 indi/indimount.cpp:850 options/opssolarsystem.ui:158
 #: printing/detailstable.cpp:140 printing/detailstable.cpp:187
 #: printing/pwizobjectselection.cpp:119
 #: skycomponents/planetmoonscomponent.cpp:59
 #: skycomponents/skymapcomposite.cpp:598 skyglpainter.cpp:289
-#: skymapdrawabstract.cpp:446 skyobjects/ksplanet.cpp:179
+#: skymapdrawabstract.cpp:451 skyobjects/ksplanet.cpp:179
 #: skyobjects/ksplanetbase.cpp:270 skyobjects/kssun.cpp:17
 #: skyobjects/satellite.cpp:1473 skyobjects/skyobject.cpp:287
 #: skyobjects/skypoint.cpp:436 skyqpainter.cpp:524 skyqpainter.cpp:548
@@ -1111,7 +1111,7 @@ msgstr "Päike"
 #: auxiliary/xplanetimageviewer.cpp:204
 #: kstarslite/skyitems/skynodes/planetnode.cpp:30 options/opssolarsystem.ui:264
 #: skycomponents/skymapcomposite.cpp:600 skyglpainter.cpp:297
-#: skymapdrawabstract.cpp:448 skyobjects/ksplanet.cpp:124
+#: skymapdrawabstract.cpp:453 skyobjects/ksplanet.cpp:124
 #: skyobjects/ksplanet.cpp:159 skyobjects/ksplanet.cpp:363
 #: skyobjects/ksplanet.cpp:405 skyobjects/ksplanetbase.cpp:146
 #: skyqpainter.cpp:534 tools/conjunctions.cpp:50 tools/ksconjunct.cpp:71
@@ -1127,7 +1127,7 @@ msgstr "Merkuur"
 #. i18n: ectx: property (text), item, widget (QComboBox, PlanetComboBoxBatch)
 #. i18n: ectx: property (text), widget (QCheckBox, checkBox_Venus)
 #: auxiliary/xplanetimageviewer.cpp:204 options/opssolarsystem.ui:140
-#: skycomponents/skymapcomposite.cpp:602 skymapdrawabstract.cpp:450
+#: skycomponents/skymapcomposite.cpp:602 skymapdrawabstract.cpp:455
 #: skyobjects/ksplanet.cpp:127 skyobjects/ksplanet.cpp:161
 #: skyobjects/ksplanet.cpp:369 skyobjects/ksplanet.cpp:409
 #: skyobjects/ksplanetbase.cpp:146 tools/conjunctions.cpp:51
@@ -1164,7 +1164,7 @@ msgstr "Maa"
 #: options/opssolarsystem.ui:220 printing/detailstable.cpp:145
 #: printing/detailstable.cpp:163 printing/detailstable.cpp:174
 #: printing/detailstable.cpp:187 printing/pwizobjectselection.cpp:124
-#: skycomponents/skymapcomposite.cpp:604 skymapdrawabstract.cpp:452
+#: skycomponents/skymapcomposite.cpp:604 skymapdrawabstract.cpp:457
 #: skyobjects/ksmoon.cpp:64 skyobjects/ksplanet.cpp:177
 #: skyobjects/ksplanetbase.cpp:204 skyobjects/ksplanetbase.cpp:270
 #: skyobjects/skyobject.cpp:287 skyobjects/skyobject.cpp:367
@@ -1190,7 +1190,7 @@ msgstr "Kuu"
 #: auxiliary/xplanetimageviewer.cpp:208
 #: kstarslite/skyitems/skynodes/planetnode.cpp:26 options/opssolarsystem.ui:85
 #: skycomponents/skymapcomposite.cpp:606 skyglpainter.cpp:293
-#: skymapdrawabstract.cpp:454 skyobjects/ksplanet.cpp:130
+#: skymapdrawabstract.cpp:459 skyobjects/ksplanet.cpp:130
 #: skyobjects/ksplanet.cpp:163 skyobjects/ksplanet.cpp:373
 #: skyobjects/ksplanet.cpp:417 skyobjects/ksplanetbase.cpp:146
 #: skyqpainter.cpp:530 tools/conjunctions.cpp:52 tools/ksconjunct.cpp:68
@@ -1218,7 +1218,7 @@ msgstr "Deimos"
 #: auxiliary/xplanetimageviewer.cpp:210
 #: kstarslite/skyitems/skynodes/planetnode.cpp:30 options/opssolarsystem.ui:202
 #: skycomponents/skymapcomposite.cpp:608 skyglpainter.cpp:297
-#: skymapdrawabstract.cpp:456 skyobjects/ksplanet.cpp:133
+#: skymapdrawabstract.cpp:461 skyobjects/ksplanet.cpp:133
 #: skyobjects/ksplanet.cpp:165 skyobjects/ksplanet.cpp:377
 #: skyobjects/ksplanet.cpp:421 skyobjects/ksplanetbase.cpp:146
 #: skyqpainter.cpp:534 tools/conjunctions.cpp:53 tools/jmoontool.cpp:107
@@ -1256,7 +1256,7 @@ msgstr "Europa"
 #: auxiliary/xplanetimageviewer.cpp:212
 #: kstarslite/skyitems/skynodes/planetnode.cpp:30 options/opssolarsystem.ui:56
 #: skycomponents/skymapcomposite.cpp:610 skyglpainter.cpp:298 skymap.cpp:1432
-#: skymapdrawabstract.cpp:458 skyobjects/ksplanet.cpp:136
+#: skymapdrawabstract.cpp:463 skyobjects/ksplanet.cpp:136
 #: skyobjects/ksplanet.cpp:167 skyobjects/ksplanet.cpp:381
 #: skyobjects/ksplanet.cpp:425 skyobjects/ksplanetbase.cpp:147
 #: skyobjects/ksplanetbase.cpp:276 skyqpainter.cpp:535
@@ -1318,7 +1318,7 @@ msgstr "Phoebe"
 #. i18n: ectx: property (text), item, widget (QComboBox, PlanetComboBoxBatch)
 #. i18n: ectx: property (text), widget (QCheckBox, checkBox_Uranus)
 #: auxiliary/xplanetimageviewer.cpp:216 options/opssolarsystem.ui:312
-#: skycomponents/skymapcomposite.cpp:612 skymapdrawabstract.cpp:460
+#: skycomponents/skymapcomposite.cpp:612 skymapdrawabstract.cpp:465
 #: skyobjects/ksplanet.cpp:139 skyobjects/ksplanet.cpp:169
 #: skyobjects/ksplanet.cpp:391 skyobjects/ksplanet.cpp:429
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:55
@@ -1359,7 +1359,7 @@ msgstr "Oberon"
 #. i18n: ectx: property (text), item, widget (QComboBox, PlanetComboBoxBatch)
 #. i18n: ectx: property (text), widget (QCheckBox, checkBox_Neptune)
 #: auxiliary/xplanetimageviewer.cpp:220 options/opssolarsystem.ui:280
-#: skycomponents/skymapcomposite.cpp:614 skymapdrawabstract.cpp:462
+#: skycomponents/skymapcomposite.cpp:614 skymapdrawabstract.cpp:467
 #: skyobjects/ksplanet.cpp:142 skyobjects/ksplanet.cpp:171
 #: skyobjects/ksplanet.cpp:395 skyobjects/ksplanet.cpp:433
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:56
@@ -1466,7 +1466,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel_4)
 #. i18n: ectx: property (text), widget (QLabel, rotationLabel)
-#: auxiliary/xplanetimageviewer.cpp:352 dialogs/newfov.ui:1095
+#: auxiliary/xplanetimageviewer.cpp:352 dialogs/newfov.ui:1190
 #: indi/collimationOptions.ui:462
 #, kde-format
 msgid "Rotation:"
@@ -2086,20 +2086,20 @@ msgstr "Olek:"
 #. i18n: ectx: property (text), widget (QLabel, guideStatus)
 #. i18n: ectx: property (text), widget (QLabel, jobStatus)
 #: data/qml/mount/mountbox.qml:1073 ekos/align/polaralignmentassistant.cpp:28
-#: ekos/analyze/analyze.cpp:4483 ekos/auxiliary/buildfilteroffsets.cpp:277
+#: ekos/analyze/analyze.cpp:4483 ekos/auxiliary/buildfilteroffsets.cpp:300
 #: ekos/auxiliary/darklibrary.cpp:89 ekos/auxiliary/ledstatuswidget.cpp:19
 #: ekos/auxiliary/ledstatuswidget.cpp:30 ekos/capture/sequencejob.cpp:36
 #: ekos/ekos.h:20 ekos/ekos.h:71 ekos/ekos.h:118 ekos/ekos.h:138
 #: ekos/ekos.h:161 ekos/ekos.h:198 ekos/guide/guidestatewidget.cpp:178
 #: ekos/guide/guidestatewidget.cpp:185 ekos/guide/guidestatewidget.ui:38
 #: ekos/manager.cpp:1153 ekos/manager/guidemanager.cpp:135
-#: ekos/manager/guidemanager.ui:117 ekos/scheduler/scheduler.cpp:1787
-#: ekos/scheduler/scheduler.cpp:2434 ekos/scheduler/scheduler.cpp:2605
-#: ekos/scheduler/scheduler.cpp:2613 ekos/scheduler/scheduler.cpp:2623
+#: ekos/manager/guidemanager.ui:117 ekos/scheduler/scheduler.cpp:1789
+#: ekos/scheduler/scheduler.cpp:2436 ekos/scheduler/scheduler.cpp:2607
+#: ekos/scheduler/scheduler.cpp:2615 ekos/scheduler/scheduler.cpp:2625
 #: ekos/scheduler/scheduler.ui:1362
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1015
 #: indi/indidome.cpp:21 indi/indidustcap.cpp:17 indi/indimount.cpp:30
-#: indi/indimount.cpp:1619 indi/indipac.cpp:17
+#: indi/indimount.cpp:1622 indi/indipac.cpp:17
 #, kde-format, kde-kuit-format
 msgid "Idle"
 msgstr "Jõude"
@@ -2449,8 +2449,8 @@ msgid "Check if magnitude is unknown"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, magUnknown)
-#: dialogs/addcatalogobject.ui:113 ekos/scheduler/scheduler.cpp:1795
-#: ekos/scheduler/scheduler.cpp:2449
+#: dialogs/addcatalogobject.ui:113 ekos/scheduler/scheduler.cpp:1797
+#: ekos/scheduler/scheduler.cpp:2451
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:272
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:655
 #: fitsviewer/fitshistogram.cpp:781 fitsviewer/fitshistogramcommand.cpp:267
@@ -2702,8 +2702,8 @@ msgstr ""
 #: dialogs/addlinkdialog.cpp:60 ekos/align/align_solution.cpp:454
 #: ekos/align/mountmodel.cpp:273 ekos/align/mountmodel.cpp:399
 #: ekos/capture/camera_jobs.cpp:341 ekos/capture/camera_jobs.cpp:427
-#: ekos/guide/guidedriftgraph.cpp:503 ekos/scheduler/scheduler.cpp:2175
-#: ekos/scheduler/scheduler.cpp:2285 fitsviewer/fitstab.cpp:1625
+#: ekos/guide/guidedriftgraph.cpp:503 ekos/scheduler/scheduler.cpp:2177
+#: ekos/scheduler/scheduler.cpp:2287 fitsviewer/fitstab.cpp:1625
 #: tools/scriptbuilder.cpp:833 tools/scriptbuilder.cpp:931
 #, kde-format
 msgid "Invalid URL"
@@ -2821,7 +2821,7 @@ msgstr "Tähte HD%1 ei leitud."
 #: dialogs/catalogcoloreditor.cpp:109
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:441
 #: ekos/scheduler/scheduler.ui:552 ekos/scheduler/schedulermodulestate.cpp:63
-#: ekos/scheduler/schedulerprocess.cpp:2121
+#: ekos/scheduler/schedulerprocess.cpp:2127
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:210
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:469
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1197
@@ -3259,7 +3259,7 @@ msgstr "Kas kustutada kataloog?"
 #. i18n: ectx: property (text), widget (QLabel, colourLabel)
 #. i18n: ectx: property (text), widget (QLabel, label_12)
 #. i18n: ectx: property (text), widget (QLabel, textLabelXplanetColor)
-#: dialogs/catalogeditform.ui:79 dialogs/newfov.ui:1246
+#: dialogs/catalogeditform.ui:79 dialogs/newfov.ui:1341
 #: indi/collimationOptions.ui:234 oal/equipmentwriter.ui:987
 #: xplanet/opsxplanet.ui:666
 #, kde-format
@@ -3508,7 +3508,7 @@ msgid "Clone..."
 msgstr "Malone"
 
 #. i18n: ectx: property (text), widget (QPushButton, colorButton)
-#: dialogs/catalogsdbui.ui:113 kstarsactions.cpp:1166
+#: dialogs/catalogsdbui.ui:113 kstarsactions.cpp:1169
 #, kde-format
 msgid "Colors"
 msgstr "Värvid"
@@ -3815,7 +3815,7 @@ msgstr "Viidad"
 msgid "Could not add the link."
 msgstr "Faili allalaadimine nurjus."
 
-#: dialogs/detaildialog.cpp:766 kstarsactions.cpp:1193
+#: dialogs/detaildialog.cpp:766 kstarsactions.cpp:1196
 #, kde-format
 msgid "Advanced"
 msgstr "Muu"
@@ -3872,7 +3872,7 @@ msgid "Could not update the user log."
 msgstr "Ei suuda kustutada faili: %1"
 
 #: dialogs/detaildialog.cpp:1104 dialogs/detaildialog.cpp:1136
-#: kstarsactions.cpp:326 tools/flagmanager.cpp:269 tools/flagmanager.cpp:294
+#: kstarsactions.cpp:329 tools/flagmanager.cpp:269 tools/flagmanager.cpp:294
 #: tools/observinglist.cpp:690 tools/observinglist.cpp:712
 #: tools/whatsinteresting/wiview.cpp:343 tools/whatsinteresting/wiview.cpp:368
 #, fuzzy, kde-format
@@ -3881,7 +3881,7 @@ msgid "No connected mounts found."
 msgstr "Ei leitud ühtegi objekti nimega %1."
 
 #: dialogs/detaildialog.cpp:1115 fitsviewer/fitslabel.cpp:495
-#: kstarsactions.cpp:311 tools/observinglist.cpp:701
+#: kstarsactions.cpp:314 tools/observinglist.cpp:701
 #: tools/whatsinteresting/wiview.cpp:354
 #, fuzzy, kde-format
 #| msgid "Telescope %1 is offline. Please connect and retry again."
@@ -3997,7 +3997,7 @@ msgstr "0,0 parsekit"
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
 #: ekos/capture/sequenceeditor.cpp:141 ekos/capture/sequenceeditor.cpp:144
 #: ekos/focus/focus.cpp:455 ekos/focus/focus.ui:1054 ekos/focus/focus.ui:1068
-#: ekos/focus/focus.ui:1082 ekos/guide/guide.cpp:762 ekos/guide/guide.ui:644
+#: ekos/focus/focus.ui:1082 ekos/guide/guide.cpp:771 ekos/guide/guide.ui:644
 #: ekos/guide/guide.ui:768 indi/streamform.ui:447 oal/equipmentwriter.ui:1157
 #, kde-format
 msgid "--"
@@ -4489,7 +4489,7 @@ msgid "Any"
 msgstr "Suvaline"
 
 #: dialogs/finddialog.cpp:38 dialogs/skyobjectsearchadapter.cpp:97
-#: kstarsactions.cpp:1145 kstarsinit.cpp:522
+#: kstarsactions.cpp:1148 kstarsinit.cpp:522
 #: kstarslite/dialogs/finddialoglite.cpp:27
 #: kstarslite/qml/modules/TopMenu.qml:159 tools/astrocalc.cpp:166
 #: tools/conjunctions.cpp:101
@@ -4756,130 +4756,130 @@ msgctxt "@title:window"
 msgid "Set FOV Indicator"
 msgstr "Määra vaatevälja indikaator"
 
-#: dialogs/fovdialog.cpp:180
+#: dialogs/fovdialog.cpp:226
 #, fuzzy, kde-format
 #| msgid "New FOV Indicator"
 msgctxt "@title:window"
 msgid "New FOV Indicator"
 msgstr "Uus vaatevälja indikaator"
 
-#: dialogs/fovdialog.cpp:238
+#: dialogs/fovdialog.cpp:284
 #, kde-format
 msgctxt "Specify the apparent field of view (AFOV) manually"
 msgid "Specify AFOV"
 msgstr "Näiva vaatevälja määramine"
 
-#: dialogs/fovdialog.cpp:239
+#: dialogs/fovdialog.cpp:285
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Ramsden (Typical)"
 msgstr "Ramsden (tüüpiline)"
 
-#: dialogs/fovdialog.cpp:240
+#: dialogs/fovdialog.cpp:286
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Orthoscopic (Typical)"
 msgstr "Ortoskoopiline (tüüpiline)"
 
-#: dialogs/fovdialog.cpp:241
+#: dialogs/fovdialog.cpp:287
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Ploessl (Typical)"
 msgstr "Ploessl (tüüpiline)"
 
-#: dialogs/fovdialog.cpp:242
+#: dialogs/fovdialog.cpp:288
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Erfle (Typical)"
 msgstr "Erfle (tüüpiline)"
 
-#: dialogs/fovdialog.cpp:243
+#: dialogs/fovdialog.cpp:289
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Radian"
 msgstr "Tele Vue Radian"
 
-#: dialogs/fovdialog.cpp:244
+#: dialogs/fovdialog.cpp:290
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Baader Hyperion"
 msgstr "Baader Hyperion"
 
-#: dialogs/fovdialog.cpp:245
+#: dialogs/fovdialog.cpp:291
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Panoptic"
 msgstr "Tele Vue Panoptic"
 
-#: dialogs/fovdialog.cpp:246
+#: dialogs/fovdialog.cpp:292
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Delos"
 msgstr "Tele Vue Delos"
 
-#: dialogs/fovdialog.cpp:247
+#: dialogs/fovdialog.cpp:293
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Meade UWA"
 msgstr "Meade UWA"
 
-#: dialogs/fovdialog.cpp:248
+#: dialogs/fovdialog.cpp:294
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Nagler"
 msgstr "Tele Vue Nagler"
 
-#: dialogs/fovdialog.cpp:249
+#: dialogs/fovdialog.cpp:295
 #, kde-format
 msgctxt "Eyepiece Design / Brand / Name; Optional"
 msgid "Tele Vue Ethos (Typical)"
 msgstr "Tele Vue Ethos (tüüpiline)"
 
-#: dialogs/fovdialog.cpp:253
+#: dialogs/fovdialog.cpp:299
 #, kde-format
 msgid "1000 yards"
 msgstr "1000 jardi"
 
-#: dialogs/fovdialog.cpp:254
+#: dialogs/fovdialog.cpp:300
 #, kde-format
 msgid "1000 meters"
 msgstr "1000 meetrit"
 
 #. i18n: ectx: property (text), widget (QLabel, LabelUnits)
-#: dialogs/fovdialog.cpp:262 dialogs/newfov.ui:732
+#: dialogs/fovdialog.cpp:308 dialogs/newfov.ui:827
 #, kde-format
 msgid "feet"
 msgstr "jalga"
 
-#: dialogs/fovdialog.cpp:262
+#: dialogs/fovdialog.cpp:308
 #, kde-format
 msgid "meters"
 msgstr "meetrit"
 
-#: dialogs/fovdialog.cpp:399
+#: dialogs/fovdialog.cpp:452
 #, fuzzy, kde-format
 #| msgid "Telescope Focal Length Calculator"
 msgctxt "@title:window"
 msgid "Telescope Focal Length Calculator"
 msgstr "Teleskoobi fookuskauguse kalkulaator"
 
-#: dialogs/fovdialog.cpp:416
+#: dialogs/fovdialog.cpp:469
 #, kde-format
 msgctxt "millimeters"
 msgid "mm"
 msgstr "mm"
 
-#: dialogs/fovdialog.cpp:417
+#: dialogs/fovdialog.cpp:470
 #, kde-format
 msgid "inch"
 msgstr "tolli"
 
-#: dialogs/fovdialog.cpp:419
+#: dialogs/fovdialog.cpp:472
 #, kde-format
 msgid "Aperture diameter: "
 msgstr "Ava diameeter: "
 
-#: dialogs/fovdialog.cpp:422
+#: dialogs/fovdialog.cpp:475
 #, kde-format
 msgctxt "F-Number or F-Ratio of optical system"
 msgid "F-Number: "
@@ -4941,6 +4941,38 @@ msgstr "Eemalda esiletõstetud vaatevälja sümbol"
 msgid "Press this button to remove the highlighted FOV symbol from the list."
 msgstr ""
 "Klõps sellele nupule eemaldab esiletõstetud vaatevälja sümboli nimekirjast."
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, MoveUpButton)
+#: dialogs/fovdialog.ui:112
+#, fuzzy, kde-format
+#| msgid "Modify the highlighted FOV symbol"
+msgid "Move the selected FOV symbol up"
+msgstr "Muuda esiletõstetud vaatevälja sümbolit"
+
+#. i18n: ectx: property (text), widget (QPushButton, MoveUpButton)
+#. i18n: ectx: property (toolTip), widget (QPushButton, UpButton)
+#: dialogs/fovdialog.ui:115
+#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:138
+#: tools/scriptbuilder.ui:382
+#, kde-format
+msgid "Move Up"
+msgstr "Liiguta üles"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, MoveDownButton)
+#: dialogs/fovdialog.ui:125
+#, fuzzy, kde-format
+#| msgid "Modify the highlighted FOV symbol"
+msgid "Move the selected FOV symbol down"
+msgstr "Muuda esiletõstetud vaatevälja sümbolit"
+
+#. i18n: ectx: property (text), widget (QPushButton, MoveDownButton)
+#. i18n: ectx: property (toolTip), widget (QPushButton, DownButton)
+#: dialogs/fovdialog.ui:128
+#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:139
+#: tools/scriptbuilder.ui:404
+#, kde-format
+msgid "Move Down"
+msgstr "Liiguta alla"
 
 #: dialogs/locationdialog.cpp:53
 #, fuzzy, kde-format
@@ -5253,8 +5285,8 @@ msgstr "Teleskoobi fookuskaugus:"
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, TLength2)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, LinearFOV)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, RTDiameter)
-#: dialogs/newfov.ui:103 dialogs/newfov.ui:453 dialogs/newfov.ui:698
-#: dialogs/newfov.ui:839
+#: dialogs/newfov.ui:103 dialogs/newfov.ui:512 dialogs/newfov.ui:793
+#: dialogs/newfov.ui:934
 #, kde-format
 msgid "Telescope focal length, in millimeters"
 msgstr "Teleskoobi fookuskaugus (mm)"
@@ -5281,7 +5313,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, label_17)
 #. i18n: ectx: property (text), widget (QLabel, label_29)
 #. i18n: ectx: property (text), widget (QLabel, binoApertureUnit)
-#: dialogs/newfov.ui:134 dialogs/newfov.ui:193 dialogs/newfov.ui:477
+#: dialogs/newfov.ui:134 dialogs/newfov.ui:193 dialogs/newfov.ui:536
 #: oal/equipmentwriter.ui:176 oal/equipmentwriter.ui:232
 #: oal/equipmentwriter.ui:445 oal/equipmentwriter.ui:584
 #: tools/whatsinteresting/wiequipsettings.ui:213
@@ -5315,26 +5347,49 @@ msgstr ""
 "See on üks andmevälju, mis on vajalik vaatevälja sümboli defineerimiseks "
 "teleskoobi okulaari vaateväljale."
 
+#. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorLabel)
+#: dialogs/newfov.ui:218
+#, fuzzy, kde-format
+#| msgctxt "City in Germany"
+#| msgid "Marlow"
+msgid "Barlow:"
+msgstr "Marlow"
+
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, EyeBarlowFactor)
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, CameraBarlowFactor)
+#: dialogs/newfov.ui:227 dialogs/newfov.ui:550
+#, fuzzy, kde-format
+#| msgid "Focal length:"
+msgid "Focal length multiplier"
+msgstr "Fookuskaugus:"
+
+#. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorUnit)
+#. i18n: ectx: property (text), widget (QLabel, CameraBarlowFactorUnit)
+#: dialogs/newfov.ui:252 dialogs/newfov.ui:572
+#, kde-format
+msgid "×"
+msgstr ""
+
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel8_2)
-#: dialogs/newfov.ui:224
+#: dialogs/newfov.ui:283
 #, kde-format
 msgid "Enter the eyepiece's Apparent field-of-view"
 msgstr "Okulaari näiva vaatevälja määramine"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel8_2)
-#: dialogs/newfov.ui:227
+#: dialogs/newfov.ui:286
 #, kde-format
 msgid "Eyepiece AFOV:"
 msgstr "Okulaari näiv vaateväli:"
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, EyeFOV)
-#: dialogs/newfov.ui:272
+#: dialogs/newfov.ui:331
 #, kde-format
 msgid "field-of-view of the eyepiece, in arcminutes"
 msgstr "okulaari vaateväli kaareminutites"
 
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, EyeFOV)
-#: dialogs/newfov.ui:277
+#: dialogs/newfov.ui:336
 #, kde-format
 msgid ""
 "Enter the eyepiece field-of-view angle, in arcminutes.\n"
@@ -5350,20 +5405,20 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_2_2)
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #. i18n: ectx: property (text), widget (QLabel, AngDistLabel_4)
-#: dialogs/newfov.ui:297 ekos/guide/opscalibration.ui:261
+#: dialogs/newfov.ui:356 ekos/guide/opscalibration.ui:261
 #: tools/modcalcangdist.ui:331
 #, kde-format
 msgid "degrees"
 msgstr "kraadides"
 
 #. i18n: ectx: property (text), widget (QPushButton, ComputeTLengthFromFNum1)
-#: dialogs/newfov.ui:328
+#: dialogs/newfov.ui:387
 #, kde-format
 msgid "or compute from F-Number"
 msgstr "või arvuta F-arvu põhjal"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: dialogs/newfov.ui:359
+#: dialogs/newfov.ui:418
 #, kde-format
 msgid ""
 "Note: Panoptic, Nagler, Radian, Delos and Ethos are trademarks of Tele Vue "
@@ -5375,13 +5430,13 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeEyeFOV)
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeCameraFOV)
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeBinocularFOV)
-#: dialogs/newfov.ui:415 dialogs/newfov.ui:629 dialogs/newfov.ui:799
+#: dialogs/newfov.ui:474 dialogs/newfov.ui:724 dialogs/newfov.ui:894
 #, kde-format
 msgid "Compute field-of-view from above data fields"
 msgstr "Arvutab vaatevälja ülaltoodud andmeväljade põhjal"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeEyeFOV)
-#: dialogs/newfov.ui:420
+#: dialogs/newfov.ui:479
 #, kde-format
 msgid ""
 "This button will compute the field-of-view (FOV) angle for a specific "
@@ -5401,16 +5456,16 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, ComputeEyeFOV)
 #. i18n: ectx: property (text), widget (QPushButton, ComputeCameraFOV)
 #. i18n: ectx: property (text), widget (QPushButton, ComputeBinocularFOV)
-#: dialogs/newfov.ui:423 dialogs/newfov.ui:637 dialogs/newfov.ui:807
+#: dialogs/newfov.ui:482 dialogs/newfov.ui:732 dialogs/newfov.ui:902
 #, kde-format
 msgid "Compute FOV"
 msgstr "Arvuta vaateväli"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab2)
 #. i18n: ectx: property (text), widget (QLabel, indiCameraLabel)
-#: dialogs/newfov.ui:433 ekos/align/aligndiagnosis.cpp:557
+#: dialogs/newfov.ui:492 ekos/align/aligndiagnosis.cpp:557
 #: ekos/align/aligndiagnosis.cpp:1327 ekos/analyze/analyze.cpp:2807
-#: ekos/auxiliary/opticaltrainmanager.cpp:1414
+#: ekos/auxiliary/opticaltrainmanager.cpp:1422
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:169
 #: ekos/focus/focusdiagnosis.cpp:429 ekos/manager.cpp:2594
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:487
@@ -5419,7 +5474,7 @@ msgid "Camera"
 msgstr "Kaamera"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel5_2)
-#: dialogs/newfov.ui:443
+#: dialogs/newfov.ui:502
 #, kde-format
 msgid "Telescope Focal length:"
 msgstr "Teleskoobi fookuskaugus:"
@@ -5427,7 +5482,7 @@ msgstr "Teleskoobi fookuskaugus:"
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, TLength2)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, LinearFOV)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, RTDiameter)
-#: dialogs/newfov.ui:458 dialogs/newfov.ui:703 dialogs/newfov.ui:844
+#: dialogs/newfov.ui:517 dialogs/newfov.ui:798 dialogs/newfov.ui:939
 #, kde-format
 msgid ""
 "Enter the telescope focal length, in millimeters.\n"
@@ -5440,8 +5495,15 @@ msgstr ""
 "See on üks andmevälju, mis on vajalik vaatevälja sümboli defineerimiseks "
 "teleskoobiga ühendatud kaamera vaateväljale."
 
+#. i18n: ectx: property (text), widget (QLabel, CameraBarlowFactorLabel)
+#. i18n: ectx: property (text), widget (QLabel, reducerLabel)
+#: dialogs/newfov.ui:543 ekos/auxiliary/opticaltrains.ui:232
+#, kde-format
+msgid "Reducer/Barlow:"
+msgstr ""
+
 #. i18n: ectx: property (text), widget (QLabel, label_8)
-#: dialogs/newfov.ui:484
+#: dialogs/newfov.ui:579
 #, kde-format
 msgid "Camera W:"
 msgstr ""
@@ -5450,7 +5512,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, label_11)
 #. i18n: ectx: property (text), widget (QLabel, textLabel1_16)
 #. i18n: ectx: property (text), widget (QLabel, captureBinXLabel)
-#: dialogs/newfov.ui:504 dialogs/newfov.ui:559 ekos/capture/camera.ui:485
+#: dialogs/newfov.ui:599 dialogs/newfov.ui:654 ekos/capture/camera.ui:485
 #: ekos/capture/camera.ui:609
 #, kde-format
 msgid "H:"
@@ -5462,7 +5524,7 @@ msgstr "K:"
 #. i18n: ectx: property (text), widget (QLabel, l_22)
 #. i18n: ectx: property (text), widget (QLabel, label_7)
 #. i18n: ectx: property (text), widget (QLabel, label_21)
-#: dialogs/newfov.ui:521 ekos/capture/limits.ui:384
+#: dialogs/newfov.ui:616 ekos/capture/limits.ui:384
 #: ekos/guide/manualdither.ui:48 ekos/guide/opsdither.ui:109
 #: ekos/guide/opsdither.ui:133 ekos/guide/opsguide.ui:667
 #: xplanet/opsxplanet.ui:140
@@ -5471,7 +5533,7 @@ msgid "pixels"
 msgstr "pikslit"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel9)
-#: dialogs/newfov.ui:528
+#: dialogs/newfov.ui:623
 #, kde-format
 msgid "Pixel W:"
 msgstr ""
@@ -5479,7 +5541,7 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, cameraPixelSizeW)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, cameraPixelSizeH)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, WaveLength)
-#: dialogs/newfov.ui:538 dialogs/newfov.ui:569 dialogs/newfov.ui:894
+#: dialogs/newfov.ui:633 dialogs/newfov.ui:664 dialogs/newfov.ui:989
 #, kde-format
 msgid "Size of chip or film, in millimeters"
 msgstr "Kiibi või filmi suurus (mm)"
@@ -5487,7 +5549,7 @@ msgstr "Kiibi või filmi suurus (mm)"
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, cameraPixelSizeW)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, cameraPixelSizeH)
 #. i18n: ectx: property (whatsThis), widget (QDoubleSpinBox, WaveLength)
-#: dialogs/newfov.ui:543 dialogs/newfov.ui:574 dialogs/newfov.ui:899
+#: dialogs/newfov.ui:638 dialogs/newfov.ui:669 dialogs/newfov.ui:994
 #, kde-format
 msgid ""
 "Enter the physical size of the CCD chip or film negative.\n"
@@ -5501,13 +5563,13 @@ msgstr ""
 "teleskoobiga ühendatud kaamera vaateväljaga."
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_3_2)
-#: dialogs/newfov.ui:590
+#: dialogs/newfov.ui:685
 #, kde-format
 msgid "µm"
 msgstr "µm"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeCameraFOV)
-#: dialogs/newfov.ui:634
+#: dialogs/newfov.ui:729
 #, kde-format
 msgid ""
 "This button will compute the field-of-view (FOV) angle for a specific camera/"
@@ -5524,31 +5586,31 @@ msgstr ""
 "Leitud vaatevälja nurka (kaareminutites) näidatakse väljal \"Vaateväli\"."
 
 #. i18n: ectx: property (text), widget (QPushButton, DetectFromINDI)
-#: dialogs/newfov.ui:650
+#: dialogs/newfov.ui:745
 #, kde-format
 msgid "Detect from Ekos"
 msgstr "Tuvasta Ekosest"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab3)
-#: dialogs/newfov.ui:676
+#: dialogs/newfov.ui:771
 #, kde-format
 msgid "Binocular"
 msgstr "Binokkel"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel15_3)
-#: dialogs/newfov.ui:686
+#: dialogs/newfov.ui:781
 #, kde-format
 msgid "Field of View:"
 msgstr "Vaateväli:"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel9_31)
-#: dialogs/newfov.ui:741
+#: dialogs/newfov.ui:836
 #, kde-format
 msgid "At a distance of:"
 msgstr "Kaugusel:"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeBinocularFOV)
-#: dialogs/newfov.ui:804
+#: dialogs/newfov.ui:899
 #, kde-format
 msgid ""
 "This button will compute the field-of-view (FOV) angle for a binocular.  You "
@@ -5563,44 +5625,44 @@ msgstr ""
 "Leitud vaatevälja nurka (kaareminutites) näidatakse väljal \"Vaateväli\"."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab4)
-#: dialogs/newfov.ui:817
+#: dialogs/newfov.ui:912
 #, kde-format
 msgid "Radio Telescope"
 msgstr "Raadioteleskoop"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel5_2_3)
-#: dialogs/newfov.ui:827
+#: dialogs/newfov.ui:922
 #, kde-format
 msgid "Radio Telescope diameter:"
 msgstr "Raadioteleskoobi diameeter:"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_3_4)
-#: dialogs/newfov.ui:873
+#: dialogs/newfov.ui:968
 #, kde-format
 msgid "m"
 msgstr "m"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel9_3)
 #. i18n: ectx: property (text), widget (QLabel, label_23)
-#: dialogs/newfov.ui:882 oal/equipmentwriter.ui:1129
+#: dialogs/newfov.ui:977 oal/equipmentwriter.ui:1129
 #, kde-format
 msgid "Wavelength:"
 msgstr "Lainepikkus:"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel6_2_3_2_3)
-#: dialogs/newfov.ui:916
+#: dialogs/newfov.ui:1011
 #, kde-format
 msgid "cm"
 msgstr "cm"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, ComputeHPBW)
-#: dialogs/newfov.ui:991
+#: dialogs/newfov.ui:1086
 #, kde-format
 msgid "Compute radiotelescope HPBW from above data fields"
 msgstr "Arvutab raadioteleskoobi HPBW ülaltoodud andmeväljade põhjal"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, ComputeHPBW)
-#: dialogs/newfov.ui:996
+#: dialogs/newfov.ui:1091
 #, kde-format
 msgid ""
 "This button will compute the Half Power Beam Width (HPBW) angle for a "
@@ -5619,7 +5681,7 @@ msgstr ""
 "Leitud HPBW nurka (kaareminutites) näidatakse väljal \"Vaateväli\"."
 
 #. i18n: ectx: property (text), widget (QPushButton, ComputeHPBW)
-#: dialogs/newfov.ui:999
+#: dialogs/newfov.ui:1094
 #, kde-format
 msgid "Compute HPBW"
 msgstr "Arvuta HPBW"
@@ -5629,20 +5691,20 @@ msgstr "Arvuta HPBW"
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #. i18n: ectx: property (text), widget (QLabel, labelSuccessThresholdUnit)
-#: dialogs/newfov.ui:1017 dialogs/newfov.ui:1027 dialogs/newfov.ui:1034
-#: dialogs/newfov.ui:1061 ekos/align/opsalign.ui:329 ekos/align/opsalign.ui:456
+#: dialogs/newfov.ui:1112 dialogs/newfov.ui:1122 dialogs/newfov.ui:1129
+#: dialogs/newfov.ui:1156 ekos/align/opsalign.ui:329 ekos/align/opsalign.ui:456
 #, kde-format
 msgid "arcmin"
 msgstr "kaareminutit"
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel)
-#: dialogs/newfov.ui:1041
+#: dialogs/newfov.ui:1136
 #, kde-format
 msgid "Field of view:"
 msgstr "Vaateväli:"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditRotation)
-#: dialogs/newfov.ui:1048
+#: dialogs/newfov.ui:1143
 #, kde-format
 msgid ""
 "<p>Frame rotation with respect to Celestial Pole. Zero degrees indicates "
@@ -5665,7 +5727,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLineEdit, deOffset)
 #. i18n: ectx: property (text), widget (QLabel, ImageSNR)
 #. i18n: ectx: property (text), widget (QLabel, PositionAngle)
-#: dialogs/newfov.ui:1054 dialogs/newfov.ui:1074 dialogs/newfov.ui:1137
+#: dialogs/newfov.ui:1149 dialogs/newfov.ui:1169 dialogs/newfov.ui:1232
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:641
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:692
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:702
@@ -5681,31 +5743,31 @@ msgid "0"
 msgstr "0"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditOffsetY)
-#: dialogs/newfov.ui:1068
+#: dialogs/newfov.ui:1163
 #, kde-format
 msgid "Desired vertical offset in arcminutes"
 msgstr "Soovitud nihe püstsuunas kaareminutites"
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel_3)
-#: dialogs/newfov.ui:1081
+#: dialogs/newfov.ui:1176
 #, kde-format
 msgid "Offset Y:"
 msgstr "Y-nihe:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_7)
-#: dialogs/newfov.ui:1088
+#: dialogs/newfov.ui:1183
 #, kde-format
 msgid "Degrees E of N"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditX)
-#: dialogs/newfov.ui:1102
+#: dialogs/newfov.ui:1197
 #, kde-format
 msgid "Desired field-of-view size, in arcminutes"
 msgstr "Soovitud vaatevälja suurus kaareminutites"
 
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, FOVEditX)
-#: dialogs/newfov.ui:1107
+#: dialogs/newfov.ui:1202
 #, kde-format
 msgid ""
 "Enter the desired angular size for the field-of-view (FOV) symbol.\n"
@@ -5719,55 +5781,55 @@ msgstr ""
 "\"Kaamera\" konkreetse okulaari või kaamera nurgasuuruse leidmiseks."
 
 #. i18n: ectx: property (text), widget (QLabel, fieldoFviewLabel_2)
-#: dialogs/newfov.ui:1114
+#: dialogs/newfov.ui:1209
 #, kde-format
 msgid "Offset X:"
 msgstr "X-nihe:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: dialogs/newfov.ui:1121
+#: dialogs/newfov.ui:1216
 #, kde-format
 msgid " x "
 msgstr " x "
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, FOVEditOffsetX)
-#: dialogs/newfov.ui:1131
+#: dialogs/newfov.ui:1226
 #, kde-format
 msgid "Desired horizontal offset in arcminutes"
 msgstr "Soovitud nihe rõhtsuunas kaareminutites"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, FOVLockCP)
-#: dialogs/newfov.ui:1144
+#: dialogs/newfov.ui:1239
 #, kde-format
 msgid "Rotation is performed with respect to the celestial pole."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, FOVLockCP)
-#: dialogs/newfov.ui:1150
+#: dialogs/newfov.ui:1245
 #, kde-format
 msgid "Lock to Celestial Pole"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (KColorButton, ColorButton)
-#: dialogs/newfov.ui:1226
+#: dialogs/newfov.ui:1321
 #, kde-format
 msgid "Select color for the field-of-view symbol"
 msgstr "Vaatevälja sümboli värv"
 
 #. i18n: ectx: property (whatsThis), widget (KColorButton, ColorButton)
-#: dialogs/newfov.ui:1229
+#: dialogs/newfov.ui:1324
 #, kde-format
 msgid "Select a color for the field-of-view (FOV) symbol."
 msgstr "Vaatevälja sümboli värv."
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1253
+#: dialogs/newfov.ui:1348
 #, kde-format
 msgid "Select a shape for the field-of-view symbol"
 msgstr "Vaatevälja sümboli kuju"
 
 #. i18n: ectx: property (whatsThis), widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1258
+#: dialogs/newfov.ui:1353
 #, kde-format
 msgid ""
 "Select a shape for the field-of-view (FOV) symbol.  The possible shapes "
@@ -5780,7 +5842,7 @@ msgstr ""
 "ring, ruut, rist, täpp."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1262
+#: dialogs/newfov.ui:1357
 #, kde-format
 msgid "Rectangle"
 msgstr "Ristkülik"
@@ -5788,32 +5850,32 @@ msgstr "Ristkülik"
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
 #. i18n: ectx: property (text), item, widget (QComboBox, apertureShape)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_DefaultCursor)
-#: dialogs/newfov.ui:1267 ekos/auxiliary/stellarsolverprofileeditor.ui:514
+#: dialogs/newfov.ui:1362 ekos/auxiliary/stellarsolverprofileeditor.ui:514
 #: options/opsadvanced.ui:558
 #, kde-format
 msgid "Circle"
 msgstr "Ring"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1272
+#: dialogs/newfov.ui:1367
 #, kde-format
 msgid "Crosshairs"
 msgstr "Rist"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1277
+#: dialogs/newfov.ui:1372
 #, kde-format
 msgid "Bullseye"
 msgstr "Täpp"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, ShapeBox)
-#: dialogs/newfov.ui:1282
+#: dialogs/newfov.ui:1377
 #, kde-format
 msgid "Semitransparent circle"
 msgstr "Poolläbipaistev ring"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel7)
-#: dialogs/newfov.ui:1290
+#: dialogs/newfov.ui:1385
 #, kde-format
 msgid "Shape:"
 msgstr "Kuju:"
@@ -6337,9 +6399,9 @@ msgstr ""
 
 #: ekos/align/align.cpp:277 ekos/analyze/analyze.cpp:5141
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
-#: ekos/guide/guide.cpp:1529 ekos/manager.cpp:2542 ekos/mount/mount.cpp:780
+#: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2542 ekos/mount/mount.cpp:780
 #: ekos/observatory/observatory.cpp:1048
-#: ekos/scheduler/schedulerprocess.cpp:3940
+#: ekos/scheduler/schedulerprocess.cpp:3946
 #, kde-format
 msgctxt "log entry; %1 is the date, %2 is the text"
 msgid "%1 %2"
@@ -6390,7 +6452,7 @@ msgstr "Laadi ja lohista..."
 #. i18n: ectx: property (text), widget (QPushButton, stopButton)
 #: ekos/align/align.ui:148 ekos/align/polaralignmentassistant.ui:823
 #: ekos/align/polaralignmentassistant.ui:826
-#: ekos/auxiliary/buildfilteroffsets.cpp:245 ekos/auxiliary/darklibrary.ui:585
+#: ekos/auxiliary/buildfilteroffsets.cpp:255 ekos/auxiliary/darklibrary.ui:585
 #: ekos/focus/focus.ui:173 ekos/guide/aiguidewizard.cpp:340
 #: ekos/guide/aiguidewizard.cpp:500 ekos/guide/aiguidewizard.cpp:519
 #: ekos/guide/aiguidewizard.ui:233 ekos/guide/guide.ui:270 ekos/manager.cpp:286
@@ -6933,7 +6995,7 @@ msgstr ""
 msgid "Dustcap error detected. Aborting alignment."
 msgstr ""
 
-#: ekos/align/align_devices.cpp:354 ekos/focus/focus.cpp:6026
+#: ekos/align/align_devices.cpp:354 ekos/focus/focus.cpp:6047
 #, fuzzy, kde-format
 #| msgid "%1 is parked."
 msgid "Dustcap device %1 removed."
@@ -7118,21 +7180,21 @@ msgstr ""
 msgid "The default solver profile was not found."
 msgstr ""
 
-#: ekos/align/align_fov.cpp:106
+#: ekos/align/align_fov.cpp:101
 #, kde-format
 msgid ""
 "Effective telescope focal length is updated to %1 mm (FL: %2 Reducer: %3 W: "
 "%4 Pitch: %5 FOVW: %6)."
 msgstr ""
 
-#: ekos/align/align_fov.cpp:154
+#: ekos/align/align_fov.cpp:150
 #, kde-format
 msgid ""
 "Warning! The calculated field of view (%1) is out of bounds. Ensure the "
 "telescope focal length and camera pixel size are correct."
 msgstr ""
 
-#: ekos/align/align_fov.cpp:193
+#: ekos/align/align_fov.cpp:164
 #, kde-format
 msgid ""
 "<p>Effective field of view size in arcminutes.</p><p>Please capture and "
@@ -7140,12 +7202,12 @@ msgid ""
 "p><p>Calculated FOV: %1</p>"
 msgstr ""
 
-#: ekos/align/align_fov.cpp:202
+#: ekos/align/align_fov.cpp:175
 #, kde-format
 msgid "<p>Effective field of view size in arcminutes.</p>"
 msgstr "<p>Tõhus vaatevälja suurus kaareminutites.</p>"
 
-#: ekos/align/align_fov.cpp:550
+#: ekos/align/align_fov.cpp:563
 #, kde-format
 msgid "Invalid FOV."
 msgstr "Vigane vaateväli."
@@ -7337,7 +7399,7 @@ msgid "dDE (arcsec)"
 msgstr ""
 
 #: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:723
-#: ekos/focus/focus.cpp:6106
+#: ekos/focus/focus.cpp:6127
 #, kde-format
 msgid "Filter operation failed."
 msgstr "Filtritoiming nurjus."
@@ -7347,7 +7409,7 @@ msgstr "Filtritoiming nurjus."
 msgid "Changing focus offset by %1 steps..."
 msgstr ""
 
-#: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:631
+#: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:638
 #: ekos/capture/camera.cpp:592
 #, kde-format
 msgid "Changing filter to %1..."
@@ -7394,7 +7456,7 @@ msgstr "Lahenduspunktide eksport"
 #: ekos/align/align_solution.cpp:453 ekos/align/mountmodel.cpp:272
 #: ekos/align/mountmodel.cpp:398 ekos/capture/camera_jobs.cpp:340
 #: ekos/capture/camera_jobs.cpp:426 ekos/guide/guidedriftgraph.cpp:502
-#: ekos/scheduler/scheduler.cpp:2174 ekos/scheduler/scheduler.cpp:2284
+#: ekos/scheduler/scheduler.cpp:2176 ekos/scheduler/scheduler.cpp:2286
 #: fitsviewer/fitstab.cpp:1624 tools/scriptbuilder.cpp:833
 #: tools/scriptbuilder.cpp:930
 #, kde-format
@@ -7403,8 +7465,8 @@ msgstr "Vigane URL: %1"
 
 #: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:409
 #: ekos/capture/sequencequeue.cpp:259 ekos/guide/guidedriftgraph.cpp:511
-#: ekos/scheduler/schedulerprocess.cpp:3280
-#: ekos/scheduler/schedulerprocess.cpp:4932
+#: ekos/scheduler/schedulerprocess.cpp:3286
+#: ekos/scheduler/schedulerprocess.cpp:4940
 #, kde-format
 msgid "Unable to write to file %1"
 msgstr "Faili %1 pole võimalik kirjutada"
@@ -7412,11 +7474,11 @@ msgstr "Faili %1 pole võimalik kirjutada"
 #: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:292
 #: ekos/align/mountmodel.cpp:410 ekos/capture/camera_jobs.cpp:356
 #: ekos/capture/cameraprocess.cpp:3332 ekos/capture/sequencequeue.cpp:33
-#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3281
-#: ekos/scheduler/schedulerprocess.cpp:3763
-#: ekos/scheduler/schedulerprocess.cpp:4933
-#: ekos/scheduler/schedulerprocess.cpp:4948 indi/drivermanager.cpp:1589
-#: indi/indidriver.cpp:921 kstarsactions.cpp:1468 oal/execute.cpp:321
+#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3287
+#: ekos/scheduler/schedulerprocess.cpp:3769
+#: ekos/scheduler/schedulerprocess.cpp:4941
+#: ekos/scheduler/schedulerprocess.cpp:4956 indi/drivermanager.cpp:1589
+#: indi/indidriver.cpp:921 kstarsactions.cpp:1489 oal/execute.cpp:321
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
 #: tools/modcalcgalcoord.cpp:191 tools/modcalcgeodcoord.cpp:231
@@ -7463,7 +7525,7 @@ msgstr "Temperatuuriks määratakse %1 C..."
 msgid "Error: No camera detected."
 msgstr ""
 
-#: ekos/align/align_solver.cpp:97 ekos/guide/guide.cpp:893
+#: ekos/align/align_solver.cpp:97 ekos/guide/guide.cpp:902
 #, fuzzy, kde-format
 #| msgid "Error: Lost connection to Focuser."
 msgid "Error: lost connection to camera."
@@ -7520,7 +7582,7 @@ msgid "Error: image transfer is disabled for camera %1."
 msgstr "Sellel kaameral on piltide ülekanne keelatud. Kas lubada see?"
 
 #: ekos/align/align_solver.cpp:182 ekos/capture/cameraprocess.cpp:296
-#: ekos/capture/cameraprocess.cpp:740 ekos/focus/focus.cpp:6225
+#: ekos/capture/cameraprocess.cpp:740 ekos/focus/focus.cpp:6246
 #, kde-format
 msgid ""
 "Image transfer is disabled for this camera. Would you like to enable it?"
@@ -7588,7 +7650,7 @@ msgid "Capturing image..."
 msgstr "Pildi tegemine..."
 
 #: ekos/align/align_solver.cpp:464 ekos/auxiliary/ledstatuswidget.cpp:74
-#: ekos/focus/focus.cpp:3263
+#: ekos/focus/focus.cpp:3307
 #, kde-format
 msgid "Image received."
 msgstr "Saadi pilt."
@@ -7775,20 +7837,20 @@ msgid ""
 msgstr ""
 
 #: ekos/align/align_solver.cpp:1368 ekos/capture/cameraprocess.cpp:2317
-#: ekos/focus/focus.cpp:6280
+#: ekos/focus/focus.cpp:6301
 #, kde-format
 msgid "Exposure timeout. Aborting..."
 msgstr ""
 
-#: ekos/align/align_solver.cpp:1378 ekos/focus/focus.cpp:6287
-#: ekos/guide/guide.cpp:1237
+#: ekos/align/align_solver.cpp:1378 ekos/focus/focus.cpp:6308
+#: ekos/guide/guide.cpp:1246
 #, fuzzy, kde-format
 #| msgid "Exposure timeout. Aborting Calibration."
 msgid "Exposure timeout. Too many. Restarting driver."
 msgstr "Säritamine läks üle aja. Kalibreerimisest loobuti."
 
 #: ekos/align/align_solver.cpp:1398 ekos/capture/cameraprocess.cpp:2351
-#: ekos/focus/focus.cpp:6301 ekos/guide/guide.cpp:1200
+#: ekos/focus/focus.cpp:6322 ekos/guide/guide.cpp:1209
 #, kde-format
 msgid "Exposure timeout. Restarting exposure..."
 msgstr ""
@@ -8406,7 +8468,7 @@ msgstr "Lohistamine nurjus."
 #. i18n: ectx: property (text), widget (QLabel, mountLabel)
 #: ekos/align/aligndiagnosis.cpp:561 ekos/align/pushtoassistant.ui:206
 #: ekos/analyze/analyze.cpp:2918 ekos/auxiliary/opslogs.ui:77
-#: ekos/auxiliary/opslogs.ui:413 ekos/auxiliary/opticaltrainmanager.cpp:1413
+#: ekos/auxiliary/opslogs.ui:413 ekos/auxiliary/opticaltrainmanager.cpp:1421
 #: ekos/manager.cpp:2883 ekos/manager.ui:778
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:485
 #, kde-format
@@ -9187,8 +9249,8 @@ msgstr "Ekose ajastamisloendi avamine"
 
 #: ekos/align/mountmodel.cpp:291 ekos/capture/camera_jobs.cpp:355
 #: ekos/capture/cameraprocess.cpp:3331 ekos/capture/sequencequeue.cpp:32
-#: ekos/scheduler/schedulerprocess.cpp:3762
-#: ekos/scheduler/schedulerprocess.cpp:4947
+#: ekos/scheduler/schedulerprocess.cpp:3768
+#: ekos/scheduler/schedulerprocess.cpp:4955
 #, kde-format
 msgid "Unable to open file %1"
 msgstr "Faili %1 avamine nurjus"
@@ -11629,6 +11691,69 @@ msgstr "API võti"
 msgid "API Key:"
 msgstr "API võti:"
 
+#: ekos/align/paccorrectionplanner.cpp:53
+#, kde-format
+msgid "PAC: Az error increase confirmed (%1' → %2') – reversing Az direction."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:59
+#, kde-format
+msgid ""
+"PAC: Az error increase not confirmed (likely noise) – keeping original "
+"direction."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:66
+#, kde-format
+msgid ""
+"PAC: Alt error increase confirmed (%1' → %2') – reversing Alt direction."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:72
+#, kde-format
+msgid ""
+"PAC: Alt error increase not confirmed (likely noise) – keeping original "
+"direction."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:97
+#, kde-format
+msgid ""
+"PAC: No improvement for %1 consecutive iteration(s) (best: %2', current: "
+"%3')."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:103
+#, kde-format
+msgid ""
+"PAC: No improvement after %1 consecutive iterations. Best error reached: "
+"%2'. Stopping polar alignment."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:120
+#, kde-format
+msgid ""
+"PAC: Az error increased (%1' → %2') – re-solving to confirm before direction "
+"change."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:127
+#, kde-format
+msgid ""
+"PAC: Alt error increased (%1' → %2') – re-solving to confirm before "
+"direction change."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:158
+#, kde-format
+msgid "PAC: Az error %1' is below %2', not correcting azimuth."
+msgstr ""
+
+#: ekos/align/paccorrectionplanner.cpp:165
+#, kde-format
+msgid "PAC: Alt error %1' is below %2', not correcting altitude."
+msgstr ""
+
 #: ekos/align/polaralignmentassistant.cpp:29
 #, kde-format
 msgid "First Capture"
@@ -11812,41 +11937,41 @@ msgstr ""
 msgid "Second manual rotation done."
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1143
+#: ekos/align/polaralignmentassistant.cpp:1134
 #, kde-format
 msgid ""
 "Mount is synced to celestial pole. You can now continue Polar Alignment "
 "Assistant procedure."
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1162
+#: ekos/align/polaralignmentassistant.cpp:1153
 #, kde-format
 msgid "Please wait while WCS data is processed..."
 msgstr "Palun oota, kuni WCS-i andmeid töödeldakse ..."
 
-#: ekos/align/polaralignmentassistant.cpp:1193
+#: ekos/align/polaralignmentassistant.cpp:1184
 #, kde-format
 msgid "WCS data processing is complete."
 msgstr "WCS-i andmed on töödeldud."
 
-#: ekos/align/polaralignmentassistant.cpp:1202
+#: ekos/align/polaralignmentassistant.cpp:1193
 #, kde-format
 msgid "WCS info is now valid. Capturing next frame..."
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1244
+#: ekos/align/polaralignmentassistant.cpp:1235
 #, kde-format
 msgid "Failed to process World Coordinate System: %1. Try again."
 msgstr "WCS-i töötlemine nurjus: %1. Proovi uuesti."
 
-#: ekos/align/polaralignmentassistant.cpp:1262
+#: ekos/align/polaralignmentassistant.cpp:1253
 #, fuzzy, kde-format
 #| msgid "Failed to find solver properties."
 msgid "PAA: Failed to find the RA axis. Quitting."
 msgstr "Lahendaja omadusi ei leitud."
 
 #. i18n: ectx: property (text), widget (QLabel, PAHMessageText)
-#: ekos/align/polaralignmentassistant.cpp:1293
+#: ekos/align/polaralignmentassistant.cpp:1284
 #: ekos/align/polaralignmentassistant.ui:216
 #, kde-format
 msgid ""
@@ -11856,65 +11981,65 @@ msgstr ""
 "<p>Nõustaja vajab lahenduse leidmiseks kolme pilti. Ekos teeb nüüd esimese "
 "pildi ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1295
+#: ekos/align/polaralignmentassistant.cpp:1286
 #, fuzzy, kde-format
 #| msgid "<p>Capturing the second image...</p>"
 msgid "<p>Solving the <i>first</i> image...</p>"
 msgstr "<p>Teise pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1297
+#: ekos/align/polaralignmentassistant.cpp:1288
 #, fuzzy, kde-format
 #| msgid "<p>Capturing the <i>third</i> and final image...</p>"
 msgid "<p>Executing the <i>first</i> mount rotation...</p>"
 msgstr "<p><i>Kolmanda</i> ja viimase pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1299
+#: ekos/align/polaralignmentassistant.cpp:1290
 #, kde-format
 msgid "<p>Settling after the <i>first</i> mount rotation.</p>"
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1301
+#: ekos/align/polaralignmentassistant.cpp:1292
 #, fuzzy, kde-format
 #| msgid "<p>Capturing the second image...</p>"
 msgid "<p>Settling after the <i>second</i> mount rotation.</p>"
 msgstr "<p>Teise pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1303
+#: ekos/align/polaralignmentassistant.cpp:1294
 #, kde-format
 msgid "<p>Capturing the second image...</p>"
 msgstr "<p>Teise pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1305
+#: ekos/align/polaralignmentassistant.cpp:1296
 #, fuzzy, kde-format
 #| msgid "<p>Capturing the second image...</p>"
 msgid "<p>Solving the <i>second</i> image...</p>"
 msgstr "<p>Teise pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1307
+#: ekos/align/polaralignmentassistant.cpp:1298
 #, fuzzy, kde-format
 #| msgid "<p>Capturing the second image...</p>"
 msgid "<p>Executing the <i>second</i> mount rotation...</p>"
 msgstr "<p>Teise pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1309
+#: ekos/align/polaralignmentassistant.cpp:1300
 #, kde-format
 msgid "<p>Capturing the <i>third</i> and final image...</p>"
 msgstr "<p><i>Kolmanda</i> ja viimase pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1311
+#: ekos/align/polaralignmentassistant.cpp:1302
 #, fuzzy, kde-format
 #| msgid "<p>Capturing the second image...</p>"
 msgid "<p>Solving the <i>third</i> image...</p>"
 msgstr "<p>Teise pildi tegemine ...</p>"
 
-#: ekos/align/polaralignmentassistant.cpp:1314
+#: ekos/align/polaralignmentassistant.cpp:1305
 #, kde-format
 msgid ""
 "<p>Choose your exposure time & select an adjustment method. Then click "
 "<i>refresh</i> to begin adjustments.</p>"
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1316
+#: ekos/align/polaralignmentassistant.cpp:1307
 #, kde-format
 msgid ""
 "<p>Choose your exposure time & select an adjustment method. Click "
@@ -11923,7 +12048,7 @@ msgid ""
 "<i>MoveStar & Calc Error</i> method to estimate the remaining error.</p>"
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1319
+#: ekos/align/polaralignmentassistant.cpp:1310
 #, kde-format
 msgid ""
 "<p>Adjust mount's <i>Altitude and Azimuth knobs</i> to reduce the polar "
@@ -11932,7 +12057,7 @@ msgid ""
 "you're finished.</p>"
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1321
+#: ekos/align/polaralignmentassistant.cpp:1312
 #, kde-format
 msgid ""
 "<p>Adjust mount's <i>Altitude knob</i> to move the star along the yellow "
@@ -11941,108 +12066,45 @@ msgid ""
 "<i>Stop</i> when the star is centered.</p>"
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1337
+#: ekos/align/polaralignmentassistant.cpp:1328
 #, kde-format
 msgid "Cannot change to MoveStar algorithm once refresh has begun"
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1371
+#: ekos/align/polaralignmentassistant.cpp:1362
 #, fuzzy, kde-format
 #| msgid "Polar Alignment Measurement"
 msgid "PAC: Polar Alignment Corrector connected."
 msgstr "Polaarjoonduse mõõtmine"
 
-#: ekos/align/polaralignmentassistant.cpp:1384
+#: ekos/align/polaralignmentassistant.cpp:1375
 #, kde-format
 msgid "PAC: Correction in progress – adjusting azimuth and altitude axes..."
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1391
+#: ekos/align/polaralignmentassistant.cpp:1382
 #, kde-format
 msgid "PAC: Correction applied. Capturing next image to verify alignment..."
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1397
+#: ekos/align/polaralignmentassistant.cpp:1388
 #, fuzzy, kde-format
 #| msgid "Processing solution for polar alignment..."
 msgid "PAC: Correction failed. Stopping polar alignment."
 msgstr "Polaarjoonduse lahenduse töötlemine..."
 
-#: ekos/align/polaralignmentassistant.cpp:1428
+#: ekos/align/polaralignmentassistant.cpp:1419
 #, kde-format
 msgid ""
 "PAC: Polar alignment successful! Total error %1' is within threshold %2'."
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1439
+#: ekos/align/polaralignmentassistant.cpp:1430
 #, kde-format
 msgid "PAC: Correction timeout (%1s) reached. Total error is %2'. Stopping."
 msgstr ""
 
-#: ekos/align/polaralignmentassistant.cpp:1469
-#, kde-format
-msgid "PAC: Az error increase confirmed (%1' → %2') – reversing Az direction."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1475
-#, kde-format
-msgid ""
-"PAC: Az error increase not confirmed (likely noise) – keeping original "
-"direction."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1482
-#, kde-format
-msgid ""
-"PAC: Alt error increase confirmed (%1' → %2') – reversing Alt direction."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1488
-#, kde-format
-msgid ""
-"PAC: Alt error increase not confirmed (likely noise) – keeping original "
-"direction."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1513
-#, kde-format
-msgid ""
-"PAC: No improvement for %1 consecutive iteration(s) (best: %2', current: "
-"%3')."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1519
-#, kde-format
-msgid ""
-"PAC: No improvement after %1 consecutive iterations. Best error reached: "
-"%2'. Stopping polar alignment."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1536
-#, kde-format
-msgid ""
-"PAC: Az error increased (%1' → %2') – re-solving to confirm before direction "
-"change."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1543
-#, kde-format
-msgid ""
-"PAC: Alt error increased (%1' → %2') – re-solving to confirm before "
-"direction change."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1574
-#, kde-format
-msgid "PAC: Az error %1' is below %2', not correcting azimuth."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1581
-#, kde-format
-msgid "PAC: Alt error %1' is below %2', not correcting altitude."
-msgstr ""
-
-#: ekos/align/polaralignmentassistant.cpp:1596
+#: ekos/align/polaralignmentassistant.cpp:1460
 #, kde-format
 msgid "PAC: Commanding corrector – Az: %1'  Alt: %2'  Total: %3'"
 msgstr ""
@@ -12344,7 +12406,7 @@ msgstr "Hõive"
 #. i18n: ectx: property (text), widget (QPushButton, SolveButton)
 #. i18n: ectx: property (text), widget (QPushButton, solveButton)
 #: ekos/align/polaralignwidget.ui:77 ekos/align/polaralignwidget.ui:197
-#: ekos/align/polaralignwidget.ui:317 fitsviewer/platesolve.cpp:333
+#: ekos/align/polaralignwidget.ui:317 fitsviewer/platesolve.cpp:334
 #: fitsviewer/platesolve.ui:50 options/opsimageoverlay.ui:253
 #: skycomponents/imageoverlaycomponent.cpp:355
 #: skycomponents/imageoverlaycomponent.cpp:748
@@ -12619,7 +12681,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIFocuserLogging)
 #. i18n: ectx: property (title), widget (QGroupBox, focuserGroup)
 #: ekos/analyze/analyze.cpp:2815 ekos/auxiliary/opslogs.ui:380
-#: ekos/auxiliary/opticaltrainmanager.cpp:1415 ekos/focus/focus.ui:134
+#: ekos/auxiliary/opticaltrainmanager.cpp:1423 ekos/focus/focus.ui:134
 #: ekos/focus/focusdiagnosis.cpp:432
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:491
 #, kde-format
@@ -12689,7 +12751,7 @@ msgstr ""
 #: ekos/analyze/analyze.cpp:4485 ekos/auxiliary/ledstatuswidget.cpp:81
 #: ekos/capture/sequencejob.cpp:36 ekos/ekos.h:21 ekos/ekos.h:72
 #: ekos/ekos.h:119 ekos/ekos.h:139 ekos/ekos.h:199
-#: ekos/scheduler/scheduler.cpp:1793
+#: ekos/scheduler/scheduler.cpp:1795
 #, kde-format
 msgid "Aborted"
 msgstr "Katkestatud"
@@ -12706,7 +12768,7 @@ msgid "Disconnected"
 msgstr "Lahutatud"
 
 #: ekos/analyze/analyze.cpp:4491 ekos/auxiliary/ledstatuswidget.cpp:71
-#: ekos/ekos.h:24 ekos/ekos.h:71 ekos/scheduler/scheduler.cpp:2448
+#: ekos/ekos.h:24 ekos/ekos.h:71 ekos/scheduler/scheduler.cpp:2450
 #, kde-format
 msgid "Capturing"
 msgstr ""
@@ -12748,7 +12810,7 @@ msgstr "Kalibreeritud"
 
 #. i18n("Calibrating");
 #: ekos/analyze/analyze.cpp:4507 ekos/ekos.h:32
-#: ekos/scheduler/scheduler.cpp:2446
+#: ekos/scheduler/scheduler.cpp:2448
 #, kde-format
 msgid "Guiding"
 msgstr "Gideerimine"
@@ -13819,7 +13881,7 @@ msgstr "Changwon"
 msgid "Use Default Limits"
 msgstr "Vaikimisi linn"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:240
+#: ekos/auxiliary/buildfilteroffsets.cpp:250
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to cancel?"
 msgid "Are you sure you want to quit?"
@@ -13828,7 +13890,7 @@ msgstr "Kas tõesti loobuda?"
 #. i18n: ectx: property (text), widget (QLabel, runningStateLabel)
 #. i18n: ectx: property (text), widget (QPushButton, runButtonBatch)
 #. i18n: ectx: property (text), widget (QPushButton, RunButtonBatch)
-#: ekos/auxiliary/buildfilteroffsets.cpp:244 ekos/focus/focusadvisor.cpp:85
+#: ekos/auxiliary/buildfilteroffsets.cpp:254 ekos/focus/focusadvisor.cpp:85
 #: ekos/guide/guidestatewidget.cpp:180 ekos/guide/guidestatewidget.ui:64
 #: tools/modcalcangdist.ui:666 tools/modcalcapcoord.ui:720
 #: tools/modcalcgalcoord.ui:418 tools/modcalcgeod.ui:572
@@ -13837,18 +13899,29 @@ msgstr "Kas tõesti loobuda?"
 msgid "Run"
 msgstr "Käivita"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:248
+#: ekos/auxiliary/buildfilteroffsets.cpp:256
+#, fuzzy, kde-format
+#| msgid "Resume Clock"
+msgid "Resume"
+msgstr "Taaskäivita kell"
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:259
 #, fuzzy, kde-format
 #| msgid "Offset"
 msgid "Run Build Filter Offsets utility"
 msgstr "Nihe"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:249
+#: ekos/auxiliary/buildfilteroffsets.cpp:260
 #, kde-format
 msgid "Interrupt processing when utility is running"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:250
+#: ekos/auxiliary/buildfilteroffsets.cpp:261
+#, kde-format
+msgid "Continue processing where it was stopped"
+msgstr ""
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:262
 #, fuzzy, kde-format
 #| msgid "Offset"
 msgid "Save New Offsets"
@@ -13857,7 +13930,7 @@ msgstr "Nihe"
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
 #. i18n: ectx: property (text), widget (QPushButton, filterPB)
 #. i18n: ectx: attribute (title), widget (QWidget, Filter)
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #: ekos/auxiliary/filtermanager.cpp:119 ekos/capture/camera.ui:2303
 #: fitsviewer/catalogobject.ui:63 oal/equipmentwriter.ui:912
 #, kde-format
@@ -13865,42 +13938,42 @@ msgid "Filter"
 msgstr "Filter"
 
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #: ekos/auxiliary/filtermanager.cpp:125 ekos/capture/camera.ui:2333
 #: ekos/scheduler/scheduler.cpp:591
 #, kde-format
 msgid "Offset"
 msgstr "Nihe"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #: ekos/auxiliary/filtermanager.cpp:133
 #, kde-format
 msgid "Lock Filter"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:301
+#: ekos/auxiliary/buildfilteroffsets.cpp:324
 #, fuzzy, kde-format
 #| msgid "Focus In"
 msgid "# Focus Runs"
 msgstr "Fokuseeri sisse"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:307
+#: ekos/auxiliary/buildfilteroffsets.cpp:330
 #, kde-format
 msgid "Filter. * indicates reference filter. Double click to change"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:309
+#: ekos/auxiliary/buildfilteroffsets.cpp:332
 #, kde-format
 msgid "# Focus Runs. Set per filter. 0 to ignore"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:463
+#: ekos/auxiliary/buildfilteroffsets.cpp:495
 #, fuzzy, kde-format
 #| msgid "Run : %1"
 msgid "AF Run %1"
 msgstr "Käivitamine: %1"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:466
+#: ekos/auxiliary/buildfilteroffsets.cpp:498
 #, kde-format
 msgid ""
 "AF Run %1. Calculated automatically but can be edited. Set to 0 to exclude "
@@ -13910,110 +13983,97 @@ msgstr ""
 #. i18n: ectx: property (text), item, widget (QComboBox, combinAlgorithmCombo)
 #. i18n: ectx: property (currentText), widget (QComboBox, StackingMethod)
 #. i18n: ectx: property (text), item, widget (QComboBox, StackingMethod)
-#: ekos/auxiliary/buildfilteroffsets.cpp:472 ekos/auxiliary/darklibrary.ui:221
+#: ekos/auxiliary/buildfilteroffsets.cpp:504 ekos/auxiliary/darklibrary.ui:221
 #: fitsviewer/livestacking.ui:1134 fitsviewer/livestacking.ui:1141
 #, fuzzy, kde-format
 #| msgid "Average FPS"
 msgid "Average"
 msgstr "Keskmine FPS"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:474
+#: ekos/auxiliary/buildfilteroffsets.cpp:506
 #, fuzzy, kde-format
 #| msgctxt "string from libindi, used in the config dialog"
 #| msgid "Average (1 sec.)"
 msgid "AF Average (mean)."
 msgstr "Keskmine (1 sek)"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:477
+#: ekos/auxiliary/buildfilteroffsets.cpp:509
 #, fuzzy, kde-format
 #| msgid "Offset"
 msgid "New Offset"
 msgstr "Nihe"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:480
+#: ekos/auxiliary/buildfilteroffsets.cpp:512
 #, kde-format
 msgid "New Offset. Calculated relative to Filter with *. Can be edited."
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:487
+#: ekos/auxiliary/buildfilteroffsets.cpp:519
 #, kde-format
 msgid "Save. Check to save the New Offset for the associated Filter."
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:508
+#: ekos/auxiliary/buildfilteroffsets.cpp:540
 #, fuzzy, kde-format
 #| msgid "Offset"
 msgid "Starting Build Filter Offsets..."
 msgstr "Nihe"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:522
-#: ekos/auxiliary/buildfilteroffsets.cpp:552
-#: ekos/auxiliary/buildfilteroffsets.cpp:573 ekos/ekos.h:220
+#: ekos/auxiliary/buildfilteroffsets.cpp:558
+#: ekos/auxiliary/buildfilteroffsets.cpp:947 ekos/ekos.h:220
 #, fuzzy, kde-format
 #| msgid "Stop"
 msgid "Stopped"
 msgstr "Peata"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:527
-#, fuzzy, kde-format
-#| msgid "Are you sure you want to cancel?"
-msgid "Are you sure you want to stop Build Filter Offsets?"
-msgstr "Kas tõesti loobuda?"
-
-#: ekos/auxiliary/buildfilteroffsets.cpp:527
-#, fuzzy, kde-format
-#| msgid "Offset"
-msgid "Stop Build Filter Offsets"
-msgstr "Nihe"
-
-#: ekos/auxiliary/buildfilteroffsets.cpp:560
+#: ekos/auxiliary/buildfilteroffsets.cpp:569
 #, kde-format
 msgid ""
 "An unexpected problem occurred.\n"
 "Stop Build Filter Offsets, or Cancel to retry?"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:561
+#: ekos/auxiliary/buildfilteroffsets.cpp:570
 #, kde-format
 msgid "Build Filter Offsets Unexpected Problem"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:615
+#: ekos/auxiliary/buildfilteroffsets.cpp:622
 #, fuzzy, kde-format
 #| msgid "Focus complete."
 msgid "Processing complete."
 msgstr "Fokuseerimine on lõpetatud."
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:637
+#: ekos/auxiliary/buildfilteroffsets.cpp:644
 #, fuzzy, kde-format
 #| msgid "Changing filter to %1..."
 msgid "Problem changing filter to %1..."
 msgstr "Filtriks määratakse %1..."
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:646
+#: ekos/auxiliary/buildfilteroffsets.cpp:653
 #, kde-format
 msgid "Running Autofocus on %1 (%2/%3)..."
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:776
+#: ekos/auxiliary/buildfilteroffsets.cpp:785
 #, kde-format
 msgid "(ΔT=%1)"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:777
-#: ekos/auxiliary/buildfilteroffsets.cpp:780
+#: ekos/auxiliary/buildfilteroffsets.cpp:786
+#: ekos/auxiliary/buildfilteroffsets.cpp:789
 #, fuzzy, kde-format
 #| msgctxt "string from libindi, used in the config dialog"
 #| msgid "Ticks"
 msgid "(%1 ticks)"
 msgstr "Jaotised"
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:779
+#: ekos/auxiliary/buildfilteroffsets.cpp:788
 #, kde-format
 msgid "(ΔAlt=%1)"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:786
+#: ekos/auxiliary/buildfilteroffsets.cpp:795
 #, kde-format
 msgctxt ""
 "Graphics tooltip; column 1 is a header, column 2 is focus position, column 3 "
@@ -14032,11 +14092,23 @@ msgid ""
 "td></tr></table></body>"
 msgstr ""
 
-#: ekos/auxiliary/buildfilteroffsets.cpp:899
+#: ekos/auxiliary/buildfilteroffsets.cpp:923
 #, fuzzy, kde-format
 #| msgid "Aborting..."
 msgid "Aborting Autofocus..."
 msgstr "Loobumine ..."
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:944
+#, fuzzy, kde-format
+#| msgid "Focus complete."
+msgid "Processing stopped."
+msgstr "Fokuseerimine on lõpetatud."
+
+#: ekos/auxiliary/buildfilteroffsets.cpp:970
+#, fuzzy, kde-format
+#| msgid "Offset"
+msgid "Resuming Build Filter Offsets"
+msgstr "Nihe"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, buildOffsetsDialog)
 #: ekos/auxiliary/buildfilteroffsets.ui:23
@@ -15243,7 +15315,7 @@ msgid "Log INDI devices activity"
 msgstr "INDI seadmete tegevuse logimine"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDILogging)
-#: ekos/auxiliary/opslogs.ui:189 kstarsactions.cpp:1177
+#: ekos/auxiliary/opslogs.ui:189 kstarsactions.cpp:1180
 #, kde-format
 msgid "INDI"
 msgstr "INDI"
@@ -15257,7 +15329,7 @@ msgstr "FITS-i töötlemise logimine"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_FITSLogging)
 #. i18n: ectx: property (text), item, widget (QComboBox, captureEncodingS)
 #: ekos/auxiliary/opslogs.ui:202 ekos/capture/camera.ui:308
-#: kstarsactions.cpp:1171
+#: kstarsactions.cpp:1174
 #, kde-format
 msgid "FITS"
 msgstr "FITS"
@@ -15402,7 +15474,7 @@ msgstr "Ekose fokuseerimismooduli tegevuse logimine"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIRotatorLogging)
 #. i18n: ectx: property (text), widget (QLabel, rotatorLabel)
-#: ekos/auxiliary/opslogs.ui:390 ekos/auxiliary/opticaltrainmanager.cpp:1417
+#: ekos/auxiliary/opslogs.ui:390 ekos/auxiliary/opticaltrainmanager.cpp:1425
 #: ekos/capture/camera.ui:1158
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:509
 #, kde-format
@@ -15459,74 +15531,74 @@ msgstr "INDI teated olekuri&bal"
 msgid "Open Logs Directory..."
 msgstr "Ava logikataloog"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:149
+#: ekos/auxiliary/opticaltrainmanager.cpp:150
 #, fuzzy, kde-format
 #| msgctxt "City in Connecticut USA"
 #| msgid "New Britian"
 msgid "New Train"
 msgstr "New Britian"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:508
+#: ekos/auxiliary/opticaltrainmanager.cpp:509
 #, fuzzy, kde-format
 #| msgctxt "string from libindi, used in the config dialog"
 #| msgid "Primary"
 msgid "Primary"
 msgstr "Esmane"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:511
+#: ekos/auxiliary/opticaltrainmanager.cpp:512
 #, fuzzy, kde-format
 #| msgid "second"
 #| msgid_plural "sec"
 msgid "Secondary"
 msgstr "sek"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:514
+#: ekos/auxiliary/opticaltrainmanager.cpp:515
 #, fuzzy, kde-format
 #| msgid "Vertical"
 msgid "Tertiary"
 msgstr "Püstine"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1308
+#: ekos/auxiliary/opticaltrainmanager.cpp:1316
 #, kde-format
 msgid ""
 "Missing device detected (%1). Please reconfigure the optical trains before "
 "proceeding any further."
 msgstr ""
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1315
+#: ekos/auxiliary/opticaltrainmanager.cpp:1323
 #, kde-format
 msgid ""
 "Missing devices detected (%1). Please reconfigure the optical trains before "
 "proceeding any further."
 msgstr ""
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1416
+#: ekos/auxiliary/opticaltrainmanager.cpp:1424
 #, fuzzy, kde-format
 #| msgid "Filter Wheel:"
 msgid "Filter wheel"
 msgstr "Ratasfilter:"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1418
+#: ekos/auxiliary/opticaltrainmanager.cpp:1426
 #, fuzzy, kde-format
 #| msgid "%1 is parked."
 msgid "Dust cap"
 msgstr "%1 on pargitud."
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1419
+#: ekos/auxiliary/opticaltrainmanager.cpp:1427
 #, fuzzy, kde-format
 #| msgctxt "string from libindi, used in the config dialog"
 #| msgid "Light"
 msgid "Light box"
 msgstr "Valgus"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1420
+#: ekos/auxiliary/opticaltrainmanager.cpp:1428
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:489
 #, fuzzy, kde-format
 #| msgid "Guider:"
 msgid "Guider"
 msgstr "Gideerija:"
 
-#: ekos/auxiliary/opticaltrainmanager.cpp:1438
+#: ekos/auxiliary/opticaltrainmanager.cpp:1446
 #, kde-format
 msgid "%1 - %2"
 msgstr "%1 - %2"
@@ -15646,12 +15718,6 @@ msgid ""
 "decreased by this factor).</p><p><span style=\" font-weight:600;\">Barlow</"
 "span>: If the value is over 1.0x, then it is considered a barlow element "
 "(focal length is increased by this factor).</p></body></html>"
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QLabel, reducerLabel)
-#: ekos/auxiliary/opticaltrains.ui:232
-#, kde-format
-msgid "Reducer/Barlow:"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lightBoxLabel)
@@ -17071,7 +17137,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, label_7)
 #: ekos/capture/camera.cpp:84 ekos/capture/limits.ui:180
-#: ekos/guide/opsdither.ui:170 ekos/scheduler/opsalignmentsettings.ui:82
+#: ekos/guide/opsdither.ui:170 ekos/scheduler/opsalignmentsettings.ui:88
 #, kde-format
 msgid "frames"
 msgstr "kaadrit"
@@ -18204,7 +18270,7 @@ msgstr "Töö oleku lähtestamine"
 msgid "Editing job #%1..."
 msgstr "Töö nr %1 muutmine..."
 
-#: ekos/capture/camera_jobs.cpp:248 ekos/scheduler/scheduler.cpp:1519
+#: ekos/capture/camera_jobs.cpp:248 ekos/scheduler/scheduler.cpp:1521
 #, kde-format
 msgid "Apply job changes."
 msgstr "Töö muudatuste rakendamine."
@@ -19080,7 +19146,7 @@ msgstr ""
 #: ekos/capture/capturecountswidget.ui:41
 #: ekos/capture/capturepreviewwidget.ui:38 ekos/manager.ui:38
 #: ekos/manager/focusprogresswidget.ui:41 ekos/manager/guidemanager.ui:41
-#: kstarsactions.cpp:1181 kstarsinit.cpp:500
+#: kstarsactions.cpp:1184 kstarsinit.cpp:500
 #, kde-format
 msgid "Ekos"
 msgstr "Ekos"
@@ -19282,25 +19348,25 @@ msgstr "Automaatne fokuseerimine:"
 msgid "Dithering..."
 msgstr "Pseudotoonimine..."
 
-#: ekos/capture/capturepreviewwidget.cpp:186 ekos/focus/focus.cpp:1117
+#: ekos/capture/capturepreviewwidget.cpp:190 ekos/focus/focus.cpp:1117
 #, kde-format
 msgid "Delete directly, do not move to trash."
 msgstr ""
 
-#: ekos/capture/capturepreviewwidget.cpp:244
+#: ekos/capture/capturepreviewwidget.cpp:248
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to delete the profile?"
 msgid "Do you really want to delete %1 from the file system?"
 msgstr "Kas tõesti kustutada profiil?"
 
-#: ekos/capture/capturepreviewwidget.cpp:246
+#: ekos/capture/capturepreviewwidget.cpp:250
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgid "Delete %1"
 msgstr "Kustuta"
 
 #. i18n: ectx: property (text), widget (QPushButton, delButton)
-#: ekos/capture/capturepreviewwidget.cpp:246
+#: ekos/capture/capturepreviewwidget.cpp:250
 #: kstarslite/qml/dialogs/menus/DetailsLinkMenu.qml:54
 #: kstarslite/qml/dialogs/menus/LocationsGeoMenu.qml:82
 #: tools/flagmanager.ui:223
@@ -20782,7 +20848,7 @@ msgid "In Progress"
 msgstr "Töös"
 
 #: ekos/capture/sequencejob.cpp:37 ekos/ekos.h:75 ekos/ekos.h:118
-#: ekos/ekos.h:138 ekos/scheduler/scheduler.cpp:1792
+#: ekos/ekos.h:138 ekos/scheduler/scheduler.cpp:1794
 #, kde-format
 msgid "Complete"
 msgstr "Valmis"
@@ -21078,7 +21144,7 @@ msgstr "Ootel"
 msgid "Image Received"
 msgstr "Saadi pilt"
 
-#: ekos/ekos.h:73 ekos/scheduler/scheduler.cpp:2438
+#: ekos/ekos.h:73 ekos/scheduler/scheduler.cpp:2440
 #, kde-format
 msgid "Focusing"
 msgstr "Fokuseerimine"
@@ -21109,7 +21175,7 @@ msgstr "Temperatuuri määramine"
 msgid "Setting Rotator"
 msgstr ""
 
-#: ekos/ekos.h:74 ekos/scheduler/scheduler.cpp:2441
+#: ekos/ekos.h:74 ekos/scheduler/scheduler.cpp:2443
 #, kde-format
 msgid "Aligning"
 msgstr "Joondamine"
@@ -21147,8 +21213,8 @@ msgstr "Õnnestus"
 msgid "Syncing"
 msgstr "Sünkroonimine"
 
-#: ekos/ekos.h:140 ekos/scheduler/scheduler.cpp:2435 indi/indimount.cpp:30
-#: indi/indimount.cpp:1625
+#: ekos/ekos.h:140 ekos/scheduler/scheduler.cpp:2437 indi/indimount.cpp:30
+#: indi/indimount.cpp:1628
 #, kde-format
 msgid "Slewing"
 msgstr "Lohistamine"
@@ -21170,7 +21236,7 @@ msgstr ""
 msgid "Startup"
 msgstr "Käivitamine"
 
-#: ekos/ekos.h:198 ekos/scheduler/scheduler.cpp:1790
+#: ekos/ekos.h:198 ekos/scheduler/scheduler.cpp:1792
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:647
 #, kde-format
 msgid "Running"
@@ -21291,13 +21357,13 @@ msgstr "Võrgus"
 msgid "Offline"
 msgstr "Pole võrgus"
 
-#: ekos/ekoslive/message.cpp:1004
+#: ekos/ekoslive/message.cpp:1017
 #, fuzzy, kde-format
 #| msgid "Target"
 msgid "target"
 msgstr "Sihtmärk"
 
-#: ekos/ekoslive/message.cpp:1331
+#: ekos/ekoslive/message.cpp:1344
 #, fuzzy, kde-format
 #| msgid "Rescaling image failed."
 msgid "Mosaic import failed."
@@ -22340,7 +22406,7 @@ msgstr "Filtrite arv"
 msgid "No Focuser connected."
 msgstr "CCD-d pole ühendatud."
 
-#: ekos/focus/focus.cpp:1179 ekos/focus/focus.cpp:5177
+#: ekos/focus/focus.cpp:1179 ekos/focus/focus.cpp:5198
 #, fuzzy, kde-format
 #| msgid "No CCD connected."
 msgid "No camera connected."
@@ -22367,8 +22433,8 @@ msgstr ""
 msgid "In Focus Loop, Autofocus rejected."
 msgstr ""
 
-#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5604
-#: ekos/focus/focus.cpp:5884
+#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5625
+#: ekos/focus/focus.cpp:5905
 #, fuzzy, kde-format
 #| msgid "Auto Focus"
 msgid "Adjust Focus"
@@ -22376,8 +22442,8 @@ msgstr "Automaatne fokuseerimine"
 
 #. i18n: ectx: property (title), widget (QGroupBox, adaptiveFocusGroup)
 #. i18n: ectx: property (text), widget (QCheckBox, focusAdaptive)
-#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5606
-#: ekos/focus/focus.cpp:5884 ekos/focus/opsfocussettings.ui:503
+#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5627
+#: ekos/focus/focus.cpp:5905 ekos/focus/opsfocussettings.ui:503
 #: ekos/focus/opsfocussettings.ui:583
 #, fuzzy, kde-format
 #| msgid "Adaptive Optics"
@@ -22598,151 +22664,157 @@ msgstr "Fokuseerimine..."
 msgid "Settling complete."
 msgstr ""
 
-#: ekos/focus/focus.cpp:2962
+#: ekos/focus/focus.cpp:2958
 #, kde-format
 msgid "Autofocus failed, moving back to initial focus position %1."
 msgstr ""
 
-#: ekos/focus/focus.cpp:2995
+#: ekos/focus/focus.cpp:2992 ekos/focus/focus.cpp:4987
+#: ekos/focus/focus.cpp:5069 ekos/focus/focus.cpp:5110
+#, kde-format
+msgid "Restarting autofocus process..."
+msgstr "Automaatse fokuseerimise taaskäivitamine ..."
+
+#: ekos/focus/focus.cpp:3039
 #, kde-format
 msgid "FITS received. No stars detected."
 msgstr "Saadi FITS. Ühtegi tähte ei tuvastatud."
 
-#: ekos/focus/focus.cpp:3328
+#: ekos/focus/focus.cpp:3372
 #, fuzzy, kde-format
 #| msgid "Capture complete. Select a star to focus."
 msgid "Capture complete. Select a region of interest."
 msgstr "Pilt on tehtud. Vali täht, millele fokuseerida."
 
-#: ekos/focus/focus.cpp:3373
+#: ekos/focus/focus.cpp:3417
 #, kde-format
 msgid "Failed to automatically select a star. Please select a star manually."
 msgstr "Tähe automaatne valimine nurjus. Palun vali täht käsitsi."
 
-#: ekos/focus/focus.cpp:3469
+#: ekos/focus/focus.cpp:3513
 #, kde-format
 msgid "Capture complete. Select a star to focus."
 msgstr "Pilt on tehtud. Vali täht, millele fokuseerida."
 
-#: ekos/focus/focus.cpp:3502
+#: ekos/focus/focus.cpp:3546
 #, fuzzy, kde-format
 #| msgid "No stars detected, capturing again..."
 msgid "No stars detected while testing HFR, capturing again..."
 msgstr "Tähti ei tuvastatud, tehakse uus pilt..."
 
-#: ekos/focus/focus.cpp:3523
+#: ekos/focus/focus.cpp:3567
 #, fuzzy, kde-format
 #| msgid "HFR: %1  "
 msgid "HFR %1 > Limit %2"
 msgstr "HFR: %1  "
 
-#: ekos/focus/focus.cpp:3665
+#: ekos/focus/focus.cpp:3709
 #, kde-format
 msgid "Autofocus failed: exceeded max iterations %1"
 msgstr ""
 
-#: ekos/focus/focus.cpp:3676 ekos/focus/focus.cpp:3953
-#: ekos/focus/focus.cpp:4568
+#: ekos/focus/focus.cpp:3720 ekos/focus/focus.cpp:3997
+#: ekos/focus/focus.cpp:4612
 #, kde-format
 msgid "No stars detected, capturing again..."
 msgstr "Tähti ei tuvastatud, tehakse uus pilt..."
 
-#: ekos/focus/focus.cpp:3682 ekos/focus/focus.cpp:4574
+#: ekos/focus/focus.cpp:3726 ekos/focus/focus.cpp:4618
 #, fuzzy, kde-format
 #| msgid "Failed to detect any stars. Reset frame and try again."
 msgid "Failed to detect any stars at position %1. Continuing..."
 msgstr "Ühtegi tähte ei leitud. Lähtesta kaader ja proovi uuesti."
 
-#: ekos/focus/focus.cpp:3688 ekos/focus/focus.cpp:4580
+#: ekos/focus/focus.cpp:3732 ekos/focus/focus.cpp:4624
 #, kde-format
 msgid "Failed to detect any stars. Reset frame and try again."
 msgstr "Ühtegi tähte ei leitud. Lähtesta kaader ja proovi uuesti."
 
-#: ekos/focus/focus.cpp:3875
+#: ekos/focus/focus.cpp:3919
 #, kde-format
 msgid "Unable to launch Aberration Inspector run %1..."
 msgstr ""
 
-#: ekos/focus/focus.cpp:3910
+#: ekos/focus/focus.cpp:3954
 #, kde-format
 msgid "Launching Aberration Inspector run %1..."
 msgstr ""
 
-#: ekos/focus/focus.cpp:3936
+#: ekos/focus/focus.cpp:3980
 #, fuzzy, kde-format
 #| msgid "Slewing back to original position..."
 msgid "Starting scan for initial focuser position."
 msgstr "Lohistamine tagasi algpositsioonile..."
 
-#: ekos/focus/focus.cpp:3937
+#: ekos/focus/focus.cpp:3981
 #, fuzzy, kde-format
 #| msgid "Operation timeout. Restarting operation..."
 msgid "Scanning for starting position..."
 msgstr "Toimingu ajaületus. Toiming käivitatakse uuesti ..."
 
-#: ekos/focus/focus.cpp:3959
+#: ekos/focus/focus.cpp:4003
 #, fuzzy, kde-format
 #| msgid "Failed to detect any stars. Reset frame and try again."
 msgid "Failed to detect any stars. Aborting..."
 msgstr "Ühtegi tähte ei leitud. Lähtesta kaader ja proovi uuesti."
 
-#: ekos/focus/focus.cpp:3968
+#: ekos/focus/focus.cpp:4012
 #, kde-format
 msgid "Scan Start Pos: exceeded max iterations %1"
 msgstr ""
 
-#: ekos/focus/focus.cpp:3987
+#: ekos/focus/focus.cpp:4031
 #, kde-format
 msgid "Scanning for starting position %1/%2"
 msgstr ""
 
-#: ekos/focus/focus.cpp:4001
+#: ekos/focus/focus.cpp:4045
 #, kde-format
 msgid "No scan minimum - widening search..."
 msgstr ""
 
-#: ekos/focus/focus.cpp:4014
+#: ekos/focus/focus.cpp:4058
 #, kde-format
 msgid "Scan Start Position %1 Found"
 msgstr ""
 
-#: ekos/focus/focus.cpp:4015
+#: ekos/focus/focus.cpp:4059
 #, kde-format
 msgid "Scan Start Position %1 found"
 msgstr ""
 
-#: ekos/focus/focus.cpp:4088
+#: ekos/focus/focus.cpp:4132
 #, kde-format
 msgid "Curve Fit check failed R2=%1 focusR2Limit=%2 retrying..."
 msgstr ""
 
-#: ekos/focus/focus.cpp:4090
+#: ekos/focus/focus.cpp:4134
 #, fuzzy, kde-format
 #| msgid "HFR: %1  "
 msgid "R2=%1 < Limit=%2"
 msgstr "HFR: %1  "
 
-#: ekos/focus/focus.cpp:4098
+#: ekos/focus/focus.cpp:4142
 #, kde-format
 msgid "Curve Fit check failed again R2=%1 focusR2Limit=%2 but continuing..."
 msgstr ""
 
-#: ekos/focus/focus.cpp:4111
+#: ekos/focus/focus.cpp:4155
 #, kde-format
 msgid "Linear autofocus algorithm aborted: %1"
 msgstr ""
 
-#: ekos/focus/focus.cpp:4146
+#: ekos/focus/focus.cpp:4190
 #, kde-format
 msgid "FITS received. HFR %1 @ %2. Delta (%3%)"
 msgstr "Saadi FITS. HFR %1 @ %2. Delta (%3%)"
 
-#: ekos/focus/focus.cpp:4148
+#: ekos/focus/focus.cpp:4192
 #, kde-format
 msgid "FITS received. HFR %1 @ %2."
 msgstr "Saadi FITS. HFR %1 @ %2."
 
-#: ekos/focus/focus.cpp:4209
+#: ekos/focus/focus.cpp:4253
 #, kde-format
 msgid ""
 "Change in HFR is too small. Try increasing the step size or decreasing the "
@@ -22750,43 +22822,43 @@ msgid ""
 msgstr ""
 "HFR muutus on liiga väike. Püüa suurendada sammu või vähendada tolerantsi."
 
-#: ekos/focus/focus.cpp:4216
+#: ekos/focus/focus.cpp:4260
 #, kde-format
 msgid "Failed to detect focus star in frame. Capture and select a focus star."
 msgstr ""
 
-#: ekos/focus/focus.cpp:4322
+#: ekos/focus/focus.cpp:4366
 #, kde-format
 msgid "Found polynomial solution @ %1"
 msgstr ""
 
-#: ekos/focus/focus.cpp:4386
+#: ekos/focus/focus.cpp:4430
 #, kde-format
 msgid "Focuser cannot move further, device limits reached. Autofocus aborted."
 msgstr ""
 
-#: ekos/focus/focus.cpp:4397
+#: ekos/focus/focus.cpp:4441
 #, kde-format
 msgid ""
 "Unstable fluctuations. Try increasing initial step size or exposure time."
 msgstr ""
 
-#: ekos/focus/focus.cpp:4407
+#: ekos/focus/focus.cpp:4451
 #, kde-format
 msgid "Deadlock reached. Please try again with different settings."
 msgstr "Tekkis ummik. Palun proovi uuesti teistsuguse seadistusega."
 
-#: ekos/focus/focus.cpp:4436
+#: ekos/focus/focus.cpp:4480
 #, kde-format
 msgid "Maximum travel limit reached. Autofocus aborted."
 msgstr ""
 
-#: ekos/focus/focus.cpp:4553
+#: ekos/focus/focus.cpp:4597
 #, kde-format
 msgid "FITS received. HFR %1. Delta (%2%) Min HFR (%3)"
 msgstr "Saadi FITS. HFR %1. Delta (%2%) Min HFR (%3)"
 
-#: ekos/focus/focus.cpp:4557
+#: ekos/focus/focus.cpp:4601
 #, kde-format
 msgid ""
 "Autofocus failed to reach proper focus. Try adjusting the tolerance value."
@@ -22794,94 +22866,88 @@ msgstr ""
 "Automaatsel fokuseerimisel ei õnnestunud saavutada korralikku fookust. Püüa "
 "kohendada tolerantsi."
 
-#: ekos/focus/focus.cpp:4671 ekos/focus/focus.cpp:4694
-#: ekos/focus/focus.cpp:4892 ekos/focus/focus.cpp:4985
-#: ekos/focus/focus.cpp:5067 ekos/focus/focus.cpp:5152
+#: ekos/focus/focus.cpp:4715 ekos/focus/focus.cpp:4738
+#: ekos/focus/focus.cpp:4913 ekos/focus/focus.cpp:5006
+#: ekos/focus/focus.cpp:5088 ekos/focus/focus.cpp:5173
 #, kde-format
 msgid "Focuser error, check INDI panel."
 msgstr "Fokuseerija tõrge, uuri INDI paneeli."
 
-#: ekos/focus/focus.cpp:4755 ekos/focus/focus.cpp:4908
+#: ekos/focus/focus.cpp:4799 ekos/focus/focus.cpp:4929
 #, fuzzy, kde-format
 #| msgid "Auto focus on filter change..."
 msgid "Simulate focuser comms failure..."
 msgstr "Automaatne fokuseerimine filtri muutmisel ..."
 
-#: ekos/focus/focus.cpp:4869 ekos/focus/focus.cpp:4966
-#: ekos/focus/focus.cpp:5048 ekos/focus/focus.cpp:5089
-#, kde-format
-msgid "Restarting autofocus process..."
-msgstr "Automaatse fokuseerimise taaskäivitamine ..."
-
-#: ekos/focus/focus.cpp:5193
+#: ekos/focus/focus.cpp:5214
 #, kde-format
 msgid "Starting continuous exposure..."
 msgstr "Sarivõtte käivitamine..."
 
-#: ekos/focus/focus.cpp:5574
+#: ekos/focus/focus.cpp:5595
 #, kde-format
 msgid "Disabling Auto Star Selection as star selection box was moved manually."
 msgstr ""
 
-#: ekos/focus/focus.cpp:5580
+#: ekos/focus/focus.cpp:5601
 #, kde-format
 msgid "Focus star is selected."
 msgstr ""
 
-#: ekos/focus/focus.cpp:5582
+#: ekos/focus/focus.cpp:5603
 #, fuzzy, kde-format
 #| msgid "No object selected."
 msgid "Region of interest is selected."
 msgstr "Ühtegi objekti pole valitud."
 
-#: ekos/focus/focus.cpp:5602
+#: ekos/focus/focus.cpp:5623
 #, fuzzy, kde-format
 #| msgid "Auto Focus:"
 msgid "Autofocus"
 msgstr "Automaatne fokuseerimine:"
 
-#: ekos/focus/focus.cpp:5610
+#: ekos/focus/focus.cpp:5631
 #, kde-format
 msgid "Check focus request - Waiting 10sec for %1 to complete."
 msgstr ""
 
-#: ekos/focus/focus.cpp:5618
+#: ekos/focus/focus.cpp:5639
 #, kde-format
 msgid "Discarding Check Focus request - %1 in progress."
 msgstr ""
 
-#: ekos/focus/focus.cpp:5635
+#: ekos/focus/focus.cpp:5656
 #, kde-format
 msgid "Check Focus ignored - Star Measure must be star based"
 msgstr ""
 
-#: ekos/focus/focus.cpp:5640
+#: ekos/focus/focus.cpp:5661
 #, fuzzy, kde-format
 #| msgid "Capturing image..."
 msgid "Capturing to check HFR..."
 msgstr "Pildi tegemine..."
 
-#: ekos/focus/focus.cpp:5770
+#: ekos/focus/focus.cpp:5791
 #, kde-format
 msgid "No star was selected. Using last known position..."
 msgstr "Tähte pole valitud, kasutatakse viimast teadaolevat asukohta ..."
 
-#: ekos/focus/focus.cpp:5776
+#: ekos/focus/focus.cpp:5797
 #, kde-format
 msgid "No star was selected. Aborting..."
 msgstr "Tähte pole valitud, loobutakse ..."
 
-#: ekos/focus/focus.cpp:5787
+#: ekos/focus/focus.cpp:5808
 #, kde-format
 msgid "Focuser already at %1..."
 msgstr ""
 
-#: ekos/focus/focus.cpp:5887
+#: ekos/focus/focus.cpp:5908
 #, kde-format
 msgid "Adjust focus request - Waiting 10sec for %1 to complete."
 msgstr ""
 
-#: ekos/focus/focus.cpp:5921
+#: ekos/focus/focus.cpp:5942
 #, fuzzy, kde-format
 #| msgctxt "string from libindi, used in the config dialog"
 #| msgid "Focus Timer"
@@ -22889,18 +22955,18 @@ msgctxt "@title:window"
 msgid "Focus Frame"
 msgstr "Fokuseerimise taimer"
 
-#: ekos/focus/focus.cpp:6325
+#: ekos/focus/focus.cpp:6346
 #, fuzzy, kde-format
 #| msgid "Failed to find any suitable guide stars. Aborting..."
 msgid "Failed to save image. Aborting..."
 msgstr "Ühtegi sobivat juhttähte ei leitud, loobutakse ..."
 
-#: ekos/focus/focus.cpp:6340 ekos/focus/focus.cpp:6365
+#: ekos/focus/focus.cpp:6361 ekos/focus/focus.cpp:6386
 #, kde-format
 msgid "Exposure failure. Aborting..."
 msgstr "Säritamine nurjus, loobutakse ..."
 
-#: ekos/focus/focus.cpp:6694
+#: ekos/focus/focus.cpp:6715
 #, fuzzy, kde-format
 #| msgid "Relative Profile"
 msgctxt "@title:window"
@@ -26961,258 +27027,280 @@ msgstr ""
 msgid "Connection to the guide camera is lost."
 msgstr "Ühendus gideerija CCD-ga kadus."
 
-#: ekos/guide/guide.cpp:1000
+#: ekos/guide/guide.cpp:1009
 #, fuzzy, kde-format
 #| msgid "PHD2: Guiding Started."
 msgid "Guide streaming started."
 msgstr "PHD2: alustati gideerimist."
 
-#: ekos/guide/guide.cpp:1020
+#: ekos/guide/guide.cpp:1029
 #, fuzzy, kde-format
 #| msgid "Until Stopped"
 msgid "Guide streaming stopped."
 msgstr "Kuni peatamiseni"
 
-#: ekos/guide/guide.cpp:1194
+#: ekos/guide/guide.cpp:1203
 #, fuzzy, kde-format
 #| msgid "Exposure failure. Aborting..."
 msgid "Exposure timeout, but suspended. Ignoring..."
 msgstr "Säritamine nurjus, loobutakse ..."
 
-#: ekos/guide/guide.cpp:1222
+#: ekos/guide/guide.cpp:1231
 #, kde-format
 msgid "Exposure timeout. Aborting Autoguide."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1224
+#: ekos/guide/guide.cpp:1233
 #, kde-format
 msgid "Exposure timeout. Aborting Dithering."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1226
+#: ekos/guide/guide.cpp:1235
 #, kde-format
 msgid "Exposure timeout. Aborting Calibration."
 msgstr "Säritamine läks üle aja. Kalibreerimisest loobuti."
 
-#: ekos/guide/guide.cpp:1283
+#: ekos/guide/guide.cpp:1292
 #, fuzzy, kde-format
 #| msgid "Failed to select an auto star."
 msgid "Failed to reconnect camera after driver restart."
 msgstr "Juhttähe valimine nurjus"
 
-#: ekos/guide/guide.cpp:1591
+#: ekos/guide/guide.cpp:1600
 #, kde-format
 msgid "AI Free Drift active. Suppressed multi-pulse (RA: %1ms, DEC: %2ms)."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1655
+#: ekos/guide/guide.cpp:1664
 #, kde-format
 msgid "AI Free Drift active. Suppressed single pulse (%1ms)."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1714
+#: ekos/guide/guide.cpp:1723
 #, kde-format
 msgid "No camera detected. Check camera in optical trains."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1720
+#: ekos/guide/guide.cpp:1729
 #, kde-format
 msgid "No guider detected. Check guide-via in optical trains."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1815
+#: ekos/guide/guide.cpp:1831
 #, kde-format
 msgid "The mount is parked. Unpark to start guiding."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1936
+#: ekos/guide/guide.cpp:1952
 #, kde-format
 msgid "Pier side change detected. Clearing calibration."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1950
+#: ekos/guide/guide.cpp:1966
 #, kde-format
 msgid "Mount is moving. Resetting calibration..."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1967
+#: ekos/guide/guide.cpp:1983
 #, kde-format
 msgid "Mount is parking. Aborting guide..."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1969
+#: ekos/guide/guide.cpp:1985
 #, kde-format
 msgid "Mount is slewing. Aborting guide..."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1982
+#: ekos/guide/guide.cpp:1998
 #, kde-format
 msgid ""
 "Mount reports an error while guiding is active. Guide corrections may not "
 "reach the mount."
 msgstr ""
 
-#: ekos/guide/guide.cpp:1983
+#: ekos/guide/guide.cpp:1999
 #, kde-format
 msgid ""
 "Mount has stopped tracking while guiding is active. Guide corrections cannot "
 "compensate for lost tracking."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2090
+#: ekos/guide/guide.cpp:2108
 #, kde-format
 msgid "Calibration is cleared."
 msgstr "Kalibreerimine on puhastatud."
 
-#: ekos/guide/guide.cpp:2162
+#: ekos/guide/guide.cpp:2180
 #, kde-format
 msgid "Field rotated %1° since guide calibration. Clearing calibration."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2230
+#: ekos/guide/guide.cpp:2248
 #, kde-format
 msgid "External guider connected."
 msgstr "Väline gideerija ühendatud."
 
-#: ekos/guide/guide.cpp:2248
+#: ekos/guide/guide.cpp:2266
 #, kde-format
 msgid "External guider disconnected."
 msgstr "Väline gideerija lahutatud."
 
-#: ekos/guide/guide.cpp:2265
+#: ekos/guide/guide.cpp:2283
 #, kde-format
 msgid "Calibration completed."
 msgstr "Kalibreerimine on tehtud."
 
-#: ekos/guide/guide.cpp:2295
+#: ekos/guide/guide.cpp:2315
 #, kde-format
 msgid "Calibration started."
 msgstr "Kalibreerimine alustatud."
 
-#: ekos/guide/guide.cpp:2309
+#: ekos/guide/guide.cpp:2329
 #, kde-format
 msgid "Guiding resumed."
 msgstr "Gideerimisega alustati uuesti."
 
-#: ekos/guide/guide.cpp:2313
+#: ekos/guide/guide.cpp:2333
 #, fuzzy, kde-format
 #| msgid "Autoguiding resumed."
 msgid "Autoguiding running."
 msgstr "Automaatgideerimisega alustati uuesti."
 
-#: ekos/guide/guide.cpp:2342
+#: ekos/guide/guide.cpp:2362
 #, kde-format
 msgid "Autoguiding aborted."
 msgstr "Automaatne gideerimine katkestatud."
 
-#: ekos/guide/guide.cpp:2353
+#: ekos/guide/guide.cpp:2373
 #, kde-format
 msgid "Guiding suspended."
 msgstr "Gideerimine peatati."
 
-#: ekos/guide/guide.cpp:2362
+#: ekos/guide/guide.cpp:2382
 #, kde-format
 msgid "Manual dithering in progress."
 msgstr "Käsitsi pseudotoonimine käib."
 
-#: ekos/guide/guide.cpp:2366
+#: ekos/guide/guide.cpp:2386
 #, kde-format
 msgid "Dithering in progress."
 msgstr "Pseudotoonimine käib."
 
-#: ekos/guide/guide.cpp:2370
+#: ekos/guide/guide.cpp:2390
 #, kde-format
 msgid "Post-dither settling for %1 second..."
 msgid_plural "Post-dither settling for %1 seconds..."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ekos/guide/guide.cpp:2375
+#: ekos/guide/guide.cpp:2395
 #, kde-format
 msgid "Dithering failed."
 msgstr "Pseudotoonimine nurjus."
 
-#: ekos/guide/guide.cpp:2386
+#: ekos/guide/guide.cpp:2406
 #, kde-format
 msgid "Dithering completed successfully."
 msgstr "Pseudotoonimine lõpetati edukalt."
 
-#: ekos/guide/guide.cpp:2444
+#: ekos/guide/guide.cpp:2464
 #, fuzzy, kde-format
 #| msgid "Bit depth %1 is not supported."
 msgid "%1x%1 guide binning is not supported. Maximum is %2x%2."
 msgstr "Bitisügavus %1 ei ole toetatud."
 
 #. i18n() would add digit grouping (6,224)
-#: ekos/guide/guide.cpp:2507
+#: ekos/guide/guide.cpp:2527
 #, kde-format
 msgid "Guide camera size changed to %1 x %2 pixels, using the full frame."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2513
+#: ekos/guide/guide.cpp:2557
 #, kde-format
 msgid ""
-"The guide calibration may no longer match the new camera size. Calibrate "
-"again if guiding becomes unstable."
+"The guide calibration was made with other optics (%1). It will be redone "
+"when guiding starts again."
 msgstr ""
 
-#: ekos/guide/guide.cpp:2530
+#: ekos/guide/guide.cpp:2563
+#, fuzzy, kde-format
+#| msgid "Clear calibration data."
+msgid ""
+"The guide calibration was made with other optics (%1). Clearing calibration."
+msgstr "Kalibreerimisandmete puhastamine."
+
+#: ekos/guide/guide.cpp:2586
+#, kde-format
+msgid ""
+"The saved guide calibration was made with other optics (%1). It will not be "
+"reused, guiding will calibrate first."
+msgstr ""
+
+#: ekos/guide/guide.cpp:2589
+#, fuzzy, kde-format
+#| msgid "Position Angle"
+msgid ""
+"The saved guide calibration matches the guide optics again and will be "
+"reused."
+msgstr "Positsiooni nurk"
+
+#: ekos/guide/guide.cpp:2604
 #, kde-format
 msgid "Exposure failed. Restarting exposure..."
 msgstr "Säritamine nurjus. Säritamine taaskäivitatakse..."
 
-#: ekos/guide/guide.cpp:2687
+#: ekos/guide/guide.cpp:2761
 #, kde-format
 msgid "Cannot change guider type while active."
 msgstr "Gideerija tüüpi ei saa muuta, kui see on tegevuses."
 
-#: ekos/guide/guide.cpp:2786
+#: ekos/guide/guide.cpp:2860
 #, kde-format
 msgid ""
 "Warning: Reset Guiding Calibration is enabled. It is recommended to turn "
 "this option off for PHD2."
 msgstr ""
 
-#: ekos/guide/guide.cpp:3241
+#: ekos/guide/guide.cpp:3315
 #, kde-format
 msgid "Calibration failed to start."
 msgstr "Kalibreerimise alustamine nurjus."
 
-#: ekos/guide/guide.cpp:3400
+#: ekos/guide/guide.cpp:3474
 #, kde-format
 msgid "Auto star selected."
 msgstr "Juhttäht on valitud"
 
-#: ekos/guide/guide.cpp:3404
+#: ekos/guide/guide.cpp:3478
 #, kde-format
 msgid "Failed to select an auto star."
 msgstr "Juhttähe valimine nurjus"
 
-#: ekos/guide/guide.cpp:3417
+#: ekos/guide/guide.cpp:3491
 #, kde-format
 msgid "Select a guide star to calibrate."
 msgstr "Juhttähe valimine kalibreerimiseks."
 
-#: ekos/guide/guide.cpp:3679
+#: ekos/guide/guide.cpp:3760
 #, fuzzy, kde-format
 #| msgid "x (pixels)"
 msgid "dx (pixels)"
 msgstr "x (pikslit)"
 
-#: ekos/guide/guide.cpp:3680
+#: ekos/guide/guide.cpp:3761
 #, fuzzy, kde-format
 #| msgid "y (pixels)"
 msgid "dy (pixels)"
 msgstr "y (pikslit)"
 
-#: ekos/guide/guide.cpp:3823 ekos/guide/guide.cpp:3975
+#: ekos/guide/guide.cpp:3910 ekos/guide/guide.cpp:4062
 #, kde-format
 msgid ""
 "The PHD2 camera is not available to Ekos, so you cannot see the captured "
 "images.  But you will still see the Guide Star Image when you guide."
 msgstr ""
 
-#: ekos/guide/guide.cpp:3827 ekos/guide/guide.cpp:3979
+#: ekos/guide/guide.cpp:3914 ekos/guide/guide.cpp:4066
 #, kde-format
 msgid ""
 "To receive PHD2 images other than the Guide Star Image, SubFrame must be "
@@ -27220,66 +27308,66 @@ msgid ""
 "enable it before Guiding"
 msgstr ""
 
-#: ekos/guide/guide.cpp:3908
+#: ekos/guide/guide.cpp:3995
 #, fuzzy, kde-format
 #| msgid "Finding stars..."
 msgid "AI Guiding Assistant..."
 msgstr "Tähtede otsimine ..."
 
-#: ekos/guide/guide.cpp:3916
+#: ekos/guide/guide.cpp:4003
 #, fuzzy, kde-format
 #| msgid "Loading..."
 msgid "Load Weights..."
 msgstr "Allalaadimine ..."
 
-#: ekos/guide/guide.cpp:4022 ekos/guide/guide.cpp:4027
+#: ekos/guide/guide.cpp:4109 ekos/guide/guide.cpp:4114
 #, fuzzy, kde-format
 #| msgid "Solver FOV"
 msgid "EkosLive AI training failed: %1"
 msgstr "Lahendaja vaateväli"
 
-#: ekos/guide/guide.cpp:4023 ekos/guide/guide.cpp:4028
+#: ekos/guide/guide.cpp:4110 ekos/guide/guide.cpp:4115
 #, fuzzy, kde-format
 #| msgid "Unknown error"
 msgid "unknown error"
 msgstr "Tundmatu tõrge"
 
-#: ekos/guide/guide.cpp:4042
+#: ekos/guide/guide.cpp:4129
 #, fuzzy, kde-format
 #| msgid "Unable to save image to %1"
 msgid "Failed to save AI weights to %1"
 msgstr "Kujutise salvestamine asukohta %1 nurjus"
 
-#: ekos/guide/guide.cpp:4052
+#: ekos/guide/guide.cpp:4139
 #, kde-format
 msgid ""
 "AI training complete. Weights saved to %1 and set as the active AI weights."
 msgstr ""
 
-#: ekos/guide/guide.cpp:4056
+#: ekos/guide/guide.cpp:4143
 #, kde-format
 msgid "AI training complete. Weights saved to %1."
 msgstr ""
 
-#: ekos/guide/guide.cpp:4062
+#: ekos/guide/guide.cpp:4149
 #, kde-format
 msgctxt "@title:window"
 msgid "Load AI Guider Weights"
 msgstr ""
 
-#: ekos/guide/guide.cpp:4063
+#: ekos/guide/guide.cpp:4150
 #, kde-format
 msgid "AI Weights (*.json)"
 msgstr ""
 
-#: ekos/guide/guide.cpp:4067
+#: ekos/guide/guide.cpp:4154
 #, kde-format
 msgid ""
 "AI Guider weights set to %1. They will be applied the next time guiding "
 "starts."
 msgstr ""
 
-#: ekos/guide/guide.cpp:4245
+#: ekos/guide/guide.cpp:4332
 #, kde-format
 msgid "Cannot change active optical train while PHD2 is connected"
 msgstr ""
@@ -28620,7 +28708,7 @@ msgstr ""
 
 #: ekos/guide/guidedriftgraph.cpp:305 ekos/guide/guidetargetplot.cpp:203
 #: kstarslite/skyitems/horizonitem.cpp:29
-#: skycomponents/horizoncomponent.cpp:118 skymapdrawabstract.cpp:386
+#: skycomponents/horizoncomponent.cpp:118 skymapdrawabstract.cpp:391
 #, kde-format
 msgctxt "North"
 msgid "N"
@@ -28644,7 +28732,7 @@ msgstr "W"
 
 #: ekos/guide/guidedriftgraph.cpp:329 ekos/guide/guidetargetplot.cpp:227
 #: kstarslite/skyitems/horizonitem.cpp:23
-#: skycomponents/horizoncomponent.cpp:112 skymapdrawabstract.cpp:387
+#: skycomponents/horizoncomponent.cpp:112 skymapdrawabstract.cpp:392
 #, kde-format
 msgctxt "East"
 msgid "E"
@@ -28676,6 +28764,27 @@ msgstr "Kuum CCD"
 #| msgid "Activate"
 msgid "Active"
 msgstr "Aktiveeri"
+
+#: ekos/guide/internalguide/calibration.cpp:103
+#, fuzzy, kde-format
+#| msgid "%1 is disconnected."
+msgid "camera %1 instead of %2"
+msgstr "%1 on lahti ühendatud."
+
+#: ekos/guide/internalguide/calibration.cpp:107
+#, kde-format
+msgid "camera size %1 x %2 instead of %3 x %4 pixels"
+msgstr ""
+
+#: ekos/guide/internalguide/calibration.cpp:112
+#, kde-format
+msgid "pixel size %1 x %2 instead of %3 x %4 µm"
+msgstr ""
+
+#: ekos/guide/internalguide/calibration.cpp:119
+#, kde-format
+msgid "focal length %1 mm instead of %2 mm"
+msgstr ""
 
 #: ekos/guide/internalguide/calibrationprocess.cpp:185
 #, kde-format
@@ -28904,7 +29013,7 @@ msgstr "Puuduv teave"
 msgid "Guiding calibration restored"
 msgstr "Gideerimise kalibreerimine nurjus vigadega"
 
-#: ekos/guide/internalguide/internalguider.cpp:798
+#: ekos/guide/internalguide/internalguider.cpp:799
 #, fuzzy, kde-format
 #| msgid ""
 #| "Lost track of the guide star. Try increasing the square size or reducing "
@@ -28916,34 +29025,41 @@ msgstr ""
 "Kaotati silmist juhttäht. Püüa suurendada ruudu suurust või vähendada "
 "impulsi kestust."
 
-#: ekos/guide/internalguide/internalguider.cpp:802
+#: ekos/guide/internalguide/internalguider.cpp:803
 #, fuzzy, kde-format
 #| msgid "Guide Star found."
 msgid "Guide Star lost."
 msgstr "Juhttäht leiti."
 
-#: ekos/guide/internalguide/internalguider.cpp:855
+#: ekos/guide/internalguide/internalguider.cpp:856
 #, fuzzy, kde-format
 #| msgid "Guiding calibration failed with errors"
 msgid "Guiding calibration failed"
 msgstr "Gideerimise kalibreerimine nurjus vigadega"
 
-#: ekos/guide/internalguide/internalguider.cpp:862
+#: ekos/guide/internalguide/internalguider.cpp:863
 #, kde-format
 msgid "Guiding calibration completed successfully"
 msgstr "Gideerimise kalibreerimine lõpetati edukalt"
 
-#: ekos/guide/internalguide/internalguider.cpp:1244
+#: ekos/guide/internalguide/internalguider.cpp:931
+#, kde-format
+msgid ""
+"The saved guide calibration was made with other optics (%1). Calibrating "
+"again."
+msgstr ""
+
+#: ekos/guide/internalguide/internalguider.cpp:1302
 #, kde-format
 msgid "Lost track of the guide star. Searching for guide stars..."
 msgstr "Kaotati silmist juhttäht. Juhttähtede otsimine ..."
 
-#: ekos/guide/internalguide/internalguider.cpp:1246
+#: ekos/guide/internalguide/internalguider.cpp:1304
 #, kde-format
 msgid "Delta RMS threshold value exceeded. Searching for guide stars..."
 msgstr ""
 
-#: ekos/guide/internalguide/internalguider.cpp:1439
+#: ekos/guide/internalguide/internalguider.cpp:1497
 #, kde-format
 msgid "Failed to find any suitable guide stars. Aborting..."
 msgstr "Ühtegi sobivat juhttähte ei leitud, loobutakse ..."
@@ -30755,17 +30871,17 @@ msgstr "%1 silumislogi taaslubamine ..."
 msgid "Re-disabling debug logging for %1..."
 msgstr "%1 silumislogi taaskeelamine ..."
 
-#: ekos/manager.cpp:4554
+#: ekos/manager.cpp:4556
 #, kde-format
 msgid "Preview source set to external"
 msgstr ""
 
-#: ekos/manager.cpp:4561
+#: ekos/manager.cpp:4563
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr ""
 
-#: ekos/manager.cpp:4568
+#: ekos/manager.cpp:4570
 #, kde-format
 msgid "Received external preview file"
 msgstr ""
@@ -31440,7 +31556,7 @@ msgstr "Lõpeta parkimine"
 
 #. i18n: ectx: property (text), widget (QLabel, trackingLabel)
 #: ekos/mount/mount.ui:783 indi/indidome.cpp:22 indi/indimount.cpp:31
-#: indi/indimount.cpp:1629
+#: indi/indimount.cpp:1632
 #, kde-format
 msgid "Tracking"
 msgstr "Jälgimine"
@@ -31616,7 +31732,7 @@ msgstr "Sulgemine"
 
 #: ekos/observatory/observatory.cpp:350 ekos/observatory/observatory.cpp:366
 #: indi/indidome.cpp:22 indi/indidustcap.cpp:17 indi/indimount.cpp:31
-#: indi/indimount.cpp:1623
+#: indi/indimount.cpp:1626
 #, kde-format
 msgid "Parking"
 msgstr "Parkimine"
@@ -31670,7 +31786,7 @@ msgid "Open"
 msgstr "Ava"
 
 #: ekos/observatory/observatory.cpp:423 indi/indidome.cpp:22
-#: indi/indidustcap.cpp:18 indi/indimount.cpp:31 indi/indimount.cpp:1621
+#: indi/indidustcap.cpp:18 indi/indimount.cpp:31 indi/indimount.cpp:1624
 #, kde-format
 msgid "Parked"
 msgstr "Pargitud"
@@ -32001,7 +32117,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, weatherAlertSchedulerCB)
 #. i18n: ectx: property (text), widget (QCheckBox, weatherWarningSchedulerCB)
 #: ekos/observatory/observatory.ui:951 ekos/observatory/observatory.ui:1086
-#: ekos/scheduler/scheduler.cpp:2553
+#: ekos/scheduler/scheduler.cpp:2555
 #, kde-format
 msgid "Stop Scheduler"
 msgstr "Ajastaja peatamine"
@@ -34150,32 +34266,34 @@ msgstr ""
 msgid "Job '%1' has no more batches remaining."
 msgstr ""
 
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_AlignCheckThreshold)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_8)
-#. i18n: ectx: label, entry (AlignCheckThreshold), group (Scheduler)
-#: ekos/scheduler/opsalignmentsettings.ui:48 kstars.kcfg:3629
+#: ekos/scheduler/opsalignmentsettings.ui:38
+#: ekos/scheduler/opsalignmentsettings.ui:51
 #, kde-format
 msgid ""
-"If captured position exceeds target position by more this many arcminutes, "
-"abort capture and reschedule the pipeline."
+"If a checked frame is more than this many arcminutes off target, stop "
+"capturing, re-align, then continue."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
-#: ekos/scheduler/opsalignmentsettings.ui:51
+#: ekos/scheduler/opsalignmentsettings.ui:54
 #, kde-format
 msgid "Reset pipeline if verified image delta exceeds:"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_6)
-#. i18n: ectx: label, entry (AlignCheckFrequency), group (Scheduler)
-#: ekos/scheduler/opsalignmentsettings.ui:58 kstars.kcfg:3625
+#. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_AlignCheckFrequency)
+#: ekos/scheduler/opsalignmentsettings.ui:61
+#: ekos/scheduler/opsalignmentsettings.ui:71
 #, kde-format
 msgid ""
-"When calculating position after captures, compute it every Nth capture. Set "
-"to 0 to disable."
+"Plate-solve every Nth light frame (N is this number) to check the target is "
+"still centered. 0 turns the check off. Only for jobs with the Align step."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
-#: ekos/scheduler/opsalignmentsettings.ui:61
+#: ekos/scheduler/opsalignmentsettings.ui:64
 #, fuzzy, kde-format
 #| msgid "If checked, flags will be drawn on the sky map"
 msgid "Verify captured image position every:"
@@ -34184,67 +34302,82 @@ msgstr "Sisselülitamisel näidatakse taevakaardil lippe"
 #. i18n: ectx: property (text), widget (QLabel, label_10)
 #. i18n: ectx: property (text), widget (QLabel, DefaultDSSImageSizeUnitLabel)
 #. i18n: ectx: property (text), widget (QLabel, DSSPaddingUnitLabel)
-#: ekos/scheduler/opsalignmentsettings.ui:75 options/opsadvanced.ui:163
+#: ekos/scheduler/opsalignmentsettings.ui:81 options/opsadvanced.ui:163
 #: options/opsadvanced.ui:205
 #, kde-format
 msgid "arcminutes"
 msgstr "kaareminutites"
 
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ResetMountModelOnAlignFail)
+#: ekos/scheduler/opsalignmentsettings.ui:95
+#, kde-format
+msgid ""
+"If alignment keeps failing for a job, clear the sync points stored in the "
+"mount before the last try. Old or wrong syncs can keep sending the mount to "
+"the wrong spot."
+msgstr ""
+
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelOnAlignFail)
-#: ekos/scheduler/opsalignmentsettings.ui:89
+#: ekos/scheduler/opsalignmentsettings.ui:98
 #, fuzzy, kde-format
 #| msgid "Astrometry alignment failed"
 msgid "Reset mount model on alignment failure"
 msgstr "Astrometry joondamine nurjus"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_RealignAfterCalibrationFailure)
-#: ekos/scheduler/opsalignmentsettings.ui:96
+#: ekos/scheduler/opsalignmentsettings.ui:105
 #, kde-format
 msgid ""
-"<html><head/><body><p>If guiding calibration fails then restart alignment "
-"process before proceeding to guiding recalibration process again. This can "
-"help recenter the target object in the field of view if the calibration "
-"process strayed too far off.</p></body></html>"
+"If guiding calibration fails, plate-solve and re-center the target before "
+"trying calibration again. Helps when calibration moved the target out of "
+"view."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RealignAfterCalibrationFailure)
-#: ekos/scheduler/opsalignmentsettings.ui:99
+#: ekos/scheduler/opsalignmentsettings.ui:108
 #, fuzzy, kde-format
 #| msgid "Autofocus in progress..."
 msgid "Restart alignment on guiding calibration failure"
 msgstr "Käib automaatne fokuseerimine..."
 
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ResetMountModelBeforeJob)
+#: ekos/scheduler/opsalignmentsettings.ui:115
+#, kde-format
+msgid ""
+"Clear the sync points stored in the mount before slewing to each job's "
+"target, so syncs made on an earlier target don't affect the slew."
+msgstr ""
+
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelBeforeJob)
-#: ekos/scheduler/opsalignmentsettings.ui:106
+#: ekos/scheduler/opsalignmentsettings.ui:118
 #, fuzzy, kde-format
 #| msgid "Astrometry alignment failed"
 msgid "Reset mount model before starting each job:"
 msgstr "Astrometry joondamine nurjus"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ForceAlignmentBeforeJob)
-#: ekos/scheduler/opsalignmentsettings.ui:113
+#: ekos/scheduler/opsalignmentsettings.ui:125
 #, kde-format
 msgid ""
-"If Align is enabled, scheduler would initiate a realignment procedure before "
-"restarting any jobs even if guiding is active."
+"When a job continues or repeats its capture sequence, plate-solve and re-"
+"center the target first, even if guiding is still running. Only for jobs "
+"with the Align step."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ForceAlignmentBeforeJob)
-#: ekos/scheduler/opsalignmentsettings.ui:116
+#: ekos/scheduler/opsalignmentsettings.ui:128
 #, kde-format
 msgid "Force re-alignment before re-starting jobs"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_RememberJobProgress)
 #: ekos/scheduler/opsjobssettings.ui:38
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Select star detection algorithm</p></body></html>"
+#, kde-format
 msgid ""
-"<html><head/><body><p>When processing a scheduled job, resume the sequence "
-"starting from the last image present in storage.</p></body></html>"
+"Count the images a job has already saved, so a restarted job (or one that "
+"continues the next night) only captures the images still missing instead of "
+"starting over."
 msgstr ""
-"<html><head/><body><p>Tähe tuvastamise algoritmi valimine</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RememberJobProgress)
 #: ekos/scheduler/opsjobssettings.ui:41
@@ -34273,11 +34406,14 @@ msgid "Use greedy scheduling"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLabel, dawnOffsetLabel)
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_DawnOffset)
 #: ekos/scheduler/opsoffsetsettings.ui:35
+#: ekos/scheduler/opsoffsetsettings.ui:125
 #, kde-format
 msgid ""
-"<html><body><p>Offset astronomical dawn by this many hours. This positive or "
-"negative value adjusts the twilight restriction.</p></body></html>"
+"Moves the end of the night for jobs with the Twilight constraint, in hours. "
+"A positive value ends later: 0.5 keeps imaging until 30 minutes after "
+"astronomical dawn, useful with narrowband filters."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, dawnOffsetLabel)
@@ -34287,69 +34423,70 @@ msgstr ""
 msgid "Dawn offset:"
 msgstr "Erinevus UT-st:"
 
-#. i18n: ectx: property (toolTip), widget (QLabel, leadTimeLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:58
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_DuskOffset)
+#. i18n: ectx: property (toolTip), widget (QLabel, duskOffsetLabel)
+#: ekos/scheduler/opsoffsetsettings.ui:45
+#: ekos/scheduler/opsoffsetsettings.ui:141
 #, kde-format
 msgid ""
-"<html><head/><body><p>Lead time is the minimum time in minutes between jobs. "
-"The scheduler starts execution of a job before its scheduled startup time by "
-"this lead time. Early execution is useful as focusing, alignment, and "
-"guiding procedures may take prolonged periods to time to complete.</p></"
-"body></html>"
+"Moves the start of the night for jobs with the Twilight constraint, in "
+"hours. A negative value starts earlier: -0.5 starts 30 minutes before "
+"astronomical dusk, useful with narrowband filters."
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QLabel, leadTimeLabel)
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_LeadTime)
+#: ekos/scheduler/opsoffsetsettings.ui:61
+#: ekos/scheduler/opsoffsetsettings.ui:81
+#, kde-format
+msgid ""
+"How early, in minutes, the scheduler may start a job. When the next job is "
+"due within this time, it starts right away, so slewing, focusing, alignment "
+"and guiding are done by the time imaging should begin. When it is due later, "
+"the scheduler waits, and parks the mount if the job uses the Track step."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, leadTimeLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:61
+#: ekos/scheduler/opsoffsetsettings.ui:64
 #, fuzzy, kde-format
 #| msgid "Local time:"
 msgid "Lead time:"
 msgstr "Kohalik aeg:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreemptiveShutdown)
-#: ekos/scheduler/opsoffsetsettings.ui:68
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_PreemptiveShutdownTime)
+#: ekos/scheduler/opsoffsetsettings.ui:71
+#: ekos/scheduler/opsoffsetsettings.ui:88
 #, kde-format
 msgid ""
-"<html><head/><body><p>In case no scheduler job is scheduled for this many "
-"hours, perform a complete shutdown procedure and restart observatory "
-"operations once the next job is ready.</p></body></html>"
+"If the next job is more than this many hours away, shut the observatory down "
+"(park, close ...) and start it up again when the job is due."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreemptiveShutdown)
-#: ekos/scheduler/opsoffsetsettings.ui:71
+#: ekos/scheduler/opsoffsetsettings.ui:74
 #, kde-format
 msgid "Pre-emptive shutdown:"
 msgstr ""
 
-#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_PreemptiveShutdownTime)
-#: ekos/scheduler/opsoffsetsettings.ui:81
-#, kde-format
-msgid "<html><head/><body><p>Pre-emptive shutdown hours</p></body></html>"
-msgstr ""
-
 #. i18n: ectx: property (toolTip), widget (QLabel, preDawnLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:88
+#. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_PreDawnTime)
+#: ekos/scheduler/opsoffsetsettings.ui:95
+#: ekos/scheduler/opsoffsetsettings.ui:105
 #, kde-format
 msgid ""
-"<html><head/><body><p>Do not permit jobs to be scheduled or executed past "
-"this many minutes before dawn.</p></body></html>"
+"Jobs with the Twilight constraint stop this many minutes before dawn, so the "
+"last images are not spoiled by the brightening sky."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, preDawnLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:91
+#: ekos/scheduler/opsoffsetsettings.ui:98
 #, kde-format
 msgid "Pre-dawn:"
 msgstr ""
 
-#. i18n: ectx: property (toolTip), widget (QLabel, duskOffsetLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:127
-#, kde-format
-msgid ""
-"<html><body><p>Offset astronomical dusk by this many hours. This positive or "
-"negative value adjusts the twilight restriction.</p></body></html>"
-msgstr ""
-
 #. i18n: ectx: property (text), widget (QLabel, duskOffsetLabel)
-#: ekos/scheduler/opsoffsetsettings.ui:130
+#: ekos/scheduler/opsoffsetsettings.ui:144
 #, fuzzy, kde-format
 #| msgid "UT offset:"
 msgid "Dusk offset:"
@@ -34358,8 +34495,10 @@ msgstr "Erinevus UT-st:"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_StopEkosAfterShutdown)
 #: ekos/scheduler/opsscriptssettings.ui:35
 #, kde-format
-msgid "After shutdown procedure is successfully executed, stop INDI and Ekos."
-msgstr "Seiskamise eduka alustamise järel peatatakse INDI ja Ekose töö."
+msgid ""
+"After the scheduler shuts the observatory down, also stop Ekos and "
+"disconnect from the equipment."
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_StopEkosAfterShutdown)
 #: ekos/scheduler/opsscriptssettings.ui:38
@@ -34388,10 +34527,12 @@ msgstr "Seiskamisskript lõpetab INDI töö"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_CameraWarmupEnabled)
 #: ekos/scheduler/opsscriptssettings.ui:57
-#, fuzzy, kde-format
-#| msgid "Wait this many seconds before resuming guiding."
-msgid "Warm up the camera sensor before shutting down."
-msgstr "Sekundite arv, mida oodata enne gideerimise taasalustamist."
+#, kde-format
+msgid ""
+"At the end of the observatory shutdown, after parking, warm the camera up to "
+"20 °C. Warming slowly protects the sensor from thermal shock and "
+"condensation."
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_CameraWarmupEnabled)
 #: ekos/scheduler/opsscriptssettings.ui:60
@@ -34402,7 +34543,7 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:67
 #, kde-format
-msgid "Temperature ramp rate for camera warmup in °C per minute."
+msgid "How fast the camera warms up, in °C per minute."
 msgstr ""
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CameraWarmupRamp)
@@ -34415,12 +34556,10 @@ msgstr ""
 #: ekos/scheduler/opsweathersettings.ui:43
 #, kde-format
 msgid ""
-"<html><head/><body><p><span style=\" font-weight:700;\">Enable Weather-Based "
-"Scheduling:</span> Prevents new jobs from starting during weather warnings "
-"or alerts. Existing jobs continue during warnings, but are aborted during "
-"alerts. System initiates a soft shutdown and waits for improved conditions "
-"or grace period expiration, after which the current job is terminated.</p></"
-"body></html>"
+"Let the weather station control imaging. During a weather warning no new job "
+"starts. During an alert the running job stops and the observatory parks. If "
+"the weather clears within the grace period, imaging resumes; otherwise the "
+"observatory shuts down fully and starts again once it is safe."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SchedulerWeather)
@@ -34431,12 +34570,13 @@ msgid "Weather grace period"
 msgstr "Ilmahoiatus"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SchedulerWeatherGracePeriod)
-#. i18n: ectx: label, entry (SchedulerWeatherGracePeriod), group (Scheduler)
-#: ekos/scheduler/opsweathersettings.ui:55 kstars.kcfg:3709
+#: ekos/scheduler/opsweathersettings.ui:55
 #, kde-format
 msgid ""
-"Wait this many minutes for the weather to improve before giving up. Set to 0 "
-"to wait indefinitely (scheduler keeps monitoring until weather improves)."
+"After a weather alert, wait this many minutes for the weather to clear. If "
+"it clears, imaging resumes; otherwise the observatory shuts down fully and "
+"starts again once it is safe. Set 0 to stay parked and keep waiting instead "
+"of shutting down."
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label)
@@ -34534,7 +34674,7 @@ msgid ""
 "before completion.\n"
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:183 ekos/scheduler/scheduler.cpp:1921
+#: ekos/scheduler/scheduler.cpp:183 ekos/scheduler/scheduler.cpp:1923
 #, kde-format
 msgid ""
 "Count of captures stored for the job, based on its sequence job.\n"
@@ -34577,8 +34717,8 @@ msgid ""
 "evaluates jobs."
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2395
-#: ekos/scheduler/schedulerprocess.cpp:3849
+#: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2397
+#: ekos/scheduler/schedulerprocess.cpp:3855
 #, kde-format
 msgid ""
 "Warning: The Classic scheduler algorithm has been retired. Switching you to "
@@ -34683,156 +34823,156 @@ msgstr ""
 msgid "Skipped checking for duplicates."
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:1408
+#: ekos/scheduler/scheduler.cpp:1410
 #, fuzzy, kde-format
 #| msgid "%1 = %2 @ %3"
 msgid "%1 %2 %3"
 msgstr "%1 = %2 @ %3"
 
-#: ekos/scheduler/scheduler.cpp:1491
+#: ekos/scheduler/scheduler.cpp:1493
 #, kde-format
 msgid "Stop editing of job #%1, resetting to original value."
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:1513
+#: ekos/scheduler/scheduler.cpp:1515
 #, kde-format
 msgid "Use edition fields to create a new job in the observation list."
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:1788
+#: ekos/scheduler/scheduler.cpp:1790
 #, kde-format
 msgid "Evaluating"
 msgstr "Hindamine"
 
-#: ekos/scheduler/scheduler.cpp:1789
+#: ekos/scheduler/scheduler.cpp:1791
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:645
 #, kde-format
 msgid "Scheduled"
 msgstr "Ajastatud"
 
-#: ekos/scheduler/scheduler.cpp:1791
+#: ekos/scheduler/scheduler.cpp:1793
 #, kde-format
 msgid "Invalid"
 msgstr "Vigane"
 
-#: ekos/scheduler/scheduler.cpp:2077
+#: ekos/scheduler/scheduler.cpp:2079
 #, kde-format
 msgid "Scheduler pause planned..."
 msgstr "Ajastajal on plaanis paus ..."
 
-#: ekos/scheduler/scheduler.cpp:2081
+#: ekos/scheduler/scheduler.cpp:2083
 #, kde-format
 msgid "Resume Scheduler"
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:2096 ekos/scheduler/schedulerprocess.cpp:2261
+#: ekos/scheduler/scheduler.cpp:2098 ekos/scheduler/schedulerprocess.cpp:2267
 #, kde-format
 msgid "Observatory is in the shutdown process"
 msgstr "Observatoorium sulgub"
 
-#: ekos/scheduler/scheduler.cpp:2126
+#: ekos/scheduler/scheduler.cpp:2128
 #, kde-format
 msgid "Scheduler aborted."
 msgstr "Ajastaja lõpetas töö."
 
-#: ekos/scheduler/scheduler.cpp:2132
+#: ekos/scheduler/scheduler.cpp:2134
 #, kde-format
 msgid "Scheduler is in shutdown until next job is ready"
 msgstr "Ajastaja on seiskunud, kuni järgmine töö on valmis"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, startB)
-#: ekos/scheduler/scheduler.cpp:2140 ekos/scheduler/scheduler.ui:1234
+#: ekos/scheduler/scheduler.cpp:2142 ekos/scheduler/scheduler.ui:1234
 #, kde-format
 msgid "Start Scheduler"
 msgstr "Ajastaja käivitamine"
 
-#: ekos/scheduler/scheduler.cpp:2163
+#: ekos/scheduler/scheduler.cpp:2165
 #, fuzzy, kde-format
 #| msgid "Open Ekos Scheduler List"
 msgctxt "@title:window"
 msgid "Open Ekos Scheduler List"
 msgstr "Ekose ajastamisloendi avamine"
 
-#: ekos/scheduler/scheduler.cpp:2256
+#: ekos/scheduler/scheduler.cpp:2258
 #, fuzzy, kde-format
 #| msgid "Save Ekos Scheduler List"
 msgctxt "@title:window"
 msgid "Save Ekos Scheduler List"
 msgstr "Ekose ajastamisloendi salvestamine"
 
-#: ekos/scheduler/scheduler.cpp:2275
+#: ekos/scheduler/scheduler.cpp:2277
 #, kde-format
 msgid "Failed to save scheduler list"
 msgstr "Ajastamisloendi salvestamine nurjus"
 
-#: ekos/scheduler/scheduler.cpp:2413
+#: ekos/scheduler/scheduler.cpp:2415
 #, kde-format
 msgid ""
 "Turning off astronomical twilight check may cause the observatory to run "
 "during daylight. This can cause irreversible damage to your equipment!"
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:2436
+#: ekos/scheduler/scheduler.cpp:2438
 #, kde-format
 msgid "Slew complete"
 msgstr "Lohistamine lõpetatud"
 
-#: ekos/scheduler/scheduler.cpp:2440
+#: ekos/scheduler/scheduler.cpp:2442
 #, kde-format
 msgid "Focus complete"
 msgstr "Fokuseerimine lõpetatud."
 
-#: ekos/scheduler/scheduler.cpp:2442
+#: ekos/scheduler/scheduler.cpp:2444
 #, kde-format
 msgid "Align complete"
 msgstr "Joondamine lõpetatud"
 
-#: ekos/scheduler/scheduler.cpp:2443
+#: ekos/scheduler/scheduler.cpp:2445
 #, kde-format
 msgid "Repositioning"
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:2444
+#: ekos/scheduler/scheduler.cpp:2446
 #, kde-format
 msgid "Repositioning complete"
 msgstr ""
 
-#: ekos/scheduler/scheduler.cpp:2447
+#: ekos/scheduler/scheduler.cpp:2449
 #, kde-format
 msgid "Guiding complete"
 msgstr "Gideerimine lõpetatud"
 
-#: ekos/scheduler/scheduler.cpp:2484
+#: ekos/scheduler/scheduler.cpp:2486
 #, fuzzy, kde-format
 #| msgid "Weather conditions are OK."
 msgid "Safety conditions are OK."
 msgstr "Ilmatingimused on korralikud"
 
-#: ekos/scheduler/scheduler.cpp:2488
+#: ekos/scheduler/scheduler.cpp:2490
 #, fuzzy, kde-format
 #| msgid "Warning: weather conditions are in the WARNING zone."
 msgid "Warning: safety conditions are in the WARNING zone."
 msgstr "Hoiatus: ilmatingimused on HOIATUSE tsoonis."
 
-#: ekos/scheduler/scheduler.cpp:2492
+#: ekos/scheduler/scheduler.cpp:2494
 #, fuzzy, kde-format
 #| msgid "Caution: weather conditions are in the DANGER zone!"
 msgid "Caution: safety conditions are in the DANGER zone!"
 msgstr "Ettevaatust: ilmatingimused on OHU tsoonis!"
 
-#: ekos/scheduler/scheduler.cpp:2510
+#: ekos/scheduler/scheduler.cpp:2512
 #, fuzzy, kde-format
 #| msgid "Weather conditions in warning zone"
 msgid "Safety conditions in warning zone"
 msgstr "Ilmatingimused hoiatustsoonis"
 
-#: ekos/scheduler/scheduler.cpp:2519
+#: ekos/scheduler/scheduler.cpp:2521
 #, fuzzy, kde-format
 #| msgid "Weather conditions are critical. Observatory shutdown is imminent"
 msgid "Safety conditions are critical. Observatory shutdown is imminent"
 msgstr "Ilmatingimused on kriitilised. Observatoorium suletakse kohe"
 
-#: ekos/scheduler/scheduler.cpp:2541
+#: ekos/scheduler/scheduler.cpp:2543
 #, kde-format
 msgid "Scheduler is in sleep mode"
 msgstr ""
@@ -35487,12 +35627,12 @@ msgstr "Pimekaader"
 msgid "images"
 msgstr "Pildid"
 
-#: ekos/scheduler/schedulermodulestate.cpp:204
+#: ekos/scheduler/schedulermodulestate.cpp:211
 #, kde-format
 msgid "Cannot delete currently running job '%1'."
 msgstr ""
 
-#: ekos/scheduler/schedulermodulestate.cpp:210
+#: ekos/scheduler/schedulermodulestate.cpp:217
 #, kde-format
 msgid "Cannot delete job. Scheduler state: %1"
 msgstr ""
@@ -35751,62 +35891,62 @@ msgstr ""
 msgid "Starting guiding procedure for %1 ..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1481
+#: ekos/scheduler/schedulerprocess.cpp:1487
 #, kde-format
 msgid "Ekos job (%1) - Capture started"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1484
+#: ekos/scheduler/schedulerprocess.cpp:1490
 #, kde-format
 msgid "Job '%1' capture is in progress (batch #%2)..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1487
+#: ekos/scheduler/schedulerprocess.cpp:1493
 #, kde-format
 msgid "Job '%1' capture is in progress..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1630
+#: ekos/scheduler/schedulerprocess.cpp:1636
 #, kde-format
 msgid "Ekos started."
 msgstr "Ekos käivitus."
 
-#: ekos/scheduler/schedulerprocess.cpp:1639
+#: ekos/scheduler/schedulerprocess.cpp:1645
 #, kde-format
 msgid "Starting Ekos failed. Retrying..."
 msgstr "Ekose käivitamine nurjus. Proovitakse uuesti ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1644
+#: ekos/scheduler/schedulerprocess.cpp:1650
 #, kde-format
 msgid "Starting Ekos failed."
 msgstr "Ekose käivitamine nurjus."
 
-#: ekos/scheduler/schedulerprocess.cpp:1655
+#: ekos/scheduler/schedulerprocess.cpp:1661
 #, kde-format
 msgid "Starting Ekos timed out. Retrying..."
 msgstr "Ekose käivitamisel tekkis ajaületus. Proovitakse uuesti ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1665
+#: ekos/scheduler/schedulerprocess.cpp:1671
 #, kde-format
 msgid "Starting Ekos timed out."
 msgstr "Ekose käivitamisel tekkis ajaületus."
 
-#: ekos/scheduler/schedulerprocess.cpp:1676
+#: ekos/scheduler/schedulerprocess.cpp:1682
 #, kde-format
 msgid "Ekos stopped."
 msgstr "Ekos peatus."
 
-#: ekos/scheduler/schedulerprocess.cpp:1719
+#: ekos/scheduler/schedulerprocess.cpp:1725
 #, kde-format
 msgid "INDI devices connected."
 msgstr "INDI seadmed on ühendatud."
 
-#: ekos/scheduler/schedulerprocess.cpp:1726
+#: ekos/scheduler/schedulerprocess.cpp:1732
 #, kde-format
 msgid "One or more INDI devices failed to connect. Retrying..."
 msgstr "Vähemalt ühe INDI seadme ühendumine nurjus. Proovitakse uuesti ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1731
+#: ekos/scheduler/schedulerprocess.cpp:1737
 #, kde-format
 msgid ""
 "One or more INDI devices failed to connect. Check INDI control panel for "
@@ -35815,13 +35955,13 @@ msgstr ""
 "Vähemalt ühe INDI seadme ühendamine nurjus. Uuri üksikasju INDI "
 "juhtimiskeskuses."
 
-#: ekos/scheduler/schedulerprocess.cpp:1740
+#: ekos/scheduler/schedulerprocess.cpp:1746
 #, kde-format
 msgid "One or more INDI devices timed out. Retrying..."
 msgstr ""
 "Vähemalt ühe INDI seadme ühendumisel tekkis ajaületus. Proovitakse uuesti ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1746
+#: ekos/scheduler/schedulerprocess.cpp:1752
 #, kde-format
 msgid ""
 "One or more INDI devices timed out. Check INDI control panel for details."
@@ -35829,61 +35969,61 @@ msgstr ""
 "Vähemalt ühe INDI seadme ühendamisel tekkis ajaületus. Uuri üksikasju INDI "
 "juhtimiskeskuses."
 
-#: ekos/scheduler/schedulerprocess.cpp:1757
+#: ekos/scheduler/schedulerprocess.cpp:1763
 #, kde-format
 msgid "INDI devices disconnected."
 msgstr "INDI seadmed on lahti ühendatud."
 
-#: ekos/scheduler/schedulerprocess.cpp:1807
+#: ekos/scheduler/schedulerprocess.cpp:1813
 #, kde-format
 msgid "INDI devices ready. Proceeding to post-startup phase..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1882
+#: ekos/scheduler/schedulerprocess.cpp:1888
 #, fuzzy, kde-format
 #| msgid "Executing script %1..."
 msgid "Executing post-shutdown tasks from %1..."
 msgstr "Skripti %1 täitmine ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1890
+#: ekos/scheduler/schedulerprocess.cpp:1896
 #, fuzzy, kde-format
 #| msgid "Manual shutdown procedure completed successfully."
 msgid "Post-shutdown queue is empty, shutdown complete."
 msgstr "Käsitsi seiskamise protseduur lõpetati edukalt."
 
-#: ekos/scheduler/schedulerprocess.cpp:1896
+#: ekos/scheduler/schedulerprocess.cpp:1902
 #, fuzzy, kde-format
 #| msgid "Failed to load image at %1"
 msgid "Failed to load post-shutdown queue from %1"
 msgstr "Pildi laadimine nurjus: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1914
+#: ekos/scheduler/schedulerprocess.cpp:1920
 #, kde-format
 msgid "Shutdown complete."
 msgstr "Seiskamine on lõpetatud."
 
-#: ekos/scheduler/schedulerprocess.cpp:1916
+#: ekos/scheduler/schedulerprocess.cpp:1922
 #, kde-format
 msgid "Shutdown procedure failed, aborting..."
 msgstr "Seiskamine nurjus, katkestatakse..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1922
+#: ekos/scheduler/schedulerprocess.cpp:1928
 #, kde-format
 msgid "Entering weather monitoring mode. Waiting for weather to improve..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1946
+#: ekos/scheduler/schedulerprocess.cpp:1952
 #, fuzzy, kde-format
 #| msgid "Shutdown procedure failed, aborting..."
 msgid "Shutdown procedure failed: %1"
 msgstr "Seiskamine nurjus, katkestatakse..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1986
+#: ekos/scheduler/schedulerprocess.cpp:1992
 #, kde-format
 msgid "The mount no longer reports tracking."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1992
+#: ekos/scheduler/schedulerprocess.cpp:1998
 #, kde-format
 msgid ""
 "Warning: the mount still reports tracking after %1 second, it may keep "
@@ -35894,105 +36034,105 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2009
+#: ekos/scheduler/schedulerprocess.cpp:2015
 #, kde-format
 msgid ""
 "Warning: the mount is not parked, switching tracking off before "
 "disconnecting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2011
+#: ekos/scheduler/schedulerprocess.cpp:2017
 #, kde-format
 msgid "Warning: the mount is not parked, switching tracking off."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2017
+#: ekos/scheduler/schedulerprocess.cpp:2023
 #, kde-format
 msgid ""
 "Warning: tracking can't be switched off, the mount may keep tracking after "
 "the shutdown."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2116
+#: ekos/scheduler/schedulerprocess.cpp:2122
 #, kde-format
 msgid "Observatory is in the startup process"
 msgstr "Observatoorium käivitub"
 
-#: ekos/scheduler/schedulerprocess.cpp:2136
+#: ekos/scheduler/schedulerprocess.cpp:2142
 #, fuzzy, kde-format
 #| msgid "Executing script %1..."
 msgid "Executing pre-startup tasks from %1..."
 msgstr "Skripti %1 täitmine ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2144
+#: ekos/scheduler/schedulerprocess.cpp:2150
 #, fuzzy, kde-format
 #| msgid "Failed to load dark frame file %1"
 msgid "Failed to load pre-startup queue from %1"
 msgstr "Pimekaadrifaili %1 laadimine nurjus"
 
-#: ekos/scheduler/schedulerprocess.cpp:2150
+#: ekos/scheduler/schedulerprocess.cpp:2156
 #, kde-format
 msgid "No pre-startup tasks, pre-startup phase complete. Starting Ekos..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2174
+#: ekos/scheduler/schedulerprocess.cpp:2180
 #, fuzzy, kde-format
 #| msgid "Executing script %1..."
 msgid "Executing post-startup tasks from %1..."
 msgstr "Skripti %1 täitmine ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2182
+#: ekos/scheduler/schedulerprocess.cpp:2188
 #, fuzzy, kde-format
 #| msgid "Failed to load dark frame file %1"
 msgid "Failed to load post-startup tasks from %1"
 msgstr "Pimekaadrifaili %1 laadimine nurjus"
 
-#: ekos/scheduler/schedulerprocess.cpp:2188
+#: ekos/scheduler/schedulerprocess.cpp:2194
 #, kde-format
 msgid "No post-startup tasks, startup complete."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2274
+#: ekos/scheduler/schedulerprocess.cpp:2280
 #, fuzzy, kde-format
 #| msgid "Observatory is in the shutdown process"
 msgid "Observatory was not started, skipping shutdown procedure."
 msgstr "Observatoorium sulgub"
 
-#: ekos/scheduler/schedulerprocess.cpp:2287
+#: ekos/scheduler/schedulerprocess.cpp:2293
 #, fuzzy, kde-format
 #| msgid "Executing script %1..."
 msgid "Executing pre-shutdown tasks from %1..."
 msgstr "Skripti %1 täitmine ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2295
+#: ekos/scheduler/schedulerprocess.cpp:2301
 #, fuzzy, kde-format
 #| msgid "Failed to load image at %1"
 msgid "Failed to load pre-shutdown queue from %1"
 msgstr "Pildi laadimine nurjus: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2315
+#: ekos/scheduler/schedulerprocess.cpp:2321
 #, fuzzy, kde-format
 #| msgid "Manual shutdown procedure completed successfully."
 msgid ""
 "No pre-shutdown tasks during weather grace period; soft shutdown complete."
 msgstr "Käsitsi seiskamise protseduur lõpetati edukalt."
 
-#: ekos/scheduler/schedulerprocess.cpp:2326
+#: ekos/scheduler/schedulerprocess.cpp:2332
 #, kde-format
 msgid "No pre-shutdown tasks, proceeding to stop Ekos/INDI."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2378
+#: ekos/scheduler/schedulerprocess.cpp:2384
 #, kde-format
 msgid "Waiting for the meridian flip to finish before parking the mount..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2392
+#: ekos/scheduler/schedulerprocess.cpp:2398
 #, kde-format
 msgid "Waiting for the mount to stop slewing before parking..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2422
+#: ekos/scheduler/schedulerprocess.cpp:2428
 #, kde-format
 msgid ""
 "Safety alert: waiting at most %1 minute for the mount, then continuing the "
@@ -36003,87 +36143,87 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2430
+#: ekos/scheduler/schedulerprocess.cpp:2436
 #, kde-format
 msgid "Warning: the mount is still busy after %1 minute, continuing."
 msgid_plural "Warning: the mount is still busy after %1 minutes, continuing."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2464
+#: ekos/scheduler/schedulerprocess.cpp:2470
 #, fuzzy, kde-format
 #| msgid "Shutdown procedure failed, aborting..."
 msgid "Park/unpark procedure failed, aborting..."
 msgstr "Seiskamine nurjus, katkestatakse..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2477
+#: ekos/scheduler/schedulerprocess.cpp:2483
 #, kde-format
 msgid "Scheduler paused."
 msgstr "Ajastaja tegi pausi."
 
-#: ekos/scheduler/schedulerprocess.cpp:2520
+#: ekos/scheduler/schedulerprocess.cpp:2526
 #, kde-format
 msgid "No jobs left in the scheduler queue after evaluating."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2530
+#: ekos/scheduler/schedulerprocess.cpp:2536
 #, kde-format
 msgid ""
 "Only aborted jobs left in the scheduler queue after evaluating, rescheduling "
 "those."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2544
+#: ekos/scheduler/schedulerprocess.cpp:2550
 #, fuzzy, kde-format
 #| msgid "Add to Ekos Scheduler"
 msgid "No jobs scheduled."
 msgstr "Lisa Ekose ajastajasse"
 
-#: ekos/scheduler/schedulerprocess.cpp:2693
+#: ekos/scheduler/schedulerprocess.cpp:2699
 #, kde-format
 msgid "No jobs left to run while waiting for safety to improve."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2720
+#: ekos/scheduler/schedulerprocess.cpp:2726
 #, kde-format
 msgid "Starting job sequence iteration #%1"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2738
+#: ekos/scheduler/schedulerprocess.cpp:2744
 #, fuzzy, kde-format
 #| msgid "No valid jobs found, aborting..."
 msgid "No executable jobs found. Stopping scheduler."
 msgstr "Kehtivaid töid ei leitud, katkestatakse..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2806
+#: ekos/scheduler/schedulerprocess.cpp:2812
 #, kde-format
 msgid "Guiding already running, directly start capturing."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2818
+#: ekos/scheduler/schedulerprocess.cpp:2824
 #, kde-format
 msgid ""
 "Job '%1' is proceeding directly to capture stage because only calibration "
 "frames are pending."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3039
-#: ekos/scheduler/schedulerprocess.cpp:4008
+#: ekos/scheduler/schedulerprocess.cpp:3045
+#: ekos/scheduler/schedulerprocess.cpp:4014
 #, kde-format
 msgid "Warning: job '%1' alignment procedure failed, marking aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3065
+#: ekos/scheduler/schedulerprocess.cpp:3071
 #, kde-format
 msgid "Warning: job '%1' capture procedure failed, marking aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3111
+#: ekos/scheduler/schedulerprocess.cpp:3117
 #, kde-format
 msgid "Warning: job '%1' focusing procedure failed, marking aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3127
+#: ekos/scheduler/schedulerprocess.cpp:3133
 #, fuzzy, kde-format
 #| msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgid ""
@@ -36091,182 +36231,182 @@ msgid ""
 "marking aborted."
 msgstr "Hoiatus: töö '%1' gideerimine nurjus, märgitakse loobumiseks."
 
-#: ekos/scheduler/schedulerprocess.cpp:3148
-#: ekos/scheduler/schedulerprocess.cpp:4081
+#: ekos/scheduler/schedulerprocess.cpp:3154
+#: ekos/scheduler/schedulerprocess.cpp:4087
 #, kde-format
 msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgstr "Hoiatus: töö '%1' gideerimine nurjus, märgitakse loobumiseks."
 
-#: ekos/scheduler/schedulerprocess.cpp:3172
+#: ekos/scheduler/schedulerprocess.cpp:3178
 #, kde-format
 msgid ""
 "Warning: job '%1' lost connection to the mount, attempting to reconnect."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3189
+#: ekos/scheduler/schedulerprocess.cpp:3195
 #, kde-format
 msgid "Warning: job '%1' lost connection to the dome, attempting to reconnect."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3266
+#: ekos/scheduler/schedulerprocess.cpp:3272
 #, kde-format
 msgid "Ekos job started (%1)"
 msgstr "Ekose töö algas (%1)"
 
-#: ekos/scheduler/schedulerprocess.cpp:3459
+#: ekos/scheduler/schedulerprocess.cpp:3465
 #, kde-format
 msgid "Scheduler list saved to %1"
 msgstr "Ajastamisloend salvestati asukohta %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3567
+#: ekos/scheduler/schedulerprocess.cpp:3573
 #, fuzzy, kde-format
 #| msgid "Solver timed out"
 msgid "Solver timed out: %1s %2"
 msgstr "Lahendaja ajaületus"
 
-#: ekos/scheduler/schedulerprocess.cpp:3569
+#: ekos/scheduler/schedulerprocess.cpp:3575
 #, fuzzy, kde-format
 #| msgid "Solver FOV"
 msgid "Solver failed: %1s %2"
 msgstr "Lahendaja vaateväli"
 
-#: ekos/scheduler/schedulerprocess.cpp:3614
+#: ekos/scheduler/schedulerprocess.cpp:3620
 #, kde-format
 msgid "Captured frame is %1 arcminutes away from target, re-aligning..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3626
+#: ekos/scheduler/schedulerprocess.cpp:3632
 #, fuzzy, kde-format
 #| msgid "Manual startup procedure completed successfully."
 msgid "Pre-startup queue completed successfully. Starting Ekos..."
 msgstr "Käsitsi käivitamise protseduur lõpetati edukalt."
 
-#: ekos/scheduler/schedulerprocess.cpp:3634
+#: ekos/scheduler/schedulerprocess.cpp:3640
 #, fuzzy, kde-format
 #| msgid "Manual startup procedure completed successfully."
 msgid "Post-startup queue completed successfully."
 msgstr "Käsitsi käivitamise protseduur lõpetati edukalt."
 
-#: ekos/scheduler/schedulerprocess.cpp:3641
+#: ekos/scheduler/schedulerprocess.cpp:3647
 #, kde-format
 msgid "Resuming scheduler after safety recovery startup tasks..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3657
+#: ekos/scheduler/schedulerprocess.cpp:3663
 #, fuzzy, kde-format
 #| msgid "Manual shutdown procedure completed successfully."
 msgid "Pre-shutdown queue completed successfully."
 msgstr "Käsitsi seiskamise protseduur lõpetati edukalt."
 
-#: ekos/scheduler/schedulerprocess.cpp:3688
+#: ekos/scheduler/schedulerprocess.cpp:3694
 #, fuzzy, kde-format
 #| msgid "Manual shutdown procedure completed successfully."
 msgid "Post-shutdown queue completed successfully."
 msgstr "Käsitsi seiskamise protseduur lõpetati edukalt."
 
-#: ekos/scheduler/schedulerprocess.cpp:3709
+#: ekos/scheduler/schedulerprocess.cpp:3715
 #, fuzzy, kde-format
 #| msgid "PHD2 %1: %2"
 msgctxt "name of the failed task, then its error message"
 msgid "%1: %2"
 msgstr "PHD2 %1: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3717
+#: ekos/scheduler/schedulerprocess.cpp:3723
 #, fuzzy, kde-format
 #| msgid "Solver FOV"
 msgid "Startup queue failed: %1"
 msgstr "Lahendaja vaateväli"
 
-#: ekos/scheduler/schedulerprocess.cpp:3724
+#: ekos/scheduler/schedulerprocess.cpp:3730
 #, fuzzy, kde-format
 #| msgid "Solver FOV"
 msgid "Pre-shutdown queue failed: %1"
 msgstr "Lahendaja vaateväli"
 
-#: ekos/scheduler/schedulerprocess.cpp:3733
+#: ekos/scheduler/schedulerprocess.cpp:3739
 #, kde-format
 msgid "Post-shutdown queue failed: %1"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3746
+#: ekos/scheduler/schedulerprocess.cpp:3752
 #, kde-format
 msgid "Warning: task failed during job '%1': %2. Marking job aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3812
+#: ekos/scheduler/schedulerprocess.cpp:3818
 #, kde-format
 msgid "Warning: train name is empty, selecting \"%1\"."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3813
+#: ekos/scheduler/schedulerprocess.cpp:3819
 #, kde-format
 msgid "Warning: train name %2 does not exist, selecting \"%1\"."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3815
-#: ekos/scheduler/schedulerprocess.cpp:3827
+#: ekos/scheduler/schedulerprocess.cpp:3821
+#: ekos/scheduler/schedulerprocess.cpp:3833
 #, fuzzy, kde-format
 #| msgctxt "Advanced URLs: description or category"
 #| msgid "Optical"
 msgid "Select optical train"
 msgstr "Optiline"
 
-#: ekos/scheduler/schedulerprocess.cpp:3824
+#: ekos/scheduler/schedulerprocess.cpp:3830
 #, kde-format
 msgid ""
 "Warning: no available train name for scheduler job, select the optical train "
 "name manually."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3974
+#: ekos/scheduler/schedulerprocess.cpp:3980
 #, kde-format
 msgid "Job '%1' alignment is complete."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3993
+#: ekos/scheduler/schedulerprocess.cpp:3999
 #, kde-format
 msgid "Warning: job '%1' alignment failed."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3999
+#: ekos/scheduler/schedulerprocess.cpp:4005
 #, kde-format
 msgid ""
 "Warning: job '%1' forcing mount model reset after failing alignment #%2."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4003
-#: ekos/scheduler/schedulerprocess.cpp:4069
+#: ekos/scheduler/schedulerprocess.cpp:4009
+#: ekos/scheduler/schedulerprocess.cpp:4075
 #, kde-format
 msgid "Restarting %1 alignment procedure..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4039
+#: ekos/scheduler/schedulerprocess.cpp:4045
 #, kde-format
 msgid "Job '%1' guiding is in progress."
 msgstr "Töö '%1' gideerimine käib."
 
-#: ekos/scheduler/schedulerprocess.cpp:4053
+#: ekos/scheduler/schedulerprocess.cpp:4059
 #, kde-format
 msgid "Warning: job '%1' guiding failed."
 msgstr "Hoiatus: töö '%1' gideerimine nurjus."
 
-#: ekos/scheduler/schedulerprocess.cpp:4055
+#: ekos/scheduler/schedulerprocess.cpp:4061
 #, kde-format
 msgid "Warning: job '%1' calibration failed."
 msgstr "Hoiatus: töö '%1' kalibreerimine nurjus."
 
-#: ekos/scheduler/schedulerprocess.cpp:4074
+#: ekos/scheduler/schedulerprocess.cpp:4080
 #, kde-format
 msgid "Job '%1' is guiding, guiding procedure will be restarted in %2 seconds."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4137
+#: ekos/scheduler/schedulerprocess.cpp:4143
 #, fuzzy, kde-format
 #| msgid "Manual startup procedure terminated due to errors."
 msgid "[%2] Warning: job '%1' failed to capture target."
 msgstr "Käsitsi käivitamise protseduurist loobuti tõrgete tõttu."
 
-#: ekos/scheduler/schedulerprocess.cpp:4155
+#: ekos/scheduler/schedulerprocess.cpp:4161
 #, fuzzy, kde-format
 #| msgid "Autofocus in progress..."
 msgid ""
@@ -36274,69 +36414,69 @@ msgid ""
 "of %4)."
 msgstr "Käib automaatne fokuseerimine..."
 
-#: ekos/scheduler/schedulerprocess.cpp:4164
+#: ekos/scheduler/schedulerprocess.cpp:4172
 #, kde-format
 msgid "Warning: job '%1' failed its capture procedure, restarting capture."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4170
+#: ekos/scheduler/schedulerprocess.cpp:4178
 #, fuzzy, kde-format
 #| msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgid "[%2] Warning: job '%1' failed its capture procedure, marking aborted."
 msgstr "Hoiatus: töö '%1' gideerimine nurjus, märgitakse loobumiseks."
 
-#: ekos/scheduler/schedulerprocess.cpp:4183
+#: ekos/scheduler/schedulerprocess.cpp:4191
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted, is restarting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4189
+#: ekos/scheduler/schedulerprocess.cpp:4197
 #, fuzzy, kde-format
 #| msgid "Job '%1' is aborted."
 msgid "[%2] Follower job '%1' has been aborted."
 msgstr "Tööst '%1' loobuti."
 
-#: ekos/scheduler/schedulerprocess.cpp:4197
+#: ekos/scheduler/schedulerprocess.cpp:4205
 #, kde-format
 msgid "[%2] Job (%1) - Capture finished"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4273
+#: ekos/scheduler/schedulerprocess.cpp:4281
 #, fuzzy, kde-format
 #| msgid "Job '%1' focusing is complete."
 msgid "Job '%1' focusing train '%2' is complete."
 msgstr "Töö '%1' fokuseerimine on lõpetatud."
 
-#: ekos/scheduler/schedulerprocess.cpp:4285
+#: ekos/scheduler/schedulerprocess.cpp:4293
 #, kde-format
 msgid "Warning: job '%1' focusing failed."
 msgstr "Hoiatus: töö '%1' fokuseerimine nurjus."
 
-#: ekos/scheduler/schedulerprocess.cpp:4289
+#: ekos/scheduler/schedulerprocess.cpp:4297
 #, fuzzy, kde-format
 #| msgid "Job '%1' is restarting its focusing procedure."
 msgid "Job '%1' for train '%2' is restarting its focusing procedure."
 msgstr "Töö '%1' taaskäivitab fokuseerimisprotseduuri."
 
-#: ekos/scheduler/schedulerprocess.cpp:4294
+#: ekos/scheduler/schedulerprocess.cpp:4302
 #, fuzzy, kde-format
 #| msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgid ""
 "Warning: job '%1' on train '%2' focusing procedure failed, marking aborted."
 msgstr "Hoiatus: töö '%1' gideerimine nurjus, märgitakse loobumiseks."
 
-#: ekos/scheduler/schedulerprocess.cpp:4327
+#: ekos/scheduler/schedulerprocess.cpp:4335
 #, kde-format
 msgid "Job '%1' slew is complete."
 msgstr "Töö '%1' lohistamine on valmis."
 
-#: ekos/scheduler/schedulerprocess.cpp:4334
+#: ekos/scheduler/schedulerprocess.cpp:4342
 #, kde-format
 msgid "Warning: job '%1' slew failed, marking terminated due to errors."
 msgstr ""
 "Hoiatus: töö '%1' lohistamine nurjus, märgitakse loobumiseks tõrgete tõttu."
 
-#: ekos/scheduler/schedulerprocess.cpp:4345
+#: ekos/scheduler/schedulerprocess.cpp:4353
 #, fuzzy, kde-format
 #| msgid "Warning: job '%1' slew failed, marking terminated due to errors."
 msgid ""
@@ -36345,112 +36485,112 @@ msgid ""
 msgstr ""
 "Hoiatus: töö '%1' lohistamine nurjus, märgitakse loobumiseks tõrgete tõttu."
 
-#: ekos/scheduler/schedulerprocess.cpp:4351
+#: ekos/scheduler/schedulerprocess.cpp:4359
 #, kde-format
 msgid "Warning: job '%1' found not slewing, restarting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4364
+#: ekos/scheduler/schedulerprocess.cpp:4372
 #, kde-format
 msgid "Job '%1' repositioning is complete."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4370
+#: ekos/scheduler/schedulerprocess.cpp:4378
 #, kde-format
 msgid ""
 "Warning: job '%1' repositioning failed, marking terminated due to errors."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4376
+#: ekos/scheduler/schedulerprocess.cpp:4384
 #, kde-format
 msgid "Warning: job '%1' found not repositioning, restarting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4390
-#: ekos/scheduler/schedulerprocess.cpp:4401
+#: ekos/scheduler/schedulerprocess.cpp:4398
+#: ekos/scheduler/schedulerprocess.cpp:4409
 #, fuzzy, kde-format
 #| msgid "You cannot reset a job while the scheduler is running."
 msgid ""
 "Warning: Mount is parked while scheduler for job '%1' is active. Aborting."
 msgstr "Töid ei saa lähtestada, kui ajastaja töötab."
 
-#: ekos/scheduler/schedulerprocess.cpp:4467
+#: ekos/scheduler/schedulerprocess.cpp:4475
 #, fuzzy, kde-format
 #| msgid "Operation timeout. Restarting operation..."
 msgid "Safety has improved. Resuming operations."
 msgstr "Toimingu ajaületus. Toiming käivitatakse uuesti ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:4482
+#: ekos/scheduler/schedulerprocess.cpp:4490
 #, kde-format
 msgid "Safety alert detected. Starting soft shutdown procedure in %1 seconds."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4513
+#: ekos/scheduler/schedulerprocess.cpp:4521
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown. Monitoring weather indefinitely "
 "until safety improves."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4515
+#: ekos/scheduler/schedulerprocess.cpp:4523
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown until safety improves or until %1."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4543
+#: ekos/scheduler/schedulerprocess.cpp:4551
 #, kde-format
 msgid "Manual shutdown procedure completed successfully."
 msgstr "Käsitsi seiskamise protseduur lõpetati edukalt."
 
-#: ekos/scheduler/schedulerprocess.cpp:4549
+#: ekos/scheduler/schedulerprocess.cpp:4557
 #, kde-format
 msgid "Manual shutdown procedure terminated due to errors."
 msgstr "Käsitsi seiskamise protseduurist loobuti tõrgete tõttu."
 
-#: ekos/scheduler/schedulerprocess.cpp:4598
+#: ekos/scheduler/schedulerprocess.cpp:4606
 #, fuzzy, kde-format
 #| msgid "Warning: job '%1' guiding failed."
 msgid "Warning: job '%1': the mount didn't start tracking."
 msgstr "Hoiatus: töö '%1' gideerimine nurjus."
 
-#: ekos/scheduler/schedulerprocess.cpp:4615
+#: ekos/scheduler/schedulerprocess.cpp:4623
 #, kde-format
 msgid ""
 "Job '%1': the mount reached the target without tracking, switching tracking "
 "on."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4749
+#: ekos/scheduler/schedulerprocess.cpp:4757
 #, kde-format
 msgid ""
 "Sleeping for %1 on simulation clock update until next observation job is "
 "ready..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:5051
+#: ekos/scheduler/schedulerprocess.cpp:5059
 #, kde-format
 msgid "Warning: job '%1' has inaccessible sequence '%2', marking invalid."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:5141
+#: ekos/scheduler/schedulerprocess.cpp:5149
 #, kde-format
 msgid "Safety monitor initialized with connection string: %1"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:5179
+#: ekos/scheduler/schedulerprocess.cpp:5187
 #, fuzzy, kde-format
 #| msgid "Unknown error occurred. Please contact the application developer."
 msgid "Unknown error occurred during startup queue execution."
 msgstr "Tekkis tundmatu tõrge. Palun võta ühendust rakenduse arendajatega."
 
-#: ekos/scheduler/schedulerprocess.cpp:5182
+#: ekos/scheduler/schedulerprocess.cpp:5190
 #, fuzzy, kde-format
 #| msgid "Solver FOV"
 msgid "Startup Queue Failed"
 msgstr "Lahendaja vaateväli"
 
-#: ekos/scheduler/schedulerprocess.cpp:5183
+#: ekos/scheduler/schedulerprocess.cpp:5191
 #, kde-format
 msgid ""
 "The scheduler startup queue has failed:\n"
@@ -36592,17 +36732,17 @@ msgstr ""
 msgid "Job '%1' %2x%3\" %4"
 msgstr "Töö '%1' %2x%3\" %4"
 
-#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:97
+#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:98
 #, kde-format
 msgid "Starting task queue with %1 items"
 msgstr ""
 
-#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:270
+#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:277
 #, kde-format
 msgid "No connected device found with required interfaces"
 msgstr ""
 
-#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:323
+#: ekos/scheduler/taskqueue/queue/queueexecutor.cpp:330
 #, kde-format
 msgid "Skipping %1: %2 does not support %3"
 msgstr ""
@@ -37257,20 +37397,6 @@ msgstr "Edenemine"
 msgid "Created"
 msgstr "Kalibreeritud"
 
-#. i18n: ectx: property (toolTip), widget (QPushButton, UpButton)
-#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:138
-#: tools/scriptbuilder.ui:382
-#, kde-format
-msgid "Move Up"
-msgstr "Liiguta üles"
-
-#. i18n: ectx: property (toolTip), widget (QPushButton, DownButton)
-#: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:139
-#: tools/scriptbuilder.ui:404
-#, kde-format
-msgid "Move Down"
-msgstr "Liiguta alla"
-
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:150
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:517
 #, kde-format
@@ -37620,27 +37746,27 @@ msgstr "Faili(de) kustutamine"
 msgid "Failed to delete template."
 msgstr "Pildi laadimine nurjus: %1"
 
-#: fitsviewer/bayerparameters.cpp:19
+#: fitsviewer/bayerparameters.cpp:21
 #, kde-format
 msgctxt "@item:inlistbox Debayer engine"
 msgid "DC1394"
 msgstr ""
 
-#: fitsviewer/bayerparameters.cpp:21
+#: fitsviewer/bayerparameters.cpp:23
 #, fuzzy, kde-format
 #| msgid "Open"
 msgctxt "@item:inlistbox Debayer engine"
 msgid "OpenCV"
 msgstr "Ava"
 
-#: fitsviewer/bayerparameters.cpp:25
+#: fitsviewer/bayerparameters.cpp:27
 #, fuzzy, kde-format
 #| msgid "Unknown"
 msgctxt "@item:inlistbox Debayer engine"
 msgid "Unknown"
 msgstr "Tundmatu"
 
-#: fitsviewer/bayerparameters.cpp:31
+#: fitsviewer/bayerparameters.cpp:33
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -37649,34 +37775,34 @@ msgid ""
 "engine<br/>• Faster than libdc1394<br/>• Better edge handling"
 msgstr ""
 
-#: fitsviewer/bayerparameters.cpp:45
+#: fitsviewer/bayerparameters.cpp:47
 #, fuzzy, kde-format
 #| msgid "BILinear"
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "Bilinear"
 msgstr "Bilineaarne"
 
-#: fitsviewer/bayerparameters.cpp:47
+#: fitsviewer/bayerparameters.cpp:49
 #, fuzzy, kde-format
 #| msgid "VNG"
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "VNG"
 msgstr "VNG"
 
-#: fitsviewer/bayerparameters.cpp:49
+#: fitsviewer/bayerparameters.cpp:51
 #, kde-format
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "Edge-Aware"
 msgstr ""
 
-#: fitsviewer/bayerparameters.cpp:53
+#: fitsviewer/bayerparameters.cpp:55
 #, fuzzy, kde-format
 #| msgid "Unknown"
 msgctxt "@item:inlistbox OpenCV debayer algorithm"
 msgid "Unknown"
 msgstr "Tundmatu"
 
-#: fitsviewer/bayerparameters.cpp:59
+#: fitsviewer/bayerparameters.cpp:61
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -37686,35 +37812,35 @@ msgid ""
 "aware interpolation<br/>• High quality and very fast"
 msgstr ""
 
-#: fitsviewer/bayerparameters.cpp:74
+#: fitsviewer/bayerparameters.cpp:76
 #, fuzzy, kde-format
 #| msgid "Nearest"
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Nearest"
 msgstr "Lähim"
 
-#: fitsviewer/bayerparameters.cpp:76
+#: fitsviewer/bayerparameters.cpp:78
 #, fuzzy, kde-format
 #| msgid "Simple"
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Simple"
 msgstr "Lihtne"
 
-#: fitsviewer/bayerparameters.cpp:78
+#: fitsviewer/bayerparameters.cpp:80
 #, fuzzy, kde-format
 #| msgid "BILinear"
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Bilinear"
 msgstr "Bilineaarne"
 
-#: fitsviewer/bayerparameters.cpp:80
+#: fitsviewer/bayerparameters.cpp:82
 #, fuzzy, kde-format
 #| msgid "Linear"
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "HQ Linear"
 msgstr "Lineaarne"
 
-#: fitsviewer/bayerparameters.cpp:82
+#: fitsviewer/bayerparameters.cpp:84
 #, fuzzy, kde-format
 #| msgctxt "City in Fyn Denmark"
 #| msgid "Odense"
@@ -37722,21 +37848,21 @@ msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Edge Sense"
 msgstr "Odense"
 
-#: fitsviewer/bayerparameters.cpp:84
+#: fitsviewer/bayerparameters.cpp:86
 #, fuzzy, kde-format
 #| msgid "VNG"
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "VNG"
 msgstr "VNG"
 
-#: fitsviewer/bayerparameters.cpp:88 fitsviewer/bayerparameters.cpp:201
+#: fitsviewer/bayerparameters.cpp:90 fitsviewer/bayerparameters.cpp:203
 #, fuzzy, kde-format
 #| msgid "Unknown"
 msgctxt "@item:inlistbox DC1394 debayer method"
 msgid "Unknown"
 msgstr "Tundmatu"
 
-#: fitsviewer/bayerparameters.cpp:94
+#: fitsviewer/bayerparameters.cpp:96
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -37748,7 +37874,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, filterCombo)
-#: fitsviewer/bayerparameters.cpp:118 fitsviewer/fitsdebayer.ui:112
+#: fitsviewer/bayerparameters.cpp:120 fitsviewer/fitsdebayer.ui:112
 #, kde-format
 msgid "RGGB"
 msgstr "RGGB"
@@ -37820,239 +37946,239 @@ msgstr "Kirjeldus"
 msgid "Object Type Comments"
 msgstr "Objekti tüüp"
 
-#: fitsviewer/fitsdata.cpp:2987
+#: fitsviewer/fitsdata.cpp:3003
 #, fuzzy, kde-format
 #| msgid "Error reading fits buffer."
 msgid "Error reading fits buffer: %1."
 msgstr "Tõrge FITS-i puhvri lugemisel."
 
-#: fitsviewer/fitsdata.cpp:2996
+#: fitsviewer/fitsdata.cpp:3012
 #, kde-format
 msgid "Failed to unpack compressed fits"
 msgstr "Tihendatud FITS-failide lahtipakkimine nurjus"
 
-#: fitsviewer/fitsdata.cpp:3026
+#: fitsviewer/fitsdata.cpp:3042
 #, fuzzy, kde-format
 #| msgid "Error opening fits file %1"
 msgid "Error opening fits file %1 : %2"
 msgstr "Tõrge FITS-faili %1 avamisel"
 
-#: fitsviewer/fitsdata.cpp:3041
+#: fitsviewer/fitsdata.cpp:3057
 #, fuzzy, kde-format
 #| msgid "Error reading fits buffer."
 msgid "Error reading fits buffer: %1"
 msgstr "Tõrge FITS-i puhvri lugemisel."
 
-#: fitsviewer/fitsdata.cpp:3055
+#: fitsviewer/fitsdata.cpp:3071
 #, fuzzy, kde-format
 #| msgid "Could not delete the file: %1"
 msgid "Could not locate image HDU: %1"
 msgstr "Ei suuda kustutada faili: %1"
 
-#: fitsviewer/fitsdata.cpp:3065
+#: fitsviewer/fitsdata.cpp:3081
 #, fuzzy, kde-format
 #| msgid "FITS file open error (fits_get_img_param)."
 msgid "FITS file open error (fits_get_img_param): %1"
 msgstr "FITS-faili avamise tõrge (fits_get_img_param)."
 
-#: fitsviewer/fitsdata.cpp:3079
+#: fitsviewer/fitsdata.cpp:3095
 #, kde-format
 msgid "1D FITS images are not supported in KStars."
 msgstr "KStars ei toeta 1D FITS-pilte."
 
-#: fitsviewer/fitsdata.cpp:3127 fitsviewer/fitsdata.cpp:3872
+#: fitsviewer/fitsdata.cpp:3143 fitsviewer/fitsdata.cpp:3939
 #, kde-format
 msgid "Bit depth %1 is not supported."
 msgstr "Bitisügavus %1 ei ole toetatud."
 
-#: fitsviewer/fitsdata.cpp:3137
+#: fitsviewer/fitsdata.cpp:3153
 #, kde-format
 msgid "Image has invalid dimensions %1x%2"
 msgstr "Pildil on vigased mõõtmed %1x%2"
 
-#: fitsviewer/fitsdata.cpp:3191
+#: fitsviewer/fitsdata.cpp:3215
 #, kde-format
 msgid "Error reading image: %1"
 msgstr "Tõrge pildi lugemisel: %1"
 
-#: fitsviewer/fitsdata.cpp:3598 fitsviewer/fitsdata.cpp:3832
+#: fitsviewer/fitsdata.cpp:3654 fitsviewer/fitsdata.cpp:3899
 #, fuzzy, kde-format
 #| msgid "File write error."
 msgid "XISF file open error: "
 msgstr "Faili kirjutamise viga."
 
-#: fitsviewer/fitsdata.cpp:3746
+#: fitsviewer/fitsdata.cpp:3802
 #, fuzzy, kde-format
 #| msgid "Failed to load image"
 msgid "File contain no images"
 msgstr "Pildi laadimine nurjus"
 
-#: fitsviewer/fitsdata.cpp:3775
+#: fitsviewer/fitsdata.cpp:3831
 #, fuzzy, kde-format
 #| msgid "Bit depth %1 is not supported."
 msgid "Sample format %1 is not supported."
 msgstr "Bitisügavus %1 ei ole toetatud."
 
-#: fitsviewer/fitsdata.cpp:3910
+#: fitsviewer/fitsdata.cpp:3977
 #, fuzzy, kde-format
 #| msgid "Error reading image."
 msgid "Error saving XISF image"
 msgstr "Tõrge pildi lugemisel."
 
-#: fitsviewer/fitsdata.cpp:4002 fitsviewer/fitsdata.cpp:4118
+#: fitsviewer/fitsdata.cpp:4069 fitsviewer/fitsdata.cpp:4185
 #, kde-format
 msgid ""
 "FITSData: Not enough memory for image_buffer channel. Requested: %1 bytes "
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4057
+#: fitsviewer/fitsdata.cpp:4124
 #, fuzzy, kde-format
 #| msgid "Cannot open %1: %2"
 msgid "Cannot open file %1: %2"
 msgstr "%1 avamine nurjus: %2"
 
-#: fitsviewer/fitsdata.cpp:4070
+#: fitsviewer/fitsdata.cpp:4137
 #, fuzzy, kde-format
 #| msgid "Cannot open %1: %2"
 msgid "Cannot open buffer: %1"
 msgstr "%1 avamine nurjus: %2"
 
-#: fitsviewer/fitsdata.cpp:4081
+#: fitsviewer/fitsdata.cpp:4148
 #, kde-format
 msgid "Cannot unpack_thumb: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4088
+#: fitsviewer/fitsdata.cpp:4155
 #, kde-format
 msgid "Cannot dcraw_process: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4096
+#: fitsviewer/fitsdata.cpp:4163
 #, kde-format
 msgid "Cannot load to memory: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4243
+#: fitsviewer/fitsdata.cpp:4310
 #, kde-format
 msgid "Saving compressed files is not supported."
 msgstr "Tihendatud failide salvestamine ei ole toetatud."
 
-#: fitsviewer/fitsdata.cpp:4307
+#: fitsviewer/fitsdata.cpp:4374
 #, fuzzy, kde-format
 #| msgid "Failed to open the file %1: %2"
 msgid "Failed to create file: %1"
 msgstr "Faili %1 avamine nurjus: %2"
 
-#: fitsviewer/fitsdata.cpp:4329
+#: fitsviewer/fitsdata.cpp:4396
 #, fuzzy, kde-format
 #| msgid "Failed to load image at %1"
 msgid "Failed to create image: %1"
 msgstr "Pildi laadimine nurjus: %1"
 
-#: fitsviewer/fitsdata.cpp:4338 fitsviewer/fitsdata.cpp:4345
+#: fitsviewer/fitsdata.cpp:4405 fitsviewer/fitsdata.cpp:4412
 #, fuzzy, kde-format
 #| msgid "Failed to set sub frame."
 msgid "Failed to update key: %1"
 msgstr "Allkaadri määramine nurjus."
 
-#: fitsviewer/fitsdata.cpp:4478
+#: fitsviewer/fitsdata.cpp:4545
 #, fuzzy, kde-format
 #| msgid "Failed to load image at %1"
 msgid "Failed to update date: %1"
 msgstr "Pildi laadimine nurjus: %1"
 
-#: fitsviewer/fitsdata.cpp:4487
+#: fitsviewer/fitsdata.cpp:4554
 #, fuzzy, kde-format
 #| msgid "Failed to edit city"
 msgid "Failed to update history: %1"
 msgstr "Linna muutmine nurjus"
 
-#: fitsviewer/fitsdata.cpp:4509
+#: fitsviewer/fitsdata.cpp:4576
 #, fuzzy, kde-format
 #| msgid "Failed to load image at %1"
 msgid "Failed to write image: %1"
 msgstr "Pildi laadimine nurjus: %1"
 
-#: fitsviewer/fitsdata.cpp:6362 fitsviewer/fitsdata.cpp:6388
-#: fitsviewer/fitsdata.cpp:6414 fitsviewer/fitsdata.cpp:6450
-#: fitsviewer/fitsdata.cpp:6584
+#: fitsviewer/fitsdata.cpp:6438 fitsviewer/fitsdata.cpp:6464
+#: fitsviewer/fitsdata.cpp:6490 fitsviewer/fitsdata.cpp:6526
+#: fitsviewer/fitsdata.cpp:6660
 #, kde-format
 msgid "No world coordinate systems found."
 msgstr "Maailma koordinaatsüsteemi ei leitud."
 
-#: fitsviewer/fitsdata.cpp:6836 fitsviewer/fitsdata.cpp:6973
+#: fitsviewer/fitsdata.cpp:6914 fitsviewer/fitsdata.cpp:7051
 #, fuzzy, kde-format
 #| msgid "Error reading image: %1"
 msgid "Error querying Simbad"
 msgstr "Tõrge pildi lugemisel: %1"
 
-#: fitsviewer/fitsdata.cpp:6869
+#: fitsviewer/fitsdata.cpp:6947
 #, fuzzy, kde-format
 #| msgid "Solver timed out."
 msgid "Simbad query timed out"
 msgstr "Lahendaja ajaületus."
 
-#: fitsviewer/fitsdata.cpp:7861 fitsviewer/fitsdata.cpp:7974
+#: fitsviewer/fitsdata.cpp:7940 fitsviewer/fitsdata.cpp:8053
 #, kde-format
 msgid "Only 8 and 16 bits bayered images supported."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:7869 fitsviewer/fitsdata.cpp:7980
+#: fitsviewer/fitsdata.cpp:7948 fitsviewer/fitsdata.cpp:8059
 #, fuzzy, kde-format
 #| msgid "Unknown planet "
 msgid "Unknown bayer pattern %1"
 msgstr "Tundmatu planeet "
 
-#: fitsviewer/fitsdata.cpp:7893 fitsviewer/fitsdata.cpp:7919
+#: fitsviewer/fitsdata.cpp:7972 fitsviewer/fitsdata.cpp:7998
 #, kde-format
 msgid "Unsupported bayer pattern %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:7927
+#: fitsviewer/fitsdata.cpp:8006
 #, kde-format
 msgid "Unsupported bayer offsets %1 %2."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:7938 fitsviewer/fitsdata.cpp:7991
+#: fitsviewer/fitsdata.cpp:8017 fitsviewer/fitsdata.cpp:8070
 #, fuzzy, kde-format
 #| msgid "Input Parameters"
 msgid "Invalid dc1394 debayer parameters."
 msgstr "Sisendparameetrid"
 
-#: fitsviewer/fitsdata.cpp:7949 fitsviewer/fitsdata.cpp:8002
+#: fitsviewer/fitsdata.cpp:8028 fitsviewer/fitsdata.cpp:8081
 #, fuzzy, kde-format
 #| msgid "Input Parameters"
 msgid "Invalid OpenCV debayer parameters."
 msgstr "Sisendparameetrid"
 
-#: fitsviewer/fitsdata.cpp:7958 fitsviewer/fitsdata.cpp:8011
+#: fitsviewer/fitsdata.cpp:8037 fitsviewer/fitsdata.cpp:8090
 #, fuzzy, kde-format
 #| msgid "Invalid response."
 msgid "Invalid debayer engine"
 msgstr "Vigane vastus."
 
-#: fitsviewer/fitsdata.cpp:8265
+#: fitsviewer/fitsdata.cpp:8412
 #, kde-format
 msgid "debayer_8bit called with invalid debayer parameters"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8281 fitsviewer/fitsdata.cpp:8327
-#: fitsviewer/fitsdata.cpp:8385 fitsviewer/fitsdata.cpp:8431
+#: fitsviewer/fitsdata.cpp:8428 fitsviewer/fitsdata.cpp:8474
+#: fitsviewer/fitsdata.cpp:8532 fitsviewer/fitsdata.cpp:8578
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8291 fitsviewer/fitsdata.cpp:8395
+#: fitsviewer/fitsdata.cpp:8438 fitsviewer/fitsdata.cpp:8542
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8310 fitsviewer/fitsdata.cpp:8414
+#: fitsviewer/fitsdata.cpp:8457 fitsviewer/fitsdata.cpp:8561
 #, kde-format
 msgid "Debayer failed (%1)"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8370
+#: fitsviewer/fitsdata.cpp:8517
 #, kde-format
 msgid "debayer_16bit called with invalid debayer parameters"
 msgstr ""
@@ -39173,32 +39299,32 @@ msgstr "RGGB"
 msgid "LRGB"
 msgstr ""
 
-#: fitsviewer/fitstab.cpp:1907
+#: fitsviewer/fitstab.cpp:1918
 #, fuzzy, kde-format
 #| msgid "Loading %1"
 msgid "(%1) Stopped Watching"
 msgstr "%1 laadimine"
 
-#: fitsviewer/fitstab.cpp:1908
+#: fitsviewer/fitstab.cpp:1919
 #, fuzzy, kde-format
 #| msgid "Loading %1"
 msgid "(%1) Watching"
 msgstr "%1 laadimine"
 
-#: fitsviewer/fitstab.cpp:1909 fitsviewer/fitstab.cpp:1915
+#: fitsviewer/fitstab.cpp:1920 fitsviewer/fitstab.cpp:1926
 #, fuzzy, kde-format
 #| msgctxt "integrated flux value"
 #| msgid "%1 %2"
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: fitsviewer/fitstab.cpp:1913
+#: fitsviewer/fitstab.cpp:1924
 #, fuzzy, kde-format
 #| msgid "Stop"
 msgid "(%1) Stopped"
 msgstr "Peata"
 
-#: fitsviewer/fitstab.cpp:1914
+#: fitsviewer/fitstab.cpp:1925
 #, fuzzy, kde-format
 #| msgid "RA (%1):"
 msgid "(%1)"
@@ -39231,70 +39357,70 @@ msgstr "TLP"
 msgid "Finding stars..."
 msgstr "Tähtede otsimine ..."
 
-#: fitsviewer/fitsview.cpp:2909
+#: fitsviewer/fitsview.cpp:2942
 #, kde-format
 msgid "Zoom In"
 msgstr "Suurenda"
 
-#: fitsviewer/fitsview.cpp:2912
+#: fitsviewer/fitsview.cpp:2945
 #, kde-format
 msgid "Zoom Out"
 msgstr "Vähenda"
 
-#: fitsviewer/fitsview.cpp:2915
+#: fitsviewer/fitsview.cpp:2948
 #, kde-format
 msgid "Default Zoom"
 msgstr "Vaikimisi suurendus"
 
-#: fitsviewer/fitsview.cpp:2918
+#: fitsviewer/fitsview.cpp:2951
 #, kde-format
 msgid "Zoom to Fit"
 msgstr "Suurenda mahutamiseks"
 
-#: fitsviewer/fitsview.cpp:2921
+#: fitsviewer/fitsview.cpp:2954
 #, kde-format
 msgid "Toggle Stretch"
 msgstr "Venitamise lülitamine"
 
-#: fitsviewer/fitsview.cpp:2929 fitsviewer/fitsviewer.cpp:243
+#: fitsviewer/fitsview.cpp:2962 fitsviewer/fitsviewer.cpp:243
 #, kde-format
 msgid "Show Cross Hairs"
 msgstr ""
 
-#: fitsviewer/fitsview.cpp:2933 fitsviewer/fitsviewer.cpp:256
+#: fitsviewer/fitsview.cpp:2966 fitsviewer/fitsviewer.cpp:256
 #, kde-format
 msgid "Show Pixel Gridlines"
 msgstr ""
 
-#: fitsviewer/fitsview.cpp:2938 fitsviewer/fitsview.cpp:3047
+#: fitsviewer/fitsview.cpp:2971 fitsviewer/fitsview.cpp:3080
 #, kde-format
 msgid "Detect Stars in Image"
 msgstr "Tuvasta pildilt tähed"
 
-#: fitsviewer/fitsview.cpp:2944
+#: fitsviewer/fitsview.cpp:2977
 #, fuzzy, kde-format
 #| msgid "View Star Profile"
 msgid "View Star Profile..."
 msgstr "Vaata tähe profiili"
 
-#: fitsviewer/fitsview.cpp:2954 fitsviewer/fitsviewer.cpp:262
+#: fitsviewer/fitsview.cpp:2987 fitsviewer/fitsviewer.cpp:262
 #: fitsviewer/fitsviewer.cpp:1566
 #, kde-format
 msgid "Show Equatorial Gridlines"
 msgstr ""
 
-#: fitsviewer/fitsview.cpp:2960 fitsviewer/fitsviewer.cpp:269
+#: fitsviewer/fitsview.cpp:2993 fitsviewer/fitsviewer.cpp:269
 #: fitsviewer/fitsviewer.cpp:1568
 #, kde-format
 msgid "Show Objects in Image"
 msgstr "Näita pildi objekte"
 
-#: fitsviewer/fitsview.cpp:2966
+#: fitsviewer/fitsview.cpp:2999
 #, kde-format
 msgid "Center Telescope"
 msgstr "Tsentreeri teleskoobis"
 
-#: fitsviewer/fitsview.cpp:2972 fitsviewer/fitsviewer.cpp:276
+#: fitsviewer/fitsview.cpp:3005 fitsviewer/fitsviewer.cpp:276
 #, fuzzy, kde-format
 #| msgid "HiPS Grid"
 msgid "Show HiPS Overlay"
@@ -39444,7 +39570,7 @@ msgstr "Tähista tähed"
 msgid "View 3D Graph"
 msgstr "Vaata 3D graafikut"
 
-#: fitsviewer/fitsviewer.cpp:370 fitsviewer/fitsviewer.cpp:1169 kstars.cpp:66
+#: fitsviewer/fitsviewer.cpp:370 fitsviewer/fitsviewer.cpp:1169 kstars.cpp:68
 #, fuzzy, kde-format
 #| msgid "KStars Lite"
 msgctxt "@title:window"
@@ -41372,41 +41498,41 @@ msgstr "Ootamine..."
 msgid "Solving..."
 msgstr "Fokuseerimine..."
 
-#: fitsviewer/platesolve.cpp:319
+#: fitsviewer/platesolve.cpp:320
 #, fuzzy, kde-format
 #| msgid "Solver timed out"
 msgid "Extractor timed out: %1s"
 msgstr "Lahendaja ajaületus"
 
-#: fitsviewer/platesolve.cpp:329
+#: fitsviewer/platesolve.cpp:330
 #, fuzzy, kde-format
 #| msgid "Solver FOV"
 msgid "Extractor failed: %1s"
 msgstr "Lahendaja vaateväli"
 
-#: fitsviewer/platesolve.cpp:339
+#: fitsviewer/platesolve.cpp:340
 #, kde-format
 msgid "Extracted %1 stars (%2 unfiltered) in %3s"
 msgstr ""
 
-#: fitsviewer/platesolve.cpp:423
+#: fitsviewer/platesolve.cpp:424
 #, fuzzy, kde-format
 #| msgid "Solver timed out"
 msgid "Solver timed out: %1s"
 msgstr "Lahendaja ajaületus"
 
-#: fitsviewer/platesolve.cpp:429
+#: fitsviewer/platesolve.cpp:430
 #, fuzzy, kde-format
 #| msgid "Solver FOV"
 msgid "Solver failed: %1s"
 msgstr "Lahendaja vaateväli"
 
-#: fitsviewer/platesolve.cpp:791
+#: fitsviewer/platesolve.cpp:792
 #, kde-format
 msgid "Warning! This tool only supports the internal StellarSolver solver."
 msgstr ""
 
-#: fitsviewer/platesolve.cpp:792
+#: fitsviewer/platesolve.cpp:793
 #, kde-format
 msgid "Change to that in the Ekos Align options menu."
 msgstr ""
@@ -42573,7 +42699,7 @@ msgstr "Failile %1 napib mälu"
 msgid "INDI Server Message"
 msgstr "INDI serveri teade"
 
-#: indi/indimount.cpp:30 indi/indimount.cpp:1627
+#: indi/indimount.cpp:30 indi/indimount.cpp:1630
 #, fuzzy, kde-format
 #| msgid "Loading %1"
 msgid "Moving"
@@ -42617,27 +42743,27 @@ msgstr "Pseudotoonimine nurjus."
 msgid "Mount parking failed"
 msgstr ""
 
-#: indi/indimount.cpp:530
+#: indi/indimount.cpp:534
 #, kde-format
 msgid "Mount parking is in progress"
 msgstr ""
 
-#: indi/indimount.cpp:538
+#: indi/indimount.cpp:542
 #, kde-format
 msgid "Mount unparking is in progress"
 msgstr ""
 
-#: indi/indimount.cpp:545
+#: indi/indimount.cpp:549
 #, kde-format
 msgid "Mount parked"
 msgstr ""
 
-#: indi/indimount.cpp:564
+#: indi/indimount.cpp:567
 #, kde-format
 msgid "Mount unparked"
 msgstr ""
 
-#: indi/indimount.cpp:861
+#: indi/indimount.cpp:864
 #, kde-format
 msgid ""
 "Warning! Looking at the Sun without proper protection can lead to "
@@ -42646,25 +42772,25 @@ msgstr ""
 "Hoiatus! Ilma kohase kaitseta Päikesesse vaatamine võib põhjustada "
 "parandamatuid silmakahjustusi!"
 
-#: indi/indimount.cpp:862
+#: indi/indimount.cpp:865
 #, kde-format
 msgid "Sun Warning"
 msgstr "Hoiatus Päikese eest"
 
-#: indi/indimount.cpp:880
+#: indi/indimount.cpp:883
 #, kde-format
 msgid ""
 "Requested altitude %1 is outside the specified altitude limit boundary (%2,"
 "%3)."
 msgstr ""
 
-#: indi/indimount.cpp:914
+#: indi/indimount.cpp:917
 #, kde-format
 msgid ""
 "Requested altitude is below the horizon. Are you sure you want to proceed?"
 msgstr "Soovitud kõrgus asub allpool horisonti. Kas tõesti jätkata?"
 
-#: indi/indimount.cpp:915
+#: indi/indimount.cpp:918
 #, kde-format
 msgid "Telescope Motion"
 msgstr "Teleskoobi liikumine"
@@ -43679,43 +43805,43 @@ msgstr ""
 msgid "Find Telescope"
 msgstr "Otsi teleskoopi"
 
-#: kstars.cpp:66
+#: kstars.cpp:68
 #, fuzzy, kde-format
 #| msgid "KStars"
 msgctxt "@title:window"
 msgid "KStars"
 msgstr "KStars"
 
-#: kstars.cpp:229 kstarslite/qml/dialogs/AboutDialog.qml:28 main.cpp:117
+#: kstars.cpp:269 kstarslite/qml/dialogs/AboutDialog.qml:28 main.cpp:117
 #: main.cpp:155
 #, kde-format, kde-kuit-format
 msgid "KStars"
 msgstr "KStars"
 
-#: kstars.cpp:230
+#: kstars.cpp:270
 #, fuzzy, kde-format
 #| msgid "KStars Lite"
 msgid "KStars Live Stacker"
 msgstr "KStars Lite"
 
-#: kstars.cpp:231
+#: kstars.cpp:271
 #, fuzzy, kde-format
 #| msgid "(c), The KStars Team"
 msgid "© 2025 KStars Team"
 msgstr "(c) KStarsi meeskond"
 
-#: kstars.cpp:359 kstarsactions.cpp:1685 skymap.cpp:464
+#: kstars.cpp:399 kstarsactions.cpp:1706 skymap.cpp:464
 #, kde-format
 msgid "Stop &Tracking"
 msgstr "Pea&ta jälgimine"
 
-#: kstars.cpp:367 kstarsactions.cpp:1852 kstarsinit.cpp:292
+#: kstars.cpp:407 kstarsactions.cpp:1873 kstarsinit.cpp:292
 #, fuzzy, kde-format
 #| msgid "Switch to star globe view (Equatorial &Coordinates)"
 msgid "Switch to Star Globe View (Equatorial &Coordinates)"
 msgstr "Lülitu taevagloobuse vaatele (&ekvaatorilised koordinaadid)"
 
-#: kstars.cpp:368 kstarsactions.cpp:1833 kstarsinit.cpp:293
+#: kstars.cpp:408 kstarsactions.cpp:1854 kstarsinit.cpp:293
 #, fuzzy, kde-format
 #| msgid "Switch to horizonal view (Horizontal &Coordinates)"
 msgid "Switch to Horizontal View (Horizontal &Coordinates)"
@@ -50743,6 +50869,22 @@ msgstr ""
 msgid "Re-schedule jobs that ran into errors."
 msgstr "Tõrkeid kohanud tööde ümberajastamine."
 
+#. i18n: ectx: label, entry (AlignCheckFrequency), group (Scheduler)
+#: kstars.kcfg:3625
+#, kde-format
+msgid ""
+"When calculating position after captures, compute it every Nth capture. Set "
+"to 0 to disable."
+msgstr ""
+
+#. i18n: ectx: label, entry (AlignCheckThreshold), group (Scheduler)
+#: kstars.kcfg:3629
+#, kde-format
+msgid ""
+"If captured position exceeds target position by more this many arcminutes, "
+"abort capture and reschedule the pipeline."
+msgstr ""
+
 #. i18n: ectx: label, entry (SchedulerTrackStep), group (Scheduler)
 #: kstars.kcfg:3633
 #, kde-format
@@ -50905,6 +51047,14 @@ msgstr "Tehishorisondi piirkonna värv."
 #| msgid "The color for the artificial horizon region."
 msgid "Default scheduler checkbox for weather constraints."
 msgstr "Tehishorisondi piirkonna värv."
+
+#. i18n: ectx: label, entry (SchedulerWeatherGracePeriod), group (Scheduler)
+#: kstars.kcfg:3709
+#, kde-format
+msgid ""
+"Wait this many minutes for the weather to improve before giving up. Set to 0 "
+"to wait indefinitely (scheduler keeps monitoring until weather improves)."
+msgstr ""
 
 #. i18n: ectx: label, entry (SchedulerWeatherShutdownDelay), group (Scheduler)
 #: kstars.kcfg:3713
@@ -85622,12 +85772,12 @@ msgctxt "Advanced URLs: description or category"
 msgid "Other"
 msgstr "Muu"
 
-#: kstarsactions.cpp:223
+#: kstarsactions.cpp:226
 #, kde-format
 msgid "Refraction effects disabled"
 msgstr "Refraktsiooniefektid on keelatud"
 
-#: kstarsactions.cpp:224
+#: kstarsactions.cpp:227
 #, kde-format
 msgid ""
 "When the horizon is switched off, refraction effects are temporarily "
@@ -85635,33 +85785,33 @@ msgid ""
 msgstr ""
 "Kui horisont on välja lülitatud, keelatakse ajutisel refraktsiooniefektid."
 
-#: kstarsactions.cpp:511
+#: kstarsactions.cpp:514
 #, kde-format
 msgid "The catalog \"%1\" is corrupt."
 msgstr ""
 
-#: kstarsactions.cpp:519
+#: kstarsactions.cpp:522
 #, kde-format
 msgid "The catalog \"%1\" is corrupt.<br>Expected id=%2 but got id=%3"
 msgstr ""
 
-#: kstarsactions.cpp:529
+#: kstarsactions.cpp:532
 #, kde-format
 msgid "Could not import the catalog \"%1\"<br>%2"
 msgstr ""
 
-#: kstarsactions.cpp:586
+#: kstarsactions.cpp:589
 #, kde-format
 msgid "Light Pollution Settings"
 msgstr "Valgusreostuse seadistused"
 
-#: kstarsactions.cpp:588
+#: kstarsactions.cpp:591
 #, kde-format
 msgid "Equipment Settings - Equipment Type and Parameters"
 msgstr "Varustuse seadistused - varustuse tüüp ja parameetrid"
 
-#: kstarsactions.cpp:697 kstarsactions.cpp:734 kstarsactions.cpp:777
-#: kstarsactions.cpp:816
+#: kstarsactions.cpp:700 kstarsactions.cpp:737 kstarsactions.cpp:780
+#: kstarsactions.cpp:819
 #, kde-format
 msgid ""
 "Unable to find INDI server. Please make sure the package that provides the "
@@ -85670,7 +85820,7 @@ msgstr ""
 "INDI serverit ei leitud. Palun kontrolli, kas pakett, milles leidub "
 "binaarfail 'indiserver', on ikka paigaldatud."
 
-#: kstarsactions.cpp:751
+#: kstarsactions.cpp:754
 #, kde-format
 msgid ""
 "INDI Device Manager should only be used by advanced technical users. It "
@@ -85680,22 +85830,22 @@ msgstr ""
 "kasutajad. Seda ei saa kasutada samal ajal Ekosega. Kas ikka kindlasti avada "
 "INDI seadmehaldur?"
 
-#: kstarsactions.cpp:754
+#: kstarsactions.cpp:757
 #, kde-format
 msgid "INDI Device Manager"
 msgstr "INDI seadmehaldur"
 
-#: kstarsactions.cpp:1142
+#: kstarsactions.cpp:1145
 #, kde-format
 msgid "Catalogs"
 msgstr "Kataloogid"
 
-#: kstarsactions.cpp:1154
+#: kstarsactions.cpp:1157
 #, kde-format
 msgid "Guides"
 msgstr "Abijooned"
 
-#: kstarsactions.cpp:1157
+#: kstarsactions.cpp:1160
 #, fuzzy, kde-format
 #| msgctxt "City in Spain"
 #| msgid "Terrassa"
@@ -85703,74 +85853,74 @@ msgid "Terrain"
 msgstr "Terrassa"
 
 #. i18n: ectx: property (title), widget (QGroupBox, ImageOverlayTableBox)
-#: kstarsactions.cpp:1160 options/opsimageoverlay.ui:202
+#: kstarsactions.cpp:1163 options/opsimageoverlay.ui:202
 #, fuzzy, kde-format
 #| msgid "Overlay"
 msgid "Image Overlays"
 msgstr "Ülekatmine"
 
-#: kstarsactions.cpp:1190
+#: kstarsactions.cpp:1193
 #, kde-format
 msgid "Xplanet"
 msgstr "Xplanet"
 
-#: kstarsactions.cpp:1196
+#: kstarsactions.cpp:1199
 #, fuzzy, kde-format
 #| msgctxt "Asteroid name (optional)"
 #| msgid "Penelope"
 msgid "Developer"
 msgstr "Penelope"
 
-#: kstarsactions.cpp:1214 kstarsactions.cpp:2115 kstarsinit.cpp:302
+#: kstarsactions.cpp:1217 kstarsactions.cpp:2134 kstarsinit.cpp:302
 #, fuzzy, kde-format
 #| msgctxt "City in Spain"
 #| msgid "Terrassa"
 msgid "Hide Terrain"
 msgstr "Terrassa"
 
-#: kstarsactions.cpp:1214 kstarsactions.cpp:2115 kstarsinit.cpp:303
+#: kstarsactions.cpp:1217 kstarsactions.cpp:2134 kstarsinit.cpp:303
 #, fuzzy, kde-format
 #| msgid "Show Details"
 msgid "Show Terrain"
 msgstr "Näita üksikasju"
 
-#: kstarsactions.cpp:1218 kstarsactions.cpp:2125 kstarsinit.cpp:307
+#: kstarsactions.cpp:1221 kstarsactions.cpp:2144 kstarsinit.cpp:307
 #, fuzzy, kde-format
 #| msgid "Overlay"
 msgid "Hide Image Overlays"
 msgstr "Ülekatmine"
 
-#: kstarsactions.cpp:1218 kstarsactions.cpp:2125 kstarsinit.cpp:308
+#: kstarsactions.cpp:1221 kstarsactions.cpp:2144 kstarsinit.cpp:308
 #, fuzzy, kde-format
 #| msgid "HiPS Grid"
 msgid "Show Image Overlays"
 msgstr "HiPS võrgustik"
 
-#: kstarsactions.cpp:1405
+#: kstarsactions.cpp:1416
 #, fuzzy, kde-format
 #| msgid "Export Image"
 msgctxt "@title:window"
 msgid "Export Image"
 msgstr "Pildi eksport"
 
-#: kstarsactions.cpp:1451 tools/scriptbuilder.cpp:796
+#: kstarsactions.cpp:1472 tools/scriptbuilder.cpp:796
 #: tools/scriptbuilder.cpp:864
 #, kde-format
 msgctxt "Filter by file type: KStars Scripts."
 msgid "KStars Scripts (*.kstars)"
 msgstr "KStarsi skriptid (*.kstars)"
 
-#: kstarsactions.cpp:1459
+#: kstarsactions.cpp:1480
 #, kde-format
 msgid "Executing remote scripts is not supported."
 msgstr "Kaugskriptide täitmine ei ole toetatud."
 
-#: kstarsactions.cpp:1467 oal/execute.cpp:320 tools/observinglist.cpp:907
+#: kstarsactions.cpp:1488 oal/execute.cpp:320 tools/observinglist.cpp:907
 #, kde-format
 msgid "Could not open file %1"
 msgstr "Faili %1 avamine nurjus"
 
-#: kstarsactions.cpp:1492
+#: kstarsactions.cpp:1513
 #, kde-format
 msgid ""
 "The selected script contains unrecognized elements, indicating that it was "
@@ -85783,27 +85933,27 @@ msgstr ""
 "toimida ning võib isegi sisaldada ohtlikku koodi. Kas skript sellele "
 "vaatamata käivitada?"
 
-#: kstarsactions.cpp:1497
+#: kstarsactions.cpp:1518
 #, kde-format
 msgid "Script Validation Failed"
 msgstr "Skripti kontrollimine nurjus"
 
-#: kstarsactions.cpp:1497
+#: kstarsactions.cpp:1518
 #, kde-format
 msgid "Run Nevertheless"
 msgstr "Käivita igal juhul"
 
-#: kstarsactions.cpp:1504
+#: kstarsactions.cpp:1525
 #, kde-format
 msgid "Running script: %1"
 msgstr "Skripti käivitamine: %1"
 
-#: kstarsactions.cpp:1521
+#: kstarsactions.cpp:1542
 #, kde-format
 msgid "Script finished."
 msgstr "Skript lõpetas töö."
 
-#: kstarsactions.cpp:1533
+#: kstarsactions.cpp:1554
 #, kde-format
 msgid ""
 "You can save printer ink by using the \"Star Chart\" color scheme, which "
@@ -85813,68 +85963,68 @@ msgstr ""
 "Printeritinti saab säästa, kui kasutad värviskeemi \"Tähekaart\", mille "
 "taust on valge. Kas lülituda trükkimiseks ajutiselt tähekaardi värviskeemile?"
 
-#: kstarsactions.cpp:1538
+#: kstarsactions.cpp:1559
 #, kde-format
 msgid "Switch to Star Chart Colors?"
 msgstr "Kas lülitada sisse tähekaardi värvid?"
 
-#: kstarsactions.cpp:1539
+#: kstarsactions.cpp:1560
 #, kde-format
 msgid "Switch Color Scheme"
 msgstr "Lülitu värviskeemile"
 
-#: kstarsactions.cpp:1539
+#: kstarsactions.cpp:1560
 #, kde-format
 msgid "Do Not Switch"
 msgstr "Ära lülitu"
 
-#: kstarsactions.cpp:1600
+#: kstarsactions.cpp:1621
 #, fuzzy, kde-format
 #| msgid "Run clock"
 msgid "Stop running clock in realtime"
 msgstr "Kella töötamine"
 
-#: kstarsactions.cpp:1618 kstarsinit.cpp:220
+#: kstarsactions.cpp:1639 kstarsinit.cpp:220
 #, fuzzy, kde-format
 #| msgid "Run clock"
 msgid "Run clock in realtime"
 msgstr "Kella töötamine"
 
-#: kstarsactions.cpp:1662 kstarsinit.cpp:265
+#: kstarsactions.cpp:1683 kstarsinit.cpp:265
 #, kde-format
 msgid "Engage &Tracking"
 msgstr "Lüli&ta jälgimine sisse"
 
-#: kstarsactions.cpp:1776
+#: kstarsactions.cpp:1797
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 degrees"
 msgstr "Ligilähedane vaateväli: %1 kraadi"
 
-#: kstarsactions.cpp:1781
+#: kstarsactions.cpp:1802
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 arcminutes"
 msgstr "Ligilähedane vaateväli: %1 kaareminutit"
 
-#: kstarsactions.cpp:1787
+#: kstarsactions.cpp:1808
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 arcseconds"
 msgstr "Ligilähedane vaateväli: %1 kaaresekundit"
 
-#: kstarsactions.cpp:1804
+#: kstarsactions.cpp:1825
 #, kde-format
 msgctxt "The user should enter an angle for the field-of-view of the display"
 msgid "Enter Desired Field-of-View Angle"
 msgstr "Sisesta soovitud vaatevälja nurk"
 
-#: kstarsactions.cpp:1805
+#: kstarsactions.cpp:1826
 #, kde-format
 msgid "Enter a field-of-view angle in degrees: "
 msgstr "Vaatevälja nurk kraadides: "
 
-#: kstarsactions.cpp:1836 kstarsinit.cpp:764
+#: kstarsactions.cpp:1857 kstarsinit.cpp:764
 #, fuzzy, kde-format
 #| msgctxt "string from libindi, used in the config dialog"
 #| msgid "North"
@@ -85882,7 +86032,7 @@ msgctxt "Orientation of the sky map"
 msgid "North &Up"
 msgstr "Põhi"
 
-#: kstarsactions.cpp:1839 kstarsinit.cpp:773
+#: kstarsactions.cpp:1860 kstarsinit.cpp:773
 #, fuzzy, kde-format
 #| msgctxt "City in Kansas USA"
 #| msgid "Norton"
@@ -85890,14 +86040,14 @@ msgctxt "Orientation of the sky map"
 msgid "North &Down"
 msgstr "Norton"
 
-#: kstarsactions.cpp:1855 kstarsinit.cpp:764
+#: kstarsactions.cpp:1876 kstarsinit.cpp:764
 #, fuzzy, kde-format
 #| msgid "&Zenith"
 msgctxt "Orientation of the sky map"
 msgid "Zenith &Up"
 msgstr "Se&niit"
 
-#: kstarsactions.cpp:1858 kstarsinit.cpp:773
+#: kstarsactions.cpp:1879 kstarsinit.cpp:773
 #, fuzzy, kde-format
 #| msgid "&Zenith"
 msgctxt "Orientation of the sky map"
@@ -95888,7 +96038,7 @@ msgstr "Ühtegi objekti pole valitud."
 msgid "Object Details"
 msgstr "Objekti üksikasjad"
 
-#: skymapdrawabstract.cpp:388
+#: skymapdrawabstract.cpp:393
 #, fuzzy, kde-format
 #| msgid "AZ"
 msgctxt "Zenith"
@@ -99072,30 +99222,30 @@ msgstr ""
 msgid "Succeeded marking %1 objects imaged. Failed with %2 including these: %3"
 msgstr ""
 
-#: tools/imagingplanner.cpp:3669 tools/imagingplanner.cpp:3919
+#: tools/imagingplanner.cpp:3669 tools/imagingplanner.cpp:3931
 #, fuzzy, kde-format
 #| msgid "Could not open file %1"
 msgid "Sorry, couldn't open file: \"%1\""
 msgstr "Faili %1 avamine nurjus"
 
-#: tools/imagingplanner.cpp:3783
+#: tools/imagingplanner.cpp:3789
 #, kde-format
 msgid "Sorry, catalog file doesn't exist: \"%1\""
 msgstr ""
 
-#: tools/imagingplanner.cpp:3904
+#: tools/imagingplanner.cpp:3916
 #, kde-format
 msgid "%1/%2: Adding %3"
 msgstr ""
 
-#: tools/imagingplanner.cpp:3987
+#: tools/imagingplanner.cpp:3999
 #, fuzzy, kde-format
 #| msgid "&OK"
 msgctxt "@action:button"
 msgid "OK"
 msgstr "&OK"
 
-#: tools/imagingplanner.cpp:3988
+#: tools/imagingplanner.cpp:4000
 #, fuzzy, kde-format
 #| msgid "Cancel"
 msgctxt "@action:button"
@@ -102596,24 +102746,24 @@ msgid "Could not parse script.  Line was: %1"
 msgstr "Skripti parsimine nurjus real %1"
 
 #: tools/scriptbuilder.cpp:1520 tools/scriptbuilder.cpp:1524
-#: tools/scriptbuilder.cpp:1578 tools/scriptbuilder.cpp:2004
-#: tools/scriptbuilder.cpp:2188 tools/scriptbuilder.cpp:2189
+#: tools/scriptbuilder.cpp:1578 tools/scriptbuilder.cpp:2006
+#: tools/scriptbuilder.cpp:2190 tools/scriptbuilder.cpp:2191
 #, kde-format
 msgid "true"
 msgstr "tõene"
 
-#: tools/scriptbuilder.cpp:1665
+#: tools/scriptbuilder.cpp:1667
 #, kde-format
 msgid "Function index out of bounds."
 msgstr "Funktsiooni indeks väljub piiridest."
 
-#: tools/scriptbuilder.cpp:2004 tools/scriptbuilder.cpp:2188
-#: tools/scriptbuilder.cpp:2189
+#: tools/scriptbuilder.cpp:2006 tools/scriptbuilder.cpp:2190
+#: tools/scriptbuilder.cpp:2191
 #, kde-format
 msgid "false"
 msgstr "väär"
 
-#: tools/scriptbuilder.cpp:2831
+#: tools/scriptbuilder.cpp:2833
 #, kde-format
 msgid "Mismatch between function and Arg widget (expected %1.)"
 msgstr "Funktsioon ja argument ei klapi (oodati %1)."
@@ -104430,6 +104580,36 @@ msgstr "Taustavärv:"
 #, kde-format
 msgid "Set the color for the background."
 msgstr "Värvi määramine taustaks."
+
+#, fuzzy
+#~| msgid "Are you sure you want to cancel?"
+#~ msgid "Are you sure you want to stop Build Filter Offsets?"
+#~ msgstr "Kas tõesti loobuda?"
+
+#, fuzzy
+#~| msgid "Offset"
+#~ msgid "Stop Build Filter Offsets"
+#~ msgstr "Nihe"
+
+#, fuzzy
+#~| msgid ""
+#~| "<html><head/><body><p>Select star detection algorithm</p></body></html>"
+#~ msgid ""
+#~ "<html><head/><body><p>When processing a scheduled job, resume the "
+#~ "sequence starting from the last image present in storage.</p></body></"
+#~ "html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>Tähe tuvastamise algoritmi valimine</p></body></"
+#~ "html>"
+
+#~ msgid ""
+#~ "After shutdown procedure is successfully executed, stop INDI and Ekos."
+#~ msgstr "Seiskamise eduka alustamise järel peatatakse INDI ja Ekose töö."
+
+#, fuzzy
+#~| msgid "Wait this many seconds before resuming guiding."
+#~ msgid "Warm up the camera sensor before shutting down."
+#~ msgstr "Sekundite arv, mida oodata enne gideerimise taasalustamist."
 
 #~ msgctxt "Satellite group name"
 #~ msgid "NOAA"
