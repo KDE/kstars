@@ -38,10 +38,26 @@ reachable via `ssh <host> distccd --inetd`) is already installed on both the
 local machine and the remote host -- this script does not install anything,
 it only wires up the environment and job count correctly for a single build.
 
+distcc only sees a compile if the build runs it, and the build dir decides that.
+Before building, this script reads the generated compile commands and checks how
+each one reaches distcc:
+  - through ccache (KStars adds "ccache" to every compile when CMake found ccache and
+    CCACHE_SUPPORT is ON): CCACHE_PREFIX=distcc makes ccache run distcc on a cache miss;
+  - through a compiler launcher that is distcc itself (CMAKE_CXX_COMPILER_LAUNCHER):
+    nothing more to set;
+  - not at all, because the build dir was configured without ccache and without a
+    launcher: every compile would quietly run on this machine at the remote -j, which
+    can exhaust a small machine's RAM. The script stops instead. Install ccache and
+    reconfigure, or pass --set-launcher to make distcc the compiler launcher of the
+    build dir (stored in its CMakeCache.txt, so it stays for later builds as well).
+DISTCC_FALLBACK=0 is set too, unless you set it yourself: when the remote host can't
+be reached, compiles fail instead of all running here.
+
 Usage:
     tools/distcc_build.py --host workshop
     tools/distcc_build.py --host 192.168.1.50 --build-dir ../build kstars/kstars
     tools/distcc_build.py --host workshop --local-jobs 2 --remote-jobs 20 --dry-run
+    tools/distcc_build.py --host workshop --build-dir ../build-noccache --set-launcher
 
 Cross-architecture (e.g. building on an aarch64 Pi, offloading to a faster x86_64 box):
     this script needs no changes for that -- distcc dispatches by whatever compiler NAME
@@ -56,9 +72,11 @@ Cross-architecture (e.g. building on an aarch64 Pi, offloading to a faster x86_6
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -93,8 +111,14 @@ def parse_args():
     p.add_argument("--verbose", action="store_true",
                    help="Set DISTCC_VERBOSE=1 so distcc logs where each job actually ran -- "
                         "useful for confirming jobs are landing on the remote host at all.")
+    p.add_argument("--set-launcher", action="store_true",
+                   help="If the build dir's compile commands run the compiler directly (configured "
+                        "without ccache), run cmake on it to make distcc the C/C++ compiler launcher "
+                        "(CMAKE_C_COMPILER_LAUNCHER/CMAKE_CXX_COMPILER_LAUNCHER). The setting stays "
+                        "in its CMakeCache.txt.")
     p.add_argument("--dry-run", action="store_true",
-                   help="Print the environment and command that would run, without building.")
+                   help="Print the environment and command that would run, without building "
+                        "(or reconfiguring, with --set-launcher).")
     p.add_argument("targets", nargs="*",
                    help="Specific ninja/make targets to build (default: build everything).")
     return p.parse_args()
@@ -157,6 +181,215 @@ def detect_build_tool(build_dir: Path):
              f"Configure the build first (cmake -B {build_dir} ...).")
 
 
+# Rules CMake's Ninja generator uses for C and C++ compiles, e.g. "CXX_COMPILER__KStarsLib_unscanned_Debug".
+NINJA_COMPILE_RULE_RE = re.compile(r"^(C|CXX)_COMPILER__")
+# "build <outputs>: <rule> ..." -- "$:" and "$ " are escapes inside paths.
+NINJA_BUILD_RE = re.compile(r"^build (?:[^:$]|\$.)*: (\S+)")
+NINJA_VAR_LINE_RE = re.compile(r"^\s+(\w+)\s*=\s?(.*)$")
+# Per-target parts of a CMake compile rule: ${LAUNCHER} holds CMAKE_<LANG>_COMPILER_LAUNCHER.
+NINJA_EDGE_VAR_RE = re.compile(r"\$\{(LAUNCHER|CODE_CHECK)\}|\$(LAUNCHER|CODE_CHECK)\b")
+# A compile (not a preprocess -E or assembly -S) recipe line in a CMake build.make.
+MAKE_COMPILE_RE = re.compile(r"\$\((C|CXX)_DEFINES\).*\s-c\s")
+
+
+def launcher_kind(command_prefix):
+    """Classify the start of a compile command: the launchers followed by the compiler.
+
+    E.g. "ccache /usr/bin/c++" or "/usr/bin/distcc /usr/bin/c++". Returns (kind, distcc_paths), kind being
+    "distcc", "ccache+distcc", "ccache" or "none" (the compiler runs directly, on this machine).
+    """
+    launchers = command_prefix.split()[:-1]
+    names = [os.path.basename(token) for token in launchers]
+    distcc_paths = [token for token, name in zip(launchers, names) if name == "distcc"]
+    has_ccache = "ccache" in names
+    if distcc_paths:
+        return ("ccache+distcc" if has_ccache else "distcc"), distcc_paths
+    return ("ccache" if has_ccache else "none"), distcc_paths
+
+
+def ninja_compile_prefixes(build_dir: Path):
+    """Yield the launcher-and-compiler start of every C/C++ compile command in a Ninja build dir."""
+    rules = {}
+    edges = []
+    seen = set()
+
+    def parse(path: Path):
+        if path in seen or not path.is_file():
+            return
+        seen.add(path)
+        current = None
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.rstrip("\n")
+                if line[:1] in (" ", "\t"):
+                    var = NINJA_VAR_LINE_RE.match(line)
+                    if current is None or var is None:
+                        continue
+                    if current[0] == "rule":
+                        if var.group(1) == "command":
+                            rules[current[1]] = var.group(2)
+                    else:
+                        current[1][var.group(1)] = var.group(2)
+                    continue
+                current = None
+                if line.startswith("rule "):
+                    current = ("rule", line[5:].strip())
+                elif line.startswith("build "):
+                    build = NINJA_BUILD_RE.match(line)
+                    if build and NINJA_COMPILE_RULE_RE.match(build.group(1)):
+                        edge_vars = {}
+                        edges.append((build.group(1), edge_vars))
+                        current = ("edge", edge_vars)
+                elif line.startswith(("include ", "subninja ")):
+                    # Paths are relative to the build dir, where ninja runs.
+                    parse(build_dir / line.split(None, 1)[1].strip())
+
+    parse(build_dir / "build.ninja")
+
+    for rule, edge_vars in edges:
+        command = rules.get(rule)
+        if command is None:
+            continue
+
+        def edge_value(match):
+            value = edge_vars.get(match.group(1) or match.group(2), "")
+            return value if not value or value.endswith(" ") else value + " "
+
+        command = NINJA_EDGE_VAR_RE.sub(edge_value, command)
+        # Everything before the first variable ($DEFINES, $FLAGS, ...) is launchers plus compiler.
+        yield re.split(r"\s\$", command, maxsplit=1)[0]
+
+
+def make_compile_prefixes(build_dir: Path):
+    """Yield the launcher-and-compiler start of every C/C++ compile command in a Makefile build dir."""
+    for build_make in build_dir.rglob("build.make"):
+        with open(build_make, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if line.startswith("\t") and MAKE_COMPILE_RE.search(line):
+                    # "cd <dir> && ccache /usr/bin/c++ $(CXX_DEFINES) ..."
+                    command = line.strip().rsplit("&& ", 1)[-1]
+                    yield command.split("$(", 1)[0]
+
+
+def inspect_compile_launchers(build_dir: Path, build_tool):
+    """Count the build dir's C/C++ compile commands by how they reach distcc (see launcher_kind)."""
+    prefixes = ninja_compile_prefixes(build_dir) if build_tool == "ninja" else make_compile_prefixes(build_dir)
+    kinds = Counter()
+    distcc_paths = set()
+    for prefix in prefixes:
+        kind, paths = launcher_kind(prefix)
+        kinds[kind] += 1
+        distcc_paths.update(paths)
+    return kinds, distcc_paths
+
+
+def resolve_program(path):
+    """Return the absolute path of an executable given as a path or a bare name, or None."""
+    if os.sep in path:
+        return path if os.path.isfile(path) and os.access(path, os.X_OK) else None
+    return shutil.which(path)
+
+
+def cmake_command(build_dir: Path):
+    """The cmake that configured build_dir, as recorded in its CMakeCache.txt."""
+    cache = build_dir / "CMakeCache.txt"
+    if not cache.is_file():
+        sys.exit(f"[distcc_build] ERROR: --set-launcher needs a CMake build dir, and {build_dir} has no "
+                 f"CMakeCache.txt. Make distcc the compiler launcher of this build yourself.")
+    recorded = re.search(r"^CMAKE_COMMAND:INTERNAL=(.+)$", cache.read_text(errors="replace"), re.M)
+    return recorded.group(1).strip() if recorded else (shutil.which("cmake") or "cmake")
+
+
+def set_distcc_launcher(build_dir: Path, distcc, dry_run):
+    """Reconfigure build_dir so that every C/C++ compile runs through distcc."""
+    cmake = cmake_command(build_dir)
+    cmd = [cmake, str(build_dir),
+           f"-DCMAKE_C_COMPILER_LAUNCHER={distcc}", f"-DCMAKE_CXX_COMPILER_LAUNCHER={distcc}"]
+    print(f"[distcc_build] --set-launcher: making distcc the compiler launcher of {build_dir}:")
+    print(f"[distcc_build]   {' '.join(cmd)}")
+    print(f"[distcc_build] It stays in CMakeCache.txt: builds run without this script then call distcc "
+          f"with no host list of their own, which compiles locally. To remove it: {cmake} {build_dir} "
+          f"-UCMAKE_C_COMPILER_LAUNCHER -UCMAKE_CXX_COMPILER_LAUNCHER")
+    if dry_run:
+        return
+    result = subprocess.run(cmd, stdout=subprocess.DEVNULL)
+    if result.returncode != 0:
+        sys.exit(f"[distcc_build] ERROR: cmake failed (exit {result.returncode}) while setting the launcher.")
+
+
+def describe(kinds):
+    labels = {"ccache": "through ccache", "distcc": "through distcc",
+              "ccache+distcc": "through ccache and distcc", "none": "directly, with no launcher"}
+    return ", ".join(f"{count} {labels[kind]}" for kind, count in sorted(kinds.items()))
+
+
+def distcc_route(args, build_tool, jobs):
+    """Check that every compile command will reach distcc, and return the CCACHE_PREFIX it needs, if any.
+
+    KStars' CMakeLists.txt puts "ccache" in front of every compile (the RULE_LAUNCH_COMPILE global
+    property) only when CMake found ccache and CCACHE_SUPPORT is ON. DISTCC_HOSTS alone does nothing
+    then: CCACHE_PREFIX makes ccache run "distcc <compiler> ..." on a cache miss. Without ccache and
+    without a CMAKE_<LANG>_COMPILER_LAUNCHER there is nothing to hook into at all, and every compile
+    would run on this machine at the remote -j.
+    """
+    kinds, distcc_paths = inspect_compile_launchers(args.build_dir, build_tool)
+    total = sum(kinds.values())
+    local_distcc = shutil.which("distcc")
+
+    if total == 0:
+        print(f"[distcc_build] WARNING: found no C/C++ compile commands in {args.build_dir}, so this "
+              f"script can't check that they reach distcc. Setting CCACHE_PREFIX=distcc, which only "
+              f"helps if they run through ccache.", file=sys.stderr)
+        return local_distcc or "distcc"
+
+    print(f"[distcc_build] Compile commands in {args.build_dir}: {describe(kinds)}.")
+
+    if kinds["none"]:
+        if not args.set_launcher:
+            sys.exit(
+                f"[distcc_build] ERROR: {kinds['none']} of {total} compile commands run the compiler "
+                f"directly, so distcc never sees them: with -j{jobs} they would all compile on this "
+                f"machine. The build dir was configured without ccache (KStars only adds its ccache "
+                f"launcher when CMake finds ccache and CCACHE_SUPPORT is ON) and without a compiler "
+                f"launcher. Either install ccache and reconfigure, or rerun with --set-launcher to make "
+                f"distcc the compiler launcher of this build dir.")
+        if not local_distcc:
+            sys.exit("[distcc_build] ERROR: --set-launcher needs distcc on this machine's PATH.")
+        set_distcc_launcher(args.build_dir, local_distcc, args.dry_run)
+        if args.dry_run:
+            kinds["distcc"] += kinds.pop("none")
+            distcc_paths.add(local_distcc)
+        else:
+            kinds, distcc_paths = inspect_compile_launchers(args.build_dir, build_tool)
+            print(f"[distcc_build] Compile commands now: {describe(kinds)}.")
+            if kinds["none"]:
+                sys.exit(f"[distcc_build] ERROR: {kinds['none']} compile commands still have no launcher.")
+    elif args.set_launcher:
+        print("[distcc_build] --set-launcher: every compile command already has a launcher, leaving "
+              "the build dir as it is.")
+
+    if kinds["ccache"] and kinds["ccache+distcc"]:
+        sys.exit(f"[distcc_build] ERROR: some compile commands run through ccache alone and others "
+                 f"through ccache and distcc ({describe(kinds)}). CCACHE_PREFIX=distcc is needed for "
+                 f"the first and would make distcc run distcc in the second. Reconfigure the build dir "
+                 f"so they all use the same launcher.")
+
+    for path in sorted(distcc_paths):
+        if not resolve_program(path):
+            sys.exit(f"[distcc_build] ERROR: the build dir's compiler launcher {path} is not an "
+                     f"executable on this machine.")
+
+    if not kinds["ccache"]:
+        return None
+    if not shutil.which("ccache"):
+        sys.exit("[distcc_build] ERROR: the build dir runs every compile through ccache, which is not on "
+                 "PATH. Install ccache, or reconfigure the build dir without it.")
+    if not local_distcc:
+        sys.exit("[distcc_build] ERROR: distcc is not on this machine's PATH. ccache runs it through "
+                 "CCACHE_PREFIX, so it must be installed locally too, not only on the remote host.")
+    return local_distcc
+
+
 def main():
     args = parse_args()
 
@@ -189,12 +422,14 @@ def main():
 
     jobs = remote_jobs
 
+    build_tool = detect_build_tool(args.build_dir)
+    ccache_prefix = distcc_route(args, build_tool, jobs)
+
     if not args.skip_preflight:
         preflight(args)
 
     distcc_hosts = f"@{ssh_target(args)}/{remote_jobs}"
 
-    build_tool = detect_build_tool(args.build_dir)
     cpu_range = f"0-{local_jobs - 1}"
     cmd = ["taskset", "-c", cpu_range, build_tool, f"-j{jobs}"] + args.targets
     print(f"[distcc_build] Confining the whole build to {local_jobs} local core(s) "
@@ -202,28 +437,29 @@ def main():
 
     env = os.environ.copy()
     env["DISTCC_HOSTS"] = distcc_hosts
-    # KStars' own CMakeLists.txt sets RULE_LAUNCH_COMPILE=ccache directly (a global
-    # CMake property), which bakes a bare "ccache <compiler>" into every generated
-    # ninja rule and completely overrides whatever CMAKE_CXX_COMPILER_LAUNCHER was
-    # configured with -- distcc never appears in the compile command, so DISTCC_HOSTS
-    # alone has nothing to act on and every compile silently runs locally. CCACHE_PREFIX
-    # is ccache's own hook for exactly this: on a cache miss it runs
-    # "$CCACHE_PREFIX <real-compiler> ..." instead of the compiler directly, which works
-    # regardless of how the launcher was wired into the ninja rule. Verified 2026-08-04:
-    # without this, `ssh <host> 'pgrep -ac distccd'` stayed at 0 for the whole build while
-    # cc1plus pegged the local CPU instead.
-    env["CCACHE_PREFIX"] = "distcc"
+    if ccache_prefix:
+        env["CCACHE_PREFIX"] = ccache_prefix
+    else:
+        # A distcc launcher plus CCACHE_PREFIX=distcc would make distcc run distcc.
+        env.pop("CCACHE_PREFIX", None)
+    # By default distcc compiles a job locally when it can't reach the remote host. With
+    # -j sized for the remote host, an unreachable host would then run every job here.
+    env.setdefault("DISTCC_FALLBACK", "0")
     if args.verbose:
         env["DISTCC_VERBOSE"] = "1"
 
     print(f"[distcc_build] DISTCC_HOSTS={distcc_hosts}")
-    print(f"[distcc_build] CCACHE_PREFIX={env['CCACHE_PREFIX']}")
+    if ccache_prefix:
+        print(f"[distcc_build] CCACHE_PREFIX={ccache_prefix}")
+    print(f"[distcc_build] DISTCC_FALLBACK={env['DISTCC_FALLBACK']}")
     print(f"[distcc_build] Running: {' '.join(cmd)}  (cwd={args.build_dir})")
 
     if args.dry_run:
         print("[distcc_build] --dry-run: not actually building.")
         return 0
 
+    # Print the settings above before the build's own output, also when stdout is a pipe or a file.
+    sys.stdout.flush()
     result = subprocess.run(cmd, cwd=args.build_dir, env=env)
     return result.returncode
 
