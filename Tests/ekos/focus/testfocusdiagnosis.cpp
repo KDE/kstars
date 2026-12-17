@@ -47,6 +47,9 @@ class TestFocusDiagnosis : public QObject
         void testLastGoodTarget();
         void testNoMinimum();
         void testSettingsChecks();
+        void testDetectionsMatch();
+        void testFalseStars();
+        void testFalseStarSolution();
 
     private:
         /** Facts of a working setup with an absolute focuser: every check passes. */
@@ -863,6 +866,164 @@ void TestFocusDiagnosis::testSettingsChecks()
     facts.stepSize = 2500;
     facts.maxTravel = 10000;
     QCOMPARE(findItem(FocusDiagnosis::diagnose(facts), "focus_max_travel_fit")->likelihood, Likelihood::Possible);
+}
+
+namespace
+{
+FocusFrame frame(int position, const QList<FocusDetection> &detections)
+{
+    return FocusFrame{position, static_cast<int>(detections.size()), detections};
+}
+
+// A grid of stars, moved by (dx, dy)
+QList<FocusDetection> field(double dx, double dy, double minorAxis = 2.5)
+{
+    QList<FocusDetection> stars;
+    for (int i = 0; i < 12; i++)
+        stars << FocusDetection{300.0 + 400 * (i % 4) + dx, 250.0 + 500 * (i / 4) + dy, minorAxis};
+    return stars;
+}
+
+// David's run: dark frames, one cosmic ray or hot pixel per frame, Hyperbola solution 18014 with R2 0.64
+const QList<QPair<int, double>> FALSE_STAR_RUN =
+{
+    {17520, 1.45}, {17490, 1.72}, {17460, 1.72}, {17430, 1.65}, {17400, 2.08}, {17370, 1.85}, {17340, 1.95},
+    {17310, 1.40}, {17280, 1.45}, {17250, 2.10}, {17220, 2.08}
+};
+}
+
+void TestFocusDiagnosis::testDetectionsMatch()
+{
+    // Nothing to match
+    QVERIFY(!FocusDiagnosis::detectionsMatch(frame(0, {}), frame(0, field(0, 0))));
+    QVERIFY(!FocusDiagnosis::detectionsMatch(frame(0, field(0, 0)), frame(0, {})));
+    // A lone star moved a few pixels by drift, flexure or the focuser
+    QVERIFY(FocusDiagnosis::detectionsMatch(frame(0, {{1000, 800, 2}}), frame(0, {{1006, 795, 2}})));
+    // A lone detection elsewhere: no shift can be told from one pair
+    QVERIFY(!FocusDiagnosis::detectionsMatch(frame(0, {{1000, 800, 2}}), frame(0, {{1060, 760, 2}})));
+    // Many stars all moved by the same large shift, e.g. after a meridian flip or a guiding jump
+    QVERIFY(FocusDiagnosis::detectionsMatch(frame(0, field(0, 0)), frame(0, field(64, -47))));
+    QVERIFY(FocusDiagnosis::detectionsMatch(frame(0, field(0, 0)), frame(0, field(-150, 130))));
+    // Three cosmic rays in each of two dark frames, nowhere near each other
+    QVERIFY(!FocusDiagnosis::detectionsMatch(frame(0, {{120, 340, 0.8}, {1810, 95, 0.7}, {2650, 1720, 0.8}}),
+    frame(0, {{900, 1500, 0.8}, {2200, 600, 0.75}, {400, 1900, 0.8}})));
+}
+
+void TestFocusDiagnosis::testFalseStars()
+{
+    // A dark run: a different cosmic ray in each frame, all thinner than a star
+    QList<FocusFrame> dark;
+    for (int i = 0; i < 11; i++)
+        dark << frame(17520 - 30 * i, {{100.0 + 230 * i, 1800.0 - 150 * i, 0.71 + 0.01 * i}});
+    auto check = FocusDiagnosis::checkFalseStars(dark, points(FALSE_STAR_RUN), -1, -1, 30, 2.4);
+    QCOMPARE(check.frames, 11);
+    QCOMPARE(check.mostStars, 1);
+    QCOMPARE(check.repeatFrames, 0);
+    QVERIFY(check.noRepeats);
+    QCOMPARE(check.measuredDetections, 11);
+    QCOMPARE(check.thinDetections, 11);
+    QVERIFY(qAbs(check.smallestAxis - 0.71) < 1e-9);
+    QVERIFY(check.sizeRuleActive);
+    QVERIFY(!check.solutionKnown);
+    QVERIFY(!check.wouldResweep);
+
+    // A single bright star, maybe saturated, drifting a few pixels per frame: kept
+    QList<FocusFrame> lone;
+    for (int i = 0; i < 11; i++)
+        lone << frame(17520 - 30 * i, {{1500.0 + 3 * i, 900.0 - 2 * i, 2.2 - 0.05 * i}});
+    check = FocusDiagnosis::checkFalseStars(lone, points(FALSE_STAR_RUN), -1, -1, 30, 2.4);
+    QCOMPARE(check.repeatFrames, 10);
+    QVERIFY(!check.noRepeats);
+    QCOMPARE(check.thinDetections, 0);
+
+    // Passing clouds hide the star in every other frame: the frame before the last still matches
+    QList<FocusFrame> clouds;
+    for (int i = 0; i < 11; i++)
+        clouds << (i % 2 ? frame(17520 - 30 * i, {}) : frame(17520 - 30 * i, {{1500.0 + 3 * i, 900.0, 2.0}}));
+    check = FocusDiagnosis::checkFalseStars(clouds, points(FALSE_STAR_RUN), -1, -1, 30, 2.4);
+    QCOMPARE(check.repeatFrames, 5);
+    QVERIFY(!check.noRepeats);
+
+    // Rich fields are never judged by the position rule, nor by the size rule
+    QList<FocusFrame> rich;
+    for (int i = 0; i < 11; i++)
+        rich << frame(17520 - 30 * i, field(0, 0, 0.5));
+    check = FocusDiagnosis::checkFalseStars(rich, points(FALSE_STAR_RUN), -1, -1, 30, 2.4);
+    QVERIFY(!check.noRepeats);
+    QCOMPARE(check.measuredDetections, 0);
+
+    // Too few frames to tell
+    check = FocusDiagnosis::checkFalseStars(dark.mid(0, 4), points(FALSE_STAR_RUN), -1, -1, 30, 2.4);
+    QVERIFY(!check.noRepeats);
+
+    // Small, undersampled or binned stars can be as thin as a cosmic ray: the size rule is off there,
+    // and without a reference
+    QVERIFY(!FocusDiagnosis::checkFalseStars(dark, {}, -1, -1, 30, 1.2).sizeRuleActive);
+    QVERIFY(!FocusDiagnosis::checkFalseStars(dark, {}, -1, -1, 30, -1).sizeRuleActive);
+
+    // Detectors other than SEP measure no axes
+    QList<FocusFrame> noAxes;
+    for (int i = 0; i < 11; i++)
+        noAxes << frame(17520 - 30 * i, {{100.0 + 230 * i, 1800.0 - 150 * i, -1}});
+    check = FocusDiagnosis::checkFalseStars(noAxes, {}, -1, -1, 30, 2.4);
+    QCOMPARE(check.measuredDetections, 0);
+    QCOMPARE(check.smallestAxis, -1.0);
+    QVERIFY(check.noRepeats);
+}
+
+void TestFocusDiagnosis::testFalseStarSolution()
+{
+    const QList<FocusFrame> frames;
+    // David's run: the solution lies 500 steps beyond the last point, and the frame there is much worse than the best
+    auto check = FocusDiagnosis::checkFalseStars(frames, points(FALSE_STAR_RUN), 18014, 1.85, 30, -1);
+    QVERIFY(check.solutionKnown);
+    QVERIFY(!check.solutionInside);
+    QCOMPARE(check.bestValue, 1.40);
+    QVERIFY(!check.solutionConfirmed);
+    QVERIFY(check.wouldResweep);
+
+    // A real focus shift (temperature, flexure, a flip, another filter): the stars there are as small as the best
+    check = FocusDiagnosis::checkFalseStars(frames, points(FALSE_STAR_RUN), 18014, 1.45, 30, -1);
+    QVERIFY(!check.solutionInside);
+    QVERIFY(check.solutionConfirmed);
+    QVERIFY(!check.wouldResweep);
+    // Within the frame to frame variation
+    check = FocusDiagnosis::checkFalseStars(frames, points(FALSE_STAR_RUN), 18014, 1.60, 30, -1);
+    QVERIFY(check.solutionConfirmed);
+
+    // Inside the measured positions, or one step beyond: always fine
+    check = FocusDiagnosis::checkFalseStars(frames, points(FALSE_STAR_RUN), 17380, 2.5, 30, -1);
+    QVERIFY(check.solutionInside);
+    QVERIFY(!check.wouldResweep);
+    check = FocusDiagnosis::checkFalseStars(frames, points(FALSE_STAR_RUN), 17550, 2.5, 30, -1);
+    QVERIFY(check.solutionInside);
+    check = FocusDiagnosis::checkFalseStars(frames, points(FALSE_STAR_RUN), 17551, 2.5, 30, -1);
+    QVERIFY(!check.solutionInside);
+
+    // Donuts read too small: not the best value
+    QList<FocusPoint> donuts = points(FALSE_STAR_RUN);
+    donuts << FocusPoint{17190, 0.9, true};
+    QCOMPARE(FocusDiagnosis::checkFalseStars(frames, donuts, 18014, 1.85, 30, -1).bestValue, 1.40);
+
+    // A second R2 failure: a run through focus ending at a measured or confirmed solution continues as now
+    const auto vRun = FocusDiagnosis::checkRun(points(IN_FOCUS), REFERENCE, true);
+    QVERIFY(vRun.hasV);
+    const int low = IN_FOCUS.last().first, high = IN_FOCUS.first().first;
+    check = FocusDiagnosis::checkFalseStars(frames, points(IN_FOCUS), (low + high) / 2, 3.0, 2500, REFERENCE);
+    QVERIFY(check.solutionInside);
+    QVERIFY(!FocusDiagnosis::secondR2FailureFails(vRun, check));
+    // ... but fails when it never went through focus: David's run has no V
+    const auto davidRun = FocusDiagnosis::checkRun(points(FALSE_STAR_RUN), -1, true);
+    QVERIFY(!davidRun.hasV);
+    check = FocusDiagnosis::checkFalseStars(frames, points(FALSE_STAR_RUN), 18014, 1.85, 30, -1);
+    QVERIFY(FocusDiagnosis::secondR2FailureFails(davidRun, check));
+    // ... or when its solution is far outside and unconfirmed
+    check = FocusDiagnosis::checkFalseStars(frames, points(IN_FOCUS), high + 50000, 1000, 2500, REFERENCE);
+    QVERIFY(check.wouldResweep);
+    QVERIFY(FocusDiagnosis::secondR2FailureFails(vRun, check));
+    // ... or found no solution
+    QVERIFY(FocusDiagnosis::secondR2FailureFails(vRun, FocusDiagnosis::checkFalseStars(frames, points(IN_FOCUS), -1, -1, 2500,
+            REFERENCE)));
 }
 
 QTEST_GUILESS_MAIN(TestFocusDiagnosis)

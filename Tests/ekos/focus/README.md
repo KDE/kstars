@@ -142,6 +142,14 @@ checks the setup when nothing failed. It is pure: no devices, no options, no wid
 - **`testSettingsChecks`** — Max Travel smaller than Linear 1 Pass needs (out steps × step
   size + AF Overscan), and backlash corrected twice (driver backlash and AF Overscan both set),
   in the check-up and as possible causes of a curve failure.
+- **`testDetectionsMatch`**, **`testFalseStars`**, **`testFalseStarSolution`** — the false
+  star checks: a cosmic ray or hot pixel taken for a star, e.g. with the dust cap on. Only
+  logged for now, with verbose focus logging and Linear 1 Pass (`Focus::logObservation()`).
+  A detection must come back within 20 pixels in one of the next two frames, after the shift
+  most detection pairs agree on (drift, flexure, a flip, passing clouds); cosmic rays are
+  thinner than real stars where stars are wide enough to tell; a solution outside the measured
+  positions must be confirmed by the frame taken there. The fixtures include the run of a
+  user whose autofocus walked to a false star in dark frames.
 
 How Focus feeds these rules is tested with the simulators in
 `Tests/kstars_ui/test_ekos_focus.cpp`, `testFocusDiagnosis`: a run without stars gets one

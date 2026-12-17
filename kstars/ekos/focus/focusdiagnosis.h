@@ -67,6 +67,51 @@ struct FocusReference
     QString filter;                 ///< filter of the run, empty if none. Kept for references per filter later.
 };
 
+/** A detection in one autofocus frame, for the false star checks. */
+struct FocusDetection
+{
+    double x {0};                   ///< pixels
+    double y {0};
+    double minorAxis {-1};          ///< semi-minor axis in pixels, -1 if the detector does not measure it
+};
+
+/** The detections of one autofocus frame. */
+struct FocusFrame
+{
+    int position {0};
+    int stars {0};                  ///< detections Focus kept, also those not listed in detections
+    QList<FocusDetection> detections;
+};
+
+/**
+ * What the false star safeguards would decide for a finished Linear 1 Pass run. A false star is a cosmic ray or a
+ * hot pixel that Focus took for a star, e.g. with the dust cap on. Only logged for now, see Focus::logObservation().
+ */
+struct FocusFalseStarCheck
+{
+    int frames {0};
+    int mostStars {0};              ///< most detections in one frame of the run
+    /// Frames with a detection near one of the previous two frames. A cosmic ray never comes back, a star does.
+    int repeatFrames {0};
+    /// Position rule: no frame had more than FEW_STARS detections, and too few frames had one that came back
+    bool noRepeats {false};
+
+    double smallestAxis {-1};       ///< smallest minor axis in frames with few stars, -1 if unknown
+    int thinDetections {0};         ///< detections in frames with few stars that are thinner than THIN_AXIS
+    int measuredDetections {0};     ///< detections in frames with few stars whose minor axis is known
+    /// The size rule only works where real stars are wide: the in-focus HFR of good runs is SIZE_RULE_REFERENCE or more
+    bool sizeRuleActive {false};
+
+    bool solutionKnown {false};
+    /// The solution is within one step of the measured positions
+    bool solutionInside {false};
+    double bestValue {-1};          ///< smallest measure of the run
+    /// The frame taken at the solution is at most CONFIRM_MARGIN worse than the best measured point
+    bool solutionConfirmed {false};
+    /// Solution rule: outside the measured positions and not confirmed. Would sweep again around it.
+    bool wouldResweep {false};
+};
+
 /** Everything the Focus rules read. Filled by Focus::collectDiagnosisFacts(). */
 struct FocusFacts
 {
@@ -211,6 +256,54 @@ class FocusDiagnosis
          * from focus must never be one, or it would hide the next one.
          */
         static bool isReferenceRun(const FocusRunCheck &check);
+
+        /// Frames with at most this many detections can be fooled by a false star
+        static constexpr int FEW_STARS = 5;
+        /// A run with few stars needs this many frames whose detections came back
+        static constexpr int MIN_REPEAT_FRAMES = 3;
+        /// A detection within this many pixels of one in an earlier frame, after their common shift, came back.
+        /// Covers drift, flexure and tracking errors between two frames; a cosmic ray lands there by chance about
+        /// once in ten thousand frames.
+        static constexpr double REPEAT_RADIUS = 20;
+        /// Frames with this many detections each are matched after their common shift, up to MAX_SHIFT pixels
+        static constexpr int SHIFT_MIN_STARS = 3;
+        static constexpr double MAX_SHIFT = 200;
+        /// Cosmic rays and hot pixels are one or two pixels wide: on real frames their minor axis was 0.71-0.85 pixels,
+        /// and that of real stars 0.92 or more
+        static constexpr double THIN_AXIS = 0.9;
+        /// The size rule only applies where good runs show stars at least this wide (HFR, pixels). Binned or
+        /// undersampled stars can be as thin as a cosmic ray.
+        static constexpr double SIZE_RULE_REFERENCE = 1.5;
+        /// A solution outside the measured positions is confirmed when the frame taken there is at most this much
+        /// worse than the best measured point. Wider than the focus tolerance: the HFR of one frame varies by several
+        /// percent from frame to frame.
+        static constexpr double CONFIRM_MARGIN = 0.15;
+        /// Detections kept per frame: enough to find one that comes back
+        static constexpr int MAX_FRAME_DETECTIONS = 20;
+
+        /**
+         * @brief detectionsMatch Whether a detection of the later frame lies near one of the earlier frame. Frames with
+         * SHIFT_MIN_STARS detections or more are first aligned by the shift most detection pairs agree on.
+         */
+        static bool detectionsMatch(const FocusFrame &earlier, const FocusFrame &later);
+
+        /**
+         * @brief checkFalseStars What the false star safeguards would decide for a finished Linear 1 Pass run.
+         * @param frames the detections of each frame of the run, in order
+         * @param points the measurements of the run, without the final one at the solution
+         * @param solution the position the run ended at, -1 if it found none
+         * @param solutionValue the measure of the frame taken at the solution, -1 if none
+         * @param stepSize the step of the run
+         * @param reference the in-focus HFR of good runs (see referenceFor()), -1 if unknown
+         */
+        static FocusFalseStarCheck checkFalseStars(const QList<FocusFrame> &frames, const QList<FocusPoint> &points,
+                int solution, double solutionValue, int stepSize, double reference);
+
+        /**
+         * @brief secondR2FailureFails Whether a run that failed its R2 limit a second time would fail, instead of
+         * ending at its solution as it does now: unless it went through focus and its solution is measured or confirmed.
+         */
+        static bool secondR2FailureFails(const FocusRunCheck &run, const FocusFalseStarCheck &check);
 
         /** Airmass for an altitude in degrees, from 10 degrees up. */
         static double airmass(double altitude);

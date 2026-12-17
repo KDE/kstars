@@ -1577,6 +1577,31 @@ class Focus : public QWidget, public Ui::Focus
          */
         FocusRunCheck checkLinearRun(bool r2Failed);
 
+        /** The pass 1 points of the Linear 1 Pass run, without the donut outliers. */
+        QList<FocusPoint> linearRunPoints() const;
+
+        /** The in-focus HFR reference for the current conditions, or -1 when there is none. */
+        double focusReference() const;
+
+        /**
+         * @brief observeFalseStars Log what the false star checks would decide, without acting on it.
+         * Only with verbose focus logging and Linear 1 Pass, so normal runs pay nothing.
+         */
+        bool observeFalseStars() const;
+
+        /** Remember where the stars of the current frame were and log them. Only when observeFalseStars(). */
+        void observeFrame();
+
+        /**
+         * @brief logObservation Log what the false star checks would decide on the finished run. Only when
+         * observeFalseStars().
+         * @param r2Failed the curve fit did not pass its R2 limit
+         */
+        void logObservation(bool r2Failed);
+
+        /// The frames of the current Linear 1 Pass run, kept only when observeFalseStars()
+        QList<FocusFrame> m_ObservedFrames;
+
         /**
          * @brief failIfNoMinimum Check a finished Linear 1 Pass run, and fail it as FOCUS_FAIL_NO_MINIMUM when it never
          * reached focus. Not for Focus Advisor runs.

@@ -11,6 +11,7 @@
 #include "focusfitsview.h"
 #include "opsfocusmechanics.h"
 #include "opsfocusprocess.h"
+#include "Options.h"
 
 #include "ekos/auxiliary/diagnosisactions.h"
 #include "ekos/auxiliary/diagnosismanager.h"
@@ -136,7 +137,7 @@ void Focus::submitDiagnosis(const FocusFacts &facts)
     m_DiagnosisManager->submit(report);
 }
 
-FocusRunCheck Focus::checkLinearRun(bool r2Failed)
+QList<FocusPoint> Focus::linearRunPoints() const
 {
     QVector<int> positions;
     QVector<double> values, weights;
@@ -148,17 +149,22 @@ FocusRunCheck Focus::checkLinearRun(bool r2Failed)
     QList<FocusPoint> points;
     for (int i = 0; i < positions.size() && i < values.size(); i++)
         points << FocusPoint{positions[i], values[i], dropDonuts && i < outliers.size() && outliers[i]};
+    return points;
+}
 
+double Focus::focusReference() const
+{
     // The references are HFRs: runs with another star measure are not compared with them
-    double reference = -1;
-    if (m_StarMeasure == FOCUS_STAR_HFR)
-    {
-        const double altitude = (mountAlt >= 0 && mountAlt <= 90) ? mountAlt : -1;
-        reference = FocusDiagnosis::referenceFor(loadFocusReferences(), altitude, focusBinning->currentIndex() + 1,
-                    QDateTime::currentDateTimeUtc());
-    }
+    if (m_StarMeasure != FOCUS_STAR_HFR)
+        return -1;
+    const double altitude = (mountAlt >= 0 && mountAlt <= 90) ? mountAlt : -1;
+    return FocusDiagnosis::referenceFor(loadFocusReferences(), altitude, focusBinning->currentIndex() + 1,
+                                        QDateTime::currentDateTimeUtc());
+}
 
-    const auto check = FocusDiagnosis::checkRun(points, reference, r2Failed);
+FocusRunCheck Focus::checkLinearRun(bool r2Failed)
+{
+    const auto check = FocusDiagnosis::checkRun(linearRunPoints(), focusReference(), r2Failed);
     m_LastRunCheck = check;
     qCInfo(KSTARS_EKOS_FOCUS) << "Autofocus run check: points" << check.points << "positions" << check.lowPosition << "-"
                               << check.highPosition << "lowest" << check.lowest << "at" << check.lowestPosition
@@ -167,6 +173,77 @@ FocusRunCheck Focus::checkLinearRun(bool r2Failed)
                               << "direction" << check.direction
                               << "V" << check.hasV << "no minimum" << check.noMinimum;
     return check;
+}
+
+bool Focus::observeFalseStars() const
+{
+    // It costs a little on every frame, so only for those who collect verbose focus logs
+    return m_FocusAlgorithm == FOCUS_LINEAR1PASS && Options::verboseLogging() && Options::focusLogging();
+}
+
+void Focus::observeFrame()
+{
+    if (!observeFalseStars() || !m_ImageData)
+        return;
+
+    const QList<Edge *> stars = m_ImageData->getStarCenters();
+    FocusFrame frame;
+    frame.position = currentPosition;
+    frame.stars = stars.size();
+    // SEP measures both axes of a detection, the other detectors don't
+    const bool hasAxes = m_FocusDetection == ALGORITHM_SEP;
+    QStringList details;
+    for (int i = 0; i < stars.size() && i < FocusDiagnosis::MAX_FRAME_DETECTIONS; i++)
+    {
+        const Edge *star = stars[i];
+        const double minorAxis = hasAxes && star->width > 0 ? star->width * (1 - star->ellipticity) : -1;
+        frame.detections << FocusDetection{star->x, star->y, minorAxis};
+        if (stars.size() <= FocusDiagnosis::FEW_STARS)
+            details << QString("(%1, %2) HFR %3 axes %4/%5 peak %6 pixels %7")
+                    .arg(star->x, 0, 'f', 1).arg(star->y, 0, 'f', 1).arg(star->HFR, 0, 'f', 2)
+                    .arg(star->width, 0, 'f', 2).arg(minorAxis, 0, 'f', 2).arg(star->val).arg(star->numPixels, 0, 'f', 0);
+    }
+    m_ObservedFrames << frame;
+    qCDebug(KSTARS_EKOS_FOCUS) << "Observe frame: position" << currentPosition << "measure" << getLastMeasure()
+                               << "detected" << m_ImageData->getSkyBackground().starsDetected << "kept" << stars.size()
+                               << details.join("; ");
+}
+
+void Focus::logObservation(bool r2Failed)
+{
+    if (!observeFalseStars() || !linearFocuser)
+        return;
+
+    const int solution = linearFocuser->solution();
+    const QList<FocusPoint> points = linearRunPoints();
+    const double reference = focusReference();
+    const auto check = FocusDiagnosis::checkFalseStars(m_ObservedFrames, points, solution,
+                       solution != -1 ? linearFocuser->solutionValue() : -1,
+                       m_OpsFocusMechanics->focusTicks->value(), reference);
+
+    qCDebug(KSTARS_EKOS_FOCUS) << "Observe run: frames" << check.frames << "most stars in a frame" << check.mostStars
+                               << "frames with a detection seen again" << check.repeatFrames
+                               << (check.noRepeats ? "-> position rule would fail the run" : "-> position rule passes");
+    qCDebug(KSTARS_EKOS_FOCUS) << "Observe run: smallest minor axis" << check.smallestAxis << "thinner than"
+                               << FocusDiagnosis::THIN_AXIS << ":" << check.thinDetections << "of"
+                               << check.measuredDetections << "reference HFR" << reference
+                               << (!check.sizeRuleActive ? "-> size rule off, stars too small or no reference" :
+                                   check.thinDetections > 0 ? "-> size rule would drop the thin detections" :
+                                    "-> size rule passes");
+    if (check.solutionKnown)
+        qCDebug(KSTARS_EKOS_FOCUS) << "Observe run: solution" << solution
+                                   << (check.solutionInside ? "inside" : "outside") << "the measured positions,"
+                                   << "measure there" << linearFocuser->solutionValue() << "best" << check.bestValue
+                                   << (check.wouldResweep ? "-> solution rule would sweep again" : "-> solution rule passes");
+
+    // Today a second R2 failure ends the run at its solution
+    if (solution != -1 && r2Failed && m_R2Retries > 0)
+    {
+        const auto run = FocusDiagnosis::checkRun(points, reference, true);
+        qCDebug(KSTARS_EKOS_FOCUS) << "Observe run: second R2 failure, V" << run.hasV
+                                   << (FocusDiagnosis::secondR2FailureFails(run, check) ?
+                                       "-> R2 rule would fail the run instead of continuing" : "-> R2 rule would continue as now");
+    }
 }
 
 bool Focus::failIfNoMinimum(bool r2Failed)

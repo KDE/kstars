@@ -8,6 +8,8 @@
 
 #include <KLocalizedString>
 
+#include <QMap>
+
 #include <algorithm>
 #include <cmath>
 
@@ -1040,6 +1042,113 @@ bool FocusDiagnosis::isReferenceRun(const FocusRunCheck &check)
     return check.points >= MIN_RUN_POINTS && !check.r2Failed && !check.oneSided && !check.noMinimum
            && check.lowestPosition > check.lowPosition && check.lowestPosition < check.highPosition
            && check.endRise >= REFERENCE_RISE;
+}
+
+bool FocusDiagnosis::detectionsMatch(const FocusFrame &earlier, const FocusFrame &later)
+{
+    if (earlier.detections.isEmpty() || later.detections.isEmpty())
+        return false;
+
+    // With several stars in both frames, find the shift most pairs agree on: drift and flexure move all stars alike.
+    // The offsets vote in cells of REPEAT_RADIUS. One or two detections can't tell a shift: they must not have moved
+    // further than REPEAT_RADIUS.
+    double shiftX = 0, shiftY = 0;
+    if (earlier.detections.size() >= SHIFT_MIN_STARS && later.detections.size() >= SHIFT_MIN_STARS)
+    {
+        QMap<QPair<int, int>, int> votes;
+        int best = 0;
+        for (const auto &a : earlier.detections)
+        {
+            for (const auto &b : later.detections)
+            {
+                const double offsetX = b.x - a.x, offsetY = b.y - a.y;
+                if (std::abs(offsetX) > MAX_SHIFT || std::abs(offsetY) > MAX_SHIFT)
+                    continue;
+                const QPair<int, int> cell(static_cast<int>(std::lround(offsetX / REPEAT_RADIUS)),
+                                           static_cast<int>(std::lround(offsetY / REPEAT_RADIUS)));
+                const int count = ++votes[cell];
+                if (count > best)
+                {
+                    best = count;
+                    shiftX = cell.first * REPEAT_RADIUS;
+                    shiftY = cell.second * REPEAT_RADIUS;
+                }
+            }
+        }
+        // A single pair is no common shift
+        if (best < 2)
+            shiftX = shiftY = 0;
+    }
+
+    for (const auto &a : earlier.detections)
+    {
+        for (const auto &b : later.detections)
+        {
+            if (std::hypot(b.x - a.x - shiftX, b.y - a.y - shiftY) <= REPEAT_RADIUS)
+                return true;
+        }
+    }
+    return false;
+}
+
+FocusFalseStarCheck FocusDiagnosis::checkFalseStars(const QList<FocusFrame> &frames, const QList<FocusPoint> &points,
+        int solution, double solutionValue, int stepSize, double reference)
+{
+    FocusFalseStarCheck check;
+    check.frames = frames.size();
+
+    for (int i = 0; i < frames.size(); i++)
+    {
+        check.mostStars = std::max(check.mostStars, frames[i].stars);
+        // The previous two frames: a frame in a passing cloud may have lost the star
+        if ((i >= 1 && detectionsMatch(frames[i - 1], frames[i])) || (i >= 2 && detectionsMatch(frames[i - 2], frames[i])))
+            check.repeatFrames++;
+
+        if (frames[i].stars > FEW_STARS)
+            continue;
+        for (const auto &detection : frames[i].detections)
+        {
+            if (detection.minorAxis <= 0)
+                continue;
+            check.measuredDetections++;
+            if (check.smallestAxis < 0 || detection.minorAxis < check.smallestAxis)
+                check.smallestAxis = detection.minorAxis;
+            if (detection.minorAxis < THIN_AXIS)
+                check.thinDetections++;
+        }
+    }
+    check.noRepeats = check.frames >= MIN_RUN_POINTS && check.mostStars <= FEW_STARS
+                      && check.repeatFrames < MIN_REPEAT_FRAMES;
+    check.sizeRuleActive = reference >= SIZE_RULE_REFERENCE;
+
+    int low = 0, high = 0;
+    bool any = false;
+    for (const auto &point : points)
+    {
+        // Donuts read too small
+        if (point.value <= 0 || point.outlier)
+            continue;
+        if (!any || point.position < low)
+            low = point.position;
+        if (!any || point.position > high)
+            high = point.position;
+        if (!any || point.value < check.bestValue)
+            check.bestValue = point.value;
+        any = true;
+    }
+    if (solution >= 0 && any)
+    {
+        check.solutionKnown = true;
+        check.solutionInside = solution >= low - stepSize && solution <= high + stepSize;
+        check.solutionConfirmed = solutionValue > 0 && solutionValue <= check.bestValue * (1 + CONFIRM_MARGIN);
+        check.wouldResweep = !check.solutionInside && !check.solutionConfirmed;
+    }
+    return check;
+}
+
+bool FocusDiagnosis::secondR2FailureFails(const FocusRunCheck &run, const FocusFalseStarCheck &check)
+{
+    return !(run.hasV && check.solutionKnown && (check.solutionInside || check.solutionConfirmed));
 }
 
 double FocusDiagnosis::airmass(double altitude)

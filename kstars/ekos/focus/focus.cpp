@@ -1680,6 +1680,7 @@ void Focus::setupLinearFocuser(int initialPosition)
         initialFocuserAbsPosition = initialPosition;
     linearFocuser.reset(MakeLinearFocuser(params));
     linearRequestedPosition = linearFocuser->initialPosition();
+    m_ObservedFrames.clear();
 }
 
 // Initialise donut buster
@@ -4086,6 +4087,7 @@ void Focus::autoFocusLinear()
                             && m_OpsFocusProcess->focusFramesCount->value() == 1;
     auto focusStars = useFocusStarsHFR || (m_FocusAlgorithm == FOCUS_LINEAR1PASS) ? &(m_ImageData->getStarCenters()) : nullptr;
 
+    observeFrame();
     linearRequestedPosition = linearFocuser->newMeasurement(currentPosition, getLastMeasure(), getLastWeight(), focusStars);
     if (m_FocusAlgorithm == FOCUS_LINEAR1PASS && linearFocuser->isDone() && linearFocuser->solution() != -1)
     {
@@ -4100,6 +4102,7 @@ void Focus::autoFocusLinear()
 
     if (linearFocuser->isDone())
     {
+        logObservation(m_CurveFit != CurveFitting::FOCUS_QUADRATIC && R2 < m_OpsFocusProcess->focusR2Limit->value());
         if (linearFocuser->solution() != -1)
         {
             // A run that never reached focus fails, instead of moving to the edge of what it measured
