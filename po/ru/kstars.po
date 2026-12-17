@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 02:44+0000\n"
-"PO-Revision-Date: 2026-11-23 08:00+0200\n"
+"POT-Creation-Date: 2026-12-17 02:30+0000\n"
+"PO-Revision-Date: 2026-12-16 07:56+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -4884,10 +4884,9 @@ msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, MoveUpButton)
 #: dialogs/fovdialog.ui:112
-#, fuzzy, kde-format
-#| msgid "Modify the highlighted FOV symbol"
+#, kde-format
 msgid "Move the selected FOV symbol up"
-msgstr "Изменить параметры выбранной рамки поля зрения"
+msgstr "Переместить выбранную рамку поля зрения вверх"
 
 #. i18n: ectx: property (text), widget (QPushButton, MoveUpButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, UpButton)
@@ -4900,10 +4899,9 @@ msgstr "Выше"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, MoveDownButton)
 #: dialogs/fovdialog.ui:125
-#, fuzzy, kde-format
-#| msgid "Modify the highlighted FOV symbol"
+#, kde-format
 msgid "Move the selected FOV symbol down"
-msgstr "Изменить параметры выбранной рамки поля зрения"
+msgstr "Переместить выбранную рамку поля зрения вниз"
 
 #. i18n: ectx: property (text), widget (QPushButton, MoveDownButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, DownButton)
@@ -5290,26 +5288,23 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorLabel)
 #: dialogs/newfov.ui:218
-#, fuzzy, kde-format
-#| msgctxt "City in Germany"
-#| msgid "Marlow"
+#, kde-format
 msgid "Barlow:"
-msgstr "Марлоу"
+msgstr "Барлоу:"
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, EyeBarlowFactor)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, CameraBarlowFactor)
 #: dialogs/newfov.ui:227 dialogs/newfov.ui:550
-#, fuzzy, kde-format
-#| msgid "Focal length"
+#, kde-format
 msgid "Focal length multiplier"
-msgstr "Фокусное расстояние"
+msgstr "Множитель фокусного расстояния"
 
 #. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorUnit)
 #. i18n: ectx: property (text), widget (QLabel, CameraBarlowFactorUnit)
 #: dialogs/newfov.ui:252 dialogs/newfov.ui:572
 #, kde-format
 msgid "×"
-msgstr ""
+msgstr "×"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel8_2)
 #: dialogs/newfov.ui:283
@@ -13922,10 +13917,9 @@ msgid "Run"
 msgstr "Запуск"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:256
-#, fuzzy, kde-format
-#| msgid "Resume Clock"
+#, kde-format
 msgid "Resume"
-msgstr "Возобновить часы"
+msgstr "Продолжить"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:259
 #, kde-format
@@ -13940,7 +13934,7 @@ msgstr "Прерывать обработку при работе служебн
 #: ekos/auxiliary/buildfilteroffsets.cpp:261
 #, kde-format
 msgid "Continue processing where it was stopped"
-msgstr ""
+msgstr "Продолжить обработку с места остановки"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:262
 #, kde-format
@@ -14121,16 +14115,14 @@ msgid "Aborting Autofocus..."
 msgstr "Отмена автофокуса…"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:944
-#, fuzzy, kde-format
-#| msgid "Processing complete."
+#, kde-format
 msgid "Processing stopped."
-msgstr "Обработка завершена."
+msgstr "Обработка остановлена."
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:970
-#, fuzzy, kde-format
-#| msgid "Build Filter Offsets"
+#, kde-format
 msgid "Resuming Build Filter Offsets"
-msgstr "Построение смещений фильтра"
+msgstr "Продолжение построения смещений фильтра"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, buildOffsetsDialog)
 #: ekos/auxiliary/buildfilteroffsets.ui:23
@@ -21520,12 +21512,12 @@ msgstr "В сети"
 msgid "Offline"
 msgstr "Не в сети"
 
-#: ekos/ekoslive/message.cpp:1017
+#: ekos/ekoslive/message.cpp:1015
 #, kde-format
 msgid "target"
 msgstr "цель"
 
-#: ekos/ekoslive/message.cpp:1344
+#: ekos/ekoslive/message.cpp:1342
 #, kde-format
 msgid "Mosaic import failed."
 msgstr "Ошибка импорта мозаики."
@@ -27527,13 +27519,14 @@ msgid ""
 "The guide calibration was made with other optics (%1). It will be redone "
 "when guiding starts again."
 msgstr ""
+"Калибровка ведения выполнена с другой оптикой (%1). Она будет выполнена "
+"заново при следующем запуске ведения."
 
 #: ekos/guide/guide.cpp:2563
-#, fuzzy, kde-format
-#| msgid "Pier side change detected. Clearing calibration."
+#, kde-format
 msgid ""
 "The guide calibration was made with other optics (%1). Clearing calibration."
-msgstr "Обнаружена смена стороны опорной колонны. Сброс калибровки."
+msgstr "Калибровка ведения выполнена с другой оптикой (%1). Сброс калибровки."
 
 #: ekos/guide/guide.cpp:2586
 #, kde-format
@@ -27541,14 +27534,17 @@ msgid ""
 "The saved guide calibration was made with other optics (%1). It will not be "
 "reused, guiding will calibrate first."
 msgstr ""
+"Сохранённая калибровка ведения выполнена с другой оптикой (%1). Она не будет "
+"использована: перед ведением будет выполнена калибровка."
 
 #: ekos/guide/guide.cpp:2589
-#, fuzzy, kde-format
-#| msgid "Reset guide calibration when the field rotates."
+#, kde-format
 msgid ""
 "The saved guide calibration matches the guide optics again and will be "
 "reused."
-msgstr "Сбрасывать калибровку ведения при повороте поля."
+msgstr ""
+"Сохранённая калибровка ведения снова соответствует оптике ведения и будет "
+"использована."
 
 #: ekos/guide/guide.cpp:2604
 #, kde-format
@@ -29105,26 +29101,24 @@ msgid "Active"
 msgstr "Активный"
 
 #: ekos/guide/internalguide/calibration.cpp:103
-#, fuzzy, kde-format
-#| msgid "The camera %1 is connected."
+#, kde-format
 msgid "camera %1 instead of %2"
-msgstr "Камера %1 подключена."
+msgstr "камера %1 вместо %2"
 
 #: ekos/guide/internalguide/calibration.cpp:107
 #, kde-format
 msgid "camera size %1 x %2 instead of %3 x %4 pixels"
-msgstr ""
+msgstr "размер кадра камеры %1 × %2 вместо %3 × %4 пикселей"
 
 #: ekos/guide/internalguide/calibration.cpp:112
 #, kde-format
 msgid "pixel size %1 x %2 instead of %3 x %4 µm"
-msgstr ""
+msgstr "размер пикселя %1 × %2 вместо %3 × %4 мкм"
 
 #: ekos/guide/internalguide/calibration.cpp:119
-#, fuzzy, kde-format
-#| msgid "Focal length %1 mm, aperture %2 mm."
+#, kde-format
 msgid "focal length %1 mm instead of %2 mm"
-msgstr "Фокусное расстояние — %1 мм, апертура — %2 мм."
+msgstr "фокусное расстояние %1 мм вместо %2 мм"
 
 #: ekos/guide/internalguide/calibrationprocess.cpp:185
 #, kde-format
@@ -29438,6 +29432,8 @@ msgid ""
 "The saved guide calibration was made with other optics (%1). Calibrating "
 "again."
 msgstr ""
+"Сохранённая калибровка ведения выполнена с другой оптикой (%1). Повторная "
+"калибровка."
 
 #: ekos/guide/internalguide/internalguider.cpp:1302
 #, kde-format
@@ -34872,6 +34868,9 @@ msgid ""
 "If a checked frame is more than this many arcminutes off target, stop "
 "capturing, re-align, then continue."
 msgstr ""
+"Если проверяемый кадр смещён от объекта больше чем на указанное число "
+"угловых минут, съёмка останавливается, выполняется повторное выравнивание, "
+"затем съёмка продолжается."
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
 #: ekos/scheduler/opsalignmentsettings.ui:54
@@ -34888,6 +34887,9 @@ msgid ""
 "Plate-solve every Nth light frame (N is this number) to check the target is "
 "still centered. 0 turns the check off. Only for jobs with the Align step."
 msgstr ""
+"Астрометрическое решение каждого N-го светового кадра (N — это число), чтобы "
+"проверить, что объект по-прежнему в центре. 0 отключает проверку. Только для "
+"заданий с шагом выравнивания."
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #: ekos/scheduler/opsalignmentsettings.ui:64
@@ -34912,6 +34914,9 @@ msgid ""
 "mount before the last try. Old or wrong syncs can keep sending the mount to "
 "the wrong spot."
 msgstr ""
+"Если выравнивание для задания раз за разом не удаётся, перед последней "
+"попыткой очищать точки синхронизации, сохранённые в монтировке. Старые или "
+"ошибочные синхронизации могут раз за разом наводить монтировку не туда."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelOnAlignFail)
 #: ekos/scheduler/opsalignmentsettings.ui:98
@@ -34927,6 +34932,9 @@ msgid ""
 "trying calibration again. Helps when calibration moved the target out of "
 "view."
 msgstr ""
+"Если калибровка ведения не удалась, перед повторной попыткой калибровки "
+"выполнять астрометрическое решение и заново центрировать объект. Помогает, "
+"когда калибровка увела объект из поля зрения."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RealignAfterCalibrationFailure)
 #: ekos/scheduler/opsalignmentsettings.ui:108
@@ -34941,6 +34949,9 @@ msgid ""
 "Clear the sync points stored in the mount before slewing to each job's "
 "target, so syncs made on an earlier target don't affect the slew."
 msgstr ""
+"Очищать точки синхронизации, сохранённые в монтировке, перед наведением на "
+"объект каждого задания, чтобы синхронизации на предыдущем объекте не влияли "
+"на наведение."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelBeforeJob)
 #: ekos/scheduler/opsalignmentsettings.ui:118
@@ -34956,6 +34967,9 @@ msgid ""
 "center the target first, even if guiding is still running. Only for jobs "
 "with the Align step."
 msgstr ""
+"Когда задание продолжает или повторяет последовательность съёмки, сначала "
+"выполнять астрометрическое решение и заново центрировать объект, даже если "
+"ведение продолжается. Только для заданий с шагом выравнивания."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ForceAlignmentBeforeJob)
 #: ekos/scheduler/opsalignmentsettings.ui:128
@@ -34972,6 +34986,9 @@ msgid ""
 "continues the next night) only captures the images still missing instead of "
 "starting over."
 msgstr ""
+"Учитывать уже сохранённые заданием снимки, чтобы перезапущенное задание (или "
+"продолженное следующей ночью) снимало только недостающие кадры, а не "
+"начинало заново."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RememberJobProgress)
 #: ekos/scheduler/opsjobssettings.ui:41
@@ -35006,6 +35023,10 @@ msgid ""
 "A positive value ends later: 0.5 keeps imaging until 30 minutes after "
 "astronomical dawn, useful with narrowband filters."
 msgstr ""
+"Сдвиг конца ночи для заданий с ограничением по сумеркам, в часах. "
+"Положительное значение переносит конец позже: при 0,5 съёмка продолжается до "
+"30 минут после начала астрономического рассвета, что полезно с узкополосными "
+"фильтрами."
 
 #. i18n: ectx: property (text), widget (QLabel, dawnOffsetLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:38
@@ -35023,6 +35044,10 @@ msgid ""
 "hours. A negative value starts earlier: -0.5 starts 30 minutes before "
 "astronomical dusk, useful with narrowband filters."
 msgstr ""
+"Сдвиг начала ночи для заданий с ограничением по сумеркам, в часах. "
+"Отрицательное значение переносит начало раньше: при -0,5 съёмка начинается "
+"за 30 минут до окончания астрономических сумерек, что полезно с "
+"узкополосными фильтрами."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, leadTimeLabel)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_LeadTime)
@@ -35035,12 +35060,17 @@ msgid ""
 "and guiding are done by the time imaging should begin. When it is due later, "
 "the scheduler waits, and parks the mount if the job uses the Track step."
 msgstr ""
+"Насколько заранее (в минутах) планировщик может запустить задание. Если "
+"следующее задание должно начаться в пределах этого времени, оно запускается "
+"сразу, чтобы наведение, фокусировка, выравнивание и ведение были выполнены к "
+"началу съёмки. Если позже — планировщик ждёт и паркует монтировку, если в "
+"задании есть шаг слежения."
 
 #. i18n: ectx: property (text), widget (QLabel, leadTimeLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:64
 #, kde-format
 msgid "Lead time:"
-msgstr "Местное время"
+msgstr "Время опережения:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreemptiveShutdown)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_PreemptiveShutdownTime)
@@ -35051,6 +35081,8 @@ msgid ""
 "If the next job is more than this many hours away, shut the observatory down "
 "(park, close ...) and start it up again when the job is due."
 msgstr ""
+"Если до следующего задания больше указанного числа часов, обсерватория "
+"отключается (парковка, закрытие и т.д.) и снова запускается к началу задания."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreemptiveShutdown)
 #: ekos/scheduler/opsoffsetsettings.ui:74
@@ -35067,6 +35099,8 @@ msgid ""
 "Jobs with the Twilight constraint stop this many minutes before dawn, so the "
 "last images are not spoiled by the brightening sky."
 msgstr ""
+"Задания с ограничением по сумеркам останавливаются за указанное число минут "
+"до рассвета, чтобы светлеющее небо не испортило последние снимки."
 
 #. i18n: ectx: property (text), widget (QLabel, preDawnLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:98
@@ -35087,6 +35121,8 @@ msgid ""
 "After the scheduler shuts the observatory down, also stop Ekos and "
 "disconnect from the equipment."
 msgstr ""
+"После отключения обсерватории планировщиком также останавливать Ekos и "
+"отключаться от оборудования."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_StopEkosAfterShutdown)
 #: ekos/scheduler/opsscriptssettings.ui:38
@@ -35119,6 +35155,8 @@ msgid ""
 "20 °C. Warming slowly protects the sensor from thermal shock and "
 "condensation."
 msgstr ""
+"В конце отключения обсерватории, после парковки, нагревать камеру до 20 °C. "
+"Медленный нагрев защищает матрицу от теплового удара и конденсата."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_CameraWarmupEnabled)
 #: ekos/scheduler/opsscriptssettings.ui:60
@@ -35128,10 +35166,9 @@ msgstr "Прогревать камеру перед выключением"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:67
-#, fuzzy, kde-format
-#| msgid "Temperature ramp rate for camera warmup in °C per minute."
+#, kde-format
 msgid "How fast the camera warms up, in °C per minute."
-msgstr "Скорость изменения температуры при нагреве камеры, °C в минуту."
+msgstr "Скорость нагрева камеры, °C в минуту."
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:70
@@ -35148,6 +35185,11 @@ msgid ""
 "the weather clears within the grace period, imaging resumes; otherwise the "
 "observatory shuts down fully and starts again once it is safe."
 msgstr ""
+"Управлять съёмкой по данным метеостанции. При погодном предупреждении новые "
+"задания не запускаются. При тревоге текущее задание останавливается, а "
+"обсерватория паркуется. Если погода улучшится в течение периода ожидания, "
+"съёмка возобновляется; иначе обсерватория полностью отключается и снова "
+"запускается, когда это станет безопасно."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SchedulerWeather)
 #: ekos/scheduler/opsweathersettings.ui:46
@@ -35164,6 +35206,10 @@ msgid ""
 "starts again once it is safe. Set 0 to stay parked and keep waiting instead "
 "of shutting down."
 msgstr ""
+"После погодной тревоги ждать улучшения погоды указанное число минут. Если "
+"погода улучшится, съёмка возобновляется; иначе обсерватория полностью "
+"отключается и снова запускается, когда это станет безопасно. При значении 0 "
+"обсерватория остаётся припаркованной и продолжает ждать, не отключаясь."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label)
 #: ekos/scheduler/opsweathersettings.ui:96

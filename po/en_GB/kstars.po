@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 02:44+0000\n"
+"POT-Creation-Date: 2026-12-17 02:30+0000\n"
 "PO-Revision-Date: 2024-11-23 12:49+0000\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English\n"
@@ -21421,12 +21421,12 @@ msgstr "Online"
 msgid "Offline"
 msgstr "Offline"
 
-#: ekos/ekoslive/message.cpp:1017
+#: ekos/ekoslive/message.cpp:1015
 #, kde-format
 msgid "target"
 msgstr "target"
 
-#: ekos/ekoslive/message.cpp:1344
+#: ekos/ekoslive/message.cpp:1342
 #, kde-format
 msgid "Mosaic import failed."
 msgstr "Mosaic import failed."

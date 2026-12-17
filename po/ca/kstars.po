@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 02:44+0000\n"
-"PO-Revision-Date: 2026-11-23 11:56+0100\n"
+"POT-Creation-Date: 2026-12-17 02:30+0000\n"
+"PO-Revision-Date: 2026-12-16 18:30+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -4896,10 +4896,9 @@ msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, MoveUpButton)
 #: dialogs/fovdialog.ui:112
-#, fuzzy, kde-format
-#| msgid "Modify the highlighted FOV symbol"
+#, kde-format
 msgid "Move the selected FOV symbol up"
-msgstr "Modifica el símbol CDV ressaltat"
+msgstr "Mou amunt el símbol CDV seleccionat"
 
 #. i18n: ectx: property (text), widget (QPushButton, MoveUpButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, UpButton)
@@ -4912,10 +4911,9 @@ msgstr "Mou amunt"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, MoveDownButton)
 #: dialogs/fovdialog.ui:125
-#, fuzzy, kde-format
-#| msgid "Modify the highlighted FOV symbol"
+#, kde-format
 msgid "Move the selected FOV symbol down"
-msgstr "Modifica el símbol CDV ressaltat"
+msgstr "Mou avall el símbol CDV seleccionat"
 
 #. i18n: ectx: property (text), widget (QPushButton, MoveDownButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, DownButton)
@@ -5301,26 +5299,23 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorLabel)
 #: dialogs/newfov.ui:218
-#, fuzzy, kde-format
-#| msgctxt "City in Germany"
-#| msgid "Marlow"
+#, kde-format
 msgid "Barlow:"
-msgstr "Marlow"
+msgstr "Barlow:"
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, EyeBarlowFactor)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, CameraBarlowFactor)
 #: dialogs/newfov.ui:227 dialogs/newfov.ui:550
-#, fuzzy, kde-format
-#| msgid "Focal length"
+#, kde-format
 msgid "Focal length multiplier"
-msgstr "Distància focal"
+msgstr "Multiplicador de distància focal"
 
 #. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorUnit)
 #. i18n: ectx: property (text), widget (QLabel, CameraBarlowFactorUnit)
 #: dialogs/newfov.ui:252 dialogs/newfov.ui:572
 #, kde-format
 msgid "×"
-msgstr ""
+msgstr "×"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel8_2)
 #: dialogs/newfov.ui:283
@@ -13656,6 +13651,7 @@ msgstr ""
 "veure aquest eix en els valors de l'eix esquerre. Feu doble clic per a "
 "actualitzar l'eix.</p></body></html>"
 
+# Pier side = https://www.gralak.com/apdriver/help/pier_side.htm
 #. i18n: ectx: property (toolTip), widget (QCheckBox, pierSideCB)
 #: ekos/analyze/analyze.ui:1193
 #, kde-format
@@ -14030,10 +14026,9 @@ msgid "Run"
 msgstr "Executa"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:256
-#, fuzzy, kde-format
-#| msgid "Resume Clock"
+#, kde-format
 msgid "Resume"
-msgstr "Reprèn el rellotge"
+msgstr "Reprèn"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:259
 #, kde-format
@@ -14048,7 +14043,7 @@ msgstr "Interromp el processament mentre s'executi la utilitat"
 #: ekos/auxiliary/buildfilteroffsets.cpp:261
 #, kde-format
 msgid "Continue processing where it was stopped"
-msgstr ""
+msgstr "Continua el processament des d'on es va aturar"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:262
 #, kde-format
@@ -14230,16 +14225,14 @@ msgid "Aborting Autofocus..."
 msgstr "S'està interrompent l'enfocament automàtic..."
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:944
-#, fuzzy, kde-format
-#| msgid "Processing complete."
+#, kde-format
 msgid "Processing stopped."
-msgstr "S'ha completat el processament."
+msgstr "S'ha aturat el processament."
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:970
-#, fuzzy, kde-format
-#| msgid "Build Filter Offsets"
+#, kde-format
 msgid "Resuming Build Filter Offsets"
-msgstr "Construcció de desplaçaments de filtres"
+msgstr "Es reprèn la construcció de desplaçaments de filtres"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, buildOffsetsDialog)
 #: ekos/auxiliary/buildfilteroffsets.ui:23
@@ -21710,12 +21703,12 @@ msgstr "Connectat"
 msgid "Offline"
 msgstr "Desconnectat"
 
-#: ekos/ekoslive/message.cpp:1017
+#: ekos/ekoslive/message.cpp:1015
 #, kde-format
 msgid "target"
 msgstr "objectiu"
 
-#: ekos/ekoslive/message.cpp:1344
+#: ekos/ekoslive/message.cpp:1342
 #, kde-format
 msgid "Mosaic import failed."
 msgstr "Ha fallat la importació del mosaic."
@@ -27803,15 +27796,15 @@ msgid ""
 "The guide calibration was made with other optics (%1). It will be redone "
 "when guiding starts again."
 msgstr ""
+"El calibratge del guiatge es va fer amb una altra òptica (%1). Es tornarà a "
+"fer quan torni a començar el guiatge."
 
-# Pier side = https://www.gralak.com/apdriver/help/pier_side.htm
 #: ekos/guide/guide.cpp:2563
-#, fuzzy, kde-format
-#| msgid "Pier side change detected. Clearing calibration."
+#, kde-format
 msgid ""
 "The guide calibration was made with other optics (%1). Clearing calibration."
 msgstr ""
-"S'ha detectat un canvi al costat del moll de la muntura. Es neteja el "
+"El calibratge del guiatge es va fer amb una altra òptica (%1). Es neteja el "
 "calibratge."
 
 #: ekos/guide/guide.cpp:2586
@@ -27820,14 +27813,17 @@ msgid ""
 "The saved guide calibration was made with other optics (%1). It will not be "
 "reused, guiding will calibrate first."
 msgstr ""
+"El calibratge desat del guiatge es va fer amb una altra òptica (%1). No es "
+"reutilitzarà, primer es calibrarà el guiatge."
 
 #: ekos/guide/guide.cpp:2589
-#, fuzzy, kde-format
-#| msgid "Reset guide calibration when the field rotates."
+#, kde-format
 msgid ""
 "The saved guide calibration matches the guide optics again and will be "
 "reused."
-msgstr "Reinicia el calibratge del guiatge quan el camp gira."
+msgstr ""
+"El calibratge desat del guiatge torna a coincidir amb l'òptica del guiatge i "
+"es reutilitzarà."
 
 #: ekos/guide/guide.cpp:2604
 #, kde-format
@@ -29389,26 +29385,24 @@ msgid "Active"
 msgstr "Actiu"
 
 #: ekos/guide/internalguide/calibration.cpp:103
-#, fuzzy, kde-format
-#| msgid "The camera %1 is connected."
+#, kde-format
 msgid "camera %1 instead of %2"
-msgstr "La càmera %1 està connectada."
+msgstr "càmera %1 en lloc de la %2"
 
 #: ekos/guide/internalguide/calibration.cpp:107
 #, kde-format
 msgid "camera size %1 x %2 instead of %3 x %4 pixels"
-msgstr ""
+msgstr "mida de la càmera%1 x %2 en lloc de %3 x %4 píxels"
 
 #: ekos/guide/internalguide/calibration.cpp:112
 #, kde-format
 msgid "pixel size %1 x %2 instead of %3 x %4 µm"
-msgstr ""
+msgstr "mida dels píxel %1 x %2 en lloc de %3 x %4 µm"
 
 #: ekos/guide/internalguide/calibration.cpp:119
-#, fuzzy, kde-format
-#| msgid "Focal length %1 mm, aperture %2 mm."
+#, kde-format
 msgid "focal length %1 mm instead of %2 mm"
-msgstr "Distància focal %1 mm, obertura %2 mm."
+msgstr "distància focal %1 mm en lloc de %2 mm"
 
 #: ekos/guide/internalguide/calibrationprocess.cpp:185
 #, kde-format
@@ -29709,6 +29703,8 @@ msgid ""
 "The saved guide calibration was made with other optics (%1). Calibrating "
 "again."
 msgstr ""
+"El calibratge desat del guiatge es va fer amb una altra òptica (%1). Es "
+"torna a fer el calibratge."
 
 #: ekos/guide/internalguide/internalguider.cpp:1302
 #, kde-format
@@ -35157,6 +35153,8 @@ msgid ""
 "If a checked frame is more than this many arcminutes off target, stop "
 "capturing, re-align, then continue."
 msgstr ""
+"Si un fotograma marcat és més d'aquest nombre de minuts d'arc fora de "
+"l'objectiu, atura la captura, torna a alinear i després continua."
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
 #: ekos/scheduler/opsalignmentsettings.ui:54
@@ -35173,6 +35171,9 @@ msgid ""
 "Plate-solve every Nth light frame (N is this number) to check the target is "
 "still centered. 0 turns the check off. Only for jobs with the Align step."
 msgstr ""
+"Soluciona la placa cada (N) enèsim fotograma de llum (N és aquest nombre) "
+"per comprovar que l'objectiu encara està centrat. 0 desactiva la "
+"comprovació. Només per a treballs amb pas d'alineació."
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #: ekos/scheduler/opsalignmentsettings.ui:64
@@ -35197,6 +35198,10 @@ msgid ""
 "mount before the last try. Old or wrong syncs can keep sending the mount to "
 "the wrong spot."
 msgstr ""
+"Si l'alineació continua fallant per a una tasca, netegeu els punts de "
+"sincronització emmagatzemats a la muntura abans de l'última prova. Les "
+"sincronitzacions antigues o incorrectes poden seguir enviant la muntura al "
+"punt equivocat."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelOnAlignFail)
 #: ekos/scheduler/opsalignmentsettings.ui:98
@@ -35212,6 +35217,9 @@ msgid ""
 "trying calibration again. Helps when calibration moved the target out of "
 "view."
 msgstr ""
+"Si falla el calibratge del guiatge, resol la placa i torna a centrar "
+"l'objectiu abans de tornar a provar el calibratge. Ajuda quan el calibratge "
+"ha mogut l'objectiu fora de la vista."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RealignAfterCalibrationFailure)
 #: ekos/scheduler/opsalignmentsettings.ui:108
@@ -35226,6 +35234,9 @@ msgid ""
 "Clear the sync points stored in the mount before slewing to each job's "
 "target, so syncs made on an earlier target don't affect the slew."
 msgstr ""
+"Neteja els punts de sincronització emmagatzemats a la muntura abans "
+"d'orientar-se a l'objectiu de cada tasca, de manera que les sincronitzacions "
+"fetes en un objectiu anterior no afecten l'orientació."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelBeforeJob)
 #: ekos/scheduler/opsalignmentsettings.ui:118
@@ -35241,6 +35252,9 @@ msgid ""
 "center the target first, even if guiding is still running. Only for jobs "
 "with the Align step."
 msgstr ""
+"Quan una tasca continua o repeteix la seva seqüència de captura, resol la "
+"placa i torna a centrar primer l'objectiu, fins i tot si el guiatge encara "
+"està en execució. Només per a tasques amb el pas d'alineació."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ForceAlignmentBeforeJob)
 #: ekos/scheduler/opsalignmentsettings.ui:128
@@ -35256,6 +35270,9 @@ msgid ""
 "continues the next night) only captures the images still missing instead of "
 "starting over."
 msgstr ""
+"Compta les imatges que ja ha desat una tasca, de manera que una tasca "
+"reiniciada (o una que continua la nit següent) només captura les imatges que "
+"encara falten en lloc de començar de nou."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RememberJobProgress)
 #: ekos/scheduler/opsjobssettings.ui:41
@@ -35290,6 +35307,9 @@ msgid ""
 "A positive value ends later: 0.5 keeps imaging until 30 minutes after "
 "astronomical dawn, useful with narrowband filters."
 msgstr ""
+"Mou el final de la nit per tasques amb la restricció de crepuscle, en hores. "
+"Un valor positiu acaba més tard: 0,5 manté l'obtenció d'imatges fins 30 "
+"minuts després de l'alba astronòmica, útil amb filtres de banda estreta."
 
 #. i18n: ectx: property (text), widget (QLabel, dawnOffsetLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:38
@@ -35307,6 +35327,9 @@ msgid ""
 "hours. A negative value starts earlier: -0.5 starts 30 minutes before "
 "astronomical dusk, useful with narrowband filters."
 msgstr ""
+"Mou l'inici de la nit per a tasques amb la restricció de crepuscle, en "
+"hores. Un valor negatiu comença abans: -0,5 comença 30 minuts abans de la "
+"posta astronòmica, útil amb filtres de banda estreta."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, leadTimeLabel)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_LeadTime)
@@ -35319,6 +35342,12 @@ msgid ""
 "and guiding are done by the time imaging should begin. When it is due later, "
 "the scheduler waits, and parks the mount if the job uses the Track step."
 msgstr ""
+"Quant d'hora, en minuts, pot començar una feina el programador. Quan la "
+"tasca següent ha de ser dins d'aquest temps, s'inicia immediatament, de "
+"manera que l'orientació, l'enfocament, l'alineació i el guiatge es fan en el "
+"moment en què ha de començar l'obtenció d'imatges. Quan venç més tard, el "
+"programador espera i aparca la muntura si la tasca utilitza el pas de "
+"seguiment."
 
 #. i18n: ectx: property (text), widget (QLabel, leadTimeLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:64
@@ -35335,6 +35364,8 @@ msgid ""
 "If the next job is more than this many hours away, shut the observatory down "
 "(park, close ...) and start it up again when the job is due."
 msgstr ""
+"Si la tasca següent està a més d'aquest nombre hores, tanca l'observatori "
+"(aparcament, tancament...) i el torna a iniciar quan la tasca hagi vençut."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreemptiveShutdown)
 #: ekos/scheduler/opsoffsetsettings.ui:74
@@ -35351,6 +35382,9 @@ msgid ""
 "Jobs with the Twilight constraint stop this many minutes before dawn, so the "
 "last images are not spoiled by the brightening sky."
 msgstr ""
+"Les tasques amb la restricció de crepuscle s'aturen aquest nombre de minuts "
+"abans de l'alba, de manera que les últimes imatges no es malmeten pel cel "
+"que s'il·lumina."
 
 #. i18n: ectx: property (text), widget (QLabel, preDawnLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:98
@@ -35371,6 +35405,8 @@ msgid ""
 "After the scheduler shuts the observatory down, also stop Ekos and "
 "disconnect from the equipment."
 msgstr ""
+"Després que el programador tanqui l'observatori, també atura l'Ekos i "
+"desconnecta l'equip."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_StopEkosAfterShutdown)
 #: ekos/scheduler/opsscriptssettings.ui:38
@@ -35403,6 +35439,9 @@ msgid ""
 "20 °C. Warming slowly protects the sensor from thermal shock and "
 "condensation."
 msgstr ""
+"Al final del tancament de l'observatori, després d'aparcar, escalfa la "
+"càmera fins a 20 °C. L'escalfament lent protegeix el sensor del xoc tèrmic i "
+"la condensació."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_CameraWarmupEnabled)
 #: ekos/scheduler/opsscriptssettings.ui:60
@@ -35412,12 +35451,9 @@ msgstr "Escalfa la càmera abans del tancament"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:67
-#, fuzzy, kde-format
-#| msgid "Temperature ramp rate for camera warmup in °C per minute."
+#, kde-format
 msgid "How fast the camera warms up, in °C per minute."
-msgstr ""
-"Taxa d'increment de la temperatura de l'escalfament de la càmera en °C per "
-"minut."
+msgstr "Com de pressa s'escalfa la càmera en °C per minut."
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:70
@@ -35434,6 +35470,11 @@ msgid ""
 "the weather clears within the grace period, imaging resumes; otherwise the "
 "observatory shuts down fully and starts again once it is safe."
 msgstr ""
+"Permet que l'estació meteorològica controli l'obtenció d'imatges. Durant un "
+"avís meteorològic no s'inicia cap tasca nova. Durant una alerta la tasca en "
+"execució s'atura i aparca l'observatori. Si el temps s'aclareix dins del "
+"període de gràcia, es reprèn l'obtenció d'imatges; en cas contrari, "
+"l'observatori es tanca completament i comença de nou una vegada que és segur."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SchedulerWeather)
 #: ekos/scheduler/opsweathersettings.ui:46
@@ -35450,6 +35491,11 @@ msgid ""
 "starts again once it is safe. Set 0 to stay parked and keep waiting instead "
 "of shutting down."
 msgstr ""
+"Després d'una alerta meteorològica, espera aquest nombre de minuts perquè el "
+"temps s'aclareixi. Si s'aclareix, es reprèn l'obtenció d'imatges; en cas "
+"contrari, l'observatori es tanca completament i comença de nou una vegada "
+"que és segur. Establiu-ho a 0 per a mantenir aparcat i continuar esperant en "
+"lloc d'aturar."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label)
 #: ekos/scheduler/opsweathersettings.ui:96
@@ -35989,7 +36035,7 @@ msgid ""
 "algorithm.</p></body></html>"
 msgstr ""
 "<html><head/><body><p align=\"justify\">Seleccioneu un nom de grup. És útil "
-"si voleu que diversos treballs es repeteixin junts: assigneu-hi un nom de "
+"si voleu que diverses tasques es repeteixin juntes: assigneu-hi un nom de "
 "grup, i els doneu les condicions de compleció <i>repeteix per a N</i> o "
 "<i>repeteix fins que finalitzin</i>. En cas contrari, deixeu-ho en blanc. "
 "Només s'aplica a l'algorisme «voraç» del programador.</p></body></html>"
