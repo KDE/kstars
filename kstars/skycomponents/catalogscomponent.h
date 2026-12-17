@@ -131,6 +131,12 @@ class CatalogsComponent : public SkyComponent
             return Options::showDeepSky();
         };
 
+        /**
+         * @return whether an unknown-magnitude catalog object passes surface-brightness and size filters.
+         */
+        static bool shouldDrawUnknownMagObject(const CatalogObject &object, double sizeScale,
+                                               double maglim, double zoomFactor);
+
     private:
         /**
          * The database interface for the catalog.

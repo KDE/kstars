@@ -253,22 +253,7 @@ void CatalogsComponent::draw(SkyPainter *skyp)
                 objectsUnknownMag.data(),
                 [&](const auto & object)
             {
-                auto a            = object.a(); // major axis
-                double size = a * sizeScale;
-
-                // For objects of unknown mag but known size, adjust
-                // display behavior as if it were 22 mags/arcsec² =
-                // 13.1 mag/arcmin² surface brightness, comparing it
-                // to the magnitude limit.
-                bool magCriterion = (a <= 0.0 || (13.1 - 5 * log10(a)) < maglim);
-
-                if (!magCriterion)
-                    return;
-
-                bool sizeCriterion =
-                    (size > 1.0 || (size == 0 && object.type() != SkyObject::GALAXY) || zoomFactor > 10000.);
-
-                if (!sizeCriterion)
+                if (!shouldDrawUnknownMagObject(object, sizeScale, maglim, zoomFactor))
                     return;
 
                 QMutexLocker _{&drawListUnknownMagLock};
@@ -286,6 +271,29 @@ void CatalogsComponent::draw(SkyPainter *skyp)
     m_mainCache.prune(num_trixels * 1.2);
     m_unknownMagCache.prune(num_trixels * 1.2);
 };
+
+bool CatalogsComponent::shouldDrawUnknownMagObject(const CatalogObject &object, double sizeScale,
+        double maglim, double zoomFactor)
+{
+    const bool isRadio = (object.type() == SkyObject::RADIO_SOURCE);
+    auto a             = object.a(); // major axis
+    double size        = a * sizeScale;
+
+    // For optical objects of unknown mag but known size, adjust
+    // display behavior as if it were 22 mags/arcsec² =
+    // 13.1 mag/arcmin² surface brightness, comparing it
+    // to the magnitude limit. Radio sources are calibrated by flux
+    // density rather than optical surface brightness.
+    bool magCriterion = (isRadio || a <= 0.0 || (13.1 - 5 * log10(a)) < maglim);
+
+    if (!magCriterion)
+        return false;
+
+    bool sizeCriterion =
+        (isRadio || size > 1.0 || (size == 0 && object.type() != SkyObject::GALAXY) || zoomFactor > 10000.);
+
+    return sizeCriterion;
+}
 
 void CatalogsComponent::updateSkyMesh(SkyMap &map, MeshBufNum_t buf)
 {

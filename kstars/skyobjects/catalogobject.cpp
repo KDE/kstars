@@ -43,6 +43,10 @@ double CatalogObject::labelOffset() const
         major_axis = 1.0;
         minor_axis = 1.0;
     }
+    else if (minor_axis == 0.0)
+    {
+        minor_axis = major_axis;
+    }
 
     double size =
         ((major_axis + minor_axis) / 2.0) * dms::PI * Options::zoomFactor() / 10800.0;

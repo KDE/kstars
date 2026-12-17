@@ -39,6 +39,7 @@
 #include "terrain/terrainrenderer.h"
 #include <QElapsedTimer>
 #include "auxiliary/rectangleoverlap.h"
+#include <algorithm>
 
 namespace
 {
@@ -1217,8 +1218,10 @@ void SkyQPainter::drawDeepSkySymbol(const QPointF &pos, int type, float size, fl
             constexpr float invSqrt2 = 0.70710678f;
             const float innerX      = rx * invSqrt2;
             const float innerY      = ry * invSqrt2;
-            const float outerX      = 1.65f * innerX;
-            const float outerY      = 1.65f * innerY;
+            const float maxRadius   = std::max(rx, ry);
+            const float tickScale   = 1.0f + std::min(0.65f, 9.0f / std::max(maxRadius, 1.0f));
+            const float outerX      = tickScale * innerX;
+            const float outerY      = tickScale * innerY;
             save();
             translate(x, y);
             rotate(positionAngle);
