@@ -147,6 +147,19 @@ class CameraProcess : public QObject
          */
         static int captureTimeoutMS(double exposure, int frameCount, bool isVideo);
 
+        /**
+         * @brief isFrameExpected Check whether a frame that arrives in the given capture state can belong to
+         * an exposure that capture has started. A single exposure delivers one frame while capturing (or while
+         * a pause is planned). Once that frame has been received, no further frame is expected until the next
+         * exposure starts, so a frame arriving then is a duplicate, e.g. from a second INDI client connected to
+         * the same server.
+         * @param state current capture state
+         * @param freeRunning true if the camera exposes on its own (fast exposure or framing), so frames may arrive
+         * in any state
+         * @return true if the frame should be processed
+         */
+        static bool isFrameExpected(CaptureState state, bool freeRunning);
+
         // ////////////////////////////////////////////////////////////////////
         // handle connectivity to modules and devices
         // ////////////////////////////////////////////////////////////////////
@@ -965,5 +978,13 @@ class CameraProcess : public QObject
          * Check capture operations timeout
          */
         void checkCaptureOperationsTimeout(const std::function < void() > &slot);
+
+        /**
+         * @brief rejectUnexpectedFrame Ignore a received image if no exposure is running for it
+         * (@see isFrameExpected()). A rejected image is reported with processingFITSfinished(false).
+         * @param blobInfo description of the image for the log
+         * @return true if the image has been rejected
+         */
+        bool rejectUnexpectedFrame(const QString &blobInfo);
 };
 } // Ekos namespace

@@ -14,6 +14,8 @@
 
 #include <QDebug>
 
+#include <algorithm>
+
 DriverInfo::DriverInfo(const QString &inName)
 {
     uniqueLabel.clear();
@@ -58,6 +60,32 @@ QSharedPointer<DriverInfo> DriverInfo::clone(bool resetClone)
         clone->resetDevices();
     }
     return clone;
+}
+
+QStringList DriverInfo::missingDrivers(const QStringList &labels,
+                                       const QHash<QString, QSharedPointer<DriverInfo>> &knownDrivers,
+                                       const QList<QPair<QString, QString>> &devices)
+{
+    QStringList missing;
+
+    for (const auto &label : labels)
+    {
+        const auto known = knownDrivers.value(label);
+        const bool found = std::any_of(devices.cbegin(), devices.cend(), [&label, &known](const auto & device)
+        {
+            if (device.first == label)
+                return true;
+            if (known.isNull())
+                return false;
+            return (!known->getName().isEmpty() && device.first == known->getName())
+                   || (!known->getExecutable().isEmpty() && device.second == known->getExecutable());
+        });
+
+        if (!found)
+            missing << label;
+    }
+
+    return missing;
 }
 
 DriverInfo::~DriverInfo() = default;
@@ -109,7 +137,7 @@ void DriverInfo::setServerManager(ServerManager *newServerManager)
     serverManager = newServerManager;
 }
 
-ServerManager *DriverInfo::getServerManager() const
+ServerManager * DriverInfo::getServerManager() const
 {
     return serverManager;
 }
@@ -119,7 +147,7 @@ void DriverInfo::setClientManager(ClientManager *newClientManager)
     clientManager = newClientManager;
 }
 
-ClientManager *DriverInfo::getClientManager() const
+ClientManager * DriverInfo::getClientManager() const
 {
     return clientManager;
 }

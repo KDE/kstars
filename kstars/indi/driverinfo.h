@@ -8,8 +8,12 @@
 
 #include "indicommon.h"
 
+#include <QHash>
 #include <QObject>
+#include <QPair>
 #include <QPointer>
+#include <QSharedPointer>
+#include <QStringList>
 #include <QVariantMap>
 #include <QJsonObject>
 
@@ -54,6 +58,22 @@ class DriverInfo : public QObject
         ~DriverInfo() override;
 
         QSharedPointer<DriverInfo> clone(bool resetClone = true);
+
+        /**
+         * @brief missingDrivers Find the drivers of an equipment profile that none of the given devices runs.
+         *
+         * A profile stores its drivers by label. A driver started by KStars is renamed to its label, but
+         * a driver started elsewhere, e.g. by the INDI Web Manager, reports its own name, which may differ
+         * from the label (label "Toupcam", name "Touptek"). A device therefore matches a label if its driver
+         * name is the label, or if its driver name or executable matches the driver with that label.
+         * @param labels driver labels as stored in the profile
+         * @param knownDrivers driver database by label, used to look up the name and executable of a label
+         * @param devices driver name (first) and driver executable (second) that each device reports
+         * @return the labels that no device runs
+         */
+        static QStringList missingDrivers(const QStringList &labels,
+                                          const QHash<QString, QSharedPointer<DriverInfo>> &knownDrivers,
+                                          const QList<QPair<QString, QString>> &devices);
 
         QJsonObject toJson() const
         {

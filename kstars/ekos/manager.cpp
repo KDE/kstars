@@ -1199,6 +1199,13 @@ void Manager::start()
         return;
     }
 
+    // A start that ended in an error, e.g. because a device did not show up in time, still holds its
+    // drivers and its connection to the INDI server. Release them as Stop does before managedDrivers is
+    // cleared. Otherwise a second INDI client connects to the same server, and every property update and
+    // every image arrives twice.
+    if (m_ekosStatus == Ekos::Error)
+        stop();
+
     managedDrivers.clear();
 
     // Set clock to realtime mode
@@ -1405,8 +1412,10 @@ void Manager::start()
     connect(DriverManager::Instance(), &DriverManager::clientTerminated, this,
             &Manager::setClientTerminated, Qt::UniqueConnection);
 
-    connect(INDIListener::Instance(), &INDIListener::newDevice, this, &Ekos::Manager::processNewDevice);
-    connect(INDIListener::Instance(), &INDIListener::deviceRemoved, this, &Ekos::Manager::removeDevice, Qt::DirectConnection);
+    connect(INDIListener::Instance(), &INDIListener::newDevice, this, &Ekos::Manager::processNewDevice,
+            Qt::UniqueConnection);
+    connect(INDIListener::Instance(), &INDIListener::deviceRemoved, this, &Ekos::Manager::removeDevice,
+            static_cast<Qt::ConnectionType>(Qt::DirectConnection | Qt::UniqueConnection));
 
 
 #ifdef Q_OS_MACOS
@@ -1760,25 +1769,17 @@ void Manager::checkINDITimeout()
     {
         QStringList remainingDevices;
 
-        for (auto &drivers : m_CurrentProfile->drivers)
-        {
-            for (auto &driver : drivers)
-            {
-                bool driverFound = false;
+        QStringList profileDrivers;
+        for (const auto &drivers : std::as_const(m_CurrentProfile->drivers))
+            profileDrivers << drivers;
 
-                for (auto &device : INDIListener::devices())
-                {
-                    if (device->getBaseDevice().getDriverName() == driver)
-                    {
-                        driverFound = true;
-                        break;
-                    }
-                }
+        QList<QPair<QString, QString>> deviceDrivers;
+        for (const auto &device : INDIListener::devices())
+            deviceDrivers << qMakePair(QString(device->getBaseDevice().getDriverName()),
+                                       QString(device->getBaseDevice().getDriverExec()));
 
-                if (driverFound == false)
-                    remainingDevices << QString("+ %1").arg(driver);
-            }
-        }
+        for (const auto &driver : DriverInfo::missingDrivers(profileDrivers, driversList, deviceDrivers))
+            remainingDevices << QString("+ %1").arg(driver);
 
         if (remainingDevices.count() == 1)
         {

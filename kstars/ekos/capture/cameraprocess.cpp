@@ -1268,6 +1268,9 @@ void CameraProcess::processFITSData(const QSharedPointer<FITSData> &data, const 
             return;
         }
 
+        if (rejectUnexpectedFrame(blobInfo))
+            return;
+
         if (currentJobType == SequenceJob::JOBTYPE_PREVIEW)
         {
             QString filename;
@@ -1303,6 +1306,9 @@ void CameraProcess::processFITSData(const QSharedPointer<FITSData> &data, const 
             updateImageMetadataAction(state()->imageData());
         }
     }
+    // the image is stored on the camera host only
+    else if (rejectUnexpectedFrame(blobInfo))
+        return;
 
     // image has been received and processed successfully.
     state()->setCaptureState(CAPTURE_IMAGE_RECEIVED);
@@ -2296,6 +2302,28 @@ int CameraProcess::captureTimeoutMS(double exposure, int frameCount, bool isVide
     const double duration = std::max(0.0, exposure) * (isVideo ? std::max(1, frameCount) : 1);
     const double timeout = duration * 1000.0 + CAPTURE_TIMEOUT_THRESHOLD;
     return static_cast<int>(std::min(timeout, static_cast<double>(std::numeric_limits<int>::max())));
+}
+
+bool CameraProcess::isFrameExpected(CaptureState state, bool freeRunning)
+{
+    if (freeRunning)
+        return true;
+
+    return state == CAPTURE_CAPTURING || state == CAPTURE_PAUSE_PLANNED;
+}
+
+bool CameraProcess::rejectUnexpectedFrame(const QString &blobInfo)
+{
+    const bool freeRunning = (activeCamera() && activeCamera()->isFastExposureEnabled())
+                             || state()->isRememberFastExposure() || state()->isLooping();
+
+    if (isFrameExpected(state()->getCaptureState(), freeRunning))
+        return false;
+
+    qCWarning(KSTARS_EKOS_CAPTURE) << blobInfo << "Ignoring received image as no exposure is running, capture state is"
+                                   << getCaptureStatusString(state()->getCaptureState(), false);
+    Q_EMIT processingFITSfinished(false);
+    return true;
 }
 
 void CameraProcess::processCaptureTimeout()

@@ -9,6 +9,7 @@
 #include "ekos/capture/capturedeviceadaptor.h"
 #include "ekos/capture/sequencejob.h"
 #include "ekos/manager/meridianflipstate.h"
+#include "fitsviewer/fitsdata.h"
 #include "indi/clientmanager.h"
 #include "indi/deviceinfo.h"
 #include "indi/driverinfo.h"
@@ -42,6 +43,12 @@ class TestCameraProcess : public QObject
 
         void testVideoTimeoutWhileRecording();
         void testVideoTimeoutWhenNotRecording();
+
+        void testIsFrameExpected_data();
+        void testIsFrameExpected();
+
+        void testDuplicateImageIgnored_data();
+        void testDuplicateImageIgnored();
 
     private:
         QSharedPointer<ISD::GenericDevice> createDevice(const QString &name);
@@ -269,6 +276,86 @@ void TestCameraProcess::testVideoTimeoutWhenNotRecording()
 
     state->getCaptureTimeout().stop();
     state->setActiveJob(nullptr);
+    QVERIFY(process.setCamera(nullptr));
+}
+
+void TestCameraProcess::testIsFrameExpected_data()
+{
+    QTest::addColumn<Ekos::CaptureState>("state");
+    QTest::addColumn<bool>("freeRunning");
+    QTest::addColumn<bool>("expected");
+
+    // A single exposure delivers its frame while it is running
+    QTest::newRow("capturing") << Ekos::CAPTURE_CAPTURING << false << true;
+    QTest::newRow("pause planned while capturing") << Ekos::CAPTURE_PAUSE_PLANNED << false << true;
+    // Once the frame has been received, nothing is expected until the next exposure starts
+    QTest::newRow("image received") << Ekos::CAPTURE_IMAGE_RECEIVED << false << false;
+    QTest::newRow("dithering") << Ekos::CAPTURE_DITHERING << false << false;
+    QTest::newRow("focusing") << Ekos::CAPTURE_FOCUSING << false << false;
+    QTest::newRow("waiting for the next exposure") << Ekos::CAPTURE_WAITING << false << false;
+    QTest::newRow("paused") << Ekos::CAPTURE_PAUSED << false << false;
+    QTest::newRow("suspended") << Ekos::CAPTURE_SUSPENDED << false << false;
+    QTest::newRow("preparing a job") << Ekos::CAPTURE_PROGRESS << false << false;
+    // Fast exposure and framing keep the camera exposing on its own
+    QTest::newRow("free running, image received") << Ekos::CAPTURE_IMAGE_RECEIVED << true << true;
+    QTest::newRow("free running, dithering") << Ekos::CAPTURE_DITHERING << true << true;
+}
+
+void TestCameraProcess::testIsFrameExpected()
+{
+    QFETCH(Ekos::CaptureState, state);
+    QFETCH(bool, freeRunning);
+    QFETCH(bool, expected);
+
+    QCOMPARE(Ekos::CameraProcess::isFrameExpected(state, freeRunning), expected);
+}
+
+void TestCameraProcess::testDuplicateImageIgnored_data()
+{
+    QTest::addColumn<Ekos::CaptureState>("state");
+
+    QTest::newRow("image received") << Ekos::CAPTURE_IMAGE_RECEIVED;
+    QTest::newRow("dithering") << Ekos::CAPTURE_DITHERING;
+}
+
+// A second INDI client connected to the same server delivers every image twice. The copy that arrives after
+// the frame has been received must not be counted, saved, or restart capturing while e.g. the guider dithers.
+void TestCameraProcess::testDuplicateImageIgnored()
+{
+    QFETCH(Ekos::CaptureState, state);
+
+    QSharedPointer<Ekos::CameraState> cameraState(new Ekos::CameraState());
+    QSharedPointer<Ekos::CaptureDeviceAdaptor> devices(new Ekos::CaptureDeviceAdaptor());
+    // Processing the image reads the meridian flip state
+    cameraState->setMeridianFlipState(QSharedPointer<Ekos::MeridianFlipState>(new Ekos::MeridianFlipState()));
+    Ekos::CameraProcess process(cameraState, devices);
+
+    auto device = createDevice("Light Camera");
+    ISD::Camera camera(device.get());
+    QVERIFY(process.setCamera(&camera));
+    devices->setActiveChip(camera.getChip(ISD::CameraChip::PRIMARY_CCD));
+
+    QSharedPointer<Ekos::SequenceJob> job(new Ekos::SequenceJob(devices, cameraState, Ekos::SequenceJob::JOBTYPE_BATCH));
+    job->setFrameType(FRAME_LIGHT);
+    job->setCoreProperty(Ekos::SequenceJob::SJ_Exposure, 120.0);
+    job->setCoreProperty(Ekos::SequenceJob::SJ_Count, 40);
+    job->setCompleted(25);
+    cameraState->setActiveJob(job);
+    cameraState->setCaptureState(state);
+
+    QSharedPointer<FITSData> data(new FITSData());
+    data->setProperty("device", "Light Camera");
+    data->setProperty("chip", static_cast<int>(ISD::CameraChip::PRIMARY_CCD));
+
+    QSignalSpy finishedSpy(&process, &Ekos::CameraProcess::processingFITSfinished);
+    process.processFITSData(data, "fits");
+
+    QCOMPARE(finishedSpy.count(), 1);
+    QCOMPARE(finishedSpy.at(0).at(0).toBool(), false);
+    QCOMPARE(job->getCompleted(), 25);
+    QCOMPARE(cameraState->getCaptureState(), state);
+
+    cameraState->setActiveJob(nullptr);
     QVERIFY(process.setCamera(nullptr));
 }
 
