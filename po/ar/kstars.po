@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 02:30+0000\n"
+"POT-Creation-Date: 2026-12-18 02:52+0000\n"
 "PO-Revision-Date: 2026-12-03 09:21+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -478,14 +478,14 @@ msgid "Save Image"
 msgstr "احفظ الصورة"
 
 #: auxiliary/imageviewer.cpp:321 ekos/align/align_solution.cpp:443
-#: ekos/guide/guidedriftgraph.cpp:492 kstarsactions.cpp:1440
+#: ekos/guide/guidedriftgraph.cpp:492 kstarsactions.cpp:1450
 #: printing/pwizprint.cpp:77 tools/scriptbuilder.cpp:880
 #, kde-format
 msgid "A file named \"%1\" already exists. Overwrite it?"
 msgstr "الملف المسمى \"%1\" موجود سلفًا. الكتابة فوقه?"
 
 #: auxiliary/imageviewer.cpp:324 ekos/align/align_solution.cpp:446
-#: ekos/guide/guidedriftgraph.cpp:495 kstarsactions.cpp:1441
+#: ekos/guide/guidedriftgraph.cpp:495 kstarsactions.cpp:1451
 #: printing/pwizprint.cpp:78 tools/scriptbuilder.cpp:883
 #, kde-format
 msgid "Overwrite File?"
@@ -594,7 +594,7 @@ msgstr "إلغاء"
 #: ekos/align/opsastrometryindexfiles.cpp:709
 #: ekos/align/opsastrometryindexfiles.cpp:731
 #: ekos/align/opsastrometryindexfiles.cpp:742 ekos/capture/sequencejob.cpp:36
-#: ekos/manager.cpp:1628 ekos/manager.cpp:1643 ekos/manager.cpp:1659
+#: ekos/manager.cpp:1637 ekos/manager.cpp:1652 ekos/manager.cpp:1668
 #: ekos/scheduler/scheduler.cpp:1796
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:409
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:419
@@ -1776,33 +1776,33 @@ msgid "&File"
 msgstr "ملف"
 
 #. i18n: ectx: Menu (edit)
-#: data/fitsviewerui.rc:18
+#: data/fitsviewerui.rc:19
 #, kde-format
 msgid "&Edit"
 msgstr "&حرّر"
 
 #. i18n: ectx: Menu (view)
-#: data/fitsviewerui.rc:25 data/kstarsui.rc:45
+#: data/fitsviewerui.rc:26 data/kstarsui.rc:45
 #, kde-format
 msgid "&View"
 msgstr "العرض"
 
 #. i18n: ectx: Menu (help)
 #. i18n: ectx: property (text), widget (QPushButton, helpB)
-#: data/fitsviewerui.rc:54 data/kstarsui.rc:148 indi/telescopewizard.ui:54
+#: data/fitsviewerui.rc:55 data/kstarsui.rc:148 indi/telescopewizard.ui:54
 #, kde-format
 msgid "&Help"
 msgstr "&مساعدة"
 
 #. i18n: ectx: ToolBar (mainToolBar)
 #. i18n: ectx: ToolBar (kstarsToolBar)
-#: data/fitsviewerui.rc:68 data/kstarsui.rc:162
+#: data/fitsviewerui.rc:69 data/kstarsui.rc:162
 #, kde-format
 msgid "Main Toolbar"
 msgstr "شريط الأدوات الرئيسي"
 
 #. i18n: ectx: ToolBar (processToolBar)
-#: data/fitsviewerui.rc:99
+#: data/fitsviewerui.rc:100
 #, kde-format
 msgid "Process ToolBar"
 msgstr "معالجة شريط الأدوات"
@@ -2674,7 +2674,7 @@ msgstr ""
 #: ekos/align/mountmodel.cpp:273 ekos/align/mountmodel.cpp:399
 #: ekos/capture/camera_jobs.cpp:341 ekos/capture/camera_jobs.cpp:427
 #: ekos/guide/guidedriftgraph.cpp:503 ekos/scheduler/scheduler.cpp:2177
-#: ekos/scheduler/scheduler.cpp:2287 fitsviewer/fitstab.cpp:1625
+#: ekos/scheduler/scheduler.cpp:2287 fitsviewer/fitstab.cpp:1869
 #: tools/scriptbuilder.cpp:833 tools/scriptbuilder.cpp:931
 #, kde-format
 msgid "Invalid URL"
@@ -2708,7 +2708,7 @@ msgstr "نوع المصدر"
 
 #. i18n: ectx: property (text), widget (QRadioButton, ImageRadio)
 #: dialogs/addlinkdialog.ui:34 ekos/align/aligndiagnosis.cpp:595
-#: ekos/focus/focusdiagnosis.cpp:451 ekos/guide/guidediagnosis.cpp:287
+#: ekos/focus/focusdiagnosis.cpp:453 ekos/guide/guidediagnosis.cpp:287
 #: kstarslite/qml/dialogs/helpers/DetailsAddLink.qml:63
 #, kde-format, kde-kuit-format
 msgid "Image"
@@ -2979,9 +2979,9 @@ msgstr "تخطيط الأنواع"
 #. i18n: ectx: property (text), widget (QPushButton, preview_button)
 #. i18n: ectx: property (text), widget (QLabel, previewLabel)
 #: dialogs/catalogcsvimport.ui:297 ekos/capture/camera.ui:2369
-#: ekos/capture/cameraprocess.cpp:3187 ekos/capture/capturecountswidget.cpp:333
+#: ekos/capture/cameraprocess.cpp:3215 ekos/capture/capturecountswidget.cpp:333
 #: ekos/scheduler/taskqueue/ui/templatelibrarywidget.cpp:61
-#: fitsviewer/fitsviewer.cpp:845 fitsviewer/fitsviewer.cpp:846
+#: fitsviewer/fitsviewer.cpp:875 fitsviewer/fitsviewer.cpp:876
 #, kde-format
 msgid "Preview"
 msgstr "عاين"
@@ -3130,7 +3130,7 @@ msgstr "_رخصة"
 #. i18n: ectx: property (title), widget (QGroupBox, object_group)
 #. i18n: ectx: property (text), widget (QTableWidget, alignTable)
 #: dialogs/catalogdetails.ui:169 ekos/align/mountmodel.ui:478
-#: fitsviewer/fitstab.cpp:826
+#: fitsviewer/fitstab.cpp:1047
 #, kde-format
 msgid "Object"
 msgstr "جرم"
@@ -4107,7 +4107,7 @@ msgstr "التفاصيل - بيانات الموقع"
 #. i18n: ectx: property (text), widget (QLabel, CoordTitle)
 #. i18n: ectx: property (text), widget (QRadioButton, coordinatesR)
 #: dialogs/details_position.ui:66 ekos/guide/manualdither.ui:55
-#: fitsviewer/fitstab.cpp:829 kstarslite/qml/dialogs/DetailsDialog.qml:236
+#: fitsviewer/fitstab.cpp:1050 kstarslite/qml/dialogs/DetailsDialog.qml:236
 #: printing/detailstable.cpp:510
 #, kde-format, kde-kuit-format
 msgid "Coordinates"
@@ -5352,7 +5352,7 @@ msgstr "احسب مجال الرؤية"
 #: ekos/align/aligndiagnosis.cpp:1327 ekos/analyze/analyze.cpp:2807
 #: ekos/auxiliary/opticaltrainmanager.cpp:1422
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:169
-#: ekos/focus/focusdiagnosis.cpp:429 ekos/manager.cpp:2594
+#: ekos/focus/focusdiagnosis.cpp:431 ekos/manager.cpp:2595
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:487
 #, kde-format
 msgid "Camera"
@@ -6260,7 +6260,7 @@ msgstr ""
 
 #: ekos/align/align.cpp:277 ekos/analyze/analyze.cpp:5141
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
-#: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2542 ekos/mount/mount.cpp:780
+#: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2543 ekos/mount/mount.cpp:780
 #: ekos/observatory/observatory.cpp:1048
 #: ekos/scheduler/schedulerprocess.cpp:3946
 #, kde-format
@@ -6316,7 +6316,7 @@ msgstr "حمّل ودوّر..."
 #: ekos/observatory/observatorydomemodel.cpp:132
 #: ekos/observatory/observatorydomemodel.cpp:135
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:98
-#: fitsviewer/fitstab.cpp:38 kstarslite/qml/indi/INDIControlPanel.qml:137
+#: fitsviewer/fitstab.cpp:48 kstarslite/qml/indi/INDIControlPanel.qml:137
 #: kstarslite/qml/indi/modules/MotionControl.qml:146
 #, kde-format, kde-kuit-format
 msgid "Stop"
@@ -6829,7 +6829,7 @@ msgstr "غطاء الغبار غير مركون. استئناف الالتقاط
 msgid "Dustcap error detected. Aborting alignment."
 msgstr "اكتُشف خطأ في غطاء الغبار. إيقاف المحاذاة."
 
-#: ekos/align/align_devices.cpp:354 ekos/focus/focus.cpp:6047
+#: ekos/align/align_devices.cpp:354 ekos/focus/focus.cpp:6050
 #, kde-format
 msgid "Dustcap device %1 removed."
 msgstr "أُزيل جهاز غطاء الغبار %1."
@@ -6854,8 +6854,8 @@ msgstr "%1: نظام الإحداثيات العالمي (WCS) معطَّل."
 msgid "Capture error. Aborting..."
 msgstr "خطأ في الالتقاط. إجهاض..."
 
-#: ekos/align/align_devices.cpp:682 ekos/capture/cameraprocess.cpp:1809
-#: ekos/capture/cameraprocess.cpp:2404
+#: ekos/align/align_devices.cpp:682 ekos/capture/cameraprocess.cpp:1815
+#: ekos/capture/cameraprocess.cpp:2432
 #, kde-format
 msgid "Restarting capture attempt #%1"
 msgstr "أعيد محاولة الالتقاط #%1"
@@ -6899,9 +6899,9 @@ msgstr "لم يُعثر على مجلد ملف فهرس قابل للكتابة.
 #. i18n: ectx: property (text), widget (QCheckBox, alignStepCheck)
 #. i18n: ectx: property (text), widget (QCheckBox, schedulerAlignStep)
 #: ekos/align/align_diagnosis.cpp:307 ekos/align/pushtoassistant.ui:199
-#: ekos/analyze/analyze.cpp:2915 ekos/manager.cpp:2657
+#: ekos/analyze/analyze.cpp:2915 ekos/manager.cpp:2658
 #: ekos/scheduler/framingassistant.ui:1276 ekos/scheduler/scheduler.ui:240
-#: fitsviewer/fitsviewer.cpp:582
+#: fitsviewer/fitsviewer.cpp:611
 #, kde-format
 msgid "Align"
 msgstr "حاذِ إلى"
@@ -7036,7 +7036,7 @@ msgid "Refresh is complete."
 msgstr "اكتمل التحديث."
 
 #: ekos/align/align_goto.cpp:110 ekos/auxiliary/darklibrary.cpp:1673
-#: ekos/focus/focus.cpp:1742
+#: ekos/focus/focus.cpp:1743
 #, kde-format
 msgid "Capture aborted."
 msgstr "أُجهض الالتقاط."
@@ -7206,7 +7206,7 @@ msgid "dDE (arcsec)"
 msgstr "تغيّر الميل (ثانية قوسية)"
 
 #: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:723
-#: ekos/focus/focus.cpp:6127
+#: ekos/focus/focus.cpp:6130
 #, kde-format
 msgid "Filter operation failed."
 msgstr "فشلت عملية المرشح."
@@ -7258,7 +7258,7 @@ msgstr "صدّر نقاط الحل"
 #: ekos/align/mountmodel.cpp:398 ekos/capture/camera_jobs.cpp:340
 #: ekos/capture/camera_jobs.cpp:426 ekos/guide/guidedriftgraph.cpp:502
 #: ekos/scheduler/scheduler.cpp:2176 ekos/scheduler/scheduler.cpp:2286
-#: fitsviewer/fitstab.cpp:1624 tools/scriptbuilder.cpp:833
+#: fitsviewer/fitstab.cpp:1868 tools/scriptbuilder.cpp:833
 #: tools/scriptbuilder.cpp:930
 #, kde-format
 msgid "Invalid URL: %1"
@@ -7274,12 +7274,12 @@ msgstr "تعذّرت الكتابة إلى الملفّ %1"
 
 #: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:292
 #: ekos/align/mountmodel.cpp:410 ekos/capture/camera_jobs.cpp:356
-#: ekos/capture/cameraprocess.cpp:3332 ekos/capture/sequencequeue.cpp:33
+#: ekos/capture/cameraprocess.cpp:3360 ekos/capture/sequencequeue.cpp:33
 #: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3287
 #: ekos/scheduler/schedulerprocess.cpp:3769
 #: ekos/scheduler/schedulerprocess.cpp:4941
 #: ekos/scheduler/schedulerprocess.cpp:4956 indi/drivermanager.cpp:1589
-#: indi/indidriver.cpp:921 kstarsactions.cpp:1489 oal/execute.cpp:321
+#: indi/indidriver.cpp:921 kstarsactions.cpp:1499 oal/execute.cpp:321
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
 #: tools/modcalcgalcoord.cpp:191 tools/modcalcgeodcoord.cpp:231
@@ -7371,7 +7371,7 @@ msgid "Error: image transfer is disabled for camera %1."
 msgstr "خطأ: نقل الصور معطّل للكاميرا %1."
 
 #: ekos/align/align_solver.cpp:182 ekos/capture/cameraprocess.cpp:296
-#: ekos/capture/cameraprocess.cpp:740 ekos/focus/focus.cpp:6246
+#: ekos/capture/cameraprocess.cpp:740 ekos/focus/focus.cpp:6249
 #, kde-format
 msgid ""
 "Image transfer is disabled for this camera. Would you like to enable it?"
@@ -7438,13 +7438,13 @@ msgstr ""
 "ضبط زاوية وضع الكاميرا إلى %1 درجة (باستخدام زاوية الوضع المخبأة من الحل "
 "السابق)..."
 
-#: ekos/align/align_solver.cpp:367 ekos/focus/focus.cpp:2045
+#: ekos/align/align_solver.cpp:367 ekos/focus/focus.cpp:2046
 #, kde-format
 msgid "Capturing image..."
 msgstr "ألتقط الصورة..."
 
 #: ekos/align/align_solver.cpp:464 ekos/auxiliary/ledstatuswidget.cpp:74
-#: ekos/focus/focus.cpp:3307
+#: ekos/focus/focus.cpp:3308
 #, kde-format
 msgid "Image received."
 msgstr "اِستُلمت الصورة."
@@ -7619,25 +7619,25 @@ msgstr ""
 "الفهارس الضرورية مثبّتة. مكّن تسجيل المحاذاة في لسان الإعداد -> السجلات للحصول "
 "على معلومات تفصيلية عن الفشل."
 
-#: ekos/align/align_solver.cpp:1368 ekos/capture/cameraprocess.cpp:2317
-#: ekos/focus/focus.cpp:6301
+#: ekos/align/align_solver.cpp:1368 ekos/capture/cameraprocess.cpp:2345
+#: ekos/focus/focus.cpp:6304
 #, kde-format
 msgid "Exposure timeout. Aborting..."
 msgstr "انقضى زمن التعريض. يُلغَى..."
 
-#: ekos/align/align_solver.cpp:1378 ekos/focus/focus.cpp:6308
+#: ekos/align/align_solver.cpp:1378 ekos/focus/focus.cpp:6311
 #: ekos/guide/guide.cpp:1246
 #, kde-format
 msgid "Exposure timeout. Too many. Restarting driver."
 msgstr "انتهت مهلة التعريض. عدد كثير. أعد تشغيل المُشغِّل."
 
-#: ekos/align/align_solver.cpp:1398 ekos/capture/cameraprocess.cpp:2351
-#: ekos/focus/focus.cpp:6322 ekos/guide/guide.cpp:1209
+#: ekos/align/align_solver.cpp:1398 ekos/capture/cameraprocess.cpp:2379
+#: ekos/focus/focus.cpp:6325 ekos/guide/guide.cpp:1209
 #, kde-format
 msgid "Exposure timeout. Restarting exposure..."
 msgstr "انقضى زمن التعريض. يُعاد تشغيل التعريض..."
 
-#: ekos/align/aligndiagnosis.cpp:105 ekos/focus/focusdiagnosis.cpp:107
+#: ekos/align/aligndiagnosis.cpp:105 ekos/focus/focusdiagnosis.cpp:109
 #, kde-format
 msgid "Select a camera in the optical train"
 msgstr "اختر كاميرا في المسار البصري"
@@ -7647,12 +7647,12 @@ msgstr "اختر كاميرا في المسار البصري"
 msgid "The optical train of Align has no camera."
 msgstr "المسار البصري في المحاذاة لا يحتوي على كاميرا."
 
-#: ekos/align/aligndiagnosis.cpp:114 ekos/focus/focusdiagnosis.cpp:114
+#: ekos/align/aligndiagnosis.cpp:114 ekos/focus/focusdiagnosis.cpp:116
 #, kde-format
 msgid "Connect the camera"
 msgstr "وصّل الكاميرا"
 
-#: ekos/align/aligndiagnosis.cpp:115 ekos/focus/focusdiagnosis.cpp:115
+#: ekos/align/aligndiagnosis.cpp:115 ekos/focus/focusdiagnosis.cpp:117
 #: ekos/guide/guidediagnosis.cpp:525 ekos/guide/guidediagnosis.cpp:745
 #, kde-format
 msgid "The camera %1 is disconnected."
@@ -7982,7 +7982,7 @@ msgstr "عجلة المرشحات مفصولة"
 msgid "Align could not select its filter."
 msgstr "لم تستطع المحاذاة تحديد مرشحها."
 
-#: ekos/align/aligndiagnosis.cpp:442 ekos/focus/focusdiagnosis.cpp:370
+#: ekos/align/aligndiagnosis.cpp:442 ekos/focus/focusdiagnosis.cpp:372
 #, kde-format
 msgid "The filter change failed"
 msgstr "فشل تغيير المرشح"
@@ -8002,7 +8002,7 @@ msgstr "نقل الصور معطّل"
 msgid "The camera does not send its images to KStars."
 msgstr "الكاميرا لا ترسل صورها إلى نجومك."
 
-#: ekos/align/aligndiagnosis.cpp:450 ekos/focus/focusdiagnosis.cpp:394
+#: ekos/align/aligndiagnosis.cpp:450 ekos/focus/focusdiagnosis.cpp:396
 #, kde-format
 msgid "The dust cap reports an error"
 msgstr "غطاء الغبار يبلّغ عن خطأ"
@@ -8012,7 +8012,7 @@ msgstr "غطاء الغبار يبلّغ عن خطأ"
 msgid "Align cannot capture until the dust cap is open."
 msgstr "لا يمكن للمحاذاة التقاط الصور حتى يُفتح غطاء الغبار."
 
-#: ekos/align/aligndiagnosis.cpp:454 ekos/focus/focusdiagnosis.cpp:378
+#: ekos/align/aligndiagnosis.cpp:454 ekos/focus/focusdiagnosis.cpp:380
 #, kde-format
 msgid "The camera failed to capture"
 msgstr "فشلت الكاميرا في الالتقاط"
@@ -8022,7 +8022,7 @@ msgstr "فشلت الكاميرا في الالتقاط"
 msgid "The exposure failed %1 times."
 msgstr "فشل التعريض %1 مرة."
 
-#: ekos/align/aligndiagnosis.cpp:458 ekos/focus/focusdiagnosis.cpp:374
+#: ekos/align/aligndiagnosis.cpp:458 ekos/focus/focusdiagnosis.cpp:376
 #, kde-format
 msgid "The camera stopped responding"
 msgstr "توقفت الكاميرا عن الاستجابة"
@@ -8228,7 +8228,7 @@ msgstr "فشل المحاذاة"
 #: ekos/align/aligndiagnosis.cpp:561 ekos/align/pushtoassistant.ui:206
 #: ekos/analyze/analyze.cpp:2918 ekos/auxiliary/opslogs.ui:77
 #: ekos/auxiliary/opslogs.ui:413 ekos/auxiliary/opticaltrainmanager.cpp:1421
-#: ekos/manager.cpp:2883 ekos/manager.ui:778
+#: ekos/manager.cpp:2884 ekos/manager.ui:778
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:485
 #, kde-format
 msgid "Mount"
@@ -8256,19 +8256,19 @@ msgstr "حجم البكسل"
 
 #: ekos/align/aligndiagnosis.cpp:581 ekos/align/aligndiagnosis.cpp:1331
 #: ekos/auxiliary/filtermanager.cpp:122
-#: ekos/capture/capturecountswidget.cpp:216 ekos/focus/focusdiagnosis.cpp:440
+#: ekos/capture/capturecountswidget.cpp:216 ekos/focus/focusdiagnosis.cpp:442
 #: ekos/guide/guidediagnosis.cpp:282
 #, kde-format
 msgid "Exposure"
 msgstr "التّعريض"
 
 #: ekos/align/aligndiagnosis.cpp:583 ekos/align/aligndiagnosis.cpp:1332
-#: ekos/focus/focusdiagnosis.cpp:441 ekos/guide/guidediagnosis.cpp:283
+#: ekos/focus/focusdiagnosis.cpp:443 ekos/guide/guidediagnosis.cpp:283
 #, kde-format
 msgid "Binning"
 msgstr "التصنيف الثنائي"
 
-#: ekos/align/aligndiagnosis.cpp:587 ekos/focus/focusdiagnosis.cpp:447
+#: ekos/align/aligndiagnosis.cpp:587 ekos/focus/focusdiagnosis.cpp:449
 #, kde-format
 msgid "Stars found"
 msgstr "النجوم الموجودة"
@@ -8467,52 +8467,52 @@ msgstr "مكّن نقل الصورة"
 msgid "Image transfer is disabled for the camera %1."
 msgstr "نقل الصورة معطّل للكاميرا %1."
 
-#: ekos/align/aligndiagnosis.cpp:754 ekos/focus/focusdiagnosis.cpp:548
+#: ekos/align/aligndiagnosis.cpp:754 ekos/focus/focusdiagnosis.cpp:550
 #, kde-format
 msgid "Open the dust cap"
 msgstr "افتح غطاء الغبار"
 
-#: ekos/align/aligndiagnosis.cpp:755 ekos/focus/focusdiagnosis.cpp:549
+#: ekos/align/aligndiagnosis.cpp:755 ekos/focus/focusdiagnosis.cpp:551
 #, kde-format
 msgid "The dust cap reports an error."
 msgstr "يبلّغ غطاء الغبار عن خطأ."
 
-#: ekos/align/aligndiagnosis.cpp:756 ekos/focus/focusdiagnosis.cpp:550
+#: ekos/align/aligndiagnosis.cpp:756 ekos/focus/focusdiagnosis.cpp:552
 #, kde-format
 msgid "Open or remove the dust cap by hand."
 msgstr "افتح غطاء الغبار أو أزله يدويًا."
 
-#: ekos/align/aligndiagnosis.cpp:757 ekos/focus/focusdiagnosis.cpp:551
+#: ekos/align/aligndiagnosis.cpp:757 ekos/focus/focusdiagnosis.cpp:553
 #, kde-format
 msgid "Check the dust cap cable and power."
 msgstr "تحقق من كبل غطاء الغبار والطاقة."
 
-#: ekos/align/aligndiagnosis.cpp:765 ekos/focus/focusdiagnosis.cpp:138
+#: ekos/align/aligndiagnosis.cpp:765 ekos/focus/focusdiagnosis.cpp:140
 #, kde-format
 msgid "Connect the filter wheel"
 msgstr "وصّل عجلة المرشحات"
 
-#: ekos/align/aligndiagnosis.cpp:766 ekos/focus/focusdiagnosis.cpp:139
+#: ekos/align/aligndiagnosis.cpp:766 ekos/focus/focusdiagnosis.cpp:141
 #, kde-format
 msgid "The filter wheel is disconnected."
 msgstr "عجلة المرشحات مفصولة."
 
-#: ekos/align/aligndiagnosis.cpp:774 ekos/focus/focusdiagnosis.cpp:535
+#: ekos/align/aligndiagnosis.cpp:774 ekos/focus/focusdiagnosis.cpp:537
 #, kde-format
 msgid "Check the filter wheel"
 msgstr "افحص عجلة المرشحات"
 
-#: ekos/align/aligndiagnosis.cpp:776 ekos/focus/focusdiagnosis.cpp:537
+#: ekos/align/aligndiagnosis.cpp:776 ekos/focus/focusdiagnosis.cpp:539
 #, kde-format
 msgid "Change the filter from the Filter Manager and check that it arrives."
 msgstr "غيّر المرشح من مدير المرشحات وتحقق من وصوله."
 
-#: ekos/align/aligndiagnosis.cpp:777 ekos/focus/focusdiagnosis.cpp:539
+#: ekos/align/aligndiagnosis.cpp:777 ekos/focus/focusdiagnosis.cpp:541
 #, kde-format
 msgid "Check the filter wheel cable and power."
 msgstr "افحص كبل عجلة المرشحات والطاقة."
 
-#: ekos/align/aligndiagnosis.cpp:787 ekos/focus/focusdiagnosis.cpp:520
+#: ekos/align/aligndiagnosis.cpp:787 ekos/focus/focusdiagnosis.cpp:522
 #, kde-format
 msgid "Check the camera cable and power"
 msgstr "افحص كبل الكاميرا والطاقة"
@@ -8527,7 +8527,7 @@ msgstr "أبلغت الكاميرا عن %1 أخطاء تعريض."
 msgid "No image arrived, even after restarting the camera driver."
 msgstr "لم تصل أي صورة، حتى بعد إعادة تشغيل مشغّل الكاميرا."
 
-#: ekos/align/aligndiagnosis.cpp:790 ekos/focus/focusdiagnosis.cpp:523
+#: ekos/align/aligndiagnosis.cpp:790 ekos/focus/focusdiagnosis.cpp:525
 #, kde-format
 msgid ""
 "Check the camera USB cable and use a powered hub if the camera shares one."
@@ -8535,7 +8535,7 @@ msgstr ""
 "افحص كبل USB للكاميرا واستخدم موزّعًا مزوّدًا بالطاقة إذا كانت الكاميرا تشارك "
 "واحدًا."
 
-#: ekos/align/aligndiagnosis.cpp:791 ekos/focus/focusdiagnosis.cpp:524
+#: ekos/align/aligndiagnosis.cpp:791 ekos/focus/focusdiagnosis.cpp:526
 #, kde-format
 msgid "Check the camera power supply."
 msgstr "افحص مصدر طاقة الكاميرا."
@@ -8610,8 +8610,8 @@ msgstr "توقف الحالّ بعد %1 ثانية."
 msgid "The image is good: %1 round stars with a median HFR of %2 pixels."
 msgstr "الصورة جيدة: %1 نجوم مستديرة بمتوسط HFR قدره %2 بكسل."
 
-#: ekos/align/aligndiagnosis.cpp:944 ekos/focus/focusdiagnosis.cpp:593
-#: ekos/focus/focusdiagnosis.cpp:681
+#: ekos/align/aligndiagnosis.cpp:944 ekos/focus/focusdiagnosis.cpp:595
+#: ekos/focus/focusdiagnosis.cpp:683
 #, kde-format
 msgid "Check the sky and the dust cap"
 msgstr "افحص السماء وغطاء الغبار"
@@ -8626,8 +8626,8 @@ msgstr "عُثر على %1 نجوم فقط في الإطار الفاشل."
 msgid "Check that the dust cap or cover is open."
 msgstr "تحقق من أن غطاء الغبار أو الغطاء مفتوح."
 
-#: ekos/align/aligndiagnosis.cpp:948 ekos/focus/focusdiagnosis.cpp:599
-#: ekos/focus/focusdiagnosis.cpp:684
+#: ekos/align/aligndiagnosis.cpp:948 ekos/focus/focusdiagnosis.cpp:601
+#: ekos/focus/focusdiagnosis.cpp:686
 #, kde-format
 msgid ""
 "Check for clouds, dew on the optics, or an obstruction in front of the "
@@ -8680,7 +8680,7 @@ msgid ""
 "mount does not track."
 msgstr "خطّت النجوم %1 بكسل، بقدر ما تنزاح في %2 ثانية عندما لا يتتبع الحامل."
 
-#: ekos/align/aligndiagnosis.cpp:1000 ekos/focus/focusdiagnosis.cpp:631
+#: ekos/align/aligndiagnosis.cpp:1000 ekos/focus/focusdiagnosis.cpp:633
 #: ekos/guide/guidediagnosis.cpp:323
 #, kde-format
 msgid "Check the mount tracking"
@@ -8695,7 +8695,7 @@ msgstr ""
 "تركت النجوم أثرًا بمقدار %1 بكسل، بقدر ما تنحرف في %2 ثانية دون تتبع، رغم أن "
 "الحامل يُبلغ أنه يتتبع."
 
-#: ekos/align/aligndiagnosis.cpp:1004 ekos/focus/focusdiagnosis.cpp:632
+#: ekos/align/aligndiagnosis.cpp:1004 ekos/focus/focusdiagnosis.cpp:634
 #: ekos/guide/guidediagnosis.cpp:324
 #, kde-format
 msgid "All stars trailed %1 pixels in the same direction."
@@ -8710,13 +8710,13 @@ msgstr ""
 "تحقق من أن قابض المطلع المستقيم مقفل: القابض المنزلق يترك التلسكوب ساكنًا "
 "بينما يتتبع المحرك."
 
-#: ekos/align/aligndiagnosis.cpp:1011 ekos/focus/focusdiagnosis.cpp:633
+#: ekos/align/aligndiagnosis.cpp:1011 ekos/focus/focusdiagnosis.cpp:635
 #: ekos/guide/guidediagnosis.cpp:325
 #, kde-format
 msgid "Check that the mount is tracking at the sidereal rate."
 msgstr "تحقق من أن الحامل يتتبع بالمعدل النجمي."
 
-#: ekos/align/aligndiagnosis.cpp:1012 ekos/focus/focusdiagnosis.cpp:634
+#: ekos/align/aligndiagnosis.cpp:1012 ekos/focus/focusdiagnosis.cpp:636
 #: ekos/guide/guidediagnosis.cpp:326
 #, kde-format
 msgid ""
@@ -8725,18 +8725,18 @@ msgid ""
 msgstr ""
 "افحص التوازن، وأن لا شيء يلامس التلسكوب أثناء التعريض، مثل الريح أو الكبلات."
 
-#: ekos/align/aligndiagnosis.cpp:1013 ekos/focus/focusdiagnosis.cpp:635
+#: ekos/align/aligndiagnosis.cpp:1013 ekos/focus/focusdiagnosis.cpp:637
 #, kde-format
 msgid "Use a shorter exposure."
 msgstr "استخدم تعريضًا أقصر."
 
-#: ekos/align/aligndiagnosis.cpp:1022 ekos/focus/focusdiagnosis.cpp:644
+#: ekos/align/aligndiagnosis.cpp:1022 ekos/focus/focusdiagnosis.cpp:646
 #: ekos/guide/guidediagnosis.cpp:335
 #, kde-format
 msgid "Check the mount for a sudden jump"
 msgstr "افحص الحامل بحثًا عن قفزة مفاجئة"
 
-#: ekos/align/aligndiagnosis.cpp:1023 ekos/focus/focusdiagnosis.cpp:645
+#: ekos/align/aligndiagnosis.cpp:1023 ekos/focus/focusdiagnosis.cpp:647
 #: ekos/guide/guidediagnosis.cpp:336
 #, kde-format
 msgid ""
@@ -8744,13 +8744,13 @@ msgid ""
 "exposure."
 msgstr "يظهر كل نجم مرتين، بفاصل %1 بكسل: قفز الحامل أثناء التعريض."
 
-#: ekos/align/aligndiagnosis.cpp:1026 ekos/focus/focusdiagnosis.cpp:647
+#: ekos/align/aligndiagnosis.cpp:1026 ekos/focus/focusdiagnosis.cpp:649
 #: ekos/guide/guidediagnosis.cpp:338
 #, kde-format
 msgid "Check the balance of both axes, and that the clutches are tight."
 msgstr "تحقق من توازن المحورين، ومن إحكام القوابض."
 
-#: ekos/align/aligndiagnosis.cpp:1027 ekos/focus/focusdiagnosis.cpp:648
+#: ekos/align/aligndiagnosis.cpp:1027 ekos/focus/focusdiagnosis.cpp:650
 #: ekos/guide/guidediagnosis.cpp:339
 #, kde-format
 msgid "Check that no cable snags or pulls on the telescope."
@@ -8761,7 +8761,7 @@ msgstr "تحقق من عدم تعليق أي كبل أو شده على المق�
 msgid "Check the gear backlash of the mount."
 msgstr "تحقق من خلوص تروس الحامل."
 
-#: ekos/align/aligndiagnosis.cpp:1039 ekos/focus/focusdiagnosis.cpp:578
+#: ekos/align/aligndiagnosis.cpp:1039 ekos/focus/focusdiagnosis.cpp:580
 #, kde-format
 msgid "Image: the star shapes in the failed frame were not measured."
 msgstr "الصورة: لم تُقس أشكال النجوم في الإطار الفاشل."
@@ -8795,7 +8795,7 @@ msgstr ""
 msgid "Check the Align log"
 msgstr "تحقق من سجل المحاذاة"
 
-#: ekos/align/aligndiagnosis.cpp:1212 ekos/focus/focusdiagnosis.cpp:1169
+#: ekos/align/aligndiagnosis.cpp:1212 ekos/focus/focusdiagnosis.cpp:1278
 #: ekos/guide/guidediagnosis.cpp:709
 #, kde-format
 msgid "No specific cause was found."
@@ -8829,7 +8829,7 @@ msgid ""
 msgstr ""
 "فعّل تسجيل المحاذاة من تبويب الإعداد -> السجلات للحصول على تفاصيل الفشل."
 
-#: ekos/align/aligndiagnosis.cpp:1243 ekos/focus/focusdiagnosis.cpp:1195
+#: ekos/align/aligndiagnosis.cpp:1243 ekos/focus/focusdiagnosis.cpp:1304
 #, kde-format
 msgid "The camera %1 is connected."
 msgstr "الكاميرا %1 موصولة."
@@ -8864,7 +8864,7 @@ msgstr "تبدو المحاذاة جاهزة"
 msgid "No problems were found in the Align setup."
 msgstr "لم تُعثر على مشكلات في إعداد المحاذاة."
 
-#: ekos/align/aligndiagnosis.cpp:1341 ekos/focus/focusdiagnosis.cpp:1231
+#: ekos/align/aligndiagnosis.cpp:1341 ekos/focus/focusdiagnosis.cpp:1340
 #: ekos/guide/guidediagnosis.cpp:822
 #, kde-format
 msgid "%1 thing to check"
@@ -8876,7 +8876,7 @@ msgstr[3] "%1 أشياء يجب التحقق منها"
 msgstr[4] "%1 شيئًا يجب التحقق منها"
 msgstr[5] "%1 شيئ يجب التحقق منها"
 
-#: ekos/align/aligndiagnosis.cpp:1342 ekos/focus/focusdiagnosis.cpp:1232
+#: ekos/align/aligndiagnosis.cpp:1342 ekos/focus/focusdiagnosis.cpp:1341
 #: ekos/guide/guidediagnosis.cpp:823
 #, kde-format
 msgid "Start with the first suggestion, it is the most likely to matter."
@@ -8973,7 +8973,7 @@ msgid "Open Ekos Alignment List"
 msgstr "اِفْتَح قائمة محاذاة إكوس"
 
 #: ekos/align/mountmodel.cpp:291 ekos/capture/camera_jobs.cpp:355
-#: ekos/capture/cameraprocess.cpp:3331 ekos/capture/sequencequeue.cpp:32
+#: ekos/capture/cameraprocess.cpp:3359 ekos/capture/sequencequeue.cpp:32
 #: ekos/scheduler/schedulerprocess.cpp:3768
 #: ekos/scheduler/schedulerprocess.cpp:4955
 #, kde-format
@@ -12195,7 +12195,7 @@ msgstr "خطأ ارتفاع المحاذاة القطبية المقدّر بع�
 #: ekos/observatory/observatorydomemodel.cpp:132
 #: ekos/observatory/observatorydomemodel.cpp:135
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:93
-#: fitsviewer/fitstab.cpp:37 fitsviewer/livestacking.ui:317
+#: fitsviewer/fitstab.cpp:47 fitsviewer/livestacking.ui:317
 #: kstarslite/qml/indi/INDIControlPanel.qml:166
 #, kde-format, kde-kuit-format
 msgid "Start"
@@ -12513,7 +12513,7 @@ msgstr "كاميرا %1"
 #. i18n: ectx: property (title), widget (QGroupBox, focuserGroup)
 #: ekos/analyze/analyze.cpp:2815 ekos/auxiliary/opslogs.ui:380
 #: ekos/auxiliary/opticaltrainmanager.cpp:1423 ekos/focus/focus.ui:134
-#: ekos/focus/focusdiagnosis.cpp:432
+#: ekos/focus/focusdiagnosis.cpp:434
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:491
 #, kde-format
 msgid "Focuser"
@@ -12530,10 +12530,10 @@ msgstr "موضع بؤرة %1"
 #. i18n: ectx: property (text), widget (QCheckBox, focusStepCheck)
 #. i18n: ectx: property (text), widget (QCheckBox, schedulerFocusStep)
 #: ekos/analyze/analyze.cpp:2904 ekos/auxiliary/opslogs.ui:370
-#: ekos/focus/focus_diagnosis.cpp:356 ekos/manager.cpp:2710
+#: ekos/focus/focus_diagnosis.cpp:433 ekos/manager.cpp:2711
 #: ekos/manager/focusprogresswidget.ui:101
 #: ekos/scheduler/framingassistant.ui:1502 ekos/scheduler/scheduler.ui:287
-#: fitsviewer/fitsviewer.cpp:574
+#: fitsviewer/fitsviewer.cpp:603
 #, kde-format
 msgid "Focus"
 msgstr "التركيز البؤري"
@@ -12544,9 +12544,9 @@ msgstr "التركيز البؤري"
 #. i18n: ectx: property (text), widget (QCheckBox, schedulerGuideStep)
 #: ekos/analyze/analyze.cpp:2916 ekos/auxiliary/opslogs.ui:120
 #: ekos/guide/guide.cpp:72 ekos/guide/guide.ui:129
-#: ekos/guide/guide_diagnosis.cpp:197 ekos/manager.cpp:2967
+#: ekos/guide/guide_diagnosis.cpp:197 ekos/manager.cpp:2968
 #: ekos/scheduler/framingassistant.ui:1240 ekos/scheduler/scheduler.ui:262
-#: fitsviewer/fitsviewer.cpp:578
+#: fitsviewer/fitsviewer.cpp:607
 #, kde-format
 msgid "Guide"
 msgstr "التوجيه"
@@ -12787,8 +12787,8 @@ msgstr "الأحدث"
 #. i18n: ectx: property (text), widget (QLabel, statsLabel)
 #. i18n: ectx: property (windowTitle), widget (QDialog, solveInfo)
 #. i18n: ectx: property (windowTitle), widget (QDialog, statForm)
-#: ekos/analyze/analyze.ui:332 fitsviewer/fitstab.cpp:150
-#: fitsviewer/fitsviewer.cpp:203 fitsviewer/solveInfo.ui:14
+#: ekos/analyze/analyze.ui:332 fitsviewer/fitstab.cpp:338
+#: fitsviewer/fitsviewer.cpp:224 fitsviewer/solveInfo.ui:14
 #: fitsviewer/statform.ui:14
 #, kde-format
 msgid "Statistics"
@@ -15140,7 +15140,7 @@ msgstr "<html><head/><body><p>سجّل نشاط وحدة مرصد إيكوس</p>
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ObservatoryLogging)
 #. i18n: ectx: property (windowTitle), widget (QWidget, Observatory)
-#: ekos/auxiliary/opslogs.ui:321 ekos/manager.cpp:3033
+#: ekos/auxiliary/opslogs.ui:321 ekos/manager.cpp:3034
 #: ekos/observatory/observatory.ui:14
 #, kde-format
 msgid "Observatory"
@@ -17120,7 +17120,7 @@ msgstr "خيارات المعايرة الآلية لإطارات المظلم �
 #. i18n: ectx: property (text), widget (QLabel, calibrationLabel)
 #. i18n: ectx: property (title), widget (QGroupBox, CalibrationGroupBox)
 #. i18n: ectx: property (text), widget (QLabel, CalibrationMinimized)
-#: ekos/capture/camera.ui:1349 ekos/capture/cameraprocess.cpp:3200
+#: ekos/capture/camera.ui:1349 ekos/capture/cameraprocess.cpp:3228
 #: ekos/guide/guide.cpp:83 fitsviewer/livestacking.ui:2260
 #: fitsviewer/livestacking.ui:2886
 #, kde-format
@@ -17971,7 +17971,7 @@ msgstr "طُبِّقت تغييرات الوظيفة #%1."
 msgid "Are you sure you want to reset status of all jobs?"
 msgstr "أَ تُريد حقًا إعادة ضبط حالة كل الوظائف؟"
 
-#: ekos/capture/camera_jobs.cpp:192 ekos/capture/cameraprocess.cpp:3452
+#: ekos/capture/camera_jobs.cpp:192 ekos/capture/cameraprocess.cpp:3480
 #, kde-format
 msgid "Reset job status"
 msgstr "أعِد ضبط حالة الوظيفة"
@@ -18159,32 +18159,32 @@ msgstr ""
 msgid "Image Write Failed"
 msgstr "أخفق كتابة الصورة"
 
-#: ekos/capture/cameraprocess.cpp:1406
+#: ekos/capture/cameraprocess.cpp:1412
 #, kde-format
 msgid "Remote image saved to %1"
 msgstr "حُفِظت صورة بعيدة إلى %1"
 
-#: ekos/capture/cameraprocess.cpp:1432
+#: ekos/capture/cameraprocess.cpp:1438
 #, kde-format
 msgid "Autoguiding suspended."
 msgstr "أوقِف دليل آلي مؤقتًا."
 
-#: ekos/capture/cameraprocess.cpp:1462
+#: ekos/capture/cameraprocess.cpp:1468
 #, kde-format
 msgid "Warning: Calibration process was prematurely terminated."
 msgstr "تحذير: أُنهِيَت عملية المعايرة قبل الأوان."
 
-#: ekos/capture/cameraprocess.cpp:1527
+#: ekos/capture/cameraprocess.cpp:1533
 #, kde-format
 msgid "Camera capture sequence completed"
 msgstr "أكتمل تسلسل التقاط الكاميرا"
 
-#: ekos/capture/cameraprocess.cpp:1584
+#: ekos/capture/cameraprocess.cpp:1590
 #, kde-format
 msgid "Error: Lost connection to camera."
 msgstr "خطأ: فُقِدَ الاتصال بالكاميرا."
 
-#: ekos/capture/cameraprocess.cpp:1614
+#: ekos/capture/cameraprocess.cpp:1620
 #, kde-format
 msgid ""
 "Cannot calculate the ADU of flat frames in %1 images. Select Manual flat "
@@ -18194,7 +18194,7 @@ msgstr ""
 "تعذّر حساب ADU لإطارات التسوية في صور %1. اختر مدة تسوية يدوية في خيارات "
 "المعايرة، أو اضبط صيغة نقل الصورة على FITS أو XISF."
 
-#: ekos/capture/cameraprocess.cpp:1644
+#: ekos/capture/cameraprocess.cpp:1650
 #, kde-format
 msgid ""
 "Flat calibration adjusts the light box brightness at an exposure of %1 "
@@ -18202,7 +18202,7 @@ msgid ""
 msgstr ""
 "تضبط معايرة التسوية سطوع صندوق الإضاءة عند تعريض %1 ثانية. ADU الهدف: آلي."
 
-#: ekos/capture/cameraprocess.cpp:1647
+#: ekos/capture/cameraprocess.cpp:1653
 #, kde-format
 msgid ""
 "Flat calibration adjusts the light box brightness at an exposure of %1 "
@@ -18211,87 +18211,87 @@ msgstr ""
 "تضبط معايرة التسوية سطوع صندوق الإضاءة عند تعريض %1 ثانية. ADU الهدف: %2 ± "
 "%3."
 
-#: ekos/capture/cameraprocess.cpp:1650
+#: ekos/capture/cameraprocess.cpp:1656
 #, kde-format
 msgid "Flat calibration adjusts the exposure. Target ADU: Auto."
 msgstr "تضبط معايرة التسوية التعريض. ADU الهدف: آلي."
 
-#: ekos/capture/cameraprocess.cpp:1652
+#: ekos/capture/cameraprocess.cpp:1658
 #, kde-format
 msgid "Flat calibration adjusts the exposure. Target ADU: %1 ± %2."
 msgstr "تضبط معايرة التسوية التعريض. ADU الهدف: %1 ± %2."
 
-#: ekos/capture/cameraprocess.cpp:1801 ekos/capture/cameraprocess.cpp:2396
+#: ekos/capture/cameraprocess.cpp:1807 ekos/capture/cameraprocess.cpp:2424
 #, kde-format
 msgid "Capture failed. Check INDI Control Panel for details."
 msgstr "أخفق الاقتناص. تحقَّق من لوحة تحكم INDI للتفاصيل."
 
-#: ekos/capture/cameraprocess.cpp:1901
+#: ekos/capture/cameraprocess.cpp:1907
 #, kde-format
 msgid "Download Time: %1 s, New Download Time Estimate: %2 s."
 msgstr "زمن التنزيل: %1 ثانية، تقدير زمن التنزيل الجديد: %2 ثانية."
 
-#: ekos/capture/cameraprocess.cpp:1968
+#: ekos/capture/cameraprocess.cpp:1974
 #, kde-format
 msgid "Received image %1 out of %2."
 msgstr "استُلمت الصورة %1 من أصل %2."
 
-#: ekos/capture/cameraprocess.cpp:2005
+#: ekos/capture/cameraprocess.cpp:2011
 #, kde-format
 msgid "Captured %1"
 msgstr "اقتُنِص %1"
 
-#: ekos/capture/cameraprocess.cpp:2011
+#: ekos/capture/cameraprocess.cpp:2017
 #, kde-format
 msgid "WARNING: remaining and potentially unknown placeholders %1 in %2"
 msgstr "تحذير: عناصر نائبة مُتبقّية ومُحتمَل أن تكون غير معروفة %1 في %2"
 
-#: ekos/capture/cameraprocess.cpp:2053
+#: ekos/capture/cameraprocess.cpp:2059
 #, kde-format
 msgid "Executing capture script %1"
 msgstr "يُنفَّذ نص الاقتناص %1"
 
-#: ekos/capture/cameraprocess.cpp:2069
+#: ekos/capture/cameraprocess.cpp:2075
 #, kde-format
 msgid "Pre capture script finished with code %1."
 msgstr "أنهى سكربت ما قبل الاقتناص برمز %1."
 
-#: ekos/capture/cameraprocess.cpp:2085
+#: ekos/capture/cameraprocess.cpp:2091
 #, kde-format
 msgid "Post capture script finished with code %1."
 msgstr "أنهى سكربت ما بعد الاقتناص برمز %1."
 
-#: ekos/capture/cameraprocess.cpp:2097
+#: ekos/capture/cameraprocess.cpp:2103
 #, kde-format
 msgid "Processing meridian flip..."
 msgstr "يُعالَج قلب خط الزوال..."
 
-#: ekos/capture/cameraprocess.cpp:2107
+#: ekos/capture/cameraprocess.cpp:2113
 #, kde-format
 msgid "Pre job script finished with code %1."
 msgstr "أنهى سكربت ما قبل الوظيفة برمز %1."
 
-#: ekos/capture/cameraprocess.cpp:2112
+#: ekos/capture/cameraprocess.cpp:2118
 #, kde-format
 msgid "Post job script finished with code %1."
 msgstr "أنهى سكربت ما بعد الوظيفة برمز %1."
 
-#: ekos/capture/cameraprocess.cpp:2324
+#: ekos/capture/cameraprocess.cpp:2352
 #, kde-format
 msgid "Exposure timeout. More than 3 have been detected, will restart driver."
 msgstr "انقضى زمن التعريض. اكتُشِف أكثر من 3، سيُعاد تشغيل المشغّل."
 
-#: ekos/capture/cameraprocess.cpp:2345
+#: ekos/capture/cameraprocess.cpp:2373
 #, kde-format
 msgid "Video recording timeout. Restarting recording..."
 msgstr "انتهت مهلة تسجيل الفيديو. إعادة بدء التسجيل..."
 
-#: ekos/capture/cameraprocess.cpp:2377
+#: ekos/capture/cameraprocess.cpp:2405
 #, kde-format
 msgid "Exposure timeout. Too many. Aborting..."
 msgstr "انقضى زمن التعريض. كثير جدًا. يُلغَى..."
 
-#: ekos/capture/cameraprocess.cpp:2429
+#: ekos/capture/cameraprocess.cpp:2457
 #, kde-format
 msgid ""
 "Flat calibration failed. No automatic target ADU is available for %1-bit "
@@ -18299,12 +18299,12 @@ msgid ""
 msgstr ""
 "فشلت معايرة التسوية. لا يتوفر ADU هدف آلي لصور %1 بت. اضبط ADU الهدف يدويًا."
 
-#: ekos/capture/cameraprocess.cpp:2434
+#: ekos/capture/cameraprocess.cpp:2462
 #, kde-format
 msgid "Automatic target ADU for %1-bit images: %2 ± %3."
 msgstr "ADU الهدف الآلي لصور %1 بت: %2 ± %3."
 
-#: ekos/capture/cameraprocess.cpp:2474
+#: ekos/capture/cameraprocess.cpp:2502
 #, kde-format
 msgid ""
 "Flat calibration failed. Captured image is only %1-bit while requested ADU "
@@ -18312,22 +18312,22 @@ msgid ""
 msgstr ""
 "أخفقت معايرة المسطّح. الصورة المقتنصة هي %1-بت فقط بينما ADU المطلوبة هي %2."
 
-#: ekos/capture/cameraprocess.cpp:2493
+#: ekos/capture/cameraprocess.cpp:2521
 #, kde-format
 msgid "Current image is saturated (%1). Next exposure is %2 seconds."
 msgstr "الصورة الحالية مُشبَّعة (%1). التعريض التالي هو %2 ثانية."
 
-#: ekos/capture/cameraprocess.cpp:2517 ekos/capture/cameraprocess.cpp:3060
+#: ekos/capture/cameraprocess.cpp:2545 ekos/capture/cameraprocess.cpp:3088
 #, kde-format
 msgid "Current ADU %1 within target ADU tolerance range."
 msgstr "ADU الحالي %1 ضمن نطاق تفاوت ADU الهدف."
 
-#: ekos/capture/cameraprocess.cpp:2523
+#: ekos/capture/cameraprocess.cpp:2551
 #, kde-format
 msgid "Flats are taken at an exposure of %1 seconds instead of %2 seconds."
 msgstr "تُلتقط إطارات التسوية عند تعريض %1 ثانية بدلًا من %2 ثانية."
 
-#: ekos/capture/cameraprocess.cpp:2552
+#: ekos/capture/cameraprocess.cpp:2580
 #, kde-format
 msgid ""
 "Flat calibration stopped. The ADU stays near %1 while the exposure changes, "
@@ -18337,7 +18337,7 @@ msgstr ""
 "توقفت معايرة التسوية. يبقى ADU قرب %1 بينما يتغير التعريض، لذا يتعذر بلوغ "
 "ADU الهدف الآلي %2. اضبط ADU الهدف يدويًا."
 
-#: ekos/capture/cameraprocess.cpp:2555
+#: ekos/capture/cameraprocess.cpp:2583
 #, kde-format
 msgid ""
 "Flat calibration stopped. The ADU stays near %1 while the exposure changes, "
@@ -18347,7 +18347,7 @@ msgstr ""
 "توقفت معايرة التسوية. يبقى ADU قرب %1 بينما يتغير التعريض، لذا يتعذر بلوغ "
 "ADU الهدف %2. تحقق من ADU الهدف ومن مصدر التسوية."
 
-#: ekos/capture/cameraprocess.cpp:2572
+#: ekos/capture/cameraprocess.cpp:2600
 #, kde-format
 msgid ""
 "Unable to calculate optimal exposure settings, please capture the flats "
@@ -18355,32 +18355,32 @@ msgid ""
 msgstr ""
 "غير قادر على حساب إعدادات التعريض المُثلى، اقتنِص المُسطَّحات يدويًا من فضلك."
 
-#: ekos/capture/cameraprocess.cpp:2583
+#: ekos/capture/cameraprocess.cpp:2611
 #, kde-format
 msgid "Current ADU is %1 Next exposure is %2 seconds."
 msgstr "ADU الحالي هو %1. التعريض التالي هو %2 ثانية."
 
-#: ekos/capture/cameraprocess.cpp:2726
+#: ekos/capture/cameraprocess.cpp:2754
 #, kde-format
 msgid ""
 "Flat calibration failed. No light box is configured for this optical train."
 msgstr "فشلت معايرة التسوية. لم يُضبط صندوق إضاءة لهذا المسار البصري."
 
-#: ekos/capture/cameraprocess.cpp:2737
+#: ekos/capture/cameraprocess.cpp:2765
 #, kde-format
 msgid ""
 "Flat calibration failed. %1 does not offer a brightness that can be adjusted "
 "(range %2 - %3)."
 msgstr "فشلت معايرة التسوية. لا يوفر %1 سطوعًا قابلًا للضبط (المدى %2 - %3)."
 
-#: ekos/capture/cameraprocess.cpp:2763
+#: ekos/capture/cameraprocess.cpp:2791
 #, kde-format
 msgid ""
 "The light box brightness changed from %1 to %2 during the frame. Taking it "
 "again."
 msgstr "تغيّر سطوع صندوق الإضاءة من %1 إلى %2 أثناء الإطار. إعادة التقاطه."
 
-#: ekos/capture/cameraprocess.cpp:2769
+#: ekos/capture/cameraprocess.cpp:2797
 #, kde-format
 msgid ""
 "Flat calibration failed. The light box brightness keeps changing on its own, "
@@ -18389,7 +18389,7 @@ msgstr ""
 "فشلت معايرة التسوية. يستمر سطوع صندوق الإضاءة في التغير من تلقاء نفسه، من %1 "
 "إلى %2 أثناء الإطار الأخير."
 
-#: ekos/capture/cameraprocess.cpp:2781
+#: ekos/capture/cameraprocess.cpp:2809
 #, kde-format
 msgid ""
 "Flat calibration failed. The light box does not offer a usable brightness "
@@ -18398,12 +18398,12 @@ msgstr ""
 "فشلت معايرة التسوية. لا يوفر صندوق الإضاءة مدى سطوع صالحًا للاستخدام (%1 - "
 "%2)."
 
-#: ekos/capture/cameraprocess.cpp:2790
+#: ekos/capture/cameraprocess.cpp:2818
 #, kde-format
 msgid "Light box brightness calibration starts at brightness %1."
 msgstr "تبدأ معايرة سطوع صندوق الإضاءة عند السطوع %1."
 
-#: ekos/capture/cameraprocess.cpp:2809
+#: ekos/capture/cameraprocess.cpp:2837
 #, kde-format
 msgid ""
 "Current ADU is %1 at light box brightness %2, and %3 at the maximum "
@@ -18411,7 +18411,7 @@ msgid ""
 msgstr ""
 "ADU الحالي هو %1 عند سطوع صندوق الإضاءة %2، و%3 عند السطوع الأقصى (%4)."
 
-#: ekos/capture/cameraprocess.cpp:2836
+#: ekos/capture/cameraprocess.cpp:2864
 #, kde-format
 msgid ""
 "Current ADU %1 is below the target at the maximum light box brightness. "
@@ -18420,7 +18420,7 @@ msgstr ""
 "ADU الحالي %1 أدنى من الهدف عند السطوع الأقصى لصندوق الإضاءة. التحقق عند "
 "السطوع %2 من أن صندوق الإضاءة يعطي ضوءًا."
 
-#: ekos/capture/cameraprocess.cpp:2842
+#: ekos/capture/cameraprocess.cpp:2870
 #, kde-format
 msgid ""
 "Current ADU %1 is outside the target ADU tolerance range again. Next light "
@@ -18429,17 +18429,17 @@ msgstr ""
 "ADU الحالي %1 خارج نطاق سماحية ADU الهدف مجددًا. سطوع صندوق الإضاءة التالي هو "
 "%2."
 
-#: ekos/capture/cameraprocess.cpp:2846
+#: ekos/capture/cameraprocess.cpp:2874
 #, kde-format
 msgid "Current ADU is %1. Next light box brightness is %2."
 msgstr "ADU الحالي هو %1. سطوع صندوق الإضاءة التالي هو %2."
 
-#: ekos/capture/cameraprocess.cpp:2855 ekos/capture/cameraprocess.cpp:2961
+#: ekos/capture/cameraprocess.cpp:2883 ekos/capture/cameraprocess.cpp:2989
 #, kde-format
 msgid "Flat calibration failed. Unable to set the light box brightness."
 msgstr "فشلت معايرة التسوية. تعذّر ضبط سطوع صندوق الإضاءة."
 
-#: ekos/capture/cameraprocess.cpp:2871
+#: ekos/capture/cameraprocess.cpp:2899
 #, kde-format
 msgid ""
 "Unable to reach target ADU using light box brightness. Target: %1, measured: "
@@ -18448,7 +18448,7 @@ msgstr ""
 "تعذّر بلوغ ADU الهدف باستخدام سطوع صندوق الإضاءة. الهدف: %1، المقيس: %2، "
 "السطوع: الأدنى (%3)."
 
-#: ekos/capture/cameraprocess.cpp:2879
+#: ekos/capture/cameraprocess.cpp:2907
 #, kde-format
 msgid ""
 "Unable to reach target ADU using light box brightness. Target: %1, measured: "
@@ -18457,7 +18457,7 @@ msgstr ""
 "تعذّر بلوغ ADU الهدف باستخدام سطوع صندوق الإضاءة. الهدف: %1، المقيس: %2، "
 "السطوع: الأقصى (%3)."
 
-#: ekos/capture/cameraprocess.cpp:2886
+#: ekos/capture/cameraprocess.cpp:2914
 #, kde-format
 msgid ""
 "Flat calibration failed. No signal measured at maximum light box brightness "
@@ -18466,7 +18466,7 @@ msgstr ""
 "فشلت معايرة التسوية. لم تُقَس أي إشارة عند السطوع الأقصى لصندوق الإضاءة (%1). "
 "تحقق من مصدر الضوء ومن المسار البصري."
 
-#: ekos/capture/cameraprocess.cpp:2894
+#: ekos/capture/cameraprocess.cpp:2922
 #, kde-format
 msgid ""
 "Unable to reach target ADU using light box brightness. Target: %1, between "
@@ -18475,7 +18475,7 @@ msgstr ""
 "تعذّر بلوغ ADU الهدف باستخدام سطوع صندوق الإضاءة. الهدف: %1، بين السطوع %2 "
 "(%3 ADU) و%4 (%5 ADU)."
 
-#: ekos/capture/cameraprocess.cpp:2901
+#: ekos/capture/cameraprocess.cpp:2929
 #, kde-format
 msgid ""
 "Unable to reach target ADU using light box brightness. Target: %1. The "
@@ -18484,7 +18484,7 @@ msgstr ""
 "تعذّر بلوغ ADU الهدف باستخدام سطوع صندوق الإضاءة. الهدف: %1. لا يمكن ضبط "
 "السطوع بدقة أكبر."
 
-#: ekos/capture/cameraprocess.cpp:2906
+#: ekos/capture/cameraprocess.cpp:2934
 #, kde-format
 msgid ""
 "Unable to reach target ADU using light box brightness within %1 frames. "
@@ -18492,12 +18492,12 @@ msgid ""
 msgstr ""
 "تعذّر بلوغ ADU الهدف باستخدام سطوع صندوق الإضاءة ضمن %1 إطار. الهدف: %2."
 
-#: ekos/capture/cameraprocess.cpp:2912
+#: ekos/capture/cameraprocess.cpp:2940
 #, kde-format
 msgid "Flat calibration failed. Brightness calibration is not configured."
 msgstr "فشلت معايرة التسوية. لم تُضبط معايرة السطوع."
 
-#: ekos/capture/cameraprocess.cpp:2941
+#: ekos/capture/cameraprocess.cpp:2969
 #, kde-format
 msgid ""
 "Continuing with light box brightness %1 and adjusting the exposure instead. "
@@ -18506,7 +18506,7 @@ msgstr ""
 "المتابعة بسطوع صندوق الإضاءة %1 وضبط التعريض بدلًا من ذلك. التعريض التالي هو "
 "%2 ثانية."
 
-#: ekos/capture/cameraprocess.cpp:2994
+#: ekos/capture/cameraprocess.cpp:3022
 #, kde-format
 msgid ""
 "Light box brightness left at %1 instead of restoring it to %2, since some "
@@ -18515,17 +18515,17 @@ msgstr ""
 "تُرك سطوع صندوق الإضاءة عند %1 بدلًا من إعادته إلى %2، لأن بعض صناديق الإضاءة "
 "تطفئ ضوءها عند ذلك السطوع."
 
-#: ekos/capture/cameraprocess.cpp:3006
+#: ekos/capture/cameraprocess.cpp:3034
 #, kde-format
 msgid "Light box brightness restored to %1."
 msgstr "أُعيد سطوع صندوق الإضاءة إلى %1."
 
-#: ekos/capture/cameraprocess.cpp:3008
+#: ekos/capture/cameraprocess.cpp:3036
 #, kde-format
 msgid "Unable to restore the light box brightness to %1."
 msgstr "تعذّرت إعادة سطوع صندوق الإضاءة إلى %1."
 
-#: ekos/capture/cameraprocess.cpp:3022
+#: ekos/capture/cameraprocess.cpp:3050
 #, kde-format
 msgid ""
 "Flat calibration stopped. The image is still too bright at the shortest "
@@ -18535,7 +18535,7 @@ msgstr ""
 "توقفت معايرة التسوية. لا تزال الصورة ساطعة جدًا عند أقصر تعريض %1 ثانية، لذا "
 "يتعذر بلوغ ADU الهدف %2. خفّت مصدر التسوية."
 
-#: ekos/capture/cameraprocess.cpp:3028
+#: ekos/capture/cameraprocess.cpp:3056
 #, kde-format
 msgid ""
 "Flat calibration stopped. The image is still too dark at the longest "
@@ -18545,19 +18545,19 @@ msgstr ""
 "توقف معايرة الإطار المستوي. ما تزال الصورة شديدة العتمة عند أطول تعرض وهو %1 "
 "ثانية، لذا يتعذر بلوغ ADU الهدف %2. افحص مصدر الإطار المستوي."
 
-#: ekos/capture/cameraprocess.cpp:3137
+#: ekos/capture/cameraprocess.cpp:3165
 #, kde-format
 msgid ""
 "Flat calibration failed. The light box rejected the requested brightness %1."
 msgstr "فشلت معايرة الإطار المستوي. رفض صندوق الإضاءة السطوع المطلوب %1."
 
-#: ekos/capture/cameraprocess.cpp:3140
+#: ekos/capture/cameraprocess.cpp:3168
 #, kde-format
 msgid ""
 "Flat calibration failed. The light box reports an error for its brightness."
 msgstr "فشلت معايرة الإطار المستوي. أبلغ صندوق الإضاءة عن خطأ في سطوعه."
 
-#: ekos/capture/cameraprocess.cpp:3147
+#: ekos/capture/cameraprocess.cpp:3175
 #, kde-format
 msgid ""
 "Flat calibration failed. The light box did not confirm the requested "
@@ -18566,7 +18566,7 @@ msgstr ""
 "فشلت معايرة الإطار المستوي. لم يؤكد صندوق الإضاءة السطوع المطلوب %1 خلال %2 "
 "ثانية."
 
-#: ekos/capture/cameraprocess.cpp:3150
+#: ekos/capture/cameraprocess.cpp:3178
 #, kde-format
 msgid ""
 "Flat calibration failed. The light box did not finish changing its "
@@ -18574,22 +18574,22 @@ msgid ""
 msgstr ""
 "فشلت معايرة الإطار المستوي. لم يُنهِ صندوق الإضاءة تغيير سطوعه خلال %1 ثانية."
 
-#: ekos/capture/cameraprocess.cpp:3184
+#: ekos/capture/cameraprocess.cpp:3212
 #, kde-format
 msgid "%1 Preview"
 msgstr "عاين %1"
 
-#: ekos/capture/cameraprocess.cpp:3195 ekos/capture/cameraprocess.cpp:3197
+#: ekos/capture/cameraprocess.cpp:3223 ekos/capture/cameraprocess.cpp:3225
 #, kde-format
 msgid "Flat Calibration"
 msgstr "معايرة مسطّح"
 
-#: ekos/capture/cameraprocess.cpp:3401
+#: ekos/capture/cameraprocess.cpp:3429
 #, kde-format
 msgid "Sequence paused."
 msgstr "أوقِف التسلسل مؤقتًا."
 
-#: ekos/capture/cameraprocess.cpp:3451
+#: ekos/capture/cameraprocess.cpp:3479
 #, kde-format
 msgid ""
 "All jobs are complete. Do you want to reset the status of all jobs and "
@@ -18597,7 +18597,7 @@ msgid ""
 msgstr ""
 "كل الوظائف مُكتملة. أَتُريد إعادة ضبط حالة كل الوظائف وإعادة بدء الاقتناص؟"
 
-#: ekos/capture/cameraprocess.cpp:3465
+#: ekos/capture/cameraprocess.cpp:3493
 #, kde-format
 msgid ""
 "Warning: option \"Always Reset Sequence When Starting\" is enabled and "
@@ -18605,17 +18605,17 @@ msgid ""
 msgstr ""
 "تحذير: خيار ”أعِد ضبط التسلسل دائمًا عند البدء“ مُفعَّل ويُعيد ضبط عدادات التسلسل."
 
-#: ekos/capture/cameraprocess.cpp:3702
+#: ekos/capture/cameraprocess.cpp:3730
 #, kde-format
 msgid "Are you sure you want to restart %1 camera driver?"
 msgstr "أَتُريد حقًا إعادة تشغيل مُشغِّل آلة التصوير %1؟"
 
-#: ekos/capture/cameraprocess.cpp:3703
+#: ekos/capture/cameraprocess.cpp:3731
 #, kde-format
 msgid "Driver Restart"
 msgstr "إعادة تشغيل المُشغِّل"
 
-#: ekos/capture/cameraprocess.cpp:3850 ekos/capture/sequencejobstate.cpp:72
+#: ekos/capture/cameraprocess.cpp:3878 ekos/capture/sequencejobstate.cpp:72
 #, kde-format
 msgid "Capture operations timed out after %1 seconds."
 msgstr "انقضى زمن عمليات الاقتناص بعد %1 ثانية."
@@ -19292,7 +19292,7 @@ msgstr "فئة بورتل"
 
 #. i18n: ectx: property (text), widget (QLabel, gainSpinnerLabel)
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:227
-#: ekos/focus/focusdiagnosis.cpp:443
+#: ekos/focus/focusdiagnosis.cpp:445
 #, kde-format
 msgid "Gain"
 msgstr "الكسب"
@@ -21982,7 +21982,7 @@ msgstr "هل تُريد حذف إطارات التركيز؟"
 msgid "No Focuser connected."
 msgstr "لم يتصِل أي مُركِّز."
 
-#: ekos/focus/focus.cpp:1179 ekos/focus/focus.cpp:5198
+#: ekos/focus/focus.cpp:1179 ekos/focus/focus.cpp:5201
 #, kde-format
 msgid "No camera connected."
 msgstr "لا توجد كاميرا موصولة."
@@ -22008,16 +22008,16 @@ msgstr "بناء الإزاحة قيد التشغيل بالفعل، رُفِض�
 msgid "In Focus Loop, Autofocus rejected."
 msgstr "أثناء حلقة التركيز، رُفِضَ التركيز الآلي."
 
-#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5625
-#: ekos/focus/focus.cpp:5905
+#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5628
+#: ekos/focus/focus.cpp:5908
 #, kde-format
 msgid "Adjust Focus"
 msgstr "عَدِّل التركيز"
 
 #. i18n: ectx: property (title), widget (QGroupBox, adaptiveFocusGroup)
 #. i18n: ectx: property (text), widget (QCheckBox, focusAdaptive)
-#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5627
-#: ekos/focus/focus.cpp:5905 ekos/focus/opsfocussettings.ui:503
+#: ekos/focus/focus.cpp:1219 ekos/focus/focus.cpp:5630
+#: ekos/focus/focus.cpp:5908 ekos/focus/opsfocussettings.ui:503
 #: ekos/focus/opsfocussettings.ui:583
 #, kde-format
 msgid "Adaptive Focus"
@@ -22048,107 +22048,107 @@ msgstr "التركيز الآلي يبدأ..."
 msgid "Autofocus operation started"
 msgstr "بدأت عمليّة التّركيز الآليّ"
 
-#: ekos/focus/focus.cpp:1575 ekos/focus/focus.cpp:2395
+#: ekos/focus/focus.cpp:1575 ekos/focus/focus.cpp:2396
 #, kde-format
 msgid "Detection complete."
 msgstr "الكشف اكتمل."
 
-#: ekos/focus/focus.cpp:1747
+#: ekos/focus/focus.cpp:1748
 #, kde-format
 msgid "Capture in progress, retrying in 1s..."
 msgstr "الالتقاط قيد التقدم، أعِد المحاولة خلال 1 ثانية..."
 
-#: ekos/focus/focus.cpp:1761
+#: ekos/focus/focus.cpp:1762
 #, kde-format
 msgid "Star detection in progress, retrying in 1s..."
 msgstr "كشف النجوم قيد التقدم، أعِد المحاولة خلال 1 ثانية..."
 
-#: ekos/focus/focus.cpp:1765
+#: ekos/focus/focus.cpp:1766
 #, kde-format
 msgid "Star detection still in progress, aborting..."
 msgstr "كشف النجوم لا يزال قيد التقدم، إجهاض..."
 
-#: ekos/focus/focus.cpp:1814
+#: ekos/focus/focus.cpp:1815
 #, kde-format
 msgid "Autofocus aborted."
 msgstr "التركيز الآلي أُجهِض."
 
-#: ekos/focus/focus.cpp:1918
+#: ekos/focus/focus.cpp:1919
 #, kde-format
 msgid "Error: No Camera detected."
 msgstr "خطأ: لم يكتشَف أي كاميرا."
 
-#: ekos/focus/focus.cpp:1925
+#: ekos/focus/focus.cpp:1926
 #, kde-format
 msgid "Error: Lost connection to Camera."
 msgstr "خطأ: فُقِدَ الاتصال بالكاميرا."
 
-#: ekos/focus/focus.cpp:1933
+#: ekos/focus/focus.cpp:1934
 #, kde-format
 msgid "Dustcap is parked. Unparking before capture..."
 msgstr "غطاء الغبار مركون. فُكّ الغطاء قبل الالتقاط..."
 
-#: ekos/focus/focus.cpp:1941
+#: ekos/focus/focus.cpp:1942
 #, kde-format
 msgid "Dustcap is not ready (status: %1). Waiting before capture..."
 msgstr "غطاء الغبار غير جاهز (الحالة: %1). في انتظار التقاط..."
 
-#: ekos/focus/focus.cpp:1965
+#: ekos/focus/focus.cpp:1966
 #, kde-format
 msgid "Error: No Filter Wheel detected."
 msgstr "خطأ: لم يكتشَف أي عجلة مُرشِّح."
 
-#: ekos/focus/focus.cpp:1971
+#: ekos/focus/focus.cpp:1972
 #, kde-format
 msgid "Error: Lost connection to Filter Wheel."
 msgstr "خطأ: فُقِدَ الاتصال بعجلة المُرشِّح."
 
-#: ekos/focus/focus.cpp:2089
+#: ekos/focus/focus.cpp:2090
 #, kde-format
 msgid "At minimum focus position %1..."
 msgstr "في وضع التركيز الأدنى %1..."
 
-#: ekos/focus/focus.cpp:2104
+#: ekos/focus/focus.cpp:2105
 #, kde-format
 msgid "Moving to minimum focus position %1..."
 msgstr "تَحَرَّك إلى وضع التركيز الأدنى %1..."
 
-#: ekos/focus/focus.cpp:2113
+#: ekos/focus/focus.cpp:2114
 #, kde-format
 msgid "At maximum focus position %1..."
 msgstr "في وضع التركيز الأقصى %1..."
 
-#: ekos/focus/focus.cpp:2128
+#: ekos/focus/focus.cpp:2129
 #, kde-format
 msgid "Moving to maximum focus position %1..."
 msgstr "تَحَرَّك إلى وضع التركيز الأقصى %1..."
 
-#: ekos/focus/focus.cpp:2155
+#: ekos/focus/focus.cpp:2156
 #, kde-format
 msgid "Error: No Focuser detected."
 msgstr "خطأ: لم يكتشَف أي مُركِّز."
 
-#: ekos/focus/focus.cpp:2162
+#: ekos/focus/focus.cpp:2163
 #, kde-format
 msgid "Error: Lost connection to Focuser."
 msgstr "خطأ: فُقِدَ الاتصال بالمُركِّز."
 
-#: ekos/focus/focus.cpp:2176
+#: ekos/focus/focus.cpp:2177
 #, kde-format
 msgid "outward"
 msgstr "نحو الخارج"
 
-#: ekos/focus/focus.cpp:2176
+#: ekos/focus/focus.cpp:2177
 #, kde-format
 msgid "inward"
 msgstr "نحو الداخل"
 
-#: ekos/focus/focus.cpp:2194
+#: ekos/focus/focus.cpp:2195
 #, kde-format
 msgid "Focusing %2 by %1 steps..."
 msgstr "تركيز %2 بمقدار %1 خطوة..."
 
-#: ekos/focus/focus.cpp:2200
+#: ekos/focus/focus.cpp:2201
 #, kde-format
 msgid "Focusing %2 by %1 step..."
 msgid_plural "Focusing %2 by %1 steps..."
@@ -22159,52 +22159,52 @@ msgstr[3] "تركيز %2 بمقدار %1 خطوة."
 msgstr[4] "تركيز %2 بمقدار %1 خطوة."
 msgstr[5] "تركيز %2 بمقدار %1 خطوة."
 
-#: ekos/focus/focus.cpp:2206
+#: ekos/focus/focus.cpp:2207
 #, kde-format
 msgid "Focusing %2 by %1 ms..."
 msgstr "تركيز %2 بمقدار %1 مللي ثانية..."
 
-#: ekos/focus/focus.cpp:2241
+#: ekos/focus/focus.cpp:2242
 #, kde-format
 msgid "Focuser is still timing out. Aborting..."
 msgstr "المُركِّز لا يزال يتجاوز مهلة الاستجابة. إجهاض..."
 
-#: ekos/focus/focus.cpp:2248
+#: ekos/focus/focus.cpp:2249
 #, kde-format
 msgid "Focus motion timed out (%1). Restarting focus driver %2"
 msgstr "تجاوزت حركة التركيز مهلة الاستجابة (%1). أعِد تشغيل مُشغِّل التركيز %2"
 
-#: ekos/focus/focus.cpp:2261
+#: ekos/focus/focus.cpp:2262
 #, kde-format
 msgid "Focus motion timed out (%1). Focusing to %2 steps..."
 msgstr "تجاوزت حركة التركيز مهلة الاستجابة (%1). ركِّز إلى %2 خطوة..."
 
-#: ekos/focus/focus.cpp:2307
+#: ekos/focus/focus.cpp:2308
 #, kde-format
 msgid "Attempting to reconnect focuser: %1"
 msgstr "محاولة إعادة توصيل المركِّز: %1"
 
-#: ekos/focus/focus.cpp:2316
+#: ekos/focus/focus.cpp:2317
 #, kde-format
 msgid "Cannot reconnect focuser: %1. Aborting..."
 msgstr "لا أستطيع إعادة توصيل المركِّز: %1. إجهاض..."
 
-#: ekos/focus/focus.cpp:2588
+#: ekos/focus/focus.cpp:2589
 #, kde-format
 msgid "Detecting sources..."
 msgstr "كشف المصادر..."
 
-#: ekos/focus/focus.cpp:2725
+#: ekos/focus/focus.cpp:2726
 #, kde-format
 msgid "Autofocus operation completed successfully"
 msgstr "اكتملت عمليّة التّركيز الآليّ بنجاح"
 
-#: ekos/focus/focus.cpp:2742
+#: ekos/focus/focus.cpp:2743
 #, kde-format
 msgid "Autofocus operation failed"
 msgstr "عملية التركيز الآلي فَشِلَت"
 
-#: ekos/focus/focus.cpp:2820
+#: ekos/focus/focus.cpp:2821
 #, kde-format
 msgid "Focus procedure completed after %1 iteration."
 msgid_plural "Focus procedure completed after %1 iterations."
@@ -22215,303 +22215,303 @@ msgstr[3] "إجراء التركيز اكتمل بعد %1 تكرارًا."
 msgstr[4] "إجراء التركيز اكتمل بعد %1 تكرارًا."
 msgstr[5] "إجراء التركيز اكتمل بعد %1 تكرارًا."
 
-#: ekos/focus/focus.cpp:2907
+#: ekos/focus/focus.cpp:2908
 #, kde-format
 msgid "Settling for %1s..."
 msgstr "استقرار لمدة %1 ثانية..."
 
-#: ekos/focus/focus.cpp:2915
+#: ekos/focus/focus.cpp:2916
 #, kde-format
 msgid "Settling complete."
 msgstr "الاستقرار اكتمل."
 
-#: ekos/focus/focus.cpp:2958
+#: ekos/focus/focus.cpp:2959
 #, kde-format
 msgid "Autofocus failed, moving back to initial focus position %1."
 msgstr "التركيز الآلي فَشِل، تَحَرَّك عائدًا إلى موضع التركيز المبدئي %1."
 
-#: ekos/focus/focus.cpp:2992 ekos/focus/focus.cpp:4987
-#: ekos/focus/focus.cpp:5069 ekos/focus/focus.cpp:5110
+#: ekos/focus/focus.cpp:2993 ekos/focus/focus.cpp:4990
+#: ekos/focus/focus.cpp:5072 ekos/focus/focus.cpp:5113
 #, kde-format
 msgid "Restarting autofocus process..."
 msgstr "أعِد تشغيل عملية التركيز الآلي..."
 
-#: ekos/focus/focus.cpp:3039
+#: ekos/focus/focus.cpp:3040
 #, kde-format
 msgid "FITS received. No stars detected."
 msgstr "استقبال FITS. لم تُكتَشَف أي نجوم."
 
-#: ekos/focus/focus.cpp:3372
+#: ekos/focus/focus.cpp:3373
 #, kde-format
 msgid "Capture complete. Select a region of interest."
 msgstr "التقاط اكتمل. اختَر منطقة اهتمام."
 
-#: ekos/focus/focus.cpp:3417
+#: ekos/focus/focus.cpp:3418
 #, kde-format
 msgid "Failed to automatically select a star. Please select a star manually."
 msgstr "فَشِل الترشيح الآلي لنجم. الرجاء اختيار نجم يدويًا."
 
-#: ekos/focus/focus.cpp:3513
+#: ekos/focus/focus.cpp:3514
 #, kde-format
 msgid "Capture complete. Select a star to focus."
 msgstr "التقاط اكتمل. اختَر نجمًا للتركيز عليه."
 
-#: ekos/focus/focus.cpp:3546
+#: ekos/focus/focus.cpp:3547
 #, kde-format
 msgid "No stars detected while testing HFR, capturing again..."
 msgstr "لم تُكتَشَف أي نجوم أثناء اختبار HFR، أعِد الالتقاط..."
 
-#: ekos/focus/focus.cpp:3567
+#: ekos/focus/focus.cpp:3568
 #, kde-format
 msgid "HFR %1 > Limit %2"
 msgstr "HFR %1 > الحد %2"
 
-#: ekos/focus/focus.cpp:3709
+#: ekos/focus/focus.cpp:3710
 #, kde-format
 msgid "Autofocus failed: exceeded max iterations %1"
 msgstr "التركيز الآلي فَشِل: تجاوز الحد الأقصى للتكرارات %1"
 
-#: ekos/focus/focus.cpp:3720 ekos/focus/focus.cpp:3997
-#: ekos/focus/focus.cpp:4612
+#: ekos/focus/focus.cpp:3721 ekos/focus/focus.cpp:3998
+#: ekos/focus/focus.cpp:4615
 #, kde-format
 msgid "No stars detected, capturing again..."
 msgstr "لم تُكتَشَف أي نجوم، أعِد الالتقاط..."
 
-#: ekos/focus/focus.cpp:3726 ekos/focus/focus.cpp:4618
+#: ekos/focus/focus.cpp:3727 ekos/focus/focus.cpp:4621
 #, kde-format
 msgid "Failed to detect any stars at position %1. Continuing..."
 msgstr "فَشِل كشف أي نجوم في الموضع %1. استمرَّ..."
 
-#: ekos/focus/focus.cpp:3732 ekos/focus/focus.cpp:4624
+#: ekos/focus/focus.cpp:3733 ekos/focus/focus.cpp:4627
 #, kde-format
 msgid "Failed to detect any stars. Reset frame and try again."
 msgstr "فَشِل كشف أي نجوم. أعِد ضبط الإطار وأعِد المحاولة."
 
-#: ekos/focus/focus.cpp:3919
+#: ekos/focus/focus.cpp:3920
 #, kde-format
 msgid "Unable to launch Aberration Inspector run %1..."
 msgstr "لا يُمكن تشغيل فاحص الزيغ للتشغيل %1..."
 
-#: ekos/focus/focus.cpp:3954
+#: ekos/focus/focus.cpp:3955
 #, kde-format
 msgid "Launching Aberration Inspector run %1..."
 msgstr "تشغيل فاحص الزيغ للتشغيل %1..."
 
-#: ekos/focus/focus.cpp:3980
+#: ekos/focus/focus.cpp:3981
 #, kde-format
 msgid "Starting scan for initial focuser position."
 msgstr "بدء مسح لوضع المُركِّز المبدئي."
 
-#: ekos/focus/focus.cpp:3981
+#: ekos/focus/focus.cpp:3982
 #, kde-format
 msgid "Scanning for starting position..."
 msgstr "مسح لوضع البدء..."
 
-#: ekos/focus/focus.cpp:4003
+#: ekos/focus/focus.cpp:4004
 #, kde-format
 msgid "Failed to detect any stars. Aborting..."
 msgstr "فَشِل كشف أي نجوم. إجهاض..."
 
-#: ekos/focus/focus.cpp:4012
+#: ekos/focus/focus.cpp:4013
 #, kde-format
 msgid "Scan Start Pos: exceeded max iterations %1"
 msgstr "موضع بدء المسح: تجاوز الحد الأقصى للتكرارات %1"
 
-#: ekos/focus/focus.cpp:4031
+#: ekos/focus/focus.cpp:4032
 #, kde-format
 msgid "Scanning for starting position %1/%2"
 msgstr "مسح لوضع البدء %1/%2"
 
-#: ekos/focus/focus.cpp:4045
+#: ekos/focus/focus.cpp:4046
 #, kde-format
 msgid "No scan minimum - widening search..."
 msgstr "لا توجد قيمة صغرى للمسح - وَسِّع البحث..."
 
-#: ekos/focus/focus.cpp:4058
+#: ekos/focus/focus.cpp:4059
 #, kde-format
 msgid "Scan Start Position %1 Found"
 msgstr "وجِدَ موضع بدء المسح %1"
 
-#: ekos/focus/focus.cpp:4059
+#: ekos/focus/focus.cpp:4060
 #, kde-format
 msgid "Scan Start Position %1 found"
 msgstr "وجِدَ موضع بدء المسح %1"
 
-#: ekos/focus/focus.cpp:4132
+#: ekos/focus/focus.cpp:4135
 #, kde-format
 msgid "Curve Fit check failed R2=%1 focusR2Limit=%2 retrying..."
 msgstr "فحص مطابقة المنحنى فَشِل R2=%1 حد التركيز R2Limit=%2، أعِد المحاولة..."
 
-#: ekos/focus/focus.cpp:4134
+#: ekos/focus/focus.cpp:4137
 #, kde-format
 msgid "R2=%1 < Limit=%2"
 msgstr "R2=%1 < الحد %2"
 
-#: ekos/focus/focus.cpp:4142
+#: ekos/focus/focus.cpp:4145
 #, kde-format
 msgid "Curve Fit check failed again R2=%1 focusR2Limit=%2 but continuing..."
 msgstr ""
 "فحص مطابقة المنحنى فَشِلَ مرة أخرى R2=%1 حد التركيز R2Limit=%2، لكن استمرَّ..."
 
-#: ekos/focus/focus.cpp:4155
+#: ekos/focus/focus.cpp:4158
 #, kde-format
 msgid "Linear autofocus algorithm aborted: %1"
 msgstr "خوارزمية التركيز الآلي الخطي أُجهِضَت: %1"
 
-#: ekos/focus/focus.cpp:4190
+#: ekos/focus/focus.cpp:4193
 #, kde-format
 msgid "FITS received. HFR %1 @ %2. Delta (%3%)"
 msgstr "استقبال FITS. HFR %1 @ %2. الفرق (%3%)"
 
-#: ekos/focus/focus.cpp:4192
+#: ekos/focus/focus.cpp:4195
 #, kde-format
 msgid "FITS received. HFR %1 @ %2."
 msgstr "استقبال FITS. HFR %1 @ %2."
 
-#: ekos/focus/focus.cpp:4253
+#: ekos/focus/focus.cpp:4256
 #, kde-format
 msgid ""
 "Change in HFR is too small. Try increasing the step size or decreasing the "
 "tolerance."
 msgstr "التغير في HFR صغير جدًا. حاول زيادة حجم الخطوة أو تقليل التفاوت."
 
-#: ekos/focus/focus.cpp:4260
+#: ekos/focus/focus.cpp:4263
 #, kde-format
 msgid "Failed to detect focus star in frame. Capture and select a focus star."
 msgstr "فَشِل كشف نجم التركيز في الإطار. التقِط واختَر نجم تركيز."
 
-#: ekos/focus/focus.cpp:4366
+#: ekos/focus/focus.cpp:4369
 #, kde-format
 msgid "Found polynomial solution @ %1"
 msgstr "وجِدَ حل حدودي عند %1"
 
-#: ekos/focus/focus.cpp:4430
+#: ekos/focus/focus.cpp:4433
 #, kde-format
 msgid "Focuser cannot move further, device limits reached. Autofocus aborted."
 msgstr "لا يستطيع المركِّز الحركة أبعد، وُصِلَت حدود الجهاز. التركيز الآلي أُجهِض."
 
-#: ekos/focus/focus.cpp:4441
+#: ekos/focus/focus.cpp:4444
 #, kde-format
 msgid ""
 "Unstable fluctuations. Try increasing initial step size or exposure time."
 msgstr "تذبذبات غير مستقرة. حاول زيادة حجم الخطوة المبدئي أو وقت التعريض."
 
-#: ekos/focus/focus.cpp:4451
+#: ekos/focus/focus.cpp:4454
 #, kde-format
 msgid "Deadlock reached. Please try again with different settings."
 msgstr "وُصِلَ طريق مسدود. الرجاء إعادة المحاولة بإعدادات مختلفة."
 
-#: ekos/focus/focus.cpp:4480
+#: ekos/focus/focus.cpp:4483
 #, kde-format
 msgid "Maximum travel limit reached. Autofocus aborted."
 msgstr "وُصِلَ حد الحركة الأقصى. التركيز الآلي أُجهِض."
 
-#: ekos/focus/focus.cpp:4597
+#: ekos/focus/focus.cpp:4600
 #, kde-format
 msgid "FITS received. HFR %1. Delta (%2%) Min HFR (%3)"
 msgstr "استقبال FITS. HFR %1. الفرق (%2%) أدنى HFR (%3)"
 
-#: ekos/focus/focus.cpp:4601
+#: ekos/focus/focus.cpp:4604
 #, kde-format
 msgid ""
 "Autofocus failed to reach proper focus. Try adjusting the tolerance value."
 msgstr ""
 "التركيز الآلي فَشِل في الوصول إلى التركيز المناسب. حاول تعديل قيمة التفاوت."
 
-#: ekos/focus/focus.cpp:4715 ekos/focus/focus.cpp:4738
-#: ekos/focus/focus.cpp:4913 ekos/focus/focus.cpp:5006
-#: ekos/focus/focus.cpp:5088 ekos/focus/focus.cpp:5173
+#: ekos/focus/focus.cpp:4718 ekos/focus/focus.cpp:4741
+#: ekos/focus/focus.cpp:4916 ekos/focus/focus.cpp:5009
+#: ekos/focus/focus.cpp:5091 ekos/focus/focus.cpp:5176
 #, kde-format
 msgid "Focuser error, check INDI panel."
 msgstr "خطأ في المُرَكِّز، افحَص لوحة INDI."
 
-#: ekos/focus/focus.cpp:4799 ekos/focus/focus.cpp:4929
+#: ekos/focus/focus.cpp:4802 ekos/focus/focus.cpp:4932
 #, kde-format
 msgid "Simulate focuser comms failure..."
 msgstr "محاكاة فشل اتصال المركِّز..."
 
-#: ekos/focus/focus.cpp:5214
+#: ekos/focus/focus.cpp:5217
 #, kde-format
 msgid "Starting continuous exposure..."
 msgstr "بدء تعريض مستمر..."
 
-#: ekos/focus/focus.cpp:5595
+#: ekos/focus/focus.cpp:5598
 #, kde-format
 msgid "Disabling Auto Star Selection as star selection box was moved manually."
 msgstr "تعطيل الاختيار الآلي للنجم لأن صندوق اختيار النجم حُرِّك يدويًا."
 
-#: ekos/focus/focus.cpp:5601
+#: ekos/focus/focus.cpp:5604
 #, kde-format
 msgid "Focus star is selected."
 msgstr "نجم التركيز مُختار."
 
-#: ekos/focus/focus.cpp:5603
+#: ekos/focus/focus.cpp:5606
 #, kde-format
 msgid "Region of interest is selected."
 msgstr "منطقة الاهتمام مُختارة."
 
-#: ekos/focus/focus.cpp:5623
+#: ekos/focus/focus.cpp:5626
 #, kde-format
 msgid "Autofocus"
 msgstr "التركيز الآلي"
 
-#: ekos/focus/focus.cpp:5631
+#: ekos/focus/focus.cpp:5634
 #, kde-format
 msgid "Check focus request - Waiting 10sec for %1 to complete."
 msgstr "طلب فحص التركيز - انتظِر 10 ثوانٍ حتى يُنهِي %1."
 
-#: ekos/focus/focus.cpp:5639
+#: ekos/focus/focus.cpp:5642
 #, kde-format
 msgid "Discarding Check Focus request - %1 in progress."
 msgstr "أهمِل طلب فحص التركيز - %1 قيد التقدم."
 
-#: ekos/focus/focus.cpp:5656
+#: ekos/focus/focus.cpp:5659
 #, kde-format
 msgid "Check Focus ignored - Star Measure must be star based"
 msgstr "فحص التركيز مُهمَل - قياس النجم يجب أن يستنِد إلى النجم"
 
-#: ekos/focus/focus.cpp:5661
+#: ekos/focus/focus.cpp:5664
 #, kde-format
 msgid "Capturing to check HFR..."
 msgstr "التقاط لفحص HFR..."
 
-#: ekos/focus/focus.cpp:5791
+#: ekos/focus/focus.cpp:5794
 #, kde-format
 msgid "No star was selected. Using last known position..."
 msgstr "لم يُختَر أي نجم. استخدِم آخر موضع مَعروف..."
 
-#: ekos/focus/focus.cpp:5797
+#: ekos/focus/focus.cpp:5800
 #, kde-format
 msgid "No star was selected. Aborting..."
 msgstr "لم يُختَر أي نجم. إجهاض..."
 
-#: ekos/focus/focus.cpp:5808
+#: ekos/focus/focus.cpp:5811
 #, kde-format
 msgid "Focuser already at %1..."
 msgstr "المُركِّز موجود بالفعل عند %1..."
 
-#: ekos/focus/focus.cpp:5908
+#: ekos/focus/focus.cpp:5911
 #, kde-format
 msgid "Adjust focus request - Waiting 10sec for %1 to complete."
 msgstr "طلب تعديل التركيز - انتظِر 10 ثوانٍ حتى يُنهِي %1."
 
-#: ekos/focus/focus.cpp:5942
+#: ekos/focus/focus.cpp:5945
 #, kde-format
 msgctxt "@title:window"
 msgid "Focus Frame"
 msgstr "إطار التركيز"
 
-#: ekos/focus/focus.cpp:6346
+#: ekos/focus/focus.cpp:6349
 #, kde-format
 msgid "Failed to save image. Aborting..."
 msgstr "فَشِل حفظ الصورة. إجهاض..."
 
-#: ekos/focus/focus.cpp:6361 ekos/focus/focus.cpp:6386
+#: ekos/focus/focus.cpp:6364 ekos/focus/focus.cpp:6389
 #, kde-format
 msgid "Exposure failure. Aborting..."
 msgstr "فَشِلَ التعريض. إجهاض..."
 
-#: ekos/focus/focus.cpp:6715
+#: ekos/focus/focus.cpp:6718
 #, kde-format
 msgctxt "@title:window"
 msgid "Relative Profile"
@@ -22762,13 +22762,13 @@ msgstr "تشكيلة..."
 #. i18n: ectx: property (text), widget (QPushButton, Clear)
 #: ekos/focus/focus.ui:1115 ekos/manager.ui:1079
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:100
-#: fitsviewer/fitstab.cpp:183 indi/guimanager.cpp:75 tools/conjunctions.ui:205
+#: fitsviewer/fitstab.cpp:371 indi/guimanager.cpp:75 tools/conjunctions.ui:205
 #: tools/eclipsetool.ui:167 tools/modcalcgeod.ui:160
 #, kde-format
 msgid "Clear"
 msgstr "امحُ"
 
-#: ekos/focus/focus_diagnosis.cpp:180
+#: ekos/focus/focus_diagnosis.cpp:257
 #, kde-format
 msgid ""
 "Autofocus never reached focus: the smallest stars had an HFR of %1, %2 times "
@@ -22777,47 +22777,47 @@ msgstr ""
 "لم يصل الضبط التلقائي للبؤرة قط: كان HFR لأصغر النجوم %1، أي %2 ضعف %3 "
 "للتشغيلات الجيدة الأخيرة، ولم يكن للتشغيل V."
 
-#: ekos/focus/focus_diagnosis.cpp:183
+#: ekos/focus/focus_diagnosis.cpp:260
 #, kde-format
 msgid "HFR %1 = %2x in focus"
 msgstr "HFR %1 = %2x في البؤرة"
 
-#: ekos/focus/focus_diagnosis.cpp:426
+#: ekos/focus/focus_diagnosis.cpp:503
 #, kde-format
 msgid "Focus is not available."
 msgstr "التبئير غير متاح."
 
-#: ekos/focus/focus_diagnosis.cpp:428 ekos/focus/focus_diagnosis.cpp:536
+#: ekos/focus/focus_diagnosis.cpp:505 ekos/focus/focus_diagnosis.cpp:613
 #, kde-format
 msgid "Focus is busy. Try again when it has finished."
 msgstr "التبئير مشغول. أعد المحاولة عند انتهائه."
 
-#: ekos/focus/focus_diagnosis.cpp:433 ekos/guide/guide_diagnosis.cpp:263
+#: ekos/focus/focus_diagnosis.cpp:510 ekos/guide/guide_diagnosis.cpp:263
 #, kde-format
 msgid "The setting is already at its limit."
 msgstr "الإعداد عند حده بالفعل."
 
-#: ekos/focus/focus_diagnosis.cpp:534
+#: ekos/focus/focus_diagnosis.cpp:611
 #, kde-format
 msgid "The focuser is not connected."
 msgstr "ضابط البؤرة غير موصول."
 
-#: ekos/focus/focus_diagnosis.cpp:541
+#: ekos/focus/focus_diagnosis.cpp:618
 #, kde-format
 msgid "No good focus position is known for this filter."
 msgstr "لا يُعرف موضع بؤرة جيد لهذا المرشح."
 
-#: ekos/focus/focus_diagnosis.cpp:543
+#: ekos/focus/focus_diagnosis.cpp:620
 #, kde-format
 msgid "The position %1 is outside the focuser range."
 msgstr "الموضع %1 خارج نطاق ضابط البؤرة."
 
-#: ekos/focus/focus_diagnosis.cpp:545
+#: ekos/focus/focus_diagnosis.cpp:622
 #, kde-format
 msgid "The focuser rejected the move."
 msgstr "رفض ضابط البؤرة الحركة."
 
-#: ekos/focus/focus_diagnosis.cpp:546
+#: ekos/focus/focus_diagnosis.cpp:623
 #, kde-format
 msgid "Moving the focuser to %1."
 msgstr "نقل ضابط البؤرة إلى %1."
@@ -22837,7 +22837,7 @@ msgstr "رقم التشغيل"
 msgid "Start Pos"
 msgstr "موضع البدء"
 
-#: ekos/focus/focusadvisor.cpp:90 ekos/focus/focusdiagnosis.cpp:481
+#: ekos/focus/focusadvisor.cpp:90 ekos/focus/focusdiagnosis.cpp:483
 #, kde-format
 msgid "Start position"
 msgstr "موضع البدء"
@@ -23236,85 +23236,85 @@ msgstr "خطوات كثيرة جدا."
 msgid "Solution lies outside max travel."
 msgstr "الحل يقع خارج أقصى مسافة تحرك."
 
-#: ekos/focus/focusdiagnosis.cpp:107
+#: ekos/focus/focusdiagnosis.cpp:109
 #, kde-format
 msgid "The optical train of Focus has no camera."
 msgstr "المسار البصري للتبئير ليس فيه كاميرا."
 
-#: ekos/focus/focusdiagnosis.cpp:123
+#: ekos/focus/focusdiagnosis.cpp:125
 #, kde-format
 msgid "Select a focuser in the optical train"
 msgstr "اختر ضابط بؤرة في المسار البصري"
 
-#: ekos/focus/focusdiagnosis.cpp:123
+#: ekos/focus/focusdiagnosis.cpp:125
 #, kde-format
 msgid "The optical train of Focus has no focuser."
 msgstr "المسار البصري للتبئير ليس فيه ضابط بؤرة."
 
-#: ekos/focus/focusdiagnosis.cpp:130
+#: ekos/focus/focusdiagnosis.cpp:132
 #, kde-format
 msgid "Connect the focuser"
 msgstr "وصّل ضابط البؤرة"
 
-#: ekos/focus/focusdiagnosis.cpp:131
+#: ekos/focus/focusdiagnosis.cpp:133
 #, kde-format
 msgid "The focuser %1 is disconnected."
 msgstr "ضابط البؤرة %1 مفصول."
 
-#: ekos/focus/focusdiagnosis.cpp:153
+#: ekos/focus/focusdiagnosis.cpp:155
 #, kde-format
 msgid "Raise the step size to %1 ms"
 msgstr "ارفع حجم الخطوة إلى %1 ملي ثانية"
 
-#: ekos/focus/focusdiagnosis.cpp:154
+#: ekos/focus/focusdiagnosis.cpp:156
 #, kde-format
 msgid "The focuser moves by time, and a step of %1 ms is too short to move it."
 msgstr ""
 "تتحرك وحدة التركيز بالوقت، وخطوة بمقدار %1 ملي ثانية قصيرة جدًا لتحريكها."
 
-#: ekos/focus/focusdiagnosis.cpp:163
+#: ekos/focus/focusdiagnosis.cpp:165
 #, kde-format
 msgid "Raise the Focus exposure to %1 seconds"
 msgstr "ارفع تعريض التركيز إلى %1 ثانية"
 
-#: ekos/focus/focusdiagnosis.cpp:182
+#: ekos/focus/focusdiagnosis.cpp:184
 #, kde-format
 msgid "Bin the Focus camera 2x2"
 msgstr "اجمع بكسلات كاميرا التركيز 2x2"
 
-#: ekos/focus/focusdiagnosis.cpp:183
+#: ekos/focus/focusdiagnosis.cpp:185
 #, kde-format
 msgid "Binning collects more light per pixel, so fainter stars are detected."
 msgstr "يجمع تجميع البكسلات ضوءًا أكثر لكل بكسل، فتُكتشف نجوم أخفت."
 
-#: ekos/focus/focusdiagnosis.cpp:191
+#: ekos/focus/focusdiagnosis.cpp:193
 #, kde-format
 msgid "Move the focuser close to focus"
 msgstr "حرّك وحدة التركيز قريبًا من البؤرة"
 
-#: ekos/focus/focusdiagnosis.cpp:193
+#: ekos/focus/focusdiagnosis.cpp:195
 #, kde-format
 msgid ""
 "Point the telescope at a bright star, and loop short exposures from the "
 "Focus module."
 msgstr "وجّه المقراب نحو نجم ساطع، وكرّر تعريضات قصيرة من وحدة التركيز."
 
-#: ekos/focus/focusdiagnosis.cpp:194
+#: ekos/focus/focusdiagnosis.cpp:196
 #, kde-format
 msgid "Move the focuser in or out until the star is small and sharp."
 msgstr "حرّك وحدة التركيز للداخل أو للخارج حتى يصبح النجم صغيرًا وحادًا."
 
-#: ekos/focus/focusdiagnosis.cpp:195
+#: ekos/focus/focusdiagnosis.cpp:197
 #, kde-format
 msgid "Run autofocus again from there."
 msgstr "شغّل التركيز الآلي مجددًا من هناك."
 
-#: ekos/focus/focusdiagnosis.cpp:202
+#: ekos/focus/focusdiagnosis.cpp:204
 #, kde-format
 msgid "Run Focus Advisor"
 msgstr "شغّل مستشار التركيز"
 
-#: ekos/focus/focusdiagnosis.cpp:203
+#: ekos/focus/focusdiagnosis.cpp:205
 #, kde-format
 msgid ""
 "Focus Advisor finds the focus area and sets the step size, backlash and "
@@ -23323,14 +23323,14 @@ msgstr ""
 "يجد مستشار التركيز منطقة البؤرة ويضبط حجم الخطوة والارتخاء والمسح الزائد "
 "لوحدة التركيز هذه."
 
-#: ekos/focus/focusdiagnosis.cpp:234
+#: ekos/focus/focusdiagnosis.cpp:236
 #, kde-format
 msgid ""
 "The last good autofocus ended at %1. This run started at %2, %3 steps away."
 msgstr ""
 "انتهى آخر تركيز آلي جيد عند %1. بدأت هذه الجولة عند %2، بفارق %3 خطوات."
 
-#: ekos/focus/focusdiagnosis.cpp:236
+#: ekos/focus/focusdiagnosis.cpp:238
 #, kde-format
 msgid ""
 "The last good autofocus with filter %1 ended at %2. This run started at %3, "
@@ -23339,12 +23339,12 @@ msgstr ""
 "انتهى آخر تركيز آلي جيد بالمرشح %1 عند %2. بدأت هذه الجولة عند %3، بفارق %4 "
 "خطوات."
 
-#: ekos/focus/focusdiagnosis.cpp:239
+#: ekos/focus/focusdiagnosis.cpp:241
 #, kde-format
 msgid "It was %1 °C then."
 msgstr "كانت الحرارة %1 °C حينها."
 
-#: ekos/focus/focusdiagnosis.cpp:241
+#: ekos/focus/focusdiagnosis.cpp:243
 #, kde-format
 msgid ""
 "The Adaptive Focus settings of the filter move it by %1 steps for the change "
@@ -23353,17 +23353,17 @@ msgstr ""
 "تحرّك إعدادات التركيز التكيفي للمرشح بمقدار %1 خطوات بسبب تغيّر الحرارة "
 "والارتفاع منذ ذلك الحين: ينبغي أن تكون البؤرة قرب %2 الآن."
 
-#: ekos/focus/focusdiagnosis.cpp:245
+#: ekos/focus/focusdiagnosis.cpp:247
 #, kde-format
 msgid "Move the focuser to %1"
 msgstr "حرّك وحدة التركيز إلى %1"
 
-#: ekos/focus/focusdiagnosis.cpp:262
+#: ekos/focus/focusdiagnosis.cpp:264
 #, kde-format
 msgid "Correct the focuser backlash only once"
 msgstr "صحّح ارتخاء وحدة التركيز مرة واحدة فقط"
 
-#: ekos/focus/focusdiagnosis.cpp:263
+#: ekos/focus/focusdiagnosis.cpp:265
 #, kde-format
 msgid ""
 "The focuser driver corrects %1 steps of backlash, and AF Overscan adds %2 "
@@ -23372,7 +23372,7 @@ msgstr ""
 "يصحّح مشغّل وحدة التركيز %1 خطوات من الارتخاء، ويضيف المسح الزائد للتركيز "
 "الآلي %2 خطوات: يُصحّح الارتخاء مرتين."
 
-#: ekos/focus/focusdiagnosis.cpp:265
+#: ekos/focus/focusdiagnosis.cpp:267
 #, kde-format
 msgid ""
 "Keep one of the two: set the driver backlash to 0 and keep AF Overscan, or "
@@ -23381,17 +23381,17 @@ msgstr ""
 "أبقِ واحدًا من الاثنين: اضبط ارتخاء المشغّل على 0 وأبقِ المسح الزائد للتركيز "
 "الآلي، أو اضبط المسح الزائد للتركيز الآلي على 0 وأبقِ ارتخاء المشغّل."
 
-#: ekos/focus/focusdiagnosis.cpp:267
+#: ekos/focus/focusdiagnosis.cpp:269
 #, kde-format
 msgid "Both are in the Focus mechanics settings."
 msgstr "كلاهما في إعدادات ميكانيكا التركيز."
 
-#: ekos/focus/focusdiagnosis.cpp:283 ekos/focus/focusdiagnosis.cpp:723
+#: ekos/focus/focusdiagnosis.cpp:285 ekos/focus/focusdiagnosis.cpp:725
 #, kde-format
 msgid "Raise the maximum travel to %1 steps"
 msgstr "ارفع أقصى مدى حركة إلى %1 خطوات"
 
-#: ekos/focus/focusdiagnosis.cpp:284
+#: ekos/focus/focusdiagnosis.cpp:286
 #, kde-format
 msgid ""
 "A run of %1 steps out with steps of %2 needs %3 steps of travel, but the "
@@ -23400,198 +23400,198 @@ msgstr ""
 "تحتاج جولة بمقدار %1 خطوات للخارج بخطوات قدرها %2 إلى %3 خطوات من المدى، لكن "
 "أقصى مدى هو %4: تُقطع الجولة."
 
-#: ekos/focus/focusdiagnosis.cpp:304
+#: ekos/focus/focusdiagnosis.cpp:306
 #, kde-format
 msgid "Raise the initial step size to %1"
 msgstr "ارفع حجم الخطوة الأولي إلى %1"
 
-#: ekos/focus/focusdiagnosis.cpp:312
+#: ekos/focus/focusdiagnosis.cpp:314
 #, kde-format
 msgid "Check the sky and the seeing"
 msgstr "افحص السماء والرؤية"
 
-#: ekos/focus/focusdiagnosis.cpp:314
+#: ekos/focus/focusdiagnosis.cpp:316
 #, kde-format
 msgid "Check for clouds, haze or dew on the optics."
 msgstr "افحص وجود سحب أو ضباب أو ندى على البصريات."
 
-#: ekos/focus/focusdiagnosis.cpp:315
+#: ekos/focus/focusdiagnosis.cpp:317
 #, kde-format
 msgid "Check that wind does not shake the telescope."
 msgstr "تأكد أن الريح لا تهزّ المقراب."
 
-#: ekos/focus/focusdiagnosis.cpp:316
+#: ekos/focus/focusdiagnosis.cpp:318
 #, kde-format
 msgid ""
 "In poor seeing, use longer exposures so each measurement averages more of it."
 msgstr "في الرؤية الرديئة، استخدم تعريضات أطول ليأخذ كل قياس متوسطًا أكبر منها."
 
-#: ekos/focus/focusdiagnosis.cpp:326
+#: ekos/focus/focusdiagnosis.cpp:328
 #, kde-format
 msgid "No stars were found"
 msgstr "لم تُعثر على نجوم"
 
-#: ekos/focus/focusdiagnosis.cpp:327
+#: ekos/focus/focusdiagnosis.cpp:329
 #, kde-format
 msgid "Autofocus needs stars in the focus frame to measure."
 msgstr "يحتاج التركيز الآلي إلى نجوم في إطار التركيز للقياس."
 
-#: ekos/focus/focusdiagnosis.cpp:330
+#: ekos/focus/focusdiagnosis.cpp:332
 #, kde-format
 msgid "Autofocus did not converge"
 msgstr "لم يتقارب التركيز الآلي"
 
-#: ekos/focus/focusdiagnosis.cpp:331
+#: ekos/focus/focusdiagnosis.cpp:333
 #, kde-format
 msgid "Autofocus stopped after too many steps without finding the focus."
 msgstr "توقف التركيز الآلي بعد خطوات كثيرة دون العثور على البؤرة."
 
-#: ekos/focus/focusdiagnosis.cpp:334
+#: ekos/focus/focusdiagnosis.cpp:336
 #, kde-format
 msgid "The focuser did not move"
 msgstr "لم تتحرك وحدة التركيز"
 
-#: ekos/focus/focusdiagnosis.cpp:335
+#: ekos/focus/focusdiagnosis.cpp:337
 #, kde-format
 msgid "Autofocus asked the focuser to move, but the move failed."
 msgstr "طلب التركيز الآلي من وحدة التركيز أن تتحرك، لكن الحركة فشلت."
 
-#: ekos/focus/focusdiagnosis.cpp:338
+#: ekos/focus/focusdiagnosis.cpp:340
 #, kde-format
 msgid "The focus curve is a poor fit"
 msgstr "منحنى التركيز مطابقة رديئة"
 
-#: ekos/focus/focusdiagnosis.cpp:339
+#: ekos/focus/focusdiagnosis.cpp:341
 #, kde-format
 msgid "The measurements scatter too much around the fitted curve."
 msgstr "تتناثر القياسات كثيرًا حول المنحنى المطابق."
 
-#: ekos/focus/focusdiagnosis.cpp:342
+#: ekos/focus/focusdiagnosis.cpp:344
 #, kde-format
 msgid "The star size barely changed"
 msgstr "حجم النجم بالكاد تغيّر"
 
-#: ekos/focus/focusdiagnosis.cpp:343
+#: ekos/focus/focusdiagnosis.cpp:345
 #, kde-format
 msgid "The steps are too small to show a change in the star size."
 msgstr "الخطوات صغيرة جدًا لإظهار تغيّر في حجم النجم."
 
-#: ekos/focus/focusdiagnosis.cpp:346
+#: ekos/focus/focusdiagnosis.cpp:348
 #, kde-format
 msgid "The focuser reached its limit"
 msgstr "بلغ الضابط حدّه"
 
-#: ekos/focus/focusdiagnosis.cpp:347
+#: ekos/focus/focusdiagnosis.cpp:349
 #, kde-format
 msgid "Autofocus needed to move past the maximum travel or the focuser limits."
 msgstr "احتاج الضبط الآلي إلى تجاوز أقصى مدى حركة أو حدود الضابط."
 
-#: ekos/focus/focusdiagnosis.cpp:350
+#: ekos/focus/focusdiagnosis.cpp:352
 #, kde-format
 msgid "The measurements fluctuate"
 msgstr "القياسات متذبذبة"
 
-#: ekos/focus/focusdiagnosis.cpp:351
+#: ekos/focus/focusdiagnosis.cpp:353
 #, kde-format
 msgid "The star size went up and down too often to find a trend."
 msgstr "تغيّر حجم النجم صعودًا وهبوطًا مرات كثيرة جدًا للعثور على اتجاه."
 
-#: ekos/focus/focusdiagnosis.cpp:354
+#: ekos/focus/focusdiagnosis.cpp:356
 #, kde-format
 msgid "Autofocus is stuck"
 msgstr "الضبط الآلي عالق"
 
-#: ekos/focus/focusdiagnosis.cpp:355
+#: ekos/focus/focusdiagnosis.cpp:357
 #, kde-format
 msgid "Autofocus kept moving back and forth around the same positions."
 msgstr "ظل الضبط الآلي يتحرك ذهابًا وإيابًا حول المواضع نفسها."
 
-#: ekos/focus/focusdiagnosis.cpp:358
+#: ekos/focus/focusdiagnosis.cpp:360
 #, kde-format
 msgid "The tolerance is not valid"
 msgstr "السماحية غير صالحة"
 
-#: ekos/focus/focusdiagnosis.cpp:359
+#: ekos/focus/focusdiagnosis.cpp:361
 #, kde-format
 msgid "The tolerance of the autofocus algorithm is out of range."
 msgstr "سماحية خوارزمية الضبط الآلي خارج المدى."
 
-#: ekos/focus/focusdiagnosis.cpp:362
+#: ekos/focus/focusdiagnosis.cpp:364
 #, kde-format
 msgid "No focus curve could be fitted"
 msgstr "تعذّر ملاءمة منحنى ضبط"
 
-#: ekos/focus/focusdiagnosis.cpp:363
+#: ekos/focus/focusdiagnosis.cpp:365
 #, kde-format
 msgid "The measurements do not form a focus curve."
 msgstr "القياسات لا تشكّل منحنى ضبط."
 
-#: ekos/focus/focusdiagnosis.cpp:366
+#: ekos/focus/focusdiagnosis.cpp:368
 #, kde-format
 msgid "The focuser reported an error"
 msgstr "أبلغ الضابط عن خطأ"
 
-#: ekos/focus/focusdiagnosis.cpp:367
+#: ekos/focus/focusdiagnosis.cpp:369
 #, kde-format
 msgid "The focuser %1 stopped responding during autofocus."
 msgstr "توقف الضابط %1 عن الاستجابة أثناء الضبط الآلي."
 
-#: ekos/focus/focusdiagnosis.cpp:371 ekos/focus/focusdiagnosis.cpp:536
+#: ekos/focus/focusdiagnosis.cpp:373 ekos/focus/focusdiagnosis.cpp:538
 #, kde-format
 msgid "The filter wheel did not reach the focus filter."
 msgstr "لم تصل عجلة المرشحات إلى مرشح الضبط."
 
-#: ekos/focus/focusdiagnosis.cpp:375
+#: ekos/focus/focusdiagnosis.cpp:377
 #, kde-format
 msgid "A focus exposure timed out."
 msgstr "انتهت مهلة تعريض الضبط."
 
-#: ekos/focus/focusdiagnosis.cpp:379 ekos/focus/focusdiagnosis.cpp:522
+#: ekos/focus/focusdiagnosis.cpp:381 ekos/focus/focusdiagnosis.cpp:524
 #, kde-format
 msgid "A focus exposure failed."
 msgstr "فشل تعريض الضبط."
 
-#: ekos/focus/focusdiagnosis.cpp:382
+#: ekos/focus/focusdiagnosis.cpp:384
 #, kde-format
 msgid "No camera is available"
 msgstr "لا تتوفر كاميرا"
 
-#: ekos/focus/focusdiagnosis.cpp:383
+#: ekos/focus/focusdiagnosis.cpp:385
 #, kde-format
 msgid "Focus has no connected camera to capture with."
 msgstr "لا يملك الضبط كاميرا موصولة لالتقاط الصور بها."
 
-#: ekos/focus/focusdiagnosis.cpp:386
+#: ekos/focus/focusdiagnosis.cpp:388
 #, kde-format
 msgid "No focuser is available"
 msgstr "لا يتوفر ضابط"
 
-#: ekos/focus/focusdiagnosis.cpp:387
+#: ekos/focus/focusdiagnosis.cpp:389
 #, kde-format
 msgid "Focus has no connected focuser to move."
 msgstr "لا يملك الضبط ضابطًا موصولًا لتحريكه."
 
-#: ekos/focus/focusdiagnosis.cpp:390
+#: ekos/focus/focusdiagnosis.cpp:392
 #, kde-format
 msgid "The step size is too small"
 msgstr "حجم الخطوة صغير جدًا"
 
-#: ekos/focus/focusdiagnosis.cpp:391
+#: ekos/focus/focusdiagnosis.cpp:393
 #, kde-format
 msgid "The focuser moves by time, and the step is too short to move it."
 msgstr "يتحرك الضابط بحسب الزمن، والخطوة قصيرة جدًا لتحريكه."
 
-#: ekos/focus/focusdiagnosis.cpp:395
+#: ekos/focus/focusdiagnosis.cpp:397
 #, kde-format
 msgid "Autofocus cannot capture until the dust cap is open."
 msgstr "لا يمكن للضبط الآلي التقاط الصور حتى يُفتح غطاء الغبار."
 
-#: ekos/focus/focusdiagnosis.cpp:398
+#: ekos/focus/focusdiagnosis.cpp:400
 #, kde-format
 msgid "Autofocus never reached focus"
 msgstr "لم يبلغ الضبط الآلي الضبط أبدًا"
 
-#: ekos/focus/focusdiagnosis.cpp:400
+#: ekos/focus/focusdiagnosis.cpp:402
 #, kde-format
 msgid ""
 "The smallest stars of the run had an HFR of %1 pixels, %2 times the %3 "
@@ -23600,82 +23600,82 @@ msgstr ""
 "كان أصغر النجوم في التشغيل ذا HFR قدره %1 بكسل، أي %2 ضعف %3 بكسل من تشغيلات "
 "الضبط الآلي الجيدة الأخيرة، ولم يكن للتشغيل V."
 
-#: ekos/focus/focusdiagnosis.cpp:405
+#: ekos/focus/focusdiagnosis.cpp:407
 #, kde-format
 msgid "The stars stayed far larger than in focus, and the run had no V."
 msgstr "بقيت النجوم أكبر بكثير مما هي في الضبط، ولم يكن للتشغيل V."
 
-#: ekos/focus/focusdiagnosis.cpp:408
+#: ekos/focus/focusdiagnosis.cpp:410
 #, kde-format
 msgid "Autofocus failed"
 msgstr "فشل الضبط الآلي"
 
-#: ekos/focus/focusdiagnosis.cpp:436 ekos/guide/guidediagnosis.cpp:264
+#: ekos/focus/focusdiagnosis.cpp:438 ekos/guide/guidediagnosis.cpp:264
 #, kde-format
 msgid "Detail"
 msgstr "التفصيل"
 
-#: ekos/focus/focusdiagnosis.cpp:449
+#: ekos/focus/focusdiagnosis.cpp:451
 #, kde-format
 msgid "Last HFR"
 msgstr "آخر HFR"
 
-#: ekos/focus/focusdiagnosis.cpp:457
+#: ekos/focus/focusdiagnosis.cpp:459
 #, kde-format
 msgid "Algorithm"
 msgstr "الخوارزمية"
 
-#: ekos/focus/focusdiagnosis.cpp:458
+#: ekos/focus/focusdiagnosis.cpp:460
 #, kde-format
 msgid "Initial step size"
 msgstr "حجم الخطوة المبدئي"
 
-#: ekos/focus/focusdiagnosis.cpp:466
+#: ekos/focus/focusdiagnosis.cpp:468
 #, kde-format
 msgid "Smallest stars"
 msgstr "أصغر النجوم"
 
-#: ekos/focus/focusdiagnosis.cpp:469
+#: ekos/focus/focusdiagnosis.cpp:471
 #, kde-format
 msgid "In focus"
 msgstr "في الضبط"
 
-#: ekos/focus/focusdiagnosis.cpp:470
+#: ekos/focus/focusdiagnosis.cpp:472
 #, kde-format
 msgid "Larger than in focus"
 msgstr "أكبر مما في الضبط"
 
-#: ekos/focus/focusdiagnosis.cpp:472
+#: ekos/focus/focusdiagnosis.cpp:474
 #, kde-format
 msgid "Positions measured"
 msgstr "المواضع المقيسة"
 
-#: ekos/focus/focusdiagnosis.cpp:478
+#: ekos/focus/focusdiagnosis.cpp:480
 #, kde-format
 msgid "Maximum travel"
 msgstr "أقصى مدى حركة"
 
-#: ekos/focus/focusdiagnosis.cpp:483
+#: ekos/focus/focusdiagnosis.cpp:485
 #, kde-format
 msgid "Focuser range"
 msgstr "مدى ضابط البؤرة"
 
-#: ekos/focus/focusdiagnosis.cpp:503
+#: ekos/focus/focusdiagnosis.cpp:505
 #, kde-format
 msgid "Check the focuser"
 msgstr "افحص ضابط البؤرة"
 
-#: ekos/focus/focusdiagnosis.cpp:504
+#: ekos/focus/focusdiagnosis.cpp:506
 #, kde-format
 msgid "The focuser %1 stopped responding."
 msgstr "توقف ضابط البؤرة %1 عن الاستجابة."
 
-#: ekos/focus/focusdiagnosis.cpp:505
+#: ekos/focus/focusdiagnosis.cpp:507
 #, kde-format
 msgid "The focuser %1 did not move as asked."
 msgstr "لم يتحرك ضابط البؤرة %1 كما طُلب."
 
-#: ekos/focus/focusdiagnosis.cpp:506
+#: ekos/focus/focusdiagnosis.cpp:508
 #, kde-format
 msgid ""
 "Move the focuser in and out with the buttons of the Focus module, and check "
@@ -23683,7 +23683,7 @@ msgid ""
 msgstr ""
 "حرّك ضابط البؤرة للداخل والخارج بأزرار وحدة البؤرة، وتحقّق من تغيّر موضعه."
 
-#: ekos/focus/focusdiagnosis.cpp:507
+#: ekos/focus/focusdiagnosis.cpp:509
 #, kde-format
 msgid ""
 "Check the focuser cable and power. A USB port or hub that cannot supply "
@@ -23692,93 +23692,93 @@ msgstr ""
 "افحص كبل ضابط البؤرة والطاقة. منفذ USB أو موزّع لا يوفّر طاقة كافية يُعطّل "
 "المحرك."
 
-#: ekos/focus/focusdiagnosis.cpp:508
+#: ekos/focus/focusdiagnosis.cpp:510
 #, kde-format
 msgid "Check the maximum position and the limits set in the focuser driver."
 msgstr "افحص الموضع الأقصى والحدود المضبوطة في مشغّل ضابط البؤرة."
 
-#: ekos/focus/focusdiagnosis.cpp:509
+#: ekos/focus/focusdiagnosis.cpp:511
 #, kde-format
 msgid "Restart the focuser driver if it still does not move."
 msgstr "أعد تشغيل مشغّل ضابط البؤرة إن لم يتحرك بعد."
 
-#: ekos/focus/focusdiagnosis.cpp:521
+#: ekos/focus/focusdiagnosis.cpp:523
 #, kde-format
 msgid "A focus exposure of %1 seconds timed out."
 msgstr "انتهت مهلة تعريض البؤرة البالغ %1 ثانية."
 
-#: ekos/focus/focusdiagnosis.cpp:525
+#: ekos/focus/focusdiagnosis.cpp:527
 #, kde-format
 msgid ""
 "Take a test exposure from the Capture module, and restart the camera driver "
 "if it fails."
 msgstr "خُذ تعريضًا تجريبيًا من وحدة الالتقاط، وأعد تشغيل مشغّل الكاميرا إن فشل."
 
-#: ekos/focus/focusdiagnosis.cpp:538
+#: ekos/focus/focusdiagnosis.cpp:540
 #, kde-format
 msgid "Check that the filter selected for focus exists in the filter wheel."
 msgstr "تحقّق من وجود المرشّح المحدّد للبؤرة في عجلة المرشّحات."
 
-#: ekos/focus/focusdiagnosis.cpp:586
+#: ekos/focus/focusdiagnosis.cpp:588
 #, kde-format
 msgid "The frame has %1 round stars with a median HFR of %2 pixels."
 msgstr "يحتوي الإطار على %1 نجوم مستديرة بوسيط HFR قدره %2 بكسل."
 
-#: ekos/focus/focusdiagnosis.cpp:594
+#: ekos/focus/focusdiagnosis.cpp:596
 #, kde-format
 msgid "Only %1 stars were found in the focus frame."
 msgstr "عُثر على %1 نجوم فقط في إطار البؤرة."
 
-#: ekos/focus/focusdiagnosis.cpp:596
+#: ekos/focus/focusdiagnosis.cpp:598
 #, kde-format
 msgid "Check that the dust cap is open."
 msgstr "تحقّق من أن غطاء الغبار مفتوح."
 
-#: ekos/focus/focusdiagnosis.cpp:598 ekos/focus/focusdiagnosis.cpp:683
+#: ekos/focus/focusdiagnosis.cpp:600 ekos/focus/focusdiagnosis.cpp:685
 #, kde-format
 msgid "Check that the dust cap or cover is off."
 msgstr "تحقّق من إزالة غطاء الغبار أو الغطاء."
 
-#: ekos/focus/focusdiagnosis.cpp:600
+#: ekos/focus/focusdiagnosis.cpp:602
 #, kde-format
 msgid "Point the telescope at an area with more stars."
 msgstr "وجّه المقراب نحو منطقة فيها نجوم أكثر."
 
-#: ekos/focus/focusdiagnosis.cpp:610
+#: ekos/focus/focusdiagnosis.cpp:612
 #, kde-format
 msgid ""
 "The stars are rings, as stars are far from focus. Their median HFR is %1 "
 "pixels."
 msgstr "النجوم حلقات، لأنها بعيدة عن البؤرة. وسيط HFR لها %1 بكسل."
 
-#: ekos/focus/focusdiagnosis.cpp:612
+#: ekos/focus/focusdiagnosis.cpp:614
 #, kde-format
 msgid ""
 "The stars are flat discs, as stars are far from focus. Their median HFR is "
 "%1 pixels."
 msgstr "النجوم أقراص مسطّحة، لأنها بعيدة عن البؤرة. وسيط HFR لها %1 بكسل."
 
-#: ekos/focus/focusdiagnosis.cpp:620
+#: ekos/focus/focusdiagnosis.cpp:622
 #, kde-format
 msgid "Turn on Donut Buster"
 msgstr "شغّل كاسر الحلقات"
 
-#: ekos/focus/focusdiagnosis.cpp:621
+#: ekos/focus/focusdiagnosis.cpp:623
 #, kde-format
 msgid "Donut Buster measures defocused stars that look like rings."
 msgstr "يقيس كاسر الحلقات النجوم خارج البؤرة التي تبدو كحلقات."
 
-#: ekos/focus/focusdiagnosis.cpp:668
+#: ekos/focus/focusdiagnosis.cpp:670
 #, kde-format
 msgid "No stars were detected in a %1 second exposure."
 msgstr "لم تُكتشف نجوم في تعريض مدته %1 ثانية."
 
-#: ekos/focus/focusdiagnosis.cpp:682
+#: ekos/focus/focusdiagnosis.cpp:684
 #, kde-format
 msgid "No stars were found in the focus frame."
 msgstr "لم تُعثر على نجوم في إطار البؤرة."
 
-#: ekos/focus/focusdiagnosis.cpp:685
+#: ekos/focus/focusdiagnosis.cpp:687
 #, kde-format
 msgid ""
 "Check that the focuser is not far from focus: stars far from focus are too "
@@ -23787,12 +23787,12 @@ msgstr ""
 "تحقّق من أن ضابط البؤرة ليس بعيدًا عن البؤرة: النجوم البعيدة عن البؤرة خافتة "
 "جدًا للكشف عنها."
 
-#: ekos/focus/focusdiagnosis.cpp:706
+#: ekos/focus/focusdiagnosis.cpp:708
 #, kde-format
 msgid "Check the focuser for slip and backlash"
 msgstr "افحص ضابط البؤرة بحثًا عن الانزلاق والارتخاء"
 
-#: ekos/focus/focusdiagnosis.cpp:707
+#: ekos/focus/focusdiagnosis.cpp:709
 #, kde-format
 msgid ""
 "A focuser that slips under the weight of the camera, or has backlash, does "
@@ -23801,14 +23801,14 @@ msgstr ""
 "ضابط البؤرة الذي ينزلق تحت وزن الكاميرا، أو به ارتخاء، لا يبلغ المواضع التي "
 "تطلبها البؤرة الآلية."
 
-#: ekos/focus/focusdiagnosis.cpp:708
+#: ekos/focus/focusdiagnosis.cpp:710
 #, kde-format
 msgid ""
 "Tighten the focuser tension or lock screw, so it holds the weight of the "
 "camera."
 msgstr "أحكم شدّ برغي الشدّ أو القفل في ضابط البؤرة، ليتحمّل وزن الكاميرا."
 
-#: ekos/focus/focusdiagnosis.cpp:709
+#: ekos/focus/focusdiagnosis.cpp:711
 #, kde-format
 msgid ""
 "Measure the backlash and set it in the focuser driver or the Focus mechanics "
@@ -23817,12 +23817,12 @@ msgstr ""
 "قِس الارتخاء واضبطه في مشغّل ضابط البؤرة أو في إعدادات ميكانيكا البؤرة. يجد "
 "مستشار البؤرة قيمة مناسبة."
 
-#: ekos/focus/focusdiagnosis.cpp:710
+#: ekos/focus/focusdiagnosis.cpp:712
 #, kde-format
 msgid "Check that no cable drags on the focuser or the camera."
 msgstr "تحقّق من عدم سحب أي كبل على ضابط البؤرة أو الكاميرا."
 
-#: ekos/focus/focusdiagnosis.cpp:724
+#: ekos/focus/focusdiagnosis.cpp:726
 #, kde-format
 msgid ""
 "Autofocus may move at most %1 steps, and the focuser can move from %2 to %3."
@@ -23830,58 +23830,58 @@ msgstr ""
 "قد تتحرك البؤرة الآلية %1 خطوة على الأكثر، ويمكن لضابط البؤرة التحرك من %2 "
 "إلى %3."
 
-#: ekos/focus/focusdiagnosis.cpp:732
+#: ekos/focus/focusdiagnosis.cpp:734
 #, kde-format
 msgid "Autofocus started at %1 and needed to move past the limit."
 msgstr "بدأت البؤرة الآلية عند %1 واحتاجت إلى تجاوز الحد."
 
-#: ekos/focus/focusdiagnosis.cpp:739
+#: ekos/focus/focusdiagnosis.cpp:741
 #, kde-format
 msgid "Autofocus took too many steps: it likely started far from focus."
 msgstr ""
 "استغرقت البؤرة الآلية خطوات كثيرة جدًا: من المحتمل أنها بدأت بعيدة عن البؤرة."
 
-#: ekos/focus/focusdiagnosis.cpp:747
+#: ekos/focus/focusdiagnosis.cpp:749
 #, kde-format
 msgid "Steps of %1 do not change the star size enough to measure."
 msgstr "الخطوات بمقدار %1 لا تغيّر حجم النجم بما يكفي للقياس."
 
-#: ekos/focus/focusdiagnosis.cpp:759
+#: ekos/focus/focusdiagnosis.cpp:761
 #, kde-format
 msgid ""
 "Larger steps change the star size more than the noise of the measurements."
 msgstr "الخطوات الأكبر تغيّر حجم النجم أكثر من ضجيج القياسات."
 
-#: ekos/focus/focusdiagnosis.cpp:762 ekos/focus/focusdiagnosis.cpp:770
+#: ekos/focus/focusdiagnosis.cpp:764 ekos/focus/focusdiagnosis.cpp:772
 #, kde-format
 msgid "A longer exposure averages the seeing and gives steadier measurements."
 msgstr "التعريض الأطول يوازن الرؤية ويعطي قياسات أكثر ثباتًا."
 
-#: ekos/focus/focusdiagnosis.cpp:763 ekos/focus/focusdiagnosis.cpp:767
+#: ekos/focus/focusdiagnosis.cpp:765 ekos/focus/focusdiagnosis.cpp:769
 #, kde-format
 msgid "Clouds, poor seeing or wind make the measurements scatter."
 msgstr "الغيوم أو سوء الرؤية أو الرياح تجعل القياسات متشتتة."
 
-#: ekos/focus/focusdiagnosis.cpp:806
+#: ekos/focus/focusdiagnosis.cpp:808
 #, kde-format
 msgid ""
 "The stars got smaller toward %1, the lowest position measured: focus lies "
 "below it."
 msgstr "صغرت النجوم باتجاه %1، أدنى موضع قيس: البؤرة تقع دونه."
 
-#: ekos/focus/focusdiagnosis.cpp:808
+#: ekos/focus/focusdiagnosis.cpp:810
 #, kde-format
 msgid ""
 "The stars got smaller toward %1, the highest position measured: focus lies "
 "above it."
 msgstr "صغرت النجوم باتجاه %1، أعلى موضع قيس: البؤرة تقع فوقه."
 
-#: ekos/focus/focusdiagnosis.cpp:811
+#: ekos/focus/focusdiagnosis.cpp:813
 #, kde-format
 msgid "The run stayed too far from focus to tell which way focus lies."
 msgstr "بقي التشغيل بعيدًا جدًا عن البؤرة لتحديد اتجاهها."
 
-#: ekos/focus/focusdiagnosis.cpp:816
+#: ekos/focus/focusdiagnosis.cpp:818
 #, kde-format
 msgid ""
 "Steps of %1 barely change the star size this far from focus: larger steps "
@@ -23890,52 +23890,52 @@ msgstr ""
 "الخطوات بمقدار %1 بالكاد تغيّر حجم النجم على هذه المسافة من البؤرة: الخطوات "
 "الأكبر تصل إلى البؤرة أسرع."
 
-#: ekos/focus/focusdiagnosis.cpp:829
+#: ekos/focus/focusdiagnosis.cpp:831
 #, kde-format
 msgid "The camera and the focuser are connected."
 msgstr "الكاميرا والضابط موصولان."
 
-#: ekos/focus/focusdiagnosis.cpp:831
+#: ekos/focus/focusdiagnosis.cpp:833
 #, kde-format
 msgid "The focus frame has stars."
 msgstr "إطار البؤرة يحتوي على نجوم."
 
-#: ekos/focus/focusdiagnosis.cpp:1168
+#: ekos/focus/focusdiagnosis.cpp:1277
 #, kde-format
 msgid "Check the Focus log"
 msgstr "تحقق من سجل البؤرة"
 
-#: ekos/focus/focusdiagnosis.cpp:1171
+#: ekos/focus/focusdiagnosis.cpp:1280
 #, kde-format
 msgid ""
 "Check that the focus frame shows stars, and that they get smaller and larger "
 "as the focuser moves."
 msgstr "تحقق من أن إطار البؤرة يعرض نجومًا، وأنها تصغر وتكبر مع حركة الضابط."
 
-#: ekos/focus/focusdiagnosis.cpp:1172
+#: ekos/focus/focusdiagnosis.cpp:1281
 #, kde-format
 msgid ""
 "Enable Focus Logging in Setup Tab -> Logs to get details on the failure."
 msgstr "فعّل تسجيل البؤرة في تبويب الإعداد -> السجلات للحصول على تفاصيل الفشل."
 
-#: ekos/focus/focusdiagnosis.cpp:1202
+#: ekos/focus/focusdiagnosis.cpp:1311
 #, kde-format
 msgid "The focuser %1 is connected."
 msgstr "الضابط %1 موصول."
 
-#: ekos/focus/focusdiagnosis.cpp:1226
+#: ekos/focus/focusdiagnosis.cpp:1335
 #, kde-format
 msgid "Focus looks ready"
 msgstr "البؤرة تبدو جاهزة"
 
-#: ekos/focus/focusdiagnosis.cpp:1227
+#: ekos/focus/focusdiagnosis.cpp:1336
 #, kde-format
 msgid "No problems were found in the Focus setup."
 msgstr "لم توجد مشكلات في إعداد البؤرة."
 
 #. i18n: ectx: property (text), widget (QTableWidget, tableWidget)
 #: ekos/focus/focushfrvplot.cpp:44 fitsviewer/fitsheaderdialog.ui:53
-#: fitsviewer/fitstab.cpp:469
+#: fitsviewer/fitstab.cpp:701
 #, kde-format
 msgid "Value"
 msgstr "قيمة"
@@ -28697,7 +28697,7 @@ msgid "Failed to find any suitable guide stars. Aborting..."
 msgstr "فشل في إيجاد أي نجوم دليل مناسبة. ألغِ العملية..."
 
 #. i18n: ectx: property (text), widget (QRadioButton, magnitudeR)
-#: ekos/guide/manualdither.ui:22 fitsviewer/fitstab.cpp:831
+#: ekos/guide/manualdither.ui:22 fitsviewer/fitstab.cpp:1052
 #: kstarslite/qml/dialogs/DetailsDialog.qml:138
 #, kde-format, kde-kuit-format
 msgid "Magnitude"
@@ -30284,12 +30284,12 @@ msgctxt "@title:window"
 msgid "Ekos"
 msgstr "ايكوس"
 
-#: ekos/manager.cpp:1330 ekos/manager.cpp:1355
+#: ekos/manager.cpp:1337 ekos/manager.cpp:1362
 #, kde-format
 msgid "Ekos requires at least one Camera to operate."
 msgstr "يتطلب إكوس كاميرا واحدة على الأقل للعمل."
 
-#: ekos/manager.cpp:1418
+#: ekos/manager.cpp:1427
 #, kde-format
 msgid ""
 "Ekos detected that PTP Camera is running and may prevent a Canon or Nikon "
@@ -30298,17 +30298,17 @@ msgstr ""
 "اكتشف إكوس أن كاميرا PTP تعمل وقد تمنع كاميرا كانون أو نيكون من الاتصال "
 "بإكوس. هل تريد إنهاء كاميرا PTP الآن؟"
 
-#: ekos/manager.cpp:1419
+#: ekos/manager.cpp:1428
 #, kde-format
 msgid "PTP Camera"
 msgstr "كاميرا PTP"
 
-#: ekos/manager.cpp:1433
+#: ekos/manager.cpp:1442
 #, kde-format
 msgid "Starting INDI services..."
 msgstr "بدء خدمات INDI..."
 
-#: ekos/manager.cpp:1464
+#: ekos/manager.cpp:1473
 #, kde-format
 msgid ""
 "Ekos detected an instance of INDI server running. Do you wish to shut down "
@@ -30318,47 +30318,47 @@ msgstr ""
 "النسخة الحالية قبل بدء واحدة جديدة؟"
 
 #. i18n: ectx: property (title), widget (QGroupBox, indiServerGroup)
-#: ekos/manager.cpp:1466 indi/opsindi.ui:248
+#: ekos/manager.cpp:1475 indi/opsindi.ui:248
 #, kde-format
 msgid "INDI Server"
 msgstr "خادوم INDI"
 
-#: ekos/manager.cpp:1481
+#: ekos/manager.cpp:1490
 #, kde-format
 msgid "Connecting to remote INDI server at %1 on port %2 ..."
 msgstr "اتصال بخادوم INDI البعيد في %1 على المنفذ %2 ..."
 
-#: ekos/manager.cpp:1502
+#: ekos/manager.cpp:1511
 #, kde-format
 msgid "Failed to start profile on remote INDI Web Manager."
 msgstr "فشل في بدء تشكيلة على مدير الويب لـ INDI البعيد."
 
-#: ekos/manager.cpp:1506
+#: ekos/manager.cpp:1515
 #, kde-format
 msgid "Starting profile on remote INDI Web Manager..."
 msgstr "بدء تشكيلة على مدير الويب لـ INDI البعيد..."
 
-#: ekos/manager.cpp:1519
+#: ekos/manager.cpp:1528
 #, kde-format
 msgid "Establishing communication with remote INDI Web Manager..."
 msgstr "إنشاء اتصال مع مدير الويب لـ INDI البعيد..."
 
-#: ekos/manager.cpp:1538
+#: ekos/manager.cpp:1547
 #, kde-format
 msgid "Error: INDI Web Manager is not online at %1:%2"
 msgstr "خطأ: مدير الويب لـ INDI ليس متصلًا عند %1:%2"
 
-#: ekos/manager.cpp:1579
+#: ekos/manager.cpp:1588
 #, kde-format
 msgid "INDI services started on port %1."
 msgstr "بدأت خدمات INDI على المنفذ %1."
 
-#: ekos/manager.cpp:1582
+#: ekos/manager.cpp:1591
 #, kde-format
 msgid "INDI services started on port %1. Please connect devices."
 msgstr "بدأت خدمات INDI على المنفذ %1. وصل الأجهزة."
 
-#: ekos/manager.cpp:1587
+#: ekos/manager.cpp:1596
 #, kde-format
 msgid ""
 "INDI services started. Connection to remote INDI server %1:%2 is successful. "
@@ -30366,33 +30366,33 @@ msgid ""
 msgstr ""
 "بدأت خدمات INDI. نجح الاتصال بخادوم INDI البعيد %1:%2. انتظر الأجهزة..."
 
-#: ekos/manager.cpp:1619
+#: ekos/manager.cpp:1628
 #, kde-format
 msgid "Failed to connect to local INDI server %1:%2"
 msgstr "فشل الاتصال بخادوم INDI المحلي %1:%2"
 
-#: ekos/manager.cpp:1621
+#: ekos/manager.cpp:1630
 #, kde-format
 msgid "Failed to connect to remote INDI server %1:%2"
 msgstr "فشل الاتصال بخادوم INDI البعيد %1:%2"
 
-#: ekos/manager.cpp:1634
+#: ekos/manager.cpp:1643
 #, kde-format
 msgid "Lost connection to local INDI server %1:%2"
 msgstr "فقد الاتصال بخادوم INDI المحلي %1:%2"
 
-#: ekos/manager.cpp:1636
+#: ekos/manager.cpp:1645
 #, kde-format
 msgid "Lost connection to remote INDI server %1:%2"
 msgstr "فقد الاتصال بخادوم INDI البعيد %1:%2"
 
-#: ekos/manager.cpp:1703
+#: ekos/manager.cpp:1712
 #, kde-format
 msgid ""
 "Failed to connect to %1. Please ensure device is connected and powered on."
 msgstr "فشل الاتصال بـ %1. تأكد من أن الجهاز موصول ومزود بالطاقة."
 
-#: ekos/manager.cpp:1705
+#: ekos/manager.cpp:1714
 #, kde-format
 msgid ""
 "Failed to connect to \n"
@@ -30403,7 +30403,7 @@ msgstr ""
 "%1\n"
 "تأكد من أن كل جهاز موصول ومزود بالطاقة."
 
-#: ekos/manager.cpp:1744
+#: ekos/manager.cpp:1753
 #, kde-format
 msgid ""
 "Unable to establish:\n"
@@ -30414,13 +30414,13 @@ msgstr ""
 "%1\n"
 "تأكد من أن الجهاز موصول ومزود بالطاقة."
 
-#: ekos/manager.cpp:1748 ekos/manager.cpp:1756 ekos/manager.cpp:1789
-#: ekos/manager.cpp:1797
+#: ekos/manager.cpp:1757 ekos/manager.cpp:1765 ekos/manager.cpp:1790
+#: ekos/manager.cpp:1798
 #, kde-format
 msgid "Ekos startup error"
 msgstr "خطأ بدء تشغيل إكوس"
 
-#: ekos/manager.cpp:1752
+#: ekos/manager.cpp:1761
 #, kde-format
 msgid ""
 "Unable to establish the following devices:\n"
@@ -30431,7 +30431,7 @@ msgstr ""
 "%1\n"
 "تأكد من أن كل جهاز موصول ومزود بالطاقة."
 
-#: ekos/manager.cpp:1785
+#: ekos/manager.cpp:1786
 #, kde-format
 msgid ""
 "Unable to remotely establish:\n"
@@ -30442,7 +30442,7 @@ msgstr ""
 "%1\n"
 "تأكد من أن الجهاز موصول ومزود بالطاقة."
 
-#: ekos/manager.cpp:1793
+#: ekos/manager.cpp:1794
 #, kde-format
 msgid ""
 "Unable to remotely establish the following devices:\n"
@@ -30453,32 +30453,32 @@ msgstr ""
 "%1\n"
 "تأكد من أن كل جهاز موصول ومزود بالطاقة."
 
-#: ekos/manager.cpp:1886
+#: ekos/manager.cpp:1887
 #, kde-format
 msgid "Connecting INDI devices..."
 msgstr "ربط أجهزة INDI..."
 
-#: ekos/manager.cpp:1905
+#: ekos/manager.cpp:1906
 #, kde-format
 msgid "Disconnecting INDI devices..."
 msgstr "قطع ربط أجهزة INDI..."
 
-#: ekos/manager.cpp:1945
+#: ekos/manager.cpp:1946
 #, kde-format
 msgid "INDI services stopped."
 msgstr "أوقفت خدمات INDI."
 
-#: ekos/manager.cpp:2023
+#: ekos/manager.cpp:2024
 #, kde-format
 msgid "Remote devices established."
 msgstr "أجهزة بعيدة أنشئت."
 
-#: ekos/manager.cpp:2025
+#: ekos/manager.cpp:2026
 #, kde-format
 msgid "Remote devices established. Please connect devices."
 msgstr "أجهزة بعيدة أنشئت. وصل الأجهزة."
 
-#: ekos/manager.cpp:2089
+#: ekos/manager.cpp:2090
 #, kde-format
 msgid ""
 "%1 failed to connect.\n"
@@ -30487,118 +30487,118 @@ msgstr ""
 "فشل %1 في الاتصال.\n"
 "تأكد من أن الجهاز موصول ومزود بالطاقة."
 
-#: ekos/manager.cpp:2096
+#: ekos/manager.cpp:2097
 #, kde-format
 msgid "%1 is disconnected."
 msgstr "فُصل %1."
 
-#: ekos/manager.cpp:2116 ekos/manager.cpp:2125 ekos/manager.cpp:2158
+#: ekos/manager.cpp:2117 ekos/manager.cpp:2126 ekos/manager.cpp:2159
 #: indi/indistd.cpp:837
 #, kde-format
 msgid "%1 is online."
 msgstr "%1 على الخط"
 
-#: ekos/manager.cpp:2133
+#: ekos/manager.cpp:2134
 #, kde-format
 msgid "%1 filter is online."
 msgstr "مرشح %1 متصل."
 
-#: ekos/manager.cpp:2142
+#: ekos/manager.cpp:2143
 #, kde-format
 msgid "%1 focuser is online."
 msgstr "مكثف %1 متصل."
 
-#: ekos/manager.cpp:2149
+#: ekos/manager.cpp:2150
 #, kde-format
 msgid "Rotator %1 is online."
 msgstr "مدورة %1 متصلة."
 
-#: ekos/manager.cpp:2165
+#: ekos/manager.cpp:2166
 #, kde-format
 msgid "%1 Weather is online."
 msgstr "طقس %1 متصل."
 
-#: ekos/manager.cpp:2172
+#: ekos/manager.cpp:2173
 #, kde-format
 msgid "%1 GPS is online."
 msgstr "نظام تحديد المواقع %1 متصل."
 
-#: ekos/manager.cpp:2179
+#: ekos/manager.cpp:2180
 #, kde-format
 msgid "%1 PAC is online."
 msgstr "مصحح المحاذاة القطبية %1 متصل."
 
-#: ekos/manager.cpp:2188
+#: ekos/manager.cpp:2189
 #, kde-format
 msgid "%1 Dust cap is online."
 msgstr "غطاء الغبار %1 متصل."
 
-#: ekos/manager.cpp:2195
+#: ekos/manager.cpp:2196
 #, kde-format
 msgid "%1 Light box is online."
 msgstr "صندوق الإضاءة %1 متصل."
 
-#: ekos/manager.cpp:2340
+#: ekos/manager.cpp:2341
 #, kde-format
 msgid "%1 is offline."
 msgstr "فُصل %1."
 
-#: ekos/manager.cpp:3050
+#: ekos/manager.cpp:3051
 #, kde-format
 msgid "Guider port from %1 is ready."
 msgstr "منفذ دليل من %1 جاهز."
 
-#: ekos/manager.cpp:3316
+#: ekos/manager.cpp:3317
 #, kde-format
 msgid "Are you sure you want to delete the profile?"
 msgstr "هل أنت متأكد من رغبتك في حذف التشكيلة؟"
 
-#: ekos/manager.cpp:3317
+#: ekos/manager.cpp:3318
 #, kde-format
 msgid "Confirm Delete"
 msgstr "أكّد الحذف"
 
-#: ekos/manager.cpp:3369
+#: ekos/manager.cpp:3370
 #, kde-format
 msgid "Site location updated to %1."
 msgstr "حدث موقع الموقع إلى %1."
 
-#: ekos/manager.cpp:3371
+#: ekos/manager.cpp:3372
 #, kde-format
 msgid "Failed to update site location to %1. City not found."
 msgstr "فشل في تحديث موقع الموقع إلى %1. لم أجد المدينة."
 
-#: ekos/manager.cpp:3644
+#: ekos/manager.cpp:3645
 #, kde-format
 msgid "Enabling debug logging for %1..."
 msgstr "تفعيل تسجيل تصحيح لـ %1..."
 
-#: ekos/manager.cpp:3652
+#: ekos/manager.cpp:3653
 #, kde-format
 msgid "Disabling debug logging for %1..."
 msgstr "تعطيل تسجيل تصحيح لـ %1..."
 
-#: ekos/manager.cpp:3680
+#: ekos/manager.cpp:3681
 #, kde-format
 msgid "Re-enabling debug logging for %1..."
 msgstr "إعادة تفعيل تسجيل تصحيح لـ %1..."
 
-#: ekos/manager.cpp:3692
+#: ekos/manager.cpp:3693
 #, kde-format
 msgid "Re-disabling debug logging for %1..."
 msgstr "إعادة تعطيل تسجيل تصحيح لـ %1..."
 
-#: ekos/manager.cpp:4556
+#: ekos/manager.cpp:4557
 #, kde-format
 msgid "Preview source set to external"
 msgstr "اضبط مصدر المعاينة إلى خارجي"
 
-#: ekos/manager.cpp:4563
+#: ekos/manager.cpp:4564
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr "أعد ضبط مصدر المعاينة إلى داخلي"
 
-#: ekos/manager.cpp:4570
+#: ekos/manager.cpp:4571
 #, kde-format
 msgid "Received external preview file"
 msgstr "استلم ملف معاينة خارجي"
@@ -33818,7 +33818,7 @@ msgstr "كرر &حتى الإنهاء"
 msgid "Create scheduler jobs to execute the mosaic plan"
 msgstr "أنشئ مهام المُجدول لتنفيذ خطة الفسيفساء"
 
-#: ekos/scheduler/framingassistantui.cpp:229 fitsviewer/fitsview.cpp:960
+#: ekos/scheduler/framingassistantui.cpp:229 fitsviewer/fitsview.cpp:961
 #, kde-format
 msgctxt "%1 is the value, % is the percent sign"
 msgid "%1%"
@@ -37480,7 +37480,7 @@ msgstr "أحمر-أخضر-أخضر-أزرق"
 #. i18n: ectx: property (windowTitle), widget (QDialog, CatalogObjectUI)
 #. i18n: ectx: property (windowTitle), widget (QDialog, fitsHeaderDialog)
 #: fitsviewer/catalogobject.ui:14 fitsviewer/fitsheaderdialog.ui:14
-#: fitsviewer/fitstab.cpp:174 fitsviewer/fitsviewer.cpp:168
+#: fitsviewer/fitstab.cpp:362 fitsviewer/fitsviewer.cpp:189
 #, kde-format
 msgid "FITS Header"
 msgstr "ترويسة FITS"
@@ -37787,8 +37787,8 @@ msgid "Y Offset:"
 msgstr "إزاحة ص:"
 
 #. i18n: ectx: property (text), widget (QLineEdit, statusEdit)
-#: fitsviewer/fitsdebayer.ui:63 fitsviewer/fitsviewer.cpp:610
-#: fitsviewer/fitsviewer.cpp:1878
+#: fitsviewer/fitsdebayer.ui:63 fitsviewer/fitsviewer.cpp:639
+#: fitsviewer/fitsviewer.cpp:2103
 #, kde-format
 msgid "Ready."
 msgstr "جاهز."
@@ -37926,8 +37926,8 @@ msgstr ""
 "td><td>%4</td></tr></table>"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, FITSHistogramUI)
-#: fitsviewer/fitshistogramui.ui:32 fitsviewer/fitstab.cpp:171
-#: fitsviewer/fitsviewer.cpp:126
+#: fitsviewer/fitshistogramui.ui:32 fitsviewer/fitstab.cpp:359
+#: fitsviewer/fitsviewer.cpp:135
 #, kde-format
 msgid "Histogram"
 msgstr "المدرج التكراري"
@@ -38616,17 +38616,17 @@ msgstr "ابحث آليًا عن معلمة التمديد."
 msgid "Cycle through stretch presets."
 msgstr "تنقل بين إعدادات التمديد المسبقة."
 
-#: fitsviewer/fitstab.cpp:39
+#: fitsviewer/fitstab.cpp:49
 #, kde-format
 msgid "Stopping..."
 msgstr "يوقف..."
 
-#: fitsviewer/fitstab.cpp:73
+#: fitsviewer/fitstab.cpp:83
 #, kde-format
 msgid "Save Changes to FITS?"
 msgstr "حفظ التغييرات إلى FITS?"
 
-#: fitsviewer/fitstab.cpp:74
+#: fitsviewer/fitstab.cpp:84
 #, kde-format
 msgid ""
 "The current FITS file has unsaved changes.  Would you like to save before "
@@ -38635,49 +38635,49 @@ msgstr "ملف FITS الحالي غير محفوظ. هل تريد حفظ الم�
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, LiveStackingUI)
 #. i18n: ectx: property (windowTitle), widget (QDialog, PlateSolveUI)
-#: fitsviewer/fitstab.cpp:151 fitsviewer/livestacking.ui:26
+#: fitsviewer/fitstab.cpp:339 fitsviewer/livestacking.ui:26
 #: fitsviewer/platesolve.ui:14
 #, kde-format
 msgid "Plate Solving"
 msgstr "حل اللوحة"
 
-#: fitsviewer/fitstab.cpp:155
+#: fitsviewer/fitstab.cpp:343
 #, kde-format
 msgid "Catalog Objects"
 msgstr "أجرام الفهرس"
 
-#: fitsviewer/fitstab.cpp:167
+#: fitsviewer/fitstab.cpp:355
 #, kde-format
 msgid "Live Stacking"
 msgstr "التكديس المباشر"
 
-#: fitsviewer/fitstab.cpp:180
+#: fitsviewer/fitstab.cpp:368
 #, kde-format
 msgid "Recent Images"
 msgstr "الصور الحديثة"
 
-#: fitsviewer/fitstab.cpp:481
+#: fitsviewer/fitstab.cpp:713
 #, kde-format
 msgctxt "Red"
 msgid "R"
 msgstr "أ"
 
-#: fitsviewer/fitstab.cpp:645
+#: fitsviewer/fitstab.cpp:872
 #, kde-format
 msgid "%1 / %2 Simbad objects loaded"
 msgstr "%1 / %2 من أجرام سيمباد مُحمّلة"
 
-#: fitsviewer/fitstab.cpp:660
+#: fitsviewer/fitstab.cpp:881
 #, kde-format
 msgid "Simbad query in progress..."
 msgstr "استعلام سيمباد جارٍ..."
 
-#: fitsviewer/fitstab.cpp:822
+#: fitsviewer/fitstab.cpp:1043
 #, kde-format
 msgid "Num"
 msgstr "رقم"
 
-#: fitsviewer/fitstab.cpp:823
+#: fitsviewer/fitstab.cpp:1044
 #, kde-format
 msgid "CDS Portal"
 msgstr "بوابة CDS"
@@ -38685,64 +38685,64 @@ msgstr "بوابة CDS"
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_FitsCatalog)
 #. i18n: ectx: property (text), widget (QPushButton, searchSimbad)
 #. i18n: ectx: property (text), widget (QPushButton, searchSimbad2)
-#: fitsviewer/fitstab.cpp:824 fitsviewer/opsfits.ui:445
+#: fitsviewer/fitstab.cpp:1045 fitsviewer/opsfits.ui:445
 #: tools/imagingplanner.ui:1377 tools/imagingplanner.ui:1714
 #, kde-format
 msgid "Simbad"
 msgstr "سيمباد"
 
-#: fitsviewer/fitstab.cpp:825
+#: fitsviewer/fitstab.cpp:1046
 #, kde-format
 msgid "NED"
 msgstr "NED"
 
-#: fitsviewer/fitstab.cpp:827
+#: fitsviewer/fitstab.cpp:1048
 #, kde-format
 msgid "Type Code"
 msgstr "رمز النوع"
 
-#: fitsviewer/fitstab.cpp:828
+#: fitsviewer/fitstab.cpp:1049
 #, kde-format
 msgid "Type Label"
 msgstr "لصيقة النوع"
 
-#: fitsviewer/fitstab.cpp:830 kstarslite/qml/dialogs/DetailsDialog.qml:143
+#: fitsviewer/fitstab.cpp:1051 kstarslite/qml/dialogs/DetailsDialog.qml:143
 #, kde-format, kde-kuit-format
 msgid "Distance"
 msgstr "المسافة"
 
-#: fitsviewer/fitstab.cpp:832 fitsviewer/fitsviewer.cpp:1649
+#: fitsviewer/fitstab.cpp:1053 fitsviewer/fitsviewer.cpp:1876
 #: kstarslite/qml/dialogs/DetailsDialog.qml:153 tools/imagingplanner.cpp:86
 #, kde-format, kde-kuit-format
 msgid "Size"
 msgstr "الحجم"
 
-#: fitsviewer/fitstab.cpp:837
+#: fitsviewer/fitstab.cpp:1058
 #, kde-format
 msgid "Item reference number"
 msgstr "رقم مرجع العنصر"
 
-#: fitsviewer/fitstab.cpp:838
+#: fitsviewer/fitstab.cpp:1059
 #, kde-format
 msgid "Double click to launch CDS Portal browser"
 msgstr "انقر نقرًا مزدوجًا لفتح متصفح بوابة CDS"
 
-#: fitsviewer/fitstab.cpp:840
+#: fitsviewer/fitstab.cpp:1061
 #, kde-format
 msgid "Double click to launch Simbad browser"
 msgstr "انقر نقرًا مزدوجًا لفتح متصفح سيمباد"
 
-#: fitsviewer/fitstab.cpp:841
+#: fitsviewer/fitstab.cpp:1062
 #, kde-format
 msgid "Double click to launch NED browser"
 msgstr "انقر نقرًا مزدوجًا لفتح متصفح NED"
 
-#: fitsviewer/fitstab.cpp:842
+#: fitsviewer/fitstab.cpp:1063
 #, kde-format
 msgid "Catalog Object"
 msgstr "جرم الفهرس"
 
-#: fitsviewer/fitstab.cpp:844
+#: fitsviewer/fitstab.cpp:1065
 #, kde-format
 msgid ""
 "Object Type Code. Double click to launch Object Type Filter.\n"
@@ -38753,7 +38753,7 @@ msgstr ""
 "\n"
 "اطلع على https://simbad.cds.unistra.fr/guide/otypes.htx للمزيد من التفاصيل"
 
-#: fitsviewer/fitstab.cpp:847
+#: fitsviewer/fitstab.cpp:1068
 #, kde-format
 msgid ""
 "Object Type Label. Double click to launch Object Type Filter.\n"
@@ -38764,270 +38764,276 @@ msgstr ""
 "\n"
 "اطلع على https://simbad.cds.unistra.fr/guide/otypes.htx للمزيد من التفاصيل"
 
-#: fitsviewer/fitstab.cpp:849
+#: fitsviewer/fitstab.cpp:1070
 #, kde-format
 msgid "Object coordinates"
 msgstr "إحداثيات الجرم"
 
-#: fitsviewer/fitstab.cpp:850
+#: fitsviewer/fitstab.cpp:1071
 #, kde-format
 msgid "Object distance in arcmins from the search center"
 msgstr "مسافة الجرم بالدقائق القوسية عن مركز البحث"
 
-#: fitsviewer/fitstab.cpp:852
+#: fitsviewer/fitstab.cpp:1073
 #, kde-format
 msgid "Object V magnitude"
 msgstr "قدر الجرم V"
 
-#: fitsviewer/fitstab.cpp:853
+#: fitsviewer/fitstab.cpp:1074
 #, kde-format
 msgid "Object major coordinate size in arcsmins"
 msgstr "حجم الإحداثي الرئيسي للجرم بالدقائق القوسية"
 
-#: fitsviewer/fitstab.cpp:942
+#: fitsviewer/fitstab.cpp:1163
 #, kde-format
 msgid "RAM"
 msgstr "الذّاكرة العشوائيّة"
 
-#: fitsviewer/fitstab.cpp:1329 fitsviewer/fitstab.cpp:1474
+#: fitsviewer/fitstab.cpp:1550 fitsviewer/fitstab.cpp:1695
 #, kde-format
 msgctxt "@title:window"
 msgid "%1"
 msgstr "%1"
 
-#: fitsviewer/fitstab.cpp:1460
+#: fitsviewer/fitstab.cpp:1681
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Alignment Sub"
 msgstr "اختر صورة المواءمة الفرعية"
 
-#: fitsviewer/fitstab.cpp:1578 fitsviewer/fitstab.cpp:1582
+#: fitsviewer/fitstab.cpp:1822 fitsviewer/fitstab.cpp:1826
 #, kde-format
 msgctxt "@title:window"
 msgid "Save FITS"
 msgstr "احفظ FITS"
 
-#: fitsviewer/fitstab.cpp:1614
+#: fitsviewer/fitstab.cpp:1858
 #, kde-format
 msgid "Image save error: %1"
 msgstr "خطأ حفظ الصورة: %1"
 
-#: fitsviewer/fitstab.cpp:1614
+#: fitsviewer/fitstab.cpp:1858
 #, kde-format
 msgid "Image Save"
 msgstr "حفظ الصورة"
 
-#: fitsviewer/fitstab.cpp:1618
+#: fitsviewer/fitstab.cpp:1862
 #, kde-format
 msgid "File saved to %1"
 msgstr "حُفظ الملف في %1"
 
-#: fitsviewer/fitstab.cpp:1736
+#: fitsviewer/fitstab.cpp:1980
 #, kde-format
 msgid "RGB"
 msgstr "ح‌خ‌ز"
 
-#: fitsviewer/fitstab.cpp:1736
+#: fitsviewer/fitstab.cpp:1980
 #, kde-format
 msgid "LRGB"
 msgstr "لوم أحمر أخضر أزرق"
 
-#: fitsviewer/fitstab.cpp:1918
+#: fitsviewer/fitstab.cpp:2162
 #, kde-format
 msgid "(%1) Stopped Watching"
 msgstr "أوقف (%1) المراقبة"
 
-#: fitsviewer/fitstab.cpp:1919
+#: fitsviewer/fitstab.cpp:2163
 #, kde-format
 msgid "(%1) Watching"
 msgstr "(%1) يراقب"
 
-#: fitsviewer/fitstab.cpp:1920 fitsviewer/fitstab.cpp:1926
+#: fitsviewer/fitstab.cpp:2164 fitsviewer/fitstab.cpp:2170
 #, kde-format
 msgid "%1 %2"
 msgstr "%1 %2"
 
-#: fitsviewer/fitstab.cpp:1924
+#: fitsviewer/fitstab.cpp:2168
 #, kde-format
 msgid "(%1) Stopped"
 msgstr "(%1) متوقف"
 
-#: fitsviewer/fitstab.cpp:1925
+#: fitsviewer/fitstab.cpp:2169
 #, kde-format
 msgid "(%1)"
 msgstr "(%1)"
 
-#: fitsviewer/fitsview.cpp:705 fitsviewer/fitsview.cpp:716
+#: fitsviewer/fitsview.cpp:706 fitsviewer/fitsview.cpp:717
 #, kde-format
 msgid "Rescaling image failed."
 msgstr "فشل تغيير مقياس الصورة."
 
-#: fitsviewer/fitsview.cpp:970
+#: fitsviewer/fitsview.cpp:971
 #, kde-format
 msgid "Cannot zoom in further due to active limited resources mode."
 msgstr "لا أستطيع التكبير أكثر بسبب وضع الموارد المحدودة النشط."
 
-#: fitsviewer/fitsview.cpp:2121
+#: fitsviewer/fitsview.cpp:2122
 #, kde-format
 msgctxt "North Celestial Pole"
 msgid "NCP"
 msgstr "ق.س.ش"
 
-#: fitsviewer/fitsview.cpp:2138
+#: fitsviewer/fitsview.cpp:2139
 #, kde-format
 msgctxt "South Celestial Pole"
 msgid "SCP"
 msgstr "ق.س.ج"
 
-#: fitsviewer/fitsview.cpp:2609
+#: fitsviewer/fitsview.cpp:2610
 #, kde-format
 msgid "Finding stars..."
 msgstr "إيجاد النجوم..."
 
-#: fitsviewer/fitsview.cpp:2942
+#: fitsviewer/fitsview.cpp:2959
 #, kde-format
 msgid "Zoom In"
 msgstr "قرّب"
 
-#: fitsviewer/fitsview.cpp:2945
+#: fitsviewer/fitsview.cpp:2962
 #, kde-format
 msgid "Zoom Out"
 msgstr "بعّد"
 
-#: fitsviewer/fitsview.cpp:2948
+#: fitsviewer/fitsview.cpp:2965
 #, kde-format
 msgid "Default Zoom"
 msgstr "الحجم المبدئي"
 
-#: fitsviewer/fitsview.cpp:2951
+#: fitsviewer/fitsview.cpp:2968
 #, kde-format
 msgid "Zoom to Fit"
 msgstr "لائم التقريب"
 
-#: fitsviewer/fitsview.cpp:2954
+#: fitsviewer/fitsview.cpp:2971
 #, kde-format
 msgid "Toggle Stretch"
 msgstr "بدّل التمديد"
 
-#: fitsviewer/fitsview.cpp:2962 fitsviewer/fitsviewer.cpp:243
+#: fitsviewer/fitsview.cpp:2979 fitsviewer/fitsviewer.cpp:264
 #, kde-format
 msgid "Show Cross Hairs"
 msgstr "أظهر الشعيرات المتقاطعة"
 
-#: fitsviewer/fitsview.cpp:2966 fitsviewer/fitsviewer.cpp:256
+#: fitsviewer/fitsview.cpp:2983 fitsviewer/fitsviewer.cpp:277
 #, kde-format
 msgid "Show Pixel Gridlines"
 msgstr "أظهر خطوط شبكة البكسلات"
 
-#: fitsviewer/fitsview.cpp:2971 fitsviewer/fitsview.cpp:3080
+#: fitsviewer/fitsview.cpp:2988 fitsviewer/fitsview.cpp:3097
 #, kde-format
 msgid "Detect Stars in Image"
 msgstr "اكتشف النجوم في الصورة"
 
-#: fitsviewer/fitsview.cpp:2977
+#: fitsviewer/fitsview.cpp:2994
 #, kde-format
 msgid "View Star Profile..."
 msgstr "شاهد تشكيلة النجم..."
 
-#: fitsviewer/fitsview.cpp:2987 fitsviewer/fitsviewer.cpp:262
-#: fitsviewer/fitsviewer.cpp:1566
+#: fitsviewer/fitsview.cpp:3004 fitsviewer/fitsviewer.cpp:283
+#: fitsviewer/fitsviewer.cpp:1793
 #, kde-format
 msgid "Show Equatorial Gridlines"
 msgstr "أظهر خطوط الشبكة الاستوائية"
 
-#: fitsviewer/fitsview.cpp:2993 fitsviewer/fitsviewer.cpp:269
-#: fitsviewer/fitsviewer.cpp:1568
+#: fitsviewer/fitsview.cpp:3010 fitsviewer/fitsviewer.cpp:290
+#: fitsviewer/fitsviewer.cpp:1795
 #, kde-format
 msgid "Show Objects in Image"
 msgstr "أظهر الأجرام في الصورة"
 
-#: fitsviewer/fitsview.cpp:2999
+#: fitsviewer/fitsview.cpp:3016
 #, kde-format
 msgid "Center Telescope"
 msgstr "مركز المقراب"
 
-#: fitsviewer/fitsview.cpp:3005 fitsviewer/fitsviewer.cpp:276
+#: fitsviewer/fitsview.cpp:3022 fitsviewer/fitsviewer.cpp:297
 #, kde-format
 msgid "Show HiPS Overlay"
 msgstr "أظهر تراكب HiPS"
 
-#: fitsviewer/fitsviewer.cpp:43
+#: fitsviewer/fitsviewer.cpp:52
 #, kde-format
 msgid "Auto Stretch"
 msgstr "التوسيع الآليّ لنطاق التباين"
 
-#: fitsviewer/fitsviewer.cpp:43
+#: fitsviewer/fitsviewer.cpp:52
 #, kde-format
 msgid "High Contrast"
 msgstr "تباين كبير"
 
-#: fitsviewer/fitsviewer.cpp:43
+#: fitsviewer/fitsviewer.cpp:52
 #, kde-format
 msgid "Equalize"
 msgstr "متوازن"
 
-#: fitsviewer/fitsviewer.cpp:44
+#: fitsviewer/fitsviewer.cpp:53
 #, kde-format
 msgid "High Pass"
 msgstr "عالي التردد"
 
 #. i18n: ectx: property (text), widget (QTableWidget, statsTable)
-#: fitsviewer/fitsviewer.cpp:44 fitsviewer/statform.ui:101
+#: fitsviewer/fitsviewer.cpp:53 fitsviewer/statform.ui:101
 #, kde-format
 msgid "Median"
 msgstr "الوسيط"
 
-#: fitsviewer/fitsviewer.cpp:44
+#: fitsviewer/fitsviewer.cpp:53
 #, kde-format
 msgid "Gaussian blur"
 msgstr "غشاوة غوسيّة"
 
-#: fitsviewer/fitsviewer.cpp:44 fitsviewer/fitsviewer.cpp:109
+#: fitsviewer/fitsviewer.cpp:53 fitsviewer/fitsviewer.cpp:118
 #, kde-format
 msgid "Rotate Right"
 msgstr "أدر يمينًا"
 
-#: fitsviewer/fitsviewer.cpp:44 fitsviewer/fitsviewer.cpp:113
+#: fitsviewer/fitsviewer.cpp:53 fitsviewer/fitsviewer.cpp:122
 #, kde-format
 msgid "Rotate Left"
 msgstr "أدر شمالًا"
 
-#: fitsviewer/fitsviewer.cpp:44 fitsviewer/fitsviewer.cpp:117
+#: fitsviewer/fitsviewer.cpp:53 fitsviewer/fitsviewer.cpp:126
 #, kde-format
 msgid "Flip Horizontal"
 msgstr "اقلب أفقيًا"
 
-#: fitsviewer/fitsviewer.cpp:45 fitsviewer/fitsviewer.cpp:122
+#: fitsviewer/fitsviewer.cpp:54 fitsviewer/fitsviewer.cpp:131
 #, kde-format
 msgid "Flip Vertical"
 msgstr "اقلب عموديًا"
 
-#: fitsviewer/fitsviewer.cpp:141 kstarsinit.cpp:173
+#: fitsviewer/fitsviewer.cpp:150 kstarsinit.cpp:173
 #, kde-format
 msgid "Open/Blink Directory"
 msgstr "افتح/أومض المجلد"
 
-#: fitsviewer/fitsviewer.cpp:153 kstarsinit.cpp:181
+#: fitsviewer/fitsviewer.cpp:162 kstarsinit.cpp:181
 #, kde-format
 msgid "Live Stacker..."
 msgstr "المرصّف المباشر..."
 
-#: fitsviewer/fitsviewer.cpp:174
+#: fitsviewer/fitsviewer.cpp:180
+#, fuzzy, kde-format
+#| msgid "Mount Configuration"
+msgid "Move to Trash Without Confirmation"
+msgstr "إعداد الحامل"
+
+#: fitsviewer/fitsviewer.cpp:195
 #, kde-format
 msgid "Debayer..."
 msgstr "بناء الألوان الكاملة ..."
 
-#: fitsviewer/fitsviewer.cpp:209
+#: fitsviewer/fitsviewer.cpp:230
 #, kde-format
 msgid "&Selection Statistics"
 msgstr "إحصاءات الا&ختيار"
 
-#: fitsviewer/fitsviewer.cpp:250
+#: fitsviewer/fitsviewer.cpp:271
 #, kde-format
 msgid "Show Clipping"
 msgstr "إظهار القطع"
 
-#: fitsviewer/fitsviewer.cpp:283 fitsviewer/fitsviewer.cpp:1577
+#: fitsviewer/fitsviewer.cpp:304 fitsviewer/fitsviewer.cpp:1804
 #, kde-format
 msgid ""
 "Center Telescope\n"
@@ -39036,80 +39042,85 @@ msgstr ""
 "مركز المقراب\n"
 "*لا توجد مراقب مكتشفة*"
 
-#: fitsviewer/fitsviewer.cpp:290
+#: fitsviewer/fitsviewer.cpp:311
 #, kde-format
 msgid "Zoom To Fit"
 msgstr "لائم التقريب"
 
-#: fitsviewer/fitsviewer.cpp:295
+#: fitsviewer/fitsviewer.cpp:316
 #, kde-format
 msgid "Fit Page to Zoom"
 msgstr "لائم الصفحة للتكبير"
 
-#: fitsviewer/fitsviewer.cpp:300
+#: fitsviewer/fitsviewer.cpp:321
 #, kde-format
 msgid "Next Tab"
 msgstr "اللسان التالي"
 
-#: fitsviewer/fitsviewer.cpp:309
+#: fitsviewer/fitsviewer.cpp:330
 #, kde-format
 msgid "Previous Tab"
 msgstr "اللسان السابق"
 
-#: fitsviewer/fitsviewer.cpp:314
+#: fitsviewer/fitsviewer.cpp:335
 #, kde-format
 msgid "Next Blink Image"
 msgstr "صورة الوميض التالية"
 
-#: fitsviewer/fitsviewer.cpp:319
+#: fitsviewer/fitsviewer.cpp:340
 #, kde-format
 msgid "Previous Blink Image"
 msgstr "صورة الوميض السابقة"
 
-#: fitsviewer/fitsviewer.cpp:328
+#: fitsviewer/fitsviewer.cpp:344
+#, kde-format
+msgid "Blink File List"
+msgstr ""
+
+#: fitsviewer/fitsviewer.cpp:355
 #, kde-format
 msgid "Zoom all tabs in"
 msgstr "كبّر جميع الألسنة"
 
-#: fitsviewer/fitsviewer.cpp:337
+#: fitsviewer/fitsviewer.cpp:364
 #, kde-format
 msgid "Zoom all tabs out"
 msgstr "صغّر جميع الألسنة"
 
-#: fitsviewer/fitsviewer.cpp:342 fitsviewer/fitsviewer.cpp:1851
+#: fitsviewer/fitsviewer.cpp:369 fitsviewer/fitsviewer.cpp:2076
 #, kde-format
 msgid "Mark Stars"
 msgstr "علّم النجوم"
 
-#: fitsviewer/fitsviewer.cpp:350 fitsviewer/fitsviewer.cpp:952
-#: fitsviewer/fitsviewer.cpp:1814
+#: fitsviewer/fitsviewer.cpp:377 fitsviewer/fitsviewer.cpp:980
+#: fitsviewer/fitsviewer.cpp:2041
 #, kde-format
 msgid "View 3D Graph"
 msgstr "شاهد الرسم البياني ثلاثي الأبعاد"
 
-#: fitsviewer/fitsviewer.cpp:370 fitsviewer/fitsviewer.cpp:1169 kstars.cpp:68
+#: fitsviewer/fitsviewer.cpp:397 fitsviewer/fitsviewer.cpp:1390 kstars.cpp:68
 #, kde-format
 msgctxt "@title:window"
 msgid "KStars Live Stacker"
 msgstr "مرصّف «نجوم‌ك» المباشر"
 
-#: fitsviewer/fitsviewer.cpp:371
+#: fitsviewer/fitsviewer.cpp:398
 #, kde-format
 msgctxt "@title:window"
 msgid "KStars FITS Viewer"
 msgstr "مستعرض «نجوم‌ك» لصور FITS"
 
-#: fitsviewer/fitsviewer.cpp:424
+#: fitsviewer/fitsviewer.cpp:451
 #, kde-format
 msgid "Change Tab Title"
 msgstr "غيّر عنوان اللسان"
 
-#: fitsviewer/fitsviewer.cpp:425
+#: fitsviewer/fitsviewer.cpp:452
 #, kde-format
 msgid "New title for tab '%1':"
 msgstr "العنوان الجديد للسان '%1':"
 
-#: fitsviewer/fitsviewer.cpp:513
+#: fitsviewer/fitsviewer.cpp:540
 #, kde-format
 msgid "HFR:%2 Ecc:%3 %1 star."
 msgid_plural "HFR:%2 Ecc:%3 %1 stars."
@@ -39120,7 +39131,7 @@ msgstr[3] "HFR:%2 الانحراف:%3 %1 نجوم."
 msgstr[4] "HFR:%2 الانحراف:%3 %1 نجوم."
 msgstr[5] "HFR:%2 الانحراف:%3 %1 نجوم."
 
-#: fitsviewer/fitsviewer.cpp:519
+#: fitsviewer/fitsviewer.cpp:546
 #, kde-format
 msgid "HFR:%2, %1 star."
 msgid_plural "HFR:%2, %1 stars."
@@ -39131,94 +39142,123 @@ msgstr[3] "HFR:%2، %1 نجوم."
 msgstr[4] "HFR:%2، %1 نجوم."
 msgstr[5] "HFR:%2، %1 نجوم."
 
-#: fitsviewer/fitsviewer.cpp:570
+#: fitsviewer/fitsviewer.cpp:599
 #, kde-format
 msgid "Right click to change tab title."
 msgstr "انقر بالزر الأيمن لتغيير عنوان اللسان."
 
-#: fitsviewer/fitsviewer.cpp:797
+#: fitsviewer/fitsviewer.cpp:827
 #, kde-format
 msgid "Cannot find tab with UID %1 in the FITS Viewer"
 msgstr "لا أستطيع إيجاد اللسان ذي المعرّف الفريد %1 في عارض FITS"
 
-#: fitsviewer/fitsviewer.cpp:934
+#: fitsviewer/fitsviewer.cpp:963
 #, kde-format
 msgid "currentView 3D Graph"
 msgstr "شاهد الرسم البياني ثلاثي الأبعاد الحالي"
 
-#: fitsviewer/fitsviewer.cpp:935 fitsviewer/fitsviewer.cpp:1722
+#: fitsviewer/fitsviewer.cpp:964 fitsviewer/fitsviewer.cpp:1949
 #, kde-format
 msgid "Cross Hairs"
 msgstr "الشعيرات المتقاطعة"
 
-#: fitsviewer/fitsviewer.cpp:936 fitsviewer/fitsviewer.cpp:1736
+#: fitsviewer/fitsviewer.cpp:965 fitsviewer/fitsviewer.cpp:1963
 #, kde-format
 msgid "Clipping"
 msgstr "قص"
 
-#: fitsviewer/fitsviewer.cpp:937 fitsviewer/fitsviewer.cpp:1749
+#: fitsviewer/fitsviewer.cpp:966 fitsviewer/fitsviewer.cpp:1976
 #, kde-format
 msgid "Equatorial Gridlines"
 msgstr "خطوط الشبكة الاستوائية"
 
-#: fitsviewer/fitsviewer.cpp:938 fitsviewer/fitsviewer.cpp:1788
+#: fitsviewer/fitsviewer.cpp:967 fitsviewer/fitsviewer.cpp:2015
 #, kde-format
 msgid "Objects in Image"
 msgstr "الأجرام في الصورة"
 
-#: fitsviewer/fitsviewer.cpp:939 fitsviewer/fitsviewer.cpp:1801
+#: fitsviewer/fitsviewer.cpp:968 fitsviewer/fitsviewer.cpp:2028
 #, kde-format
 msgid "Pixel Gridlines"
 msgstr "خطوط شبكة البكسلات"
 
-#: fitsviewer/fitsviewer.cpp:940 fitsviewer/fitsviewer.cpp:1762
+#: fitsviewer/fitsviewer.cpp:969 fitsviewer/fitsviewer.cpp:1989
 #, kde-format
 msgid "HiPS Overlay"
 msgstr "تراكب HiPS"
 
-#: fitsviewer/fitsviewer.cpp:992
+#: fitsviewer/fitsviewer.cpp:989
 #, kde-format
 msgctxt "@title:window"
 msgid "Blink Top Directory"
 msgstr "مجلد الوميض العلوي"
 
-#: fitsviewer/fitsviewer.cpp:1141
+#: fitsviewer/fitsviewer.cpp:1328
+#, fuzzy, kde-format
+#| msgctxt "string from libindi, used in the config dialog"
+#| msgid "Move to rate"
+msgid "Move %1 to the trash?"
+msgstr "انتقل إلى معدل"
+
+#: fitsviewer/fitsviewer.cpp:1329
+#, fuzzy, kde-format
+#| msgctxt "string from libindi, used in the config dialog"
+#| msgid "Move to rate"
+msgctxt "@title:window"
+msgid "Move to Trash"
+msgstr "انتقل إلى معدل"
+
+#: fitsviewer/fitsviewer.cpp:1330
+#, fuzzy, kde-format
+#| msgctxt "string from libindi, used in the config dialog"
+#| msgid "Move to rate"
+msgctxt "@action:button"
+msgid "Move to Trash"
+msgstr "انتقل إلى معدل"
+
+#: fitsviewer/fitsviewer.cpp:1340
+#, fuzzy, kde-format
+#| msgid "Could not edit the entry."
+msgid "Could not move %1 to the trash."
+msgstr "تعذّر تعديل الإدخال."
+
+#: fitsviewer/fitsviewer.cpp:1362
 #, kde-format
 msgctxt "@title:window"
 msgid "Open Image"
 msgstr "افتح صورة"
 
-#: fitsviewer/fitsviewer.cpp:1221
+#: fitsviewer/fitsviewer.cpp:1442
 #, kde-format
 msgid "Stacking..."
 msgstr "جارٍ التكديس..."
 
-#: fitsviewer/fitsviewer.cpp:1229
+#: fitsviewer/fitsviewer.cpp:1450
 #, kde-format
 msgid "Stacking Failed"
 msgstr "فشل التكديس"
 
-#: fitsviewer/fitsviewer.cpp:1247
+#: fitsviewer/fitsviewer.cpp:1468
 #, kde-format
 msgid "Stacking Complete"
 msgstr "اكتمل التكديس"
 
-#: fitsviewer/fitsviewer.cpp:1259
+#: fitsviewer/fitsviewer.cpp:1480
 #, kde-format
 msgid "Stacking Stopped"
 msgstr "أُوقف التكديس"
 
-#: fitsviewer/fitsviewer.cpp:1543
+#: fitsviewer/fitsviewer.cpp:1770
 #, kde-format
 msgid "Hide %1"
 msgstr "أخفِ %1"
 
-#: fitsviewer/fitsviewer.cpp:1548
+#: fitsviewer/fitsviewer.cpp:1775
 #, kde-format
 msgid "Show %1"
 msgstr "أظهر %1"
 
-#: fitsviewer/fitsviewer.cpp:1572
+#: fitsviewer/fitsviewer.cpp:1799
 #, kde-format
 msgid ""
 "Center Telescope\n"
@@ -39227,7 +39267,7 @@ msgstr ""
 "مركز المقراب\n"
 "*مستعد*"
 
-#: fitsviewer/fitsviewer.cpp:1584
+#: fitsviewer/fitsviewer.cpp:1811
 #, kde-format
 msgid ""
 "Show Equatorial Gridlines\n"
@@ -39236,7 +39276,7 @@ msgstr ""
 "أظهر خطوط الشبكة الاستوائية\n"
 "*لا توجد معلومات WCS*"
 
-#: fitsviewer/fitsviewer.cpp:1586
+#: fitsviewer/fitsviewer.cpp:1813
 #, kde-format
 msgid ""
 "Center Telescope\n"
@@ -39245,7 +39285,7 @@ msgstr ""
 "مركز المقراب\n"
 "*لا توجد معلومات WCS*"
 
-#: fitsviewer/fitsviewer.cpp:1588
+#: fitsviewer/fitsviewer.cpp:1815
 #, kde-format
 msgid ""
 "Show Objects in Image\n"
@@ -39254,31 +39294,31 @@ msgstr ""
 "أظهر الأجرام في الصورة\n"
 "*لا توجد معلومات WCS*"
 
-#: fitsviewer/fitsviewer.cpp:1620 fitsviewer/fitsviewer.cpp:1775
+#: fitsviewer/fitsviewer.cpp:1847 fitsviewer/fitsviewer.cpp:2002
 #, kde-format
 msgid "Selection Rectangle"
 msgstr "مستطيل التحديد"
 
 #. i18n: ectx: property (text), widget (QTableWidget, statsTable)
-#: fitsviewer/fitsviewer.cpp:1657 fitsviewer/statform.ui:66
+#: fitsviewer/fitsviewer.cpp:1884 fitsviewer/statform.ui:66
 #: skycomponents/imageoverlaycomponent.cpp:69
 #, kde-format
 msgid "Width"
 msgstr "العرض"
 
 #. i18n: ectx: property (text), widget (QTableWidget, statsTable)
-#: fitsviewer/fitsviewer.cpp:1658 fitsviewer/statform.ui:71
+#: fitsviewer/fitsviewer.cpp:1885 fitsviewer/statform.ui:71
 #: skycomponents/imageoverlaycomponent.cpp:69
 #, kde-format
 msgid "Height"
 msgstr "الارتفاع"
 
-#: fitsviewer/fitsviewer.cpp:1856
+#: fitsviewer/fitsviewer.cpp:2081
 #, kde-format
 msgid "Unmark Stars"
 msgstr "أزل تعليم النجوم"
 
-#: fitsviewer/fitsviewer.cpp:1872
+#: fitsviewer/fitsviewer.cpp:2097
 #, kde-format
 msgid "Processing %1..."
 msgstr "يعالج %1..."
@@ -43128,33 +43168,33 @@ msgctxt "@title:window"
 msgid "KStars"
 msgstr "«نجوم‌ك»"
 
-#: kstars.cpp:269 kstarslite/qml/dialogs/AboutDialog.qml:28 main.cpp:117
+#: kstars.cpp:275 kstarslite/qml/dialogs/AboutDialog.qml:28 main.cpp:117
 #: main.cpp:155
 #, kde-format, kde-kuit-format
 msgid "KStars"
 msgstr "«نجوم‌ك»"
 
-#: kstars.cpp:270
+#: kstars.cpp:276
 #, kde-format
 msgid "KStars Live Stacker"
 msgstr "المرصّف المباشر لـ«نجوم‌ك»"
 
-#: kstars.cpp:271
+#: kstars.cpp:277
 #, kde-format
 msgid "© 2025 KStars Team"
 msgstr "© 2025 فريق «نجوم‌ك»"
 
-#: kstars.cpp:399 kstarsactions.cpp:1706 skymap.cpp:464
+#: kstars.cpp:405 kstarsactions.cpp:1716 skymap.cpp:464
 #, kde-format
 msgid "Stop &Tracking"
 msgstr "أوقف ال&تتبع"
 
-#: kstars.cpp:407 kstarsactions.cpp:1873 kstarsinit.cpp:292
+#: kstars.cpp:413 kstarsactions.cpp:1883 kstarsinit.cpp:292
 #, kde-format
 msgid "Switch to Star Globe View (Equatorial &Coordinates)"
 msgstr "بدّل إلى عرض الكرة النجمية (إحداثيات الاستواء)"
 
-#: kstars.cpp:408 kstarsactions.cpp:1854 kstarsinit.cpp:293
+#: kstars.cpp:414 kstarsactions.cpp:1864 kstarsinit.cpp:293
 #, kde-format
 msgid "Switch to Horizontal View (Horizontal &Coordinates)"
 msgstr "بدّل إلى العرض الأفقي (إحداثيات الأفق)"
@@ -84626,50 +84666,50 @@ msgstr "إكسبلانيت"
 msgid "Developer"
 msgstr "مطوّر"
 
-#: kstarsactions.cpp:1217 kstarsactions.cpp:2134 kstarsinit.cpp:302
+#: kstarsactions.cpp:1217 kstarsactions.cpp:2144 kstarsinit.cpp:302
 #, kde-format
 msgid "Hide Terrain"
 msgstr "أخف التضاريس"
 
-#: kstarsactions.cpp:1217 kstarsactions.cpp:2134 kstarsinit.cpp:303
+#: kstarsactions.cpp:1217 kstarsactions.cpp:2144 kstarsinit.cpp:303
 #, kde-format
 msgid "Show Terrain"
 msgstr "أظهر التضاريس"
 
-#: kstarsactions.cpp:1221 kstarsactions.cpp:2144 kstarsinit.cpp:307
+#: kstarsactions.cpp:1221 kstarsactions.cpp:2154 kstarsinit.cpp:307
 #, kde-format
 msgid "Hide Image Overlays"
 msgstr "أخف طبقات الصور"
 
-#: kstarsactions.cpp:1221 kstarsactions.cpp:2144 kstarsinit.cpp:308
+#: kstarsactions.cpp:1221 kstarsactions.cpp:2154 kstarsinit.cpp:308
 #, kde-format
 msgid "Show Image Overlays"
 msgstr "أظهر طبقات الصور"
 
-#: kstarsactions.cpp:1416
+#: kstarsactions.cpp:1426
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Image"
 msgstr "صدّر لقطة الشاشة بصيغة ..."
 
-#: kstarsactions.cpp:1472 tools/scriptbuilder.cpp:796
+#: kstarsactions.cpp:1482 tools/scriptbuilder.cpp:796
 #: tools/scriptbuilder.cpp:864
 #, kde-format
 msgctxt "Filter by file type: KStars Scripts."
 msgid "KStars Scripts (*.kstars)"
 msgstr "سكربتات نجوم‌ك (*.kstars)"
 
-#: kstarsactions.cpp:1480
+#: kstarsactions.cpp:1490
 #, kde-format
 msgid "Executing remote scripts is not supported."
 msgstr "تشغيل السكربتات البعيدة غير مدعوم."
 
-#: kstarsactions.cpp:1488 oal/execute.cpp:320 tools/observinglist.cpp:907
+#: kstarsactions.cpp:1498 oal/execute.cpp:320 tools/observinglist.cpp:907
 #, kde-format
 msgid "Could not open file %1"
 msgstr "لم يمكن فتح الملف: %1"
 
-#: kstarsactions.cpp:1513
+#: kstarsactions.cpp:1523
 #, kde-format
 msgid ""
 "The selected script contains unrecognized elements, indicating that it was "
@@ -84681,27 +84721,27 @@ msgstr ""
 "باني سكربت نجوم‌ك. قد لا يعمل هذا السكربت على نحو صحيح، وقد يحتوي حتى على "
 "شيفرة خبيثة. أتود تشغيله على أي حال؟"
 
-#: kstarsactions.cpp:1518
+#: kstarsactions.cpp:1528
 #, kde-format
 msgid "Script Validation Failed"
 msgstr "النص البرمجي غير صالح!"
 
-#: kstarsactions.cpp:1518
+#: kstarsactions.cpp:1528
 #, kde-format
 msgid "Run Nevertheless"
 msgstr "شغِّل رغم ذلك"
 
-#: kstarsactions.cpp:1525
+#: kstarsactions.cpp:1535
 #, kde-format
 msgid "Running script: %1"
 msgstr "السكربت قيد التشغيل: %1"
 
-#: kstarsactions.cpp:1542
+#: kstarsactions.cpp:1552
 #, kde-format
 msgid "Script finished."
 msgstr "اكتمل السكربت."
 
-#: kstarsactions.cpp:1554
+#: kstarsactions.cpp:1564
 #, kde-format
 msgid ""
 "You can save printer ink by using the \"Star Chart\" color scheme, which "
@@ -84712,84 +84752,84 @@ msgstr ""
 "تكون الخلفية بيضاء. هل تريد التحوّل مؤقتًا إلى نسق ألوان خارطة النجوم الورقية "
 "للطباعة ؟"
 
-#: kstarsactions.cpp:1559
+#: kstarsactions.cpp:1569
 #, kde-format
 msgid "Switch to Star Chart Colors?"
 msgstr "هل تريد التحوّل إلى نسق ألوان خارطة النجوم الورقية؟"
 
-#: kstarsactions.cpp:1560
+#: kstarsactions.cpp:1570
 #, kde-format
 msgid "Switch Color Scheme"
 msgstr "غيّر نسق الألوان"
 
-#: kstarsactions.cpp:1560
+#: kstarsactions.cpp:1570
 #, kde-format
 msgid "Do Not Switch"
 msgstr "لا تغير"
 
-#: kstarsactions.cpp:1621
+#: kstarsactions.cpp:1631
 #, kde-format
 msgid "Stop running clock in realtime"
 msgstr "أوقف تشغيل الساعة في الوقت الفعلي"
 
-#: kstarsactions.cpp:1639 kstarsinit.cpp:220
+#: kstarsactions.cpp:1649 kstarsinit.cpp:220
 #, kde-format
 msgid "Run clock in realtime"
 msgstr "شغّل الساعة في الوقت الفعلي"
 
-#: kstarsactions.cpp:1683 kstarsinit.cpp:265
+#: kstarsactions.cpp:1693 kstarsinit.cpp:265
 #, kde-format
 msgid "Engage &Tracking"
 msgstr "شغّل ال&تتبع"
 
-#: kstarsactions.cpp:1797
+#: kstarsactions.cpp:1807
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 degrees"
 msgstr "مجال الرؤية التقريبي: %1 درجة"
 
-#: kstarsactions.cpp:1802
+#: kstarsactions.cpp:1812
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 arcminutes"
 msgstr "مجال الرؤية التقريبي: %1 دقيقة قوسية"
 
-#: kstarsactions.cpp:1808
+#: kstarsactions.cpp:1818
 #, kde-format
 msgctxt "approximate field of view"
 msgid "Approximate FOV: %1 arcseconds"
 msgstr "مجال الرؤية التقريبي: %1 ثانية قوسية"
 
-#: kstarsactions.cpp:1825
+#: kstarsactions.cpp:1835
 #, kde-format
 msgctxt "The user should enter an angle for the field-of-view of the display"
 msgid "Enter Desired Field-of-View Angle"
 msgstr "أدخل زاوية مجال الرؤية المرغوب"
 
-#: kstarsactions.cpp:1826
+#: kstarsactions.cpp:1836
 #, kde-format
 msgid "Enter a field-of-view angle in degrees: "
 msgstr "أدخل زاوية مجال الرؤية بالدرجات:"
 
-#: kstarsactions.cpp:1857 kstarsinit.cpp:764
+#: kstarsactions.cpp:1867 kstarsinit.cpp:764
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "North &Up"
 msgstr "الشمال للأعلى"
 
-#: kstarsactions.cpp:1860 kstarsinit.cpp:773
+#: kstarsactions.cpp:1870 kstarsinit.cpp:773
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "North &Down"
 msgstr "الشمال للأسفل"
 
-#: kstarsactions.cpp:1876 kstarsinit.cpp:764
+#: kstarsactions.cpp:1886 kstarsinit.cpp:764
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "Zenith &Up"
 msgstr "السمت للأعلى"
 
-#: kstarsactions.cpp:1879 kstarsinit.cpp:773
+#: kstarsactions.cpp:1889 kstarsinit.cpp:773
 #, kde-format
 msgctxt "Orientation of the sky map"
 msgid "Zenith &Down"
