@@ -6,9 +6,15 @@
 
 #pragma once
 
+#include "config-kstars.h"
+
 #include <QString>
 #include <QMap>
 #include <chrono>
+
+// This header is also included by code that is built without INDI (e.g. via profileinfo.h),
+// so only use the INDI headers when INDI is available.
+#ifdef HAVE_INDI
 #include <indiversion.h>
 
 #define KSTARS_INDI_VERSION_AT_LEAST(major, minor, release) \
@@ -21,6 +27,7 @@
 
 // BaseDevice::isSameDevice() was introduced in libindi 2.2.5.
 #define KSTARS_HAS_INDI_SAME_DEVICE KSTARS_INDI_VERSION_AT_LEAST(2, 2, 5)
+#endif // HAVE_INDI
 /*!
 \page INDI "INDI Overview"
 \tableofcontents
