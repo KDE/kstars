@@ -1542,7 +1542,9 @@ void Message::processProfileCommands(const QString &command, const QJsonObject &
         if (m_Manager->getEkosStartingStatus() != Ekos::Idle)
             m_Manager->stop();
 
-        m_Manager->setProfile(payload["name"].toString());
+        // Older clients sent the whole profile as "name": take its name, or the selected profile would start.
+        const QJsonValue nameValue = payload["name"];
+        m_Manager->setProfile(nameValue.isObject() ? nameValue.toObject()["name"].toString() : nameValue.toString());
         // Always Sync time before we start
         KStarsData::Instance()->changeDateTime(KStarsDateTime::currentDateTimeUtc());
         m_Manager->start();
@@ -5265,7 +5267,8 @@ void Message::processPostProcessCommands(const QString &command, const QJsonObje
         // single biggest avoidable cost during post-processing.
         QSet<QString> blendInputIds;
         for (const auto &key :
-                { "red", "green", "blue"
+                {
+                    "red", "green", "blue"
                 })
         {
             for (const auto &value : payload[key].toArray())
