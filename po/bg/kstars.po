@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 02:52+0000\n"
+"POT-Creation-Date: 2026-12-19 02:26+0000\n"
 "PO-Revision-Date: 2026-08-17 20:50+0200\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -31518,57 +31518,57 @@ msgstr "%1 е недостъпен."
 msgid "Guider port from %1 is ready."
 msgstr "Портът на гид модула от %1 е готов."
 
-#: ekos/manager.cpp:3317
+#: ekos/manager.cpp:3341
 #, kde-format
 msgid "Are you sure you want to delete the profile?"
 msgstr "Сигурни ли сте, че искате да изтриете профила?"
 
-#: ekos/manager.cpp:3318
+#: ekos/manager.cpp:3342
 #, kde-format
 msgid "Confirm Delete"
 msgstr "Потвърждение за изтриване"
 
-#: ekos/manager.cpp:3370
+#: ekos/manager.cpp:3394
 #, kde-format
 msgid "Site location updated to %1."
 msgstr "Местоположението е актуализирано на %1."
 
-#: ekos/manager.cpp:3372
+#: ekos/manager.cpp:3396
 #, kde-format
 msgid "Failed to update site location to %1. City not found."
 msgstr "Не успя да актуализира местоположението до %1. Градът не е намерен."
 
-#: ekos/manager.cpp:3645
+#: ekos/manager.cpp:3669
 #, kde-format
 msgid "Enabling debug logging for %1..."
 msgstr "Включване на регистрирането на грешки за %1..."
 
-#: ekos/manager.cpp:3653
+#: ekos/manager.cpp:3677
 #, kde-format
 msgid "Disabling debug logging for %1..."
 msgstr "Изключване на регистрирането на грешки за %1..."
 
-#: ekos/manager.cpp:3681
+#: ekos/manager.cpp:3705
 #, kde-format
 msgid "Re-enabling debug logging for %1..."
 msgstr "Повторно активиране на регистрирането на грешки за %1..."
 
-#: ekos/manager.cpp:3693
+#: ekos/manager.cpp:3717
 #, kde-format
 msgid "Re-disabling debug logging for %1..."
 msgstr "Повторно деактивиране на регистрирането на грешки за %1..."
 
-#: ekos/manager.cpp:4557
+#: ekos/manager.cpp:4581
 #, kde-format
 msgid "Preview source set to external"
 msgstr "Източникът на визуализация е зададен като външен"
 
-#: ekos/manager.cpp:4564
+#: ekos/manager.cpp:4588
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr "Възстановяване на източника на визуализация към вътрешен"
 
-#: ekos/manager.cpp:4571
+#: ekos/manager.cpp:4595
 #, kde-format
 msgid "Received external preview file"
 msgstr "Получен файл за външен преглед"
@@ -33211,23 +33211,23 @@ msgstr "Достъпни инструменти"
 msgid "Tool"
 msgstr "Инструмент"
 
-#: ekos/profileeditor.cpp:54
+#: ekos/profileeditor.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Profile Editor"
 msgstr "Редактор на профили"
 
-#: ekos/profileeditor.cpp:120
+#: ekos/profileeditor.cpp:133
 #, kde-format
 msgid "Cannot save an empty profile."
 msgstr "Не може да се запази празен профил."
 
-#: ekos/profileeditor.cpp:132
+#: ekos/profileeditor.cpp:145
 #, kde-format
 msgid "Profile name already exists."
 msgstr "Името на профила вече съществува."
 
-#: ekos/profileeditor.cpp:350
+#: ekos/profileeditor.cpp:363
 #, fuzzy, kde-format
 #| msgid ""
 #| "<nobr>Available as <b>Remote</b> Driver. To use locally, install the "
@@ -33240,7 +33240,7 @@ msgstr ""
 "<nobr>Предлага се като <b>отдалечен</b>драйвер. За да го използвате локално, "
 "инсталирайте съответния драйвер.<nobr/>"
 
-#: ekos/profileeditor.cpp:353
+#: ekos/profileeditor.cpp:366
 #, kde-format
 msgid ""
 "<nobr><b>Label</b>: %1 &#9473; <b>Driver</b>: %2 &#9473; <b>Exec</b>: "
@@ -33249,12 +33249,12 @@ msgstr ""
 "<nobr><b>Етикет</b>: %1 &#9473; <b>Драйвер</b>: %2 &#9473; <b>Изп. файл</b>: "
 "%3<nobr/>"
 
-#: ekos/profileeditor.cpp:362
+#: ekos/profileeditor.cpp:375
 #, kde-format
 msgid "Drivers"
 msgstr "Драйвери"
 
-#: ekos/profileeditor.cpp:654
+#: ekos/profileeditor.cpp:667
 #, kde-format
 msgid ""
 "<b>%1</b> is only available as a <b>Remote</b> driver and is not installed "
@@ -33262,18 +33262,18 @@ msgid ""
 "or install the driver locally."
 msgstr ""
 
-#: ekos/profileeditor.cpp:785
+#: ekos/profileeditor.cpp:798
 #, kde-format
 msgctxt "@title:window"
 msgid "Scanning Network"
 msgstr "Сканиране на мрежата"
 
-#: ekos/profileeditor.cpp:786
+#: ekos/profileeditor.cpp:799
 #, kde-format
 msgid "Scanning network for INDI Web Managers..."
 msgstr "Сканиране на мрежа за INDI уеб мениджъри..."
 
-#: ekos/profileeditor.cpp:850
+#: ekos/profileeditor.cpp:863
 #, kde-format
 msgid "Found INDI Web Manager at %1"
 msgstr "Намерен INDI уеб мениджър на %1"

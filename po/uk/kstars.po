@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 02:52+0000\n"
-"PO-Revision-Date: 2026-12-16 19:26+0200\n"
+"POT-Creation-Date: 2026-12-19 02:26+0000\n"
+"PO-Revision-Date: 2026-12-18 08:10+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -31562,58 +31562,58 @@ msgstr "%1 поза мережею."
 msgid "Guider port from %1 is ready."
 msgstr "Порт наведення з %1 готовий до роботи."
 
-#: ekos/manager.cpp:3317
+#: ekos/manager.cpp:3341
 #, kde-format
 msgid "Are you sure you want to delete the profile?"
 msgstr "Ви справді хочете вилучити цей профіль?"
 
-#: ekos/manager.cpp:3318
+#: ekos/manager.cpp:3342
 #, kde-format
 msgid "Confirm Delete"
 msgstr "Підтвердження вилучення"
 
-#: ekos/manager.cpp:3370
+#: ekos/manager.cpp:3394
 #, kde-format
 msgid "Site location updated to %1."
 msgstr "Оновлено запис місця до значення %1."
 
-#: ekos/manager.cpp:3372
+#: ekos/manager.cpp:3396
 #, kde-format
 msgid "Failed to update site location to %1. City not found."
 msgstr ""
 "Не вдалося оновити запис місця до значення %1. Такого міста не знайдено."
 
-#: ekos/manager.cpp:3645
+#: ekos/manager.cpp:3669
 #, kde-format
 msgid "Enabling debug logging for %1..."
 msgstr "Вмикаємо діагностичний журнал %1…"
 
-#: ekos/manager.cpp:3653
+#: ekos/manager.cpp:3677
 #, kde-format
 msgid "Disabling debug logging for %1..."
 msgstr "Вимикаємо діагностичний журнал %1…"
 
-#: ekos/manager.cpp:3681
+#: ekos/manager.cpp:3705
 #, kde-format
 msgid "Re-enabling debug logging for %1..."
 msgstr "Повторно вмикаємо діагностичний журнал %1…"
 
-#: ekos/manager.cpp:3693
+#: ekos/manager.cpp:3717
 #, kde-format
 msgid "Re-disabling debug logging for %1..."
 msgstr "Повторно вимикаємо діагностичний журнал %1…"
 
-#: ekos/manager.cpp:4557
+#: ekos/manager.cpp:4581
 #, kde-format
 msgid "Preview source set to external"
 msgstr "Встановлено зовнішнє джерело попереднього перегляду"
 
-#: ekos/manager.cpp:4564
+#: ekos/manager.cpp:4588
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr "Відновлено внутрішнє джерело попереднього перегляду"
 
-#: ekos/manager.cpp:4571
+#: ekos/manager.cpp:4595
 #, kde-format
 msgid "Received external preview file"
 msgstr "Отримано зовнішній файл попереднього перегляду"
@@ -33244,23 +33244,23 @@ msgstr "Доступні інструменти"
 msgid "Tool"
 msgstr "Інструмент"
 
-#: ekos/profileeditor.cpp:54
+#: ekos/profileeditor.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Profile Editor"
 msgstr "Редактор профілів"
 
-#: ekos/profileeditor.cpp:120
+#: ekos/profileeditor.cpp:133
 #, kde-format
 msgid "Cannot save an empty profile."
 msgstr "Не можна зберігати порожній профіль!"
 
-#: ekos/profileeditor.cpp:132
+#: ekos/profileeditor.cpp:145
 #, kde-format
 msgid "Profile name already exists."
 msgstr "Профіль із такою назвою вже існує."
 
-#: ekos/profileeditor.cpp:350
+#: ekos/profileeditor.cpp:363
 #, kde-format
 msgid ""
 "<nobr>Available as <b>Remote</b> Driver only. It is not installed locally "
@@ -33272,7 +33272,7 @@ msgstr ""
 "локального використання встановіть відповідний драйвер на ваш комп'ютер."
 "<nobr/>"
 
-#: ekos/profileeditor.cpp:353
+#: ekos/profileeditor.cpp:366
 #, kde-format
 msgid ""
 "<nobr><b>Label</b>: %1 &#9473; <b>Driver</b>: %2 &#9473; <b>Exec</b>: "
@@ -33281,12 +33281,12 @@ msgstr ""
 "<nobr><b>Мітка</b>: %1 &#9473; <b>Драйвер</b>: %2 &#9473; <b>Вик. файл</b>: "
 "%3<nobr/>"
 
-#: ekos/profileeditor.cpp:362
+#: ekos/profileeditor.cpp:375
 #, kde-format
 msgid "Drivers"
 msgstr "Драйвери"
 
-#: ekos/profileeditor.cpp:654
+#: ekos/profileeditor.cpp:667
 #, kde-format
 msgid ""
 "<b>%1</b> is only available as a <b>Remote</b> driver and is not installed "
@@ -33297,18 +33297,18 @@ msgstr ""
 "встановлено локально. Його не можна додати до локального профілю. "
 "Перемкніться на профіль «Віддалений» або встановіть драйвер локально."
 
-#: ekos/profileeditor.cpp:785
+#: ekos/profileeditor.cpp:798
 #, kde-format
 msgctxt "@title:window"
 msgid "Scanning Network"
 msgstr "Виконуємо пошуку у мережі"
 
-#: ekos/profileeditor.cpp:786
+#: ekos/profileeditor.cpp:799
 #, kde-format
 msgid "Scanning network for INDI Web Managers..."
 msgstr "Шукаємо засоби вебкерування INDI у мережі…"
 
-#: ekos/profileeditor.cpp:850
+#: ekos/profileeditor.cpp:863
 #, kde-format
 msgid "Found INDI Web Manager at %1"
 msgstr "Знайдено засіб вебкерування INDI — %1"
@@ -40327,10 +40327,9 @@ msgid "Live Stacker..."
 msgstr "Інтерактивне стосування…"
 
 #: fitsviewer/fitsviewer.cpp:180
-#, fuzzy, kde-format
-#| msgid "Mount Configuration"
+#, kde-format
 msgid "Move to Trash Without Confirmation"
-msgstr "Налаштування лафета"
+msgstr "Пересунути до Смітника без підтвердження"
 
 #: fitsviewer/fitsviewer.cpp:195
 #, kde-format
@@ -40389,7 +40388,7 @@ msgstr "Попереднє зображення перегляду"
 #: fitsviewer/fitsviewer.cpp:344
 #, kde-format
 msgid "Blink File List"
-msgstr ""
+msgstr "Блимання у списку файлів"
 
 #: fitsviewer/fitsviewer.cpp:355
 #, kde-format
@@ -40504,33 +40503,26 @@ msgid "Blink Top Directory"
 msgstr "Перегляд верхнього каталогу"
 
 #: fitsviewer/fitsviewer.cpp:1328
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgid "Move %1 to the trash?"
-msgstr "Рух до швидкості"
+msgstr "Пересунути %1 до Смітника?"
 
 #: fitsviewer/fitsviewer.cpp:1329
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@title:window"
 msgid "Move to Trash"
-msgstr "Рух до швидкості"
+msgstr "Пересунути до Смітника"
 
 #: fitsviewer/fitsviewer.cpp:1330
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@action:button"
 msgid "Move to Trash"
-msgstr "Рух до швидкості"
+msgstr "Пересунути до Смітника"
 
 #: fitsviewer/fitsviewer.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Could not edit the entry."
+#, kde-format
 msgid "Could not move %1 to the trash."
-msgstr "не вдалося виконати редагування запису."
+msgstr "Не вдалося пересунути %1 до Смітника."
 
 #: fitsviewer/fitsviewer.cpp:1362
 #, kde-format

@@ -38,8 +38,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 02:52+0000\n"
-"PO-Revision-Date: 2026-12-16 14:40+0100\n"
+"POT-Creation-Date: 2026-12-19 02:26+0000\n"
+"PO-Revision-Date: 2026-12-18 08:26+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -31171,57 +31171,57 @@ msgstr "%1 ni povezana."
 msgid "Guider port from %1 is ready."
 msgstr "Vrata vodnika z %1 so pripravljena."
 
-#: ekos/manager.cpp:3317
+#: ekos/manager.cpp:3341
 #, kde-format
 msgid "Are you sure you want to delete the profile?"
 msgstr "Ali ste prepričani, da želite izbrisati profil?"
 
-#: ekos/manager.cpp:3318
+#: ekos/manager.cpp:3342
 #, kde-format
 msgid "Confirm Delete"
 msgstr "Potrditev izbrisa"
 
-#: ekos/manager.cpp:3370
+#: ekos/manager.cpp:3394
 #, kde-format
 msgid "Site location updated to %1."
 msgstr "Položaj mesta posodobljen v %1."
 
-#: ekos/manager.cpp:3372
+#: ekos/manager.cpp:3396
 #, kde-format
 msgid "Failed to update site location to %1. City not found."
 msgstr "Ni bilo mogoče posodobiti položaja mesta v %1. Mesto ni bilo najdeno."
 
-#: ekos/manager.cpp:3645
+#: ekos/manager.cpp:3669
 #, kde-format
 msgid "Enabling debug logging for %1..."
 msgstr "Omogočanje dnevnika odpravljanja napak za %1…"
 
-#: ekos/manager.cpp:3653
+#: ekos/manager.cpp:3677
 #, kde-format
 msgid "Disabling debug logging for %1..."
 msgstr "Onemogočanje dnevnika odpravljanja napak za %1…"
 
-#: ekos/manager.cpp:3681
+#: ekos/manager.cpp:3705
 #, kde-format
 msgid "Re-enabling debug logging for %1..."
 msgstr "Ponovno omogočanje dnevnika odpravljanja napak za %1…"
 
-#: ekos/manager.cpp:3693
+#: ekos/manager.cpp:3717
 #, kde-format
 msgid "Re-disabling debug logging for %1..."
 msgstr "Ponovno onemogočanje dnevnika odpravljanja napak za %1…"
 
-#: ekos/manager.cpp:4557
+#: ekos/manager.cpp:4581
 #, kde-format
 msgid "Preview source set to external"
 msgstr "Vir predogleda je nastavljen na zunanje"
 
-#: ekos/manager.cpp:4564
+#: ekos/manager.cpp:4588
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr "Vir predogleda je nastavljen na notranje"
 
-#: ekos/manager.cpp:4571
+#: ekos/manager.cpp:4595
 #, kde-format
 msgid "Received external preview file"
 msgstr "Prejeta zunanja datoteka za predogled"
@@ -32842,23 +32842,23 @@ msgstr "Razpoložljiva orodja"
 msgid "Tool"
 msgstr "Orodje"
 
-#: ekos/profileeditor.cpp:54
+#: ekos/profileeditor.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Profile Editor"
 msgstr "Urejevalnik profilov"
 
-#: ekos/profileeditor.cpp:120
+#: ekos/profileeditor.cpp:133
 #, kde-format
 msgid "Cannot save an empty profile."
 msgstr "Ni mogoče shraniti praznega profila."
 
-#: ekos/profileeditor.cpp:132
+#: ekos/profileeditor.cpp:145
 #, kde-format
 msgid "Profile name already exists."
 msgstr "Ime profila že obstaja."
 
-#: ekos/profileeditor.cpp:350
+#: ekos/profileeditor.cpp:363
 #, kde-format
 msgid ""
 "<nobr>Available as <b>Remote</b> Driver only. It is not installed locally "
@@ -32869,7 +32869,7 @@ msgstr ""
 "ni mogoče uporabljati v <b>lokalnem</b> profilu. Če ga želite uporabljati "
 "lokalno, namestite ustrezni gonilnik.<nobr/>"
 
-#: ekos/profileeditor.cpp:353
+#: ekos/profileeditor.cpp:366
 #, kde-format
 msgid ""
 "<nobr><b>Label</b>: %1 &#9473; <b>Driver</b>: %2 &#9473; <b>Exec</b>: "
@@ -32878,12 +32878,12 @@ msgstr ""
 "<nobr><b>Oznaka</b>: %1 &#9473; <b>Gonilnik</b>: %2 &#9473; <b>Exec</b>: "
 "%3<nobr/>"
 
-#: ekos/profileeditor.cpp:362
+#: ekos/profileeditor.cpp:375
 #, kde-format
 msgid "Drivers"
 msgstr "Gonilniki"
 
-#: ekos/profileeditor.cpp:654
+#: ekos/profileeditor.cpp:667
 #, kde-format
 msgid ""
 "<b>%1</b> is only available as a <b>Remote</b> driver and is not installed "
@@ -32894,18 +32894,18 @@ msgstr ""
 "lokalno. Ni ga mogoče dodati v lokalni profil. Preklopite na oddaljeni "
 "profil ali namestite gonilnik lokalno."
 
-#: ekos/profileeditor.cpp:785
+#: ekos/profileeditor.cpp:798
 #, kde-format
 msgctxt "@title:window"
 msgid "Scanning Network"
 msgstr "Pregledovanje omrežja"
 
-#: ekos/profileeditor.cpp:786
+#: ekos/profileeditor.cpp:799
 #, kde-format
 msgid "Scanning network for INDI Web Managers..."
 msgstr "Pregledovanje omrežja za spletne upravitelje INDI …"
 
-#: ekos/profileeditor.cpp:850
+#: ekos/profileeditor.cpp:863
 #, kde-format
 msgid "Found INDI Web Manager at %1"
 msgstr "Najdeni spletni upravljalnik INDI na %1"
@@ -39872,10 +39872,9 @@ msgid "Live Stacker..."
 msgstr "Live Stacker..."
 
 #: fitsviewer/fitsviewer.cpp:180
-#, fuzzy, kde-format
-#| msgid "Mount Configuration"
+#, kde-format
 msgid "Move to Trash Without Confirmation"
-msgstr "Nastavitve montaže"
+msgstr "Premakni v smeti brez potrditve"
 
 #: fitsviewer/fitsviewer.cpp:195
 #, kde-format
@@ -39934,7 +39933,7 @@ msgstr "Prejšnji utrip slike"
 #: fitsviewer/fitsviewer.cpp:344
 #, kde-format
 msgid "Blink File List"
-msgstr ""
+msgstr "Seznam datotek utripov"
 
 #: fitsviewer/fitsviewer.cpp:355
 #, kde-format
@@ -40049,33 +40048,26 @@ msgid "Blink Top Directory"
 msgstr "Bliskaj vrhnji imenik"
 
 #: fitsviewer/fitsviewer.cpp:1328
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgid "Move %1 to the trash?"
-msgstr "Hitrost premikanja"
+msgstr "Naj premaknem %1 v smeti?"
 
 #: fitsviewer/fitsviewer.cpp:1329
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@title:window"
 msgid "Move to Trash"
-msgstr "Hitrost premikanja"
+msgstr "Premakni v smeti"
 
 #: fitsviewer/fitsviewer.cpp:1330
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@action:button"
 msgid "Move to Trash"
-msgstr "Hitrost premikanja"
+msgstr "Premakni v smeti"
 
 #: fitsviewer/fitsviewer.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Could not edit the entry."
+#, kde-format
 msgid "Could not move %1 to the trash."
-msgstr "Ni mogoče urejati vnosa."
+msgstr "Datoteke %1 ni bilo mogoče premakniti v smeti."
 
 #: fitsviewer/fitsviewer.cpp:1362
 #, kde-format

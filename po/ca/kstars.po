@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 02:52+0000\n"
-"PO-Revision-Date: 2026-12-16 18:30+0100\n"
+"POT-Creation-Date: 2026-12-19 02:26+0000\n"
+"PO-Revision-Date: 2026-12-18 13:19+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -31672,59 +31672,59 @@ msgstr "%1 està fora de línia."
 msgid "Guider port from %1 is ready."
 msgstr "El port del sistema de guiatge del %1 està a punt."
 
-#: ekos/manager.cpp:3317
+#: ekos/manager.cpp:3341
 #, kde-format
 msgid "Are you sure you want to delete the profile?"
 msgstr "Segur que voleu eliminar el perfil?"
 
-#: ekos/manager.cpp:3318
+#: ekos/manager.cpp:3342
 #, kde-format
 msgid "Confirm Delete"
 msgstr "Confirmació de la supressió"
 
-#: ekos/manager.cpp:3370
+#: ekos/manager.cpp:3394
 #, kde-format
 msgid "Site location updated to %1."
 msgstr "L'emplaçament del lloc s'ha actualitzat a %1."
 
-#: ekos/manager.cpp:3372
+#: ekos/manager.cpp:3396
 #, kde-format
 msgid "Failed to update site location to %1. City not found."
 msgstr ""
 "Ha fallat en actualitzar l'emplaçament del lloc a %1. No s'ha trobat la "
 "ciutat."
 
-#: ekos/manager.cpp:3645
+#: ekos/manager.cpp:3669
 #, kde-format
 msgid "Enabling debug logging for %1..."
 msgstr "S'activa el registre de depuració del %1..."
 
-#: ekos/manager.cpp:3653
+#: ekos/manager.cpp:3677
 #, kde-format
 msgid "Disabling debug logging for %1..."
 msgstr "Es desactiva el registre de depuració del %1..."
 
-#: ekos/manager.cpp:3681
+#: ekos/manager.cpp:3705
 #, kde-format
 msgid "Re-enabling debug logging for %1..."
 msgstr "Es torna a activar el registre de depuració del %1..."
 
-#: ekos/manager.cpp:3693
+#: ekos/manager.cpp:3717
 #, kde-format
 msgid "Re-disabling debug logging for %1..."
 msgstr "Es torna a desactivar el registre de depuració del %1..."
 
-#: ekos/manager.cpp:4557
+#: ekos/manager.cpp:4581
 #, kde-format
 msgid "Preview source set to external"
 msgstr "Font de vista prèvia definida a externa"
 
-#: ekos/manager.cpp:4564
+#: ekos/manager.cpp:4588
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr "Font de vista prèvia restablerta a interna"
 
-#: ekos/manager.cpp:4571
+#: ekos/manager.cpp:4595
 #, kde-format
 msgid "Received external preview file"
 msgstr "S'ha rebut un fitxer extern de vista prèvia"
@@ -33364,23 +33364,23 @@ msgstr "Eines disponibles"
 msgid "Tool"
 msgstr "Eina"
 
-#: ekos/profileeditor.cpp:54
+#: ekos/profileeditor.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Profile Editor"
 msgstr "Editor de perfils"
 
-#: ekos/profileeditor.cpp:120
+#: ekos/profileeditor.cpp:133
 #, kde-format
 msgid "Cannot save an empty profile."
 msgstr "No es pot desar un perfil buit."
 
-#: ekos/profileeditor.cpp:132
+#: ekos/profileeditor.cpp:145
 #, kde-format
 msgid "Profile name already exists."
 msgstr "Ja existeix un perfil amb aquest nom."
 
-#: ekos/profileeditor.cpp:350
+#: ekos/profileeditor.cpp:363
 #, kde-format
 msgid ""
 "<nobr>Available as <b>Remote</b> Driver only. It is not installed locally "
@@ -33391,7 +33391,7 @@ msgstr ""
 "localment i no es pot utilitzar en un perfil <b>local</b>. Per a usar "
 "localment, instal·leu el controlador corresponent.<nobr/>"
 
-#: ekos/profileeditor.cpp:353
+#: ekos/profileeditor.cpp:366
 #, kde-format
 msgid ""
 "<nobr><b>Label</b>: %1 &#9473; <b>Driver</b>: %2 &#9473; <b>Exec</b>: "
@@ -33400,12 +33400,12 @@ msgstr ""
 "<nobr><b>Etiqueta</b>: %1 &#9473; <b>Controlador</b>: %2 &#9473; <b>Exec</"
 "b>: %3<nobr/>"
 
-#: ekos/profileeditor.cpp:362
+#: ekos/profileeditor.cpp:375
 #, kde-format
 msgid "Drivers"
 msgstr "Controladors"
 
-#: ekos/profileeditor.cpp:654
+#: ekos/profileeditor.cpp:667
 #, kde-format
 msgid ""
 "<b>%1</b> is only available as a <b>Remote</b> driver and is not installed "
@@ -33416,18 +33416,18 @@ msgstr ""
 "instal·lat localment. No es pot afegir a un perfil local. Canvieu a un "
 "perfil remot o instal·leu el controlador corresponent."
 
-#: ekos/profileeditor.cpp:785
+#: ekos/profileeditor.cpp:798
 #, kde-format
 msgctxt "@title:window"
 msgid "Scanning Network"
 msgstr "Exploració de la xarxa"
 
-#: ekos/profileeditor.cpp:786
+#: ekos/profileeditor.cpp:799
 #, kde-format
 msgid "Scanning network for INDI Web Managers..."
 msgstr "S'està explorant la xarxa cercant Gestors Web de l'INDI..."
 
-#: ekos/profileeditor.cpp:850
+#: ekos/profileeditor.cpp:863
 #, kde-format
 msgid "Found INDI Web Manager at %1"
 msgstr "S'ha trobat un Gestor Web de l'INDI a %1"
@@ -40442,10 +40442,9 @@ msgid "Live Stacker..."
 msgstr "Apilador en directe..."
 
 #: fitsviewer/fitsviewer.cpp:180
-#, fuzzy, kde-format
-#| msgid "Mount Configuration"
+#, kde-format
 msgid "Move to Trash Without Confirmation"
-msgstr "Configuració de la muntura"
+msgstr "Mou a la paperera sense confirmació"
 
 #: fitsviewer/fitsviewer.cpp:195
 #, kde-format
@@ -40504,7 +40503,7 @@ msgstr "Imatge anterior a comparar"
 #: fitsviewer/fitsviewer.cpp:344
 #, kde-format
 msgid "Blink File List"
-msgstr ""
+msgstr "Llista de fitxers a comparar"
 
 #: fitsviewer/fitsviewer.cpp:355
 #, kde-format
@@ -40616,33 +40615,26 @@ msgid "Blink Top Directory"
 msgstr "Compara el directori superior"
 
 #: fitsviewer/fitsviewer.cpp:1328
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgid "Move %1 to the trash?"
-msgstr "Taxa de moviment"
+msgstr "Moc %1 a la paperera?"
 
 #: fitsviewer/fitsviewer.cpp:1329
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@title:window"
 msgid "Move to Trash"
-msgstr "Taxa de moviment"
+msgstr "Mou a la paperera"
 
 #: fitsviewer/fitsviewer.cpp:1330
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@action:button"
 msgid "Move to Trash"
-msgstr "Taxa de moviment"
+msgstr "Mou a la paperera"
 
 #: fitsviewer/fitsviewer.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Could not edit the entry."
+#, kde-format
 msgid "Could not move %1 to the trash."
-msgstr "No s'ha pogut editar l'entrada."
+msgstr "No s'ha pogut moure %1 a la paperera."
 
 #: fitsviewer/fitsviewer.cpp:1362
 #, kde-format

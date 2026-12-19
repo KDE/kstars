@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 02:52+0000\n"
+"POT-Creation-Date: 2026-12-19 02:26+0000\n"
 "PO-Revision-Date: 2008-01-03 16:48+0545\n"
 "Last-Translator: Narayan Kumar Magar <narayan@mpp.org.np>\n"
 "Language-Team: Nepali <info@mpp.org.np>\n"
@@ -31011,59 +31011,59 @@ msgstr "%1 अनलाइन छ ।"
 msgid "Guider port from %1 is ready."
 msgstr ""
 
-#: ekos/manager.cpp:3317
+#: ekos/manager.cpp:3341
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to remove the %1 client?"
 msgid "Are you sure you want to delete the profile?"
 msgstr "तपाईँ %1 क्लाइन्ट हटाउन निश्चित हुनुहुन्छ ?"
 
-#: ekos/manager.cpp:3318
+#: ekos/manager.cpp:3342
 #, fuzzy, kde-format
 #| msgid "Error Deleting File"
 msgid "Confirm Delete"
 msgstr "फाइल मेट्दा त्रुटि"
 
-#: ekos/manager.cpp:3370
+#: ekos/manager.cpp:3394
 #, kde-format
 msgid "Site location updated to %1."
 msgstr ""
 
-#: ekos/manager.cpp:3372
+#: ekos/manager.cpp:3396
 #, kde-format
 msgid "Failed to update site location to %1. City not found."
 msgstr ""
 
-#: ekos/manager.cpp:3645
+#: ekos/manager.cpp:3669
 #, kde-format
 msgid "Enabling debug logging for %1..."
 msgstr ""
 
-#: ekos/manager.cpp:3653
+#: ekos/manager.cpp:3677
 #, kde-format
 msgid "Disabling debug logging for %1..."
 msgstr ""
 
-#: ekos/manager.cpp:3681
+#: ekos/manager.cpp:3705
 #, kde-format
 msgid "Re-enabling debug logging for %1..."
 msgstr ""
 
-#: ekos/manager.cpp:3693
+#: ekos/manager.cpp:3717
 #, kde-format
 msgid "Re-disabling debug logging for %1..."
 msgstr ""
 
-#: ekos/manager.cpp:4557
+#: ekos/manager.cpp:4581
 #, kde-format
 msgid "Preview source set to external"
 msgstr ""
 
-#: ekos/manager.cpp:4564
+#: ekos/manager.cpp:4588
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr ""
 
-#: ekos/manager.cpp:4571
+#: ekos/manager.cpp:4595
 #, kde-format
 msgid "Received external preview file"
 msgstr ""
@@ -32811,26 +32811,26 @@ msgstr "फाइल नामहरू चयन नगर्नुहोस्
 msgid "Tool"
 msgstr "उपकरणहरू"
 
-#: ekos/profileeditor.cpp:54
+#: ekos/profileeditor.cpp:67
 #, fuzzy, kde-format
 #| msgid "Thumbnail Editor"
 msgctxt "@title:window"
 msgid "Profile Editor"
 msgstr "थम्बनेल सम्पादक"
 
-#: ekos/profileeditor.cpp:120
+#: ekos/profileeditor.cpp:133
 #, fuzzy, kde-format
 #| msgid "Open observing list"
 msgid "Cannot save an empty profile."
 msgstr "अवलोकन गरिरहेको सूची खोल्नुहोस्"
 
-#: ekos/profileeditor.cpp:132
+#: ekos/profileeditor.cpp:145
 #, fuzzy, kde-format
 #| msgid "A file named \"%1\" already exists. Overwrite it?"
 msgid "Profile name already exists."
 msgstr "\"%1\" नामकरण गरिएको फाइल पहिल्यै अवस्थित छ । यसलाई अधिलेखन गर्नुहुन्छ ?"
 
-#: ekos/profileeditor.cpp:350
+#: ekos/profileeditor.cpp:363
 #, kde-format
 msgid ""
 "<nobr>Available as <b>Remote</b> Driver only. It is not installed locally "
@@ -32838,20 +32838,20 @@ msgid ""
 "corresponding driver.<nobr/>"
 msgstr ""
 
-#: ekos/profileeditor.cpp:353
+#: ekos/profileeditor.cpp:366
 #, kde-format
 msgid ""
 "<nobr><b>Label</b>: %1 &#9473; <b>Driver</b>: %2 &#9473; <b>Exec</b>: "
 "%3<nobr/>"
 msgstr ""
 
-#: ekos/profileeditor.cpp:362
+#: ekos/profileeditor.cpp:375
 #, fuzzy, kde-format
 #| msgid "Driver:"
 msgid "Drivers"
 msgstr "ड्राइभर:"
 
-#: ekos/profileeditor.cpp:654
+#: ekos/profileeditor.cpp:667
 #, kde-format
 msgid ""
 "<b>%1</b> is only available as a <b>Remote</b> driver and is not installed "
@@ -32859,19 +32859,19 @@ msgid ""
 "or install the driver locally."
 msgstr ""
 
-#: ekos/profileeditor.cpp:785
+#: ekos/profileeditor.cpp:798
 #, kde-format
 msgctxt "@title:window"
 msgid "Scanning Network"
 msgstr ""
 
-#: ekos/profileeditor.cpp:786
+#: ekos/profileeditor.cpp:799
 #, fuzzy, kde-format
 #| msgid "Cannot start INDI server: port error."
 msgid "Scanning network for INDI Web Managers..."
 msgstr "INDI सर्भर सुरु गर्न सकिँदैन: पोर्ट त्रुटि ।"
 
-#: ekos/profileeditor.cpp:850
+#: ekos/profileeditor.cpp:863
 #, fuzzy, kde-format
 #| msgid "INDI Video port"
 msgid "Found INDI Web Manager at %1"
