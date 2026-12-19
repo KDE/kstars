@@ -3115,14 +3115,38 @@ bool Manager::setProfile(const QString &profileName)
 
 void Manager::editNamedProfile(const QJsonObject &profileInfo)
 {
-    ProfileEditor editor(this);
-    setProfile(profileInfo["name"].toString());
-    if (getCurrentProfile(m_CurrentProfile))
+    const QString name = profileInfo["name"].toString();
+    QSharedPointer<ProfileInfo> profile;
+    for (auto &pi : profiles)
     {
-        editor.setPi(m_CurrentProfile);
-        editor.setSettings(profileInfo);
-        editor.saveProfile();
+        if (pi->name == name)
+        {
+            profile = pi;
+            break;
+        }
     }
+
+    // A name with no profile used to edit (and rename) whichever profile was selected.
+    if (profile.isNull())
+    {
+        qCWarning(KSTARS_EKOS) << "Cannot edit profile" << name << ": no profile with this name.";
+        return;
+    }
+
+    // EkosLive clients expect the profile they edit to become the selected one: they read it back from the profile
+    // list (selectedProfile) and some start it right after without naming it. Keep that while Ekos is idle, when the
+    // desktop lets the user change profiles too. While a session runs, the selection and m_CurrentProfile belong to it
+    // (stopping the Web Manager profile, restarting drivers, auto connect): edit the profile without selecting it.
+    if (ekosStatus() == Ekos::Idle || ekosStatus() == Ekos::Error)
+    {
+        setProfile(name);
+        getCurrentProfile(m_CurrentProfile);
+    }
+
+    ProfileEditor editor(this);
+    editor.setPi(profile);
+    editor.setSettings(profileInfo);
+    editor.saveProfile();
 }
 
 void Manager::addNamedProfile(const QJsonObject &profileInfo)

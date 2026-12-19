@@ -26,6 +26,19 @@
 #include <QBrush>
 #include <QColor>
 
+namespace
+{
+// Clients send a port as a number (as ProfileInfo::toJson does) or as text. QJsonValue::toString() returns the default
+// for a number, which reset a custom port to the default whenever a profile was saved. A number that is no port (-1 for
+// a local profile or no external guider) still gives the default, as before.
+QString portText(const QJsonValue &value, const QString &defaultPort)
+{
+    if (value.isDouble())
+        return value.toInt() > 0 ? QString::number(value.toInt()) : defaultPort;
+    return value.toString(defaultPort);
+}
+}
+
 ProfileEditorUI::ProfileEditorUI(QWidget *p) : QFrame(p)
 {
     setupUi(this);
@@ -536,10 +549,10 @@ void ProfileEditor::setSettings(const QJsonObject &profile)
     ui->localMode->setChecked(profile["mode"].toString() == "local");
     ui->remoteMode->setChecked(profile["mode"].toString() == "remote");
     ui->remoteHost->setText(profile["remote_host"].toString("localhost"));
-    ui->remotePort->setText(profile["remote_port"].toString("7624"));
+    ui->remotePort->setText(portText(profile["remote_port"], "7624"));
     ui->guideTypeCombo->setCurrentIndex(profile["guiding"].toInt(0));
     ui->externalGuideHost->setText(profile["remote_guiding_host"].toString(("localhost")));
-    ui->externalGuidePort->setText(profile["remote_guiding_port"].toString("4400"));
+    ui->externalGuidePort->setText(portText(profile["remote_guiding_port"], "4400"));
     ui->INDIWebManagerCheck->setChecked(profile["use_web_manager"].toBool());
     ui->remoteDrivers->setText(profile["remote"].toString(ui->remoteDrivers->text()));
 
