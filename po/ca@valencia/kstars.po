@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 02:26+0000\n"
-"PO-Revision-Date: 2026-12-10 16:08+0100\n"
+"PO-Revision-Date: 2026-12-19 22:37+0100\n"
 "Last-Translator: Antoni Bella Pérez <antonibella5@yahoo.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca@valencia\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Accelerator-Marker: &\n"
 
 # Diccionari de termes astronòmics:
@@ -460,7 +460,7 @@ msgstr "Voleu suprimir el fitxer temporal %1 del disc?"
 #: auxiliary/imageviewer.cpp:178
 #, kde-format
 msgid "Confirm Removal"
-msgstr "Confirmeu l'eliminació"
+msgstr "Confirmació de l'eliminació"
 
 #. i18n: ectx: property (text), widget (QPushButton, downloadB)
 #: auxiliary/imageviewer.cpp:195
@@ -513,7 +513,7 @@ msgstr "No s'ha pogut fer la guardada de la imatge %1."
 #: auxiliary/ksdssdownloader.cpp:208 auxiliary/ksdssdownloader.cpp:236
 #, kde-format
 msgid "DSS Download"
-msgstr "Baixeu la DSS"
+msgstr "Baixada de la DSS"
 
 #: auxiliary/ksdssdownloader.cpp:209 auxiliary/ksdssdownloader.cpp:237
 #, kde-format
@@ -525,7 +525,7 @@ msgstr "Espereu mentre es baixa la imatge DSS…"
 #, kde-format
 msgctxt "%2 is the value, % is the percent sign"
 msgid "%1 (%2%)"
-msgstr "%1 (%2%)"
+msgstr "%1 (%2 %)"
 
 #: auxiliary/ksmessagebox.cpp:134
 #, kde-format
@@ -780,7 +780,8 @@ msgstr ""
 #, kde-format
 msgid "Astrometry Configuration File Read Error."
 msgstr ""
-"S'ha produït un error de lectura del fitxer de configuració d'astrometria."
+"S'ha produït un error mentre es llegia del fitxer de configuració "
+"d'astrometria."
 
 #: auxiliary/ksutils.cpp:1709 auxiliary/ksutils.cpp:1896
 #: auxiliary/ksutils.cpp:1938
@@ -2439,7 +2440,7 @@ msgstr ""
 #: dialogs/addcatalogobject.ui:14
 #, kde-format
 msgid "Add/Edit DSO"
-msgstr "Afig o edita un DSO"
+msgstr "Afegiu o editeu un DSO"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: dialogs/addcatalogobject.ui:20
@@ -2603,7 +2604,7 @@ msgstr "Deduïx a partir del &text"
 #: dialogs/addcatdialog.ui:32
 #, kde-format
 msgid "Import File"
-msgstr "Importa un fitxer"
+msgstr "Importeu un fitxer"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (KUrlRequester, DataURL)
@@ -2975,7 +2976,7 @@ msgstr "predeterminat"
 #: dialogs/catalogcsvimport.ui:14
 #, kde-format
 msgid "CSV Import"
-msgstr "Importació de CSV"
+msgstr "Importeu un CSV"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: dialogs/catalogcsvimport.ui:37
@@ -3259,7 +3260,7 @@ msgstr "Afig un objecte…"
 #: dialogs/catalogdetails.ui:234
 #, kde-format
 msgid "Import CSV..."
-msgstr "Importa CSV…"
+msgstr "Importa un CSV…"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QLineEdit, name_filter)
@@ -3272,7 +3273,7 @@ msgstr "Filtra per nom."
 #: dialogs/catalogeditform.ui:14
 #, kde-format
 msgid "Create/Edit Catalog"
-msgstr "Creació o edició d'un catàleg"
+msgstr "Creeu o editeu un catàleg"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #. i18n: ectx: property (text), widget (QLabel, textLabel8)
@@ -4929,10 +4930,9 @@ msgstr ""
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QPushButton, MoveUpButton)
 #: dialogs/fovdialog.ui:112
-#, fuzzy, kde-format
-#| msgid "Modify the highlighted FOV symbol"
+#, kde-format
 msgid "Move the selected FOV symbol up"
-msgstr "Modifica el símbol de CDV ressaltat."
+msgstr "Mou cap amunt el símbol de CDV seleccionat."
 
 #. i18n: ectx: property (text), widget (QPushButton, MoveUpButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, UpButton)
@@ -4946,10 +4946,9 @@ msgstr "Mou-la cap amunt"
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QPushButton, MoveDownButton)
 #: dialogs/fovdialog.ui:125
-#, fuzzy, kde-format
-#| msgid "Modify the highlighted FOV symbol"
+#, kde-format
 msgid "Move the selected FOV symbol down"
-msgstr "Modifica el símbol de CDV ressaltat."
+msgstr "Mou cap avall el símbol de CDV seleccionat."
 
 #. i18n: ectx: property (text), widget (QPushButton, MoveDownButton)
 #. i18n: ectx: property (toolTip), widget (QPushButton, DownButton)
@@ -5070,7 +5069,7 @@ msgstr ""
 #: dialogs/locationdialog.ui:50
 #, kde-format
 msgid "Choose City"
-msgstr "Tria una ciutat"
+msgstr "Trieu una ciutat"
 
 #. i18n: ectx: property (text), widget (QLabel, CountryFiltLabel)
 #: dialogs/locationdialog.ui:136
@@ -5100,7 +5099,7 @@ msgstr "Cap ciutat coincidix amb el criteri de busca"
 #: dialogs/locationdialog.ui:196
 #, kde-format
 msgid "View/Edit Location Data"
-msgstr "Visualitza o edita les dades de l'emplaçament"
+msgstr "Visualitzeu o editeu les dades de l'emplaçament"
 
 #. i18n: ectx: property (text), widget (QLabel, NewCityLabel)
 #. i18n: ectx: property (text), widget (QLabel, CityLabel)
@@ -5259,7 +5258,7 @@ msgid ""
 "menu and in the \"Edit FOV Symbols\" tool."
 msgstr ""
 "El nom del símbol del camp de visió (CDV). Este nom apareixerà en el menú "
-"«CDV» i en l'eina «Editeu els símbols de CDV»."
+"«CDV» i en l'eina «Edició dels símbols de CDV»."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab1)
 #. i18n: ectx: attribute (title), widget (QWidget, Eyepiece)
@@ -5344,26 +5343,23 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorLabel)
 #: dialogs/newfov.ui:218
-#, fuzzy, kde-format
-#| msgctxt "City in Germany"
-#| msgid "Marlow"
+#, kde-format
 msgid "Barlow:"
-msgstr "Marlow"
+msgstr "Barlow:"
 
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, EyeBarlowFactor)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, CameraBarlowFactor)
 #: dialogs/newfov.ui:227 dialogs/newfov.ui:550
-#, fuzzy, kde-format
-#| msgid "Focal length"
+#, kde-format
 msgid "Focal length multiplier"
-msgstr "Distància focal"
+msgstr "Multiplicador de la distància focal"
 
 #. i18n: ectx: property (text), widget (QLabel, EyeBarlowFactorUnit)
 #. i18n: ectx: property (text), widget (QLabel, CameraBarlowFactorUnit)
 #: dialogs/newfov.ui:252 dialogs/newfov.ui:572
 #, kde-format
 msgid "×"
-msgstr ""
+msgstr "×"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel8_2)
@@ -5904,7 +5900,7 @@ msgstr "Forma:"
 #: dialogs/newview.ui:14
 #, kde-format
 msgid "Add / Edit View"
-msgstr "Afig o edita una vista"
+msgstr "Afegiu o editeu una vista"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, viewNameLineEdit)
 #: dialogs/newview.ui:29
@@ -6040,7 +6036,7 @@ msgstr "Establix també el camp de visió"
 #: dialogs/skyobjectsearchadapter.cpp:83
 #, kde-format
 msgid "Restrict search to an object category"
-msgstr "Restringix la busca a una categoria d'objectes"
+msgstr "Restringix la busca en una categoria d'objectes"
 
 #: dialogs/timedialog.cpp:39
 #, kde-format
@@ -6340,7 +6336,7 @@ msgstr ""
 "<p>Ara podeu descarregar fitxers opcionals de dades per tal de millorar "
 "KStars, com ara imatges d'objectes Messier o un catàleg NGC/IC més complet. "
 "Premeu el botó <b>Descarrega dades addicionals…</b> per a prosseguir.</"
-"p><p>També podeu utilitzar esta eina més tard escollint <b>Descarrega dades "
+"p><p>També podeu utilitzar esta eina més tard triant <b>Descarrega dades "
 "noves</b> des del menú «<b>Fitxer</b>».</p>"
 
 #. i18n: ectx: property (text), widget (QPushButton, DownloadButton)
@@ -6365,7 +6361,7 @@ msgid ""
 msgstr ""
 "<p>Trieu la llista una ciutat prop del vostre emplaçament. Podeu filtrar la "
 "llista pel nom de la vostra ciutat, província o país.</p><p>Una vegada hageu "
-"escollit una ciutat, premeu <b>Següent</b>.</p>"
+"triat una ciutat, premeu <b>Següent</b>.</p>"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QLineEdit, CityFilter)
@@ -7126,7 +7122,7 @@ msgstr "La muntura està aparcada. Desaparqueu-la primer."
 #: ekos/align/align_diagnosis.cpp:422
 #, kde-format
 msgid "The mount driver cannot switch tracking on."
-msgstr "El controlador de la muntura no pot activar el seguiment."
+msgstr "El controlador de la muntura no pot alternar el seguiment."
 
 #: ekos/align/align_diagnosis.cpp:436
 #, kde-format
@@ -7514,7 +7510,7 @@ msgstr "Els punts de la solució s'han guardat com: %1"
 #, kde-format
 msgctxt "@title:window"
 msgid "Align Frame"
-msgstr "Alineeu el fotograma"
+msgstr "Alineació de fotograma"
 
 #: ekos/align/align_solver.cpp:63
 #, kde-format
@@ -8080,7 +8076,7 @@ msgid ""
 "The mount driver cannot switch tracking on. Start tracking at the sidereal "
 "rate from the hand controller."
 msgstr ""
-"El controlador de la muntura no pot activar el seguiment. Inicieu el "
+"El controlador de la muntura no pot alternar el seguiment. Inicieu el "
 "seguiment a la velocitat sideral des del comandament manual."
 
 #: ekos/align/aligndiagnosis.cpp:350
@@ -8745,7 +8741,7 @@ msgid ""
 "Switch tracking on: some mounts end a slew without tracking when tracking "
 "was off before it."
 msgstr ""
-"Activa el seguiment: algunes muntures acaben un apuntament sense fer el "
+"Alterna el seguiment: algunes muntures acaben un apuntament sense fer el "
 "seguiment si ja estava desactivat abans d'iniciar-lo."
 
 #: ekos/align/aligndiagnosis.cpp:738
@@ -9644,7 +9640,7 @@ msgstr ""
 #: ekos/align/mountmodel.ui:239
 #, kde-format
 msgid "Add Currently Visible Stars"
-msgstr "Afig les estreles visibles actualment"
+msgstr "Afegiu les estreles visibles actualment"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: ekos/align/mountmodel.ui:257
@@ -11712,7 +11708,7 @@ msgstr "22' – 30'"
 #: ekos/align/opsprograms.ui:17
 #, kde-format
 msgid "Load Typical Default Paths"
-msgstr "Carrega els camins predeterminats típics"
+msgstr "Carregueu els camins predeterminats típics"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QComboBox, defaultPathSelector)
@@ -14164,10 +14160,9 @@ msgid "Run"
 msgstr "Executa"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:256
-#, fuzzy, kde-format
-#| msgid "Resume Clock"
+#, kde-format
 msgid "Resume"
-msgstr "Reprén el rellotge"
+msgstr "Reprén"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:259
 #, kde-format
@@ -14182,7 +14177,7 @@ msgstr "Interromp el processament mentre s'execute la utilitat"
 #: ekos/auxiliary/buildfilteroffsets.cpp:261
 #, kde-format
 msgid "Continue processing where it was stopped"
-msgstr ""
+msgstr "Continua el processament des d'on s'havia parat"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:262
 #, kde-format
@@ -14232,7 +14227,7 @@ msgstr "Nom. d'execucions d'enfocament. Establiu per filtre. 0 per a ignorar"
 #: ekos/auxiliary/buildfilteroffsets.cpp:495
 #, kde-format
 msgid "AF Run %1"
-msgstr "Executeu l'EA %1"
+msgstr "Execució de l'EA %1"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:498
 #, kde-format
@@ -14240,8 +14235,8 @@ msgid ""
 "AF Run %1. Calculated automatically but can be edited. Set to 0 to exclude "
 "from average."
 msgstr ""
-"Executeu l'EA %1. Calculat automàticament, però es pot editar. Establiu-la a "
-"0 per a excloure'l de la mitjana."
+"Execució de l'EA %1. Calculat automàticament, però es pot editar. Establiu-"
+"la a 0 per a excloure'l de la mitjana."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, combinAlgorithmCombo)
 #. i18n: ectx: property (currentText), widget (QComboBox, StackingMethod)
@@ -14366,22 +14361,20 @@ msgid "Aborting Autofocus..."
 msgstr "S'interromp l'enfocament automàtic…"
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:944
-#, fuzzy, kde-format
-#| msgid "Processing complete."
+#, kde-format
 msgid "Processing stopped."
-msgstr "S'ha completat el processament."
+msgstr "S'ha parat el processament."
 
 #: ekos/auxiliary/buildfilteroffsets.cpp:970
-#, fuzzy, kde-format
-#| msgid "Build Filter Offsets"
+#, kde-format
 msgid "Resuming Build Filter Offsets"
-msgstr "Construcció de desplaçaments dels filtres"
+msgstr "S'està reprenent la construcció de desplaçaments dels filtres"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, buildOffsetsDialog)
 #: ekos/auxiliary/buildfilteroffsets.ui:23
 #, kde-format
 msgid "Build Filter Offsets"
-msgstr "Construcció de desplaçaments dels filtres"
+msgstr "Construïu els desplaçaments dels filtres"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, buildOffsetsAdaptFocus)
 #: ekos/auxiliary/buildfilteroffsets.ui:45
@@ -14876,7 +14869,7 @@ msgstr ""
 #: fitsviewer/livestackwebcast.ui:190
 #, kde-format
 msgid "Reset"
-msgstr "Restablix"
+msgstr "Restabliu"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, generateMapB)
 #: ekos/auxiliary/darklibrary.ui:1008
@@ -15326,7 +15319,7 @@ msgstr "Establix el filtre a %1. Està establit?"
 #: ekos/auxiliary/filtermanager.cpp:598
 #, kde-format
 msgid "Confirm Filter"
-msgstr "Confirmeu el filtre"
+msgstr "Confirmació del filtre"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, FilterSettings)
 #. i18n: ectx: property (toolTip), widget (QPushButton, filterManagerB)
@@ -18619,7 +18612,7 @@ msgstr "Observador actual:"
 #: ekos/capture/camera_config.cpp:1221 oal/execute.cpp:38 oal/observeradd.ui:26
 #, kde-format
 msgid "Manage Observers"
-msgstr "Gestiona els observadors"
+msgstr "Gestioneu els observadors"
 
 #: ekos/capture/camera_device.cpp:169
 #, kde-format
@@ -18681,7 +18674,7 @@ msgstr "Voleu que es reinicie la configuració %1 als valors predeterminats?"
 #: ekos/capture/camera_device.cpp:731
 #, kde-format
 msgid "Confirmation"
-msgstr "Confirmeu"
+msgstr "Confirmació"
 
 #: ekos/capture/camera_device.cpp:749 ekos/capture/camera_device.cpp:750
 #, kde-format
@@ -21773,7 +21766,7 @@ msgstr "S'està establint la temperatura"
 #: ekos/ekos.h:74
 #, kde-format
 msgid "Setting Rotator"
-msgstr "Configureu el rotador"
+msgstr "Configuració del rotador"
 
 #: ekos/ekos.h:74 ekos/scheduler/scheduler.cpp:2443
 #, kde-format
@@ -22871,7 +22864,7 @@ msgid ""
 msgstr ""
 "<html><head/><body><p>Establix la longitud d'ona de la llum que "
 "s'utilitzarà. Està predeterminada a partir de la finestra emergent "
-"«Configureu el filtre» per al filtre seleccionat.</p></body></html>"
+"«Configuració del filtre» per al filtre seleccionat.</p></body></html>"
 
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, focusCFZWavelength)
 #: ekos/focus/cfz.ui:595
@@ -23362,7 +23355,7 @@ msgstr "S'ha interromput l'algorisme lineal de l'enfocament automàtic: %1"
 #: ekos/focus/focus.cpp:4193
 #, kde-format
 msgid "FITS received. HFR %1 @ %2. Delta (%3%)"
-msgstr "S'ha rebut FITS. HFR %1 @ %2. Delta (%3%)"
+msgstr "S'ha rebut FITS. HFR %1 @ %2. Delta (%3 %)"
 
 #: ekos/focus/focus.cpp:4195
 #, kde-format
@@ -23420,7 +23413,7 @@ msgstr ""
 #: ekos/focus/focus.cpp:4600
 #, kde-format
 msgid "FITS received. HFR %1. Delta (%2%) Min HFR (%3)"
-msgstr "S'ha rebut FITS. HFR %1. Delta (%2%) HFR mínim (%3)"
+msgstr "S'ha rebut FITS. HFR %1. Delta (%2 %) HFR mínim (%3)"
 
 #: ekos/focus/focus.cpp:4604
 #, kde-format
@@ -23812,7 +23805,7 @@ msgid ""
 "the %3 of recent good runs, and the run had no V."
 msgstr ""
 "L'enfocament automàtic no ha arribat mai a enfocar: les estreles més "
-"xicotetes tenien un HFR de %1, %2 vegades el %3 de les execucions bones "
+"xicotetes tenien un HFR de %1, %2 vegades %3 de les execucions bones "
 "recents, i l'execució no ha dibuixat cap V."
 
 #: ekos/focus/focus_diagnosis.cpp:260
@@ -24180,7 +24173,7 @@ msgstr ""
 #: ekos/focus/focusadvisor.cpp:1534
 #, kde-format
 msgid "Focus Advisor Result Update: %1"
-msgstr "Actualitzeu el resultat de l'«Assessor d'enfocament»: %1"
+msgstr "Actualització del resultat de l'«Assessor d'enfocament»: %1"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, focusAdvisorDialog)
 #: ekos/focus/focusadvisor.ui:14
@@ -25504,7 +25497,7 @@ msgstr ""
 "(ajust perfecte). 0,8 és un bon començament. Si no es complix el mínim, "
 "l'enfocament automàtic es tornarà a executar una vegada per a intentar "
 "millorar R². Actualment només estarà disponible per a l'algorisme lineal d'1 "
-"pas quan s'utilitza un «Ajusteu la corba» d'«Hipèrbola» o de «Paràbola».</"
+"pas quan s'utilitza un «Ajust de la corba» d'«Hipèrbola» o de «Paràbola».</"
 "p></body></html>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, focusUseWeights)
@@ -25521,7 +25514,7 @@ msgstr ""
 "estàndard HFR o FWHM de l'estrela com a ponderació a l'algorisme d'ajust de "
 "la corba. Si la desmarqueu, tots els punts de dades tindran la mateixa "
 "ponderació. Actualment, només estarà disponible quan s'utilitza «Camp "
-"complet» (múltiples estreles) i un «Ajusteu la corba» d'«Hipèrbola» o de "
+"complet» (múltiples estreles) i un «Ajust de la corba» d'«Hipèrbola» o de "
 "«Paràbola» davall l'algorisme «Lineal d'1 pas».</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, focusUseWeights)
@@ -25830,7 +25823,7 @@ msgstr "Bahtinov"
 #: ekos/focus/opsfocusprocess.ui:357
 #, kde-format
 msgid "Curve Fit:"
-msgstr "Ajusteu la corba:"
+msgstr "Ajust de la corba:"
 
 # skip-rule: t-2p_sp
 #. i18n: ectx: property (toolTip), widget (QComboBox, focusAlgorithm)
@@ -25893,7 +25886,7 @@ msgstr ""
 "weight:600;\">Lineal d'1 pas</span>: Comença com el <span style=\"font-"
 "weight:600;\">Lineal</span> però després de completar el 1r pas, en lloc de "
 "fer un 2n pas, es mou directament cap al valor HFR mínim calculat. Utilitzeu "
-"l'«Ajusteu la corba» d'«Hipèrbola» o de «Paràbola».</li></ul></body></html>"
+"l'«Ajust de la corba» d'«Hipèrbola» o de «Paràbola».</li></ul></body></html>"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, focusAlgorithm)
 #: ekos/focus/opsfocusprocess.ui:380
@@ -26132,7 +26125,7 @@ msgstr ""
 #: ekos/focus/opsfocusprocess.ui:830
 #, kde-format
 msgid "Scan for Start Position"
-msgstr "Explora per a la posició inicial"
+msgstr "Exploreu per a la posició inicial"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: ekos/focus/opsfocusprocess.ui:857
@@ -28111,16 +28104,17 @@ msgid ""
 "The guide calibration was made with other optics (%1). It will be redone "
 "when guiding starts again."
 msgstr ""
+"El calibratge del guiatge s'ha fet amb una altra òptica (%1). Es tornarà a "
+"fer quan torne a començar el guiatge."
 
 # Pier side = https://www.gralak.com/apdriver/help/pier_side.htm
 #: ekos/guide/guide.cpp:2563
-#, fuzzy, kde-format
-#| msgid "Pier side change detected. Clearing calibration."
+#, kde-format
 msgid ""
 "The guide calibration was made with other optics (%1). Clearing calibration."
 msgstr ""
-"S'ha detectat un canvi al costat de la columna de la muntura. Es neteja el "
-"calibratge."
+"El calibratge del guiatge s'ha fet amb una altra òptica (%1). S'està "
+"netejant el calibratge."
 
 #: ekos/guide/guide.cpp:2586
 #, kde-format
@@ -28128,14 +28122,17 @@ msgid ""
 "The saved guide calibration was made with other optics (%1). It will not be "
 "reused, guiding will calibrate first."
 msgstr ""
+"El calibratge del guiatge guardat s'ha fet amb una altra òptica (%1). No es "
+"reutilitzarà. El guiatge es calibrarà primer."
 
 #: ekos/guide/guide.cpp:2589
-#, fuzzy, kde-format
-#| msgid "Reset guide calibration when the field rotates."
+#, kde-format
 msgid ""
 "The saved guide calibration matches the guide optics again and will be "
 "reused."
-msgstr "Restablix el calibratge del guiatge quan es fa la rotació del camp."
+msgstr ""
+"El calibratge del guiatge guardat torna a coincidir amb l'òptica de guiatge "
+"i es tornarà a utilitzar."
 
 #: ekos/guide/guide.cpp:2604
 #, kde-format
@@ -29741,26 +29738,24 @@ msgid "Active"
 msgstr "Actiu"
 
 #: ekos/guide/internalguide/calibration.cpp:103
-#, fuzzy, kde-format
-#| msgid "The camera %1 is connected."
+#, kde-format
 msgid "camera %1 instead of %2"
-msgstr "La càmera %1 està connectada."
+msgstr "càmera %1 en lloc de %2"
 
 #: ekos/guide/internalguide/calibration.cpp:107
 #, kde-format
 msgid "camera size %1 x %2 instead of %3 x %4 pixels"
-msgstr ""
+msgstr "mida de la càmera de %1 x %2 en lloc de %3 x %4 píxels"
 
 #: ekos/guide/internalguide/calibration.cpp:112
 #, kde-format
 msgid "pixel size %1 x %2 instead of %3 x %4 µm"
-msgstr ""
+msgstr "mida del píxel de %1 x %2 en lloc de %3 x %4 µm"
 
 #: ekos/guide/internalguide/calibration.cpp:119
-#, fuzzy, kde-format
-#| msgid "Focal length %1 mm, aperture %2 mm."
+#, kde-format
 msgid "focal length %1 mm instead of %2 mm"
-msgstr "Distància focal: %1 mm, obertura: %2 mm."
+msgstr "distància focal de %1 mm en lloc de %2 mm"
 
 #: ekos/guide/internalguide/calibrationprocess.cpp:185
 #, kde-format
@@ -30065,6 +30060,8 @@ msgid ""
 "The saved guide calibration was made with other optics (%1). Calibrating "
 "again."
 msgstr ""
+"El calibratge del guiatge guardat s'ha fet amb una altra òptica (%1). S'està "
+"tornant a calibrar."
 
 #: ekos/guide/internalguide/internalguider.cpp:1302
 #, kde-format
@@ -30165,7 +30162,7 @@ msgid ""
 "your mount, use the AI Guiding button (below Clear Calibration) on the main "
 "Guide tab."
 msgstr ""
-"Configureu el guiatge per IA. Per a entrenar el model d'IA o carregar les "
+"Configuració del guiatge per IA. Per a entrenar el model d'IA o carregar les "
 "ponderacions entrenades per a la muntura, utilitzeu el botó «Guiatge per "
 "IA» (davall de «Neteja el calibratge») en la pestanya «Guia»."
 
@@ -31720,7 +31717,7 @@ msgstr "Registre"
 #: ekos/manager.cpp:464 ekos/opsekos.ui:174
 #, kde-format
 msgid "Analyze"
-msgstr "Anàlisi"
+msgstr "Analitzeu"
 
 #: ekos/manager.cpp:479
 #, kde-format
@@ -32426,7 +32423,7 @@ msgstr "Segur que voleu netejar totes les configuracions de la muntura?"
 #: ekos/mount/mount.cpp:102
 #, kde-format
 msgid "Mount Configuration"
-msgstr "Configureu la muntura"
+msgstr "Configuració de la muntura"
 
 #: ekos/mount/mount.cpp:494 ekos/mount/mount.cpp:502
 #, kde-format
@@ -33551,7 +33548,7 @@ msgstr "El servidor no s'està executant"
 #: ekos/opsekos.ui:44
 #, kde-format
 msgid "Load device Configuration"
-msgstr "Carrega la configuració del dispositiu"
+msgstr "Carregueu la configuració del dispositiu"
 
 #. i18n: ectx: property (text), widget (QRadioButton, kcfg_neverLoadConfig)
 #: ekos/opsekos.ui:65
@@ -34072,7 +34069,7 @@ msgstr "7624"
 #: ekos/profileeditor.ui:394
 #, kde-format
 msgid "Select Devices"
-msgstr "Tria els dispositius"
+msgstr "Trieu els dispositius"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, driverSearchEdit)
 #: ekos/profileeditor.ui:422
@@ -35573,6 +35570,8 @@ msgid ""
 "If a checked frame is more than this many arcminutes off target, stop "
 "capturing, re-align, then continue."
 msgstr ""
+"Si un fotograma comprovat s'allunya de l'objectiu més d'estos minuts d'arc, "
+"para la captura, torna a alinear i després continua."
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
 #: ekos/scheduler/opsalignmentsettings.ui:54
@@ -35589,6 +35588,9 @@ msgid ""
 "Plate-solve every Nth light frame (N is this number) to check the target is "
 "still centered. 0 turns the check off. Only for jobs with the Align step."
 msgstr ""
+"Resol les plaques cada enèsim fotograma de llum (N és este número) per a "
+"comprovar que l'objectiu encara està centrat. 0 desactiva la comprovació. "
+"Només per a les tasques amb el pas «Alinea»."
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #: ekos/scheduler/opsalignmentsettings.ui:64
@@ -35613,6 +35615,10 @@ msgid ""
 "mount before the last try. Old or wrong syncs can keep sending the mount to "
 "the wrong spot."
 msgstr ""
+"Si l'alineació continua fallant per a una tasca, neteja els punts de "
+"sincronització emmagatzemats a la muntura abans de l'últim intent. Les "
+"sincronitzacions antigues o errònies poden continuar enviant la muntura al "
+"punt equivocat."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelOnAlignFail)
 #: ekos/scheduler/opsalignmentsettings.ui:98
@@ -35628,6 +35634,9 @@ msgid ""
 "trying calibration again. Helps when calibration moved the target out of "
 "view."
 msgstr ""
+"Si falla el calibratge del guiatge, resol les plaques i torna a centrar "
+"l'objectiu abans de tornar a provar el calibratge. Ajuda quan el calibratge "
+"ha mogut l'objectiu fora de la vista."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RealignAfterCalibrationFailure)
 #: ekos/scheduler/opsalignmentsettings.ui:108
@@ -35642,6 +35651,9 @@ msgid ""
 "Clear the sync points stored in the mount before slewing to each job's "
 "target, so syncs made on an earlier target don't affect the slew."
 msgstr ""
+"Neteja els punts de sincronització emmagatzemats a la muntura abans "
+"d'apuntar-la cap a l'objectiu de cada tasca, de manera que les "
+"sincronitzacions fetes en un objectiu anterior no afecten l'apuntament."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ResetMountModelBeforeJob)
 #: ekos/scheduler/opsalignmentsettings.ui:118
@@ -35657,6 +35669,9 @@ msgid ""
 "center the target first, even if guiding is still running. Only for jobs "
 "with the Align step."
 msgstr ""
+"Quan una tasca continua o repetix la seua seqüència de captura, resol les "
+"plaques i torna a centrar primer l'objectiu, fins i tot si el guiatge encara "
+"s'està executant. Només per a les tasques amb el pas «Alinea»."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ForceAlignmentBeforeJob)
 #: ekos/scheduler/opsalignmentsettings.ui:128
@@ -35672,6 +35687,9 @@ msgid ""
 "continues the next night) only captures the images still missing instead of "
 "starting over."
 msgstr ""
+"Compta les imatges que ja ha guardat una tasca, de manera que una tasca "
+"reiniciada (o una que continua la nit següent) només capture les imatges que "
+"encara falten en lloc de tornar a començar."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_RememberJobProgress)
 #: ekos/scheduler/opsjobssettings.ui:41
@@ -35706,6 +35724,10 @@ msgid ""
 "A positive value ends later: 0.5 keeps imaging until 30 minutes after "
 "astronomical dawn, useful with narrowband filters."
 msgstr ""
+"Desplaça el final de la nit per a les tasques amb la restricció del "
+"crepuscle, en hores. Un valor positiu acaba més tard: 0,5 continua prenent "
+"imatges fins a 30 minuts després de l'alba astronòmica, útil amb filtres de "
+"banda estreta."
 
 #. i18n: ectx: property (text), widget (QLabel, dawnOffsetLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:38
@@ -35723,6 +35745,10 @@ msgid ""
 "hours. A negative value starts earlier: -0.5 starts 30 minutes before "
 "astronomical dusk, useful with narrowband filters."
 msgstr ""
+"Desplaça l'inici de la nit per a les tasques amb la restricció del "
+"crepuscle, en hores. Un valor negatiu comença més prompte: -0,5 comença 30 "
+"minuts abans del crepuscle vespertí astronòmic, útil amb filtres de banda "
+"estreta."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, leadTimeLabel)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, kcfg_LeadTime)
@@ -35735,6 +35761,12 @@ msgid ""
 "and guiding are done by the time imaging should begin. When it is due later, "
 "the scheduler waits, and parks the mount if the job uses the Track step."
 msgstr ""
+"Amb quanta antelació, en minuts, el planificador pot iniciar una tasca. Quan "
+"la tasca següent està prevista dins d'este temps, comença immediatament, de "
+"manera que l'apuntament, l'enfocament, l'alineació i el guiatge estiguen "
+"fets quan haja de començar la captura d'imatges. Quan està prevista més "
+"tard, el planificador espera i aparca la muntura si la tasca utilitza el pas "
+"«Seguiment»."
 
 #. i18n: ectx: property (text), widget (QLabel, leadTimeLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:64
@@ -35751,6 +35783,9 @@ msgid ""
 "If the next job is more than this many hours away, shut the observatory down "
 "(park, close ...) and start it up again when the job is due."
 msgstr ""
+"Si la tasca següent és a més d'estes hores de distància, fes el tancament de "
+"l'observatori (aparca, apaga…) i torna'l a iniciar quan estiga prevista la "
+"tasca."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreemptiveShutdown)
 #: ekos/scheduler/opsoffsetsettings.ui:74
@@ -35767,6 +35802,9 @@ msgid ""
 "Jobs with the Twilight constraint stop this many minutes before dawn, so the "
 "last images are not spoiled by the brightening sky."
 msgstr ""
+"Les tasques amb la restricció del crepuscle es paren estos minuts abans de "
+"l'alba, de manera que les últimes imatges no es facen malbé per l'aclariment "
+"del cel."
 
 #. i18n: ectx: property (text), widget (QLabel, preDawnLabel)
 #: ekos/scheduler/opsoffsetsettings.ui:98
@@ -35787,6 +35825,8 @@ msgid ""
 "After the scheduler shuts the observatory down, also stop Ekos and "
 "disconnect from the equipment."
 msgstr ""
+"Després que el planificador faça el tancament de l'observatori, para també "
+"Ekos i desconnecta'l de l'equip."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_StopEkosAfterShutdown)
 #: ekos/scheduler/opsscriptssettings.ui:38
@@ -35819,6 +35859,9 @@ msgid ""
 "20 °C. Warming slowly protects the sensor from thermal shock and "
 "condensation."
 msgstr ""
+"Al final del tancament de l'observatori, després d'aparcar, escalfa la "
+"càmera fins als 20 °C. Escalfar-la a poc a poc protegix el sensor del xoc "
+"tèrmic i de la condensació."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_CameraWarmupEnabled)
 #: ekos/scheduler/opsscriptssettings.ui:60
@@ -35828,12 +35871,9 @@ msgstr "Escalfa la càmera abans del tancament"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:67
-#, fuzzy, kde-format
-#| msgid "Temperature ramp rate for camera warmup in °C per minute."
+#, kde-format
 msgid "How fast the camera warms up, in °C per minute."
-msgstr ""
-"Velocitat de l'increment tèrmic per a l'escalfament de la càmera en °C per "
-"minut."
+msgstr "La rapidesa amb què s'escalfa la càmera, en °C per minut."
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CameraWarmupRamp)
 #: ekos/scheduler/opsscriptssettings.ui:70
@@ -35850,6 +35890,11 @@ msgid ""
 "the weather clears within the grace period, imaging resumes; otherwise the "
 "observatory shuts down fully and starts again once it is safe."
 msgstr ""
+"Permet que l'estació meteorològica controle la captura d'imatges. Durant un "
+"avís meteorològic no s'inicia cap tasca nova. Durant una alerta es para la "
+"tasca en execució i es fa el tancament de l'observatori. Si el temps millora "
+"dins del període de gràcia, es reprén la captura d'imatges. En cas contrari, "
+"l'observatori fa el tancament complet i es torna a iniciar quan siga segur."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SchedulerWeather)
 #: ekos/scheduler/opsweathersettings.ui:46
@@ -35866,6 +35911,11 @@ msgid ""
 "starts again once it is safe. Set 0 to stay parked and keep waiting instead "
 "of shutting down."
 msgstr ""
+"Després d'una alerta meteorològica, espera estos minuts perquè millore el "
+"temps. Si millora, es reprén la captura d'imatges. En cas contrari, "
+"l'observatori fa el tancament complet i es torna a iniciar quan siga segur. "
+"Establiu 0 per a quedar-se aparcat i continuar esperant en lloc de fer el "
+"tancament."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label)
 #: ekos/scheduler/opsweathersettings.ui:96
@@ -36832,7 +36882,7 @@ msgstr ""
 #: ekos/scheduler/scheduler.ui:1885
 #, kde-format
 msgid "Aborted Job Management"
-msgstr "Gestió de tasques interrompudes"
+msgstr "Gestioneu les tasques interrompudes"
 
 #. i18n: ectx: property (toolTip), widget (QRadioButton, errorHandlingDontRestartButton)
 #: ekos/scheduler/scheduler.ui:1917
@@ -38265,7 +38315,7 @@ msgstr "S'està ometent %1: %2 no admet %3"
 #: ekos/scheduler/taskqueue/ui/collectionsdialog.cpp:26
 #, kde-format
 msgid "Load Task Collection"
-msgstr "Carregueu la col·lecció de tasques"
+msgstr "Càrrega de la col·lecció de tasques"
 
 #: ekos/scheduler/taskqueue/ui/collectionsdialog.cpp:42
 #, kde-format
@@ -38464,7 +38514,7 @@ msgstr "Element:"
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:230
 #, kde-format
 msgid "Action Settings"
-msgstr "Configureu l'acció"
+msgstr "Configuració de l'acció"
 
 #. i18n: ectx: property (text), widget (QLabel, imageOverlayTimeoutLabel)
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:237
@@ -38616,7 +38666,7 @@ msgstr "%1 propietats disponibles"
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:966
 #, kde-format
 msgid "SET Action Configuration"
-msgstr "Configureu l'acció «SET»"
+msgstr "Configuració de l'acció «SET»"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel1_2)
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:869
@@ -38632,7 +38682,7 @@ msgstr "Valor:"
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1010
 #, kde-format
 msgid "EVALUATE Action Configuration"
-msgstr "Configureu l'acció «EVALUATE»"
+msgstr "Configuració de l'acció «EVALUATE»"
 
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:876
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:978
@@ -39313,7 +39363,7 @@ msgstr "Inicia el diàleg «Filtre d'objectes» del catàleg."
 #: fitsviewer/catalogobjecttypefilter.ui:14
 #, kde-format
 msgid "Catalog Object Type Filter"
-msgstr "Filtra els tipus d'objectes del catàleg"
+msgstr "Filtreu els tipus d'objectes del catàleg"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QTreeWidget, tree)
@@ -40506,7 +40556,7 @@ msgstr ""
 #: fitsviewer/platesolve.ui:14
 #, kde-format
 msgid "Plate Solving"
-msgstr "Resolució de plaques"
+msgstr "Resoleu les plaques"
 
 #: fitsviewer/fitstab.cpp:343
 #, kde-format
@@ -40687,7 +40737,7 @@ msgstr "S'ha produït un error mentre es guardava la imatge: %1"
 #: fitsviewer/fitstab.cpp:1858
 #, kde-format
 msgid "Image Save"
-msgstr "Guardeu la imatge"
+msgstr "Guardada de la imatge"
 
 #: fitsviewer/fitstab.cpp:1862
 #, kde-format
@@ -40886,10 +40936,9 @@ msgid "Live Stacker..."
 msgstr "Apilador en directe…"
 
 #: fitsviewer/fitsviewer.cpp:180
-#, fuzzy, kde-format
-#| msgid "Mount Configuration"
+#, kde-format
 msgid "Move to Trash Without Confirmation"
-msgstr "Configureu la muntura"
+msgstr "Mou cap a dins de la paperera sense confirmació"
 
 #: fitsviewer/fitsviewer.cpp:195
 #, kde-format
@@ -40949,7 +40998,7 @@ msgstr "Fes una comparació visual en la imatge anterior"
 #: fitsviewer/fitsviewer.cpp:344
 #, kde-format
 msgid "Blink File List"
-msgstr ""
+msgstr "Llista de fitxers per a la comparació visual"
 
 #: fitsviewer/fitsviewer.cpp:355
 #, kde-format
@@ -41060,33 +41109,26 @@ msgid "Blink Top Directory"
 msgstr "Feu una comparació visual a la carpeta superior"
 
 #: fitsviewer/fitsviewer.cpp:1328
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgid "Move %1 to the trash?"
-msgstr "Mou a la velocitat"
+msgstr "Voleu moure %1 cap a dins de la paperera?"
 
 #: fitsviewer/fitsviewer.cpp:1329
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@title:window"
 msgid "Move to Trash"
-msgstr "Mou a la velocitat"
+msgstr "Moveu cap a dins de la paperera"
 
 #: fitsviewer/fitsviewer.cpp:1330
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@action:button"
 msgid "Move to Trash"
-msgstr "Mou a la velocitat"
+msgstr "Mou cap a dins de la paperera"
 
 #: fitsviewer/fitsviewer.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Could not edit the entry."
+#, kde-format
 msgid "Could not move %1 to the trash."
-msgstr "No s'ha pogut editar l'entrada."
+msgstr "No s'ha pogut moure %1 cap a dins de la paperera."
 
 #: fitsviewer/fitsviewer.cpp:1362
 #, kde-format
@@ -41697,7 +41739,7 @@ msgstr ""
 #: fitsviewer/livestacking.ui:1179
 #, kde-format
 msgid "PSF Update:"
-msgstr "Actualitzeu la PSF:"
+msgstr "Actualització de la PSF:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, LSDownscale)
 #: fitsviewer/livestacking.ui:1218
@@ -43905,7 +43947,7 @@ msgstr "Mode"
 #: indi/drivermanager.ui:95
 #, kde-format
 msgid "Server Log"
-msgstr "Registra el servidor"
+msgstr "Registre del servidor"
 
 #. i18n: ectx: property (text), widget (QRadioButton, localR)
 #: indi/drivermanager.ui:153
@@ -43959,7 +44001,7 @@ msgstr "Modifica…"
 #: indi/drivermanager.ui:340
 #, kde-format
 msgid "Connection"
-msgstr "Connexió"
+msgstr "Connecteu"
 
 #: indi/guimanager.cpp:72
 #, kde-format
@@ -51405,7 +51447,8 @@ msgstr "La longitud d'ona en nm que s'utilitzarà en l'algorisme «Gold»."
 #: kstars.kcfg:2732
 #, kde-format
 msgid "Telescope aperture in mm to use in CFZ calcs."
-msgstr "Obriu el telescopi en mm que s'utilitzarà en els càlculs de la ZCE."
+msgstr ""
+"Obertura del telescopi en mm que s'utilitzarà en els càlculs de la ZCE."
 
 #. i18n: ectx: whatsthis, entry (focusCFZFNumber), group (Focus)
 #: kstars.kcfg:2736
@@ -87485,12 +87528,12 @@ msgstr "No s'ha pogut importar el catàleg «%1»<br>%2"
 #: kstarsactions.cpp:589
 #, kde-format
 msgid "Light Pollution Settings"
-msgstr "Configureu la contaminació lumínica"
+msgstr "Configuració de la contaminació lumínica"
 
 #: kstarsactions.cpp:591
 #, kde-format
 msgid "Equipment Settings - Equipment Type and Parameters"
-msgstr "Configureu l'equip: tipus i paràmetres de l'equip"
+msgstr "Configuració de l'equip: tipus i paràmetres de l'equip"
 
 #: kstarsactions.cpp:700 kstarsactions.cpp:737 kstarsactions.cpp:780
 #: kstarsactions.cpp:819
@@ -91271,7 +91314,7 @@ msgstr "Guiatge"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "Guider Aperture (mm)"
-msgstr "Obriu el sistema de guiatge (mm)"
+msgstr "Obertura del sistema de guiatge (mm)"
 
 #: libindi_strings.cpp:230
 #, kde-kuit-format
@@ -91428,7 +91471,7 @@ msgstr "Informació de la imatge"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "Image Settings"
-msgstr "Configureu la imatge"
+msgstr "Configuració de la imatge"
 
 #: libindi_strings.cpp:256
 #, kde-kuit-format
@@ -91884,7 +91927,7 @@ msgstr "Temperatura de l'OTA (°C)"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "OTA Update"
-msgstr "Actualitzeu el microprogramari de l'OTA"
+msgstr "Actualització del microprogramari de l'OTA"
 
 #: libindi_strings.cpp:331
 #, kde-kuit-format
@@ -92494,13 +92537,13 @@ msgstr "Simulació"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "Simulator Config"
-msgstr "Configureu el simulador"
+msgstr "Configuració del simulador"
 
 #: libindi_strings.cpp:432
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "Simulator Settings"
-msgstr "Configureu el simulador"
+msgstr "Configuració del simulador"
 
 #: libindi_strings.cpp:433
 #, kde-kuit-format
@@ -92963,7 +93006,7 @@ msgstr "Actualitza"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "Upload Settings"
-msgstr "Configureu la pujada"
+msgstr "Configuració de la pujada"
 
 #: libindi_strings.cpp:510
 #, kde-kuit-format
@@ -94008,7 +94051,7 @@ msgstr "Guarda i finalitza la sessió actual"
 #, kde-format
 msgctxt "@title:window"
 msgid "Execute Session"
-msgstr "Executeu una sessió"
+msgstr "Executeu la sessió"
 
 #: oal/execute.cpp:154 oal/execute.cpp:420
 #, kde-format
@@ -94045,7 +94088,7 @@ msgstr "Guardeu la sessió"
 #: oal/execute.ui:14
 #, kde-format
 msgid "Execute Session"
-msgstr "Executa la sessió"
+msgstr "Executeu la sessió"
 
 #. i18n: ectx: property (text), widget (KTitleWidget, ktitlewidget)
 #: oal/execute.ui:29
@@ -97078,7 +97121,7 @@ msgstr ""
 "<p>El <b>mètode basat en el salt d'estreles</b> captura automàticament "
 "instantànies de CDV mitjançant el salt d'estreles. Esta és una "
 "característica experimental.</p>\n"
-"<p>Quan hageu escollit el mètode de captura del camp de visió, premeu "
+"<p>Quan hageu triat el mètode de captura del camp de visió, premeu "
 "<b>Següent</b>.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, typeLabel)
@@ -97135,7 +97178,7 @@ msgstr "Objecte seleccionat:"
 #, kde-format
 msgctxt "@title:window"
 msgid "Export"
-msgstr "Exportació"
+msgstr "Exporteu"
 
 #: printing/pwizprint.cpp:126
 #, kde-format
@@ -97232,7 +97275,7 @@ msgstr " (Asteroide)"
 #: skycomponents/asteroidscomponent.cpp:264
 #, kde-format
 msgid "Asteroid Update"
-msgstr "Actualitzeu els asteroides"
+msgstr "Actualització dels asteroides"
 
 #: skycomponents/asteroidscomponent.cpp:265
 #, kde-format
@@ -97283,7 +97326,7 @@ msgstr "S'estan carregant els cometes"
 #: skycomponents/cometscomponent.cpp:313
 #, kde-format
 msgid "Comets Update"
-msgstr "Actualitzeu els cometes"
+msgstr "Actualització dels cometes"
 
 #: skycomponents/cometscomponent.cpp:314
 #, kde-format
@@ -97657,7 +97700,7 @@ msgstr "Espereu mentre es reindexen les estreles…"
 #: skycomponents/supernovaecomponent.cpp:271
 #, kde-format
 msgid "Supernovae Update"
-msgstr "Actualitzeu les supernoves"
+msgstr "Actualització de les supernoves"
 
 #: skycomponents/supernovaecomponent.cpp:272
 #, kde-format
@@ -98579,7 +98622,7 @@ msgid ""
 "\t\t</p>\n"
 "\t\n"
 msgstr ""
-"\t\t<p>Podeu parar i iniciar el rellotge amb el botó «Reproduïu o pausa»\n"
+"\t\t<p>Podeu parar i iniciar el rellotge amb el botó «Reproducció/Pausa»\n"
 "\t\t\tde la barra d'eines o amb l'element de menú «Temps → Para el "
 "rellotge».\n"
 "\t\t\t</p>\n"
@@ -99096,7 +99139,8 @@ msgid ""
 "\t\n"
 msgstr ""
 "\t\t<p>Podeu definir les vostres pròpies ubicacions geogràfiques.\n"
-"\t\t\tEmpleneu els camps adequats en el diàleg «Establiu l'emplaçament\n"
+"\t\t\tEmpleneu els camps adequats en el diàleg «Establiment de "
+"l'emplaçament\n"
 "\t\t\tgeogràfic» i premeu el botó «Afig la ciutat».\n"
 "\t\t\tEls vostres emplaçaments estaran disponibles en totes les sessions "
 "futures.\n"
@@ -99514,7 +99558,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Print elevation vs time plot"
-msgstr "Imprimix un traçat de l'elevació en funció del temps"
+msgstr "Imprimiu un traçat de l'elevació en funció del temps"
 
 #: tools/altvstime.cpp:1343
 #, kde-format
@@ -100412,7 +100456,7 @@ msgstr "Fitxers CSV (*.csv)"
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Eclipses"
-msgstr "Exporteu les eclipsis"
+msgstr "Exporteu els eclipsis"
 
 #: tools/eclipsetool.cpp:241
 #, kde-format
@@ -101960,7 +102004,7 @@ msgstr "Mode treball per lots"
 #: tools/modcalcangdist.ui:428 tools/modcalcapcoord.ui:449
 #, kde-format
 msgid "Select Fields in Input File"
-msgstr "Tria els camps en el fitxer d'entrada"
+msgstr "Trieu els camps al fitxer d'entrada"
 
 #. i18n: ectx: property (text), widget (QCheckBox, ra0CheckBatch)
 #: tools/modcalcangdist.ui:466
@@ -102083,7 +102127,7 @@ msgstr "00 h 00 m 00,0 s"
 #: tools/modcalcapcoord.ui:596
 #, kde-format
 msgid "Show in Output File"
-msgstr "Mostra en el fitxer d'eixida"
+msgstr "Mostreu en el fitxer d'eixida"
 
 #. i18n: ectx: property (text), widget (QRadioButton, allRadioBatch)
 #. i18n: ectx: property (text), widget (QRadioButton, AllRadioBatch)
@@ -102262,7 +102306,7 @@ msgstr "Coordenades galàctiques"
 #: tools/modcalcplanets.ui:515 tools/modcalcvlsr.ui:465
 #, kde-format
 msgid "Select Parameters in Input File"
-msgstr "Tria els paràmetres en el fitxer d'entrada"
+msgstr "Trieu els paràmetres en el fitxer d'entrada"
 
 # skip-rule: punctuation-period-no
 #. i18n: ectx: property (toolTip), widget (QCheckBox, epochCheckBatch)
@@ -102307,7 +102351,7 @@ msgstr "Lat. Gal.:"
 #: tools/modcalcvlsr.ui:656
 #, kde-format
 msgid "Select Parameters for Output File"
-msgstr "Tria els paràmetres per al fitxer d'eixida"
+msgstr "Trieu els paràmetres per al fitxer d'eixida"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_5)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_7)
@@ -102316,13 +102360,13 @@ msgstr "Tria els paràmetres per al fitxer d'eixida"
 #: tools/modcalcplanets.ui:867 tools/modcalcvlsr.ui:688
 #, kde-format
 msgid "Select Filenames"
-msgstr "Tria els noms dels fitxers"
+msgstr "Trieu els noms dels fitxers"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: tools/modcalcgeod.ui:51
 #, kde-format
 msgid "Select Input Coordinates"
-msgstr "Tria les coordenades d'entrada"
+msgstr "Trieu les coordenades d'entrada"
 
 #. i18n: ectx: property (text), widget (QRadioButton, cartRadio)
 #: tools/modcalcgeod.ui:71
@@ -102340,7 +102384,7 @@ msgstr "Emplaçament geogràfic"
 #: tools/modcalcgeod.ui:93
 #, kde-format
 msgid "Select Ellipsoid Model"
-msgstr "Tria el model el·lipsoidal"
+msgstr "Trieu el model el·lipsoidal"
 
 #. i18n: ectx: property (text), widget (QPushButton, Compute)
 #: tools/modcalcgeod.ui:137
@@ -103555,7 +103599,7 @@ msgstr ""
 "ocupen una <span style=\"font-weight:600;\">regió específica del cel</span>. "
 "Podeu retallar encara més la llista d'observacions seleccionant els objectes "
 "que estiguen dins d'un cert <span style=\"font-weight:600;\">interval de "
-"magnituds</span> específic. Finalment, podeu escollir quedar-us només amb "
+"magnituds</span> específic. Finalment, podeu triar quedar-us només amb "
 "aquells objectes que són observables <span style=\"font-weight:600;\">en una "
 "data concreta</span>.</p><p></p><p>Premeu el botó <span style=\"font-"
 "weight:600;\">Següent</span> per a començar seleccionant quin tipus "
@@ -103575,7 +103619,7 @@ msgstr ""
 "<html><head></head><body><p>Tria els objectes per tipus</p><p></"
 "p><p>Ressalteu els tipus d'objectes que voleu incloure en la vostra llista "
 "d'observacions en el quadro de davall. Podeu ressaltar més d'un element de "
-"la llista. Podeu emprar els botons de la dreta per a escollir ràpidament "
+"la llista. Podeu emprar els botons de la dreta per a triar ràpidament "
 "seleccions habituals.</p><p></p><p>Quan hageu acabat, premeu el botó <span "
 "style=\"font-weight:600;\">Següent</span>.</p></body></html>"
 
@@ -104082,7 +104126,7 @@ msgid ""
 "Set the geographic location to the city specified by city, province and "
 "country."
 msgstr ""
-"Establiu l'emplaçament geogràfic a la ciutat especificada per ciutat, "
+"Establix l'emplaçament geogràfic a la ciutat especificada per ciutat, "
 "província i país."
 
 #: tools/scriptbuilder.cpp:222
@@ -105010,7 +105054,7 @@ msgstr "triangle equilàter"
 #: tools/starhopper.cpp:340
 #, kde-format
 msgid " within %1% of FOV of the marked star"
-msgstr " en un %1% de CDV de l'estrela marcada"
+msgstr " en un %1 % de CDV de l'estrela marcada"
 
 #: tools/starhopperdialog.cpp:67
 #, kde-format
@@ -106491,122 +106535,3 @@ msgstr "Color de fons:"
 #, kde-format
 msgid "Set the color for the background."
 msgstr "Establix el color de fons."
-
-#~ msgid "Are you sure you want to stop Build Filter Offsets?"
-#~ msgstr ""
-#~ "Segur que voleu parar la «Construcció de desplaçaments dels filtres»?"
-
-#~ msgid "Stop Build Filter Offsets"
-#~ msgstr "Para la «Construcció de desplaçaments dels filtres»"
-
-#~ msgid ""
-#~ "The guide calibration may no longer match the new camera size. Calibrate "
-#~ "again if guiding becomes unstable."
-#~ msgstr ""
-#~ "És possible que el calibratge del guiatge ja no coincidisca amb la mida "
-#~ "nova de la càmera. Torneu a calibrar-lo si es torna inestable."
-
-#~ msgid ""
-#~ "<html><head/><body><p>If guiding calibration fails then restart alignment "
-#~ "process before proceeding to guiding recalibration process again. This "
-#~ "can help recenter the target object in the field of view if the "
-#~ "calibration process strayed too far off.</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>Si falla el calibratge del guiatge, es tornarà a "
-#~ "iniciar el procés d'alineació abans de continuar una altra vegada el "
-#~ "procés de tornar a fer el calibratge del guiatge. Açò pot ajudar a tornar "
-#~ "a centrar l'objectiu en el camp de visió si el procés de calibratge es "
-#~ "desvia massa.</p></body></html>"
-
-#~ msgid ""
-#~ "If Align is enabled, scheduler would initiate a realignment procedure "
-#~ "before restarting any jobs even if guiding is active."
-#~ msgstr ""
-#~ "Si l'alineació està activada, el programador iniciarà un procediment de "
-#~ "realineació abans de tornar a iniciar cap tasca encara que el guiatge "
-#~ "estiga actiu."
-
-#~ msgid ""
-#~ "<html><head/><body><p>When processing a scheduled job, resume the "
-#~ "sequence starting from the last image present in storage.</p></body></"
-#~ "html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>En processar una tasca programada, es reprendrà la "
-#~ "seqüència des de l'última imatge present en l'emmagatzematge.</p></body></"
-#~ "html>"
-
-#~ msgid ""
-#~ "<html><body><p>Offset astronomical dawn by this many hours. This positive "
-#~ "or negative value adjusts the twilight restriction.</p></body></html>"
-#~ msgstr ""
-#~ "<html><body><p>S'ha desplaçat l'alba astronòmica per moltes hores. Este "
-#~ "valor positiu o negatiu ajustarà la restricció del crepuscle.</p></body></"
-#~ "html>"
-
-#~ msgid ""
-#~ "<html><head/><body><p>Lead time is the minimum time in minutes between "
-#~ "jobs. The scheduler starts execution of a job before its scheduled "
-#~ "startup time by this lead time. Early execution is useful as focusing, "
-#~ "alignment, and guiding procedures may take prolonged periods to time to "
-#~ "complete.</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>El termini d'antelació és el temps mínim en minuts "
-#~ "entre les tasques. El programador iniciarà l'execució d'una tasca abans "
-#~ "del seu temps d'inici programat amb este termini d'antelació. L'execució "
-#~ "abans és útil perquè els procediments d'enfocament, alineació i guiatge "
-#~ "poden tardar períodes prolongats de temps fins a completar-se.</p></"
-#~ "body></html>"
-
-#~ msgid ""
-#~ "<html><head/><body><p>In case no scheduler job is scheduled for this many "
-#~ "hours, perform a complete shutdown procedure and restart observatory "
-#~ "operations once the next job is ready.</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>En cas que no hi haja cap tasca programada durant "
-#~ "este nombre d'hores, es realitza un procediment de tancament complet i es "
-#~ "reprenen les operacions de l'observatori una vegada estiga a punt la "
-#~ "tasca següent.</p></body></html>"
-
-#~ msgid "<html><head/><body><p>Pre-emptive shutdown hours</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>Hores de tancament preventiu.</p></body></html>"
-
-#~ msgid ""
-#~ "<html><head/><body><p>Do not permit jobs to be scheduled or executed past "
-#~ "this many minutes before dawn.</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>No permet que es programen o s'executen tasques més "
-#~ "enllà d'estos minuts abans de l'alba.</p></body></html>"
-
-#~ msgid ""
-#~ "<html><body><p>Offset astronomical dusk by this many hours. This positive "
-#~ "or negative value adjusts the twilight restriction.</p></body></html>"
-#~ msgstr ""
-#~ "<html><body><p>S'ha desplaçat el crepuscle vespertí astronòmic per moltes "
-#~ "hores. Este valor positiu o negatiu ajustarà la restricció del crepuscle."
-#~ "</p></body></html>"
-
-#~ msgid ""
-#~ "After shutdown procedure is successfully executed, stop INDI and Ekos."
-#~ msgstr ""
-#~ "Una vegada executat correctament el procediment de tancament, es tanquen "
-#~ "INDI i Ekos."
-
-#~ msgid "Warm up the camera sensor before shutting down."
-#~ msgstr "Escalfa el sensor de la càmera abans del tancament."
-
-#~ msgid ""
-#~ "<html><head/><body><p><span style=\" font-weight:700;\">Enable Weather-"
-#~ "Based Scheduling:</span> Prevents new jobs from starting during weather "
-#~ "warnings or alerts. Existing jobs continue during warnings, but are "
-#~ "aborted during alerts. System initiates a soft shutdown and waits for "
-#~ "improved conditions or grace period expiration, after which the current "
-#~ "job is terminated.</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p><span style=\"font-weight:700;\">Activa la "
-#~ "programació basada en la meteorologia:</span> impedix que s'inicien "
-#~ "tasques noves durant els avisos o alertes meteorològiques. Les tasques "
-#~ "existents continuen durant els avisos, però s'interrompen durant les "
-#~ "alertes. El sistema inicia un tancament suau i espera fins que milloren "
-#~ "les condicions o fins que expire el període de gràcia, després del qual "
-#~ "es finalitza la tasca actual.</p></body></html>"
