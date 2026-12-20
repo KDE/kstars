@@ -19,7 +19,7 @@ msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 02:26+0000\n"
-"PO-Revision-Date: 2026-12-18 07:46+0200\n"
+"PO-Revision-Date: 2026-12-19 10:11+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -2668,7 +2668,7 @@ msgstr "CSV"
 #: dialogs/addcatdialog.ui:311
 #, kde-format
 msgid "Space Delimited"
-msgstr "Разделенный пробелом"
+msgstr "Разделённый пробелом"
 
 #. i18n: ectx: property (text), widget (QPushButton, PreviewButton)
 #: dialogs/addcatdialog.ui:324
@@ -4682,7 +4682,7 @@ msgid ""
 "Altitude. Interpreted as the apparent altitude when refraction corrections "
 "are enabled."
 msgstr ""
-"Высота. Интерпретируется как видимая высота при включённыхпоправках на "
+"Высота. Интерпретируется как видимая высота при включённых поправках на "
 "рефракцию."
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
@@ -7630,8 +7630,8 @@ msgid ""
 "WCS information updated. Images captured from this point forward shall have "
 "valid WCS."
 msgstr ""
-"Информация WCS обновлена. Снимки, сделанные с этого момента должны "
-"иметьверную WCS."
+"Информация WCS обновлена. Снимки, сделанные с этого момента должны иметь "
+"верную WCS."
 
 #: ekos/align/align_solver.cpp:913
 #, kde-format
@@ -22940,7 +22940,7 @@ msgstr ""
 #: ekos/focus/focus.cpp:4454
 #, kde-format
 msgid "Deadlock reached. Please try again with different settings."
-msgstr "Тупик достигнут. Попробуйте еще раз с другими настройками."
+msgstr "Тупик достигнут. Попробуйте ещё раз с другими настройками."
 
 #: ekos/focus/focus.cpp:4483
 #, kde-format
@@ -25513,7 +25513,7 @@ msgstr ""
 #, kde-format
 msgid "Check to denoise the image before further processing."
 msgstr ""
-"При включении этого параметра будет удален шум с изображения перед "
+"При включении этого параметра будет удалён шум с изображения перед "
 "дальнейшей обработкой."
 
 #. i18n: ectx: property (text), widget (QCheckBox, focusDenoise)
@@ -31329,7 +31329,7 @@ msgstr "Удалённые устройства установлены."
 #: ekos/manager.cpp:2026
 #, kde-format
 msgid "Remote devices established. Please connect devices."
-msgstr "Удаленное устройство установлена. Подключите  устройство."
+msgstr "Удалённые устройства найдены. Подключите устройства."
 
 #: ekos/manager.cpp:2090
 #, kde-format
@@ -41453,7 +41453,7 @@ msgstr "Мастер-кадр плоского поля (синий):"
 #: fitsviewer/livestacking.ui:2831
 #, kde-format
 msgid "Master Dark (Red):"
-msgstr "Основной тёмновой кадр (красный):"
+msgstr "Основной темновой кадр (красный):"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, MasterFlatGreenB)
 #: fitsviewer/livestacking.ui:2841
@@ -43042,7 +43042,7 @@ msgid ""
 "Unable to find INDI drivers directory: %1\n"
 "Please make sure to set the correct path in KStars configuration"
 msgstr ""
-"Не удается найти драйверы INDI в каталоге: %1\n"
+"Не удаётся найти драйверы INDI в каталоге: %1\n"
 "Проверьте верность пути в конфигурации KStars"
 
 #: indi/drivermanager.cpp:1092 indi/indidriver.cpp:528
@@ -44056,11 +44056,11 @@ msgid ""
 msgstr ""
 "<h3>2. Наведение телескопа</h3>\n"
 "\n"
-"Вам необходимо сделать привязку вашего телескоп по звездам перед тем, как вы "
+"Вам необходимо сделать привязку вашего телескоп по звёздам перед тем, как вы "
 "им будете управлять из программы. Обратитесь к руководству по телескопу "
 "чтобы узнать как это сделать.\n"
 "<br><br>\n"
-"После успешной привязки по звездам подключите телескоп к компьютеру через "
+"После успешной привязки по звёздам подключите телескоп к компьютеру через "
 "последовательный порт RS232 или USB. \n"
 "<br><br><br>Нажмите кнопку «Далее» для продолжения настройки."
 
@@ -44620,7 +44620,7 @@ msgid ""
 "anchored to bottom and right edges."
 msgstr ""
 "Информационная панель местонахождения наблюдателя может быть прикреплена к "
-"краю окна. Возможные значения: 0 = не прикреплена; 1 = прикреплен к правому "
+"краю окна. Возможные значения: 0 = не прикреплена; 1 = прикреплена к правому "
 "краю; 2 = прикреплена к нижнему краю; 3 = прикреплена к правому нижнему углу."
 
 #. i18n: ectx: label, entry (ShowStatusBar), group (GUI)
@@ -44728,13 +44728,13 @@ msgstr "Имена файлов для пользовательских ката
 #: kstars.kcfg:129
 #, kde-format
 msgid "List of the filenames of custom object catalogs."
-msgstr "Список имен файлов пользовательских каталогов."
+msgstr "Список имён файлов пользовательских каталогов."
 
 #. i18n: ectx: label, entry (ShowCatalog), group (Catalogs)
 #: kstars.kcfg:132
 #, kde-format
 msgid "List of toggles for displaying custom object catalogs."
-msgstr "Список имен файлов отображаемых пользовательских каталогов."
+msgstr "Список имён файлов отображаемых пользовательских каталогов."
 
 #. i18n: ectx: whatsthis, entry (ShowCatalog), group (Catalogs)
 #: kstars.kcfg:133
@@ -44757,7 +44757,7 @@ msgstr "Список для показа объектов пользовател
 #: kstars.kcfg:137
 #, kde-format
 msgid "List of names for which custom catalogs are to be displayed."
-msgstr "Список имен, для которых будут показываться пользовательские каталоги."
+msgstr "Список имён, для которых будут показываться пользовательские каталоги."
 
 #. i18n: ectx: label, entry (ResolveNamesOnline), group (Catalogs)
 #: kstars.kcfg:140
@@ -47288,7 +47288,7 @@ msgstr "Цвет точек главных румбов компаса."
 #: kstars.kcfg:1220
 #, kde-format
 msgid "Color of ecliptic line"
-msgstr "Цвел линии эклиптики"
+msgstr "Цвет линии эклиптики"
 
 #. i18n: ectx: whatsthis, entry (EclipticColor), group (Colors)
 #: kstars.kcfg:1221
@@ -48152,7 +48152,7 @@ msgid ""
 "If selected, satellites will be draw like stars, otherwise, draw satellites "
 "as small colored square."
 msgstr ""
-"Если выбрано, то показывать ИСЗ звёздообразными, иначе в виде цветных "
+"Если выбрано, то показывать ИСЗ звездообразными, иначе в виде цветных "
 "квадратов."
 
 #. i18n: ectx: label, entry (ShowSatellitesLabels), group (Satellites)
@@ -50088,7 +50088,7 @@ msgid ""
 "checked."
 msgstr ""
 "Коэффициент, применяемый к начальному размеру шага при сканировании, если "
-"включен параметр focusScanStartPos."
+"включён параметр focusScanStartPos."
 
 #. i18n: ectx: label, entry (FocusGaussianKernelSize), group (Focus)
 #: kstars.kcfg:2651
@@ -50720,7 +50720,7 @@ msgid ""
 msgstr ""
 "Не преобразовывать FITS. Этот параметр включайте только для astrometry.net "
 "версии 0.67 или более ранней. Для версий выше 0.67 параметр должен быть "
-"отключен."
+"отключён."
 
 #. i18n: ectx: label, entry (AstrometryUseResort), group (Align)
 #: kstars.kcfg:2995
@@ -50824,7 +50824,7 @@ msgstr ""
 #, kde-format
 msgid "Detect parity and reuse it to speed up solver."
 msgstr ""
-"Определять четность и использовать её для ускорения астрономической привязки "
+"Определять чётность и использовать её для ускорения астрономической привязки "
 "поля."
 
 #. i18n: ectx: label, entry (AstrometryCustomOptions), group (Align)
@@ -54044,7 +54044,7 @@ msgstr "РАЗВЕВАЮЩИЙСЯ ФЛАГ"
 #, kde-kuit-format
 msgctxt "Constellation name (optional)"
 msgid "JAVELIN OF SKY"
-msgstr "НЕБЕСНОЕ КОПЬЕ"
+msgstr "НЕБЕСНОЕ КОПЬЁ"
 
 #: kstars_i18n.cpp:239
 #, kde-kuit-format
@@ -54878,7 +54878,7 @@ msgstr "БАЛАНС ВОДЫ"
 #, kde-kuit-format
 msgctxt "Constellation name (optional)"
 msgid "FOUR SPIRITS OF THE RIVER"
-msgstr "ЧЕТВЕРТЫЙ ДУХ РЕКИ"
+msgstr "ЧЕТВЁРТЫЙ ДУХ РЕКИ"
 
 #: kstars_i18n.cpp:389
 #, kde-kuit-format
@@ -60260,7 +60260,7 @@ msgstr "Серро-Кальян"
 #, kde-kuit-format
 msgctxt "City in Chile"
 msgid "Cerro Tololo Int'l Obs."
-msgstr "Межамериканская обсерватория Сьерро-Тололо"
+msgstr "Межамериканская обсерватория Серро-Тололо"
 
 #: kstars_i18n.cpp:1391
 #, kde-kuit-format
@@ -83989,7 +83989,7 @@ msgstr "Украина"
 #, kde-kuit-format
 msgctxt "Country name"
 msgid "United Arab Emirates"
-msgstr "Объединенные Арабские Эмираты"
+msgstr "Объединённые Арабские Эмираты"
 
 #: kstars_i18n.cpp:5345
 #, kde-kuit-format
@@ -86203,7 +86203,7 @@ msgid ""
 "Unable to find INDI server. Please make sure the package that provides the "
 "'indiserver' binary is installed."
 msgstr ""
-"Не удается найти сервер INDI. Убедитесь, что бинарный пакет 'indiserver' "
+"Не удаётся найти сервер INDI. Убедитесь, что бинарный пакет 'indiserver' "
 "установлен."
 
 #: kstarsactions.cpp:754
@@ -86738,7 +86738,7 @@ msgstr "Равноплощадная азимутальная &Ламберта"
 #: kstarsinit.cpp:315
 #, kde-format
 msgid "&Azimuthal Equidistant"
-msgstr "&Азимутальная равноудаленная"
+msgstr "&Азимутальная равноудалённая"
 
 #: kstarsinit.cpp:318
 #, kde-format
@@ -86994,7 +86994,7 @@ msgid ""
 "of 'X'."
 msgstr ""
 "Позволяет указать скорость течения времени в симуляции.\n"
-"Для шага по времени «X» до 10 минут, время течет со скоростью «X» минут за "
+"Для шага по времени «X» до 10 минут, время течёт со скоростью «X» минут за "
 "секунду.\n"
 "Для шага по времени «X» более 10 минут, кадры отображаются с интервалом в "
 "«X»."
@@ -88344,7 +88344,7 @@ msgstr "Lambert (по умолчанию)"
 #: kstarslite/qml/modules/popups/ProjectionsPopup.qml:35
 #, kde-kuit-format
 msgid "Azimuthal Equidistant"
-msgstr "Азимутальная равноудаленная"
+msgstr "Азимутальная равноудалённая"
 
 #: kstarslite/qml/modules/popups/ProjectionsPopup.qml:36
 #, kde-kuit-format
@@ -91771,7 +91771,7 @@ msgstr "Y"
 #, kde-kuit-format
 msgctxt "string from libindi, used in the config dialog"
 msgid "app. to refracted"
-msgstr "видим. в преломленные"
+msgstr "видим. в преломлённые"
 
 #: libindi_strings.cpp:536
 #, kde-kuit-format
@@ -95159,7 +95159,7 @@ msgstr "ПЗ (%1/%2): %3 (%4' x %5')"
 #: printing/foveditordialog.ui:154
 #, kde-format
 msgid "Capture again..."
-msgstr "Захватить еще раз..."
+msgstr "Захватить ещё раз..."
 
 #. i18n: ectx: property (text), widget (QPushButton, deleteButton)
 #: printing/foveditordialog.ui:174
@@ -95278,14 +95278,14 @@ msgid ""
 "Star hopper returned empty path. We advise you to change star hopping "
 "settings or use manual capture mode."
 msgstr ""
-"Средством перехода между звёздами возвращен пустой путь. Вам следует "
+"Средством перехода между звёздами возвращён пустой путь. Вам следует "
 "изменить параметры перехода между звёздами или воспользоваться режимом "
 "перехода вручную."
 
 #: printing/printingwizard.cpp:222
 #, kde-format
 msgid "Star hopper failed to find path"
-msgstr "Способу перехода между звездами не удалось найти путь"
+msgstr "Способу перехода между звёздами не удалось найти путь"
 
 #: printing/printingwizard.cpp:403
 #, kde-format
@@ -95541,7 +95541,7 @@ msgstr "Начать захват"
 #: printing/pwizfovsh.ui:77
 #, kde-format
 msgid "Set Star Hopper FOV Capture Options"
-msgstr "Установить параметры захвата поля зрения с переходом между звездами"
+msgstr "Установить параметры захвата поля зрения с переходом между звёздами"
 
 #. i18n: ectx: property (text), widget (QLabel, stepText)
 #: printing/pwizfovsh.ui:100
@@ -95637,7 +95637,7 @@ msgstr "Захват снимков поля зрения вручную"
 #, kde-format
 msgid "Star hopper-based fields of view capture (experimental)"
 msgstr ""
-"Захват поля зрения на основе перехода между звездами (экспериментальный "
+"Захват поля зрения на основе перехода между звёздами (экспериментальный "
 "режим)"
 
 #. i18n: ectx: property (text), widget (QLabel, stepTitle)
@@ -99224,7 +99224,7 @@ msgstr ""
 #: tools/imagingplanner.cpp:2400
 #, kde-format
 msgid "No Catalog!"
-msgstr "Каталог отсуствует"
+msgstr "Каталог отсутствует"
 
 #: tools/imagingplanner.cpp:2446
 #, kde-format
@@ -101464,7 +101464,7 @@ msgstr "Не удалось загрузить изображение DSS/SDSS."
 #, kde-format
 msgid "This will delete all saved images. Are you sure you want to do this?"
 msgstr ""
-"Это удалит все сохраненные изображения. Вы действительно хотите это сделать?"
+"Это удалит все сохранённые изображения. Вы действительно хотите это сделать?"
 
 #: tools/observinglist.cpp:1536
 #, kde-format
@@ -101559,7 +101559,7 @@ msgstr "Загрузить все изображения"
 #: tools/observinglist.ui:259
 #, kde-format
 msgid "Deletes all the stored DSS/SDSS images"
-msgstr "Удалить все сохраненные изображения DSS/SDSS"
+msgstr "Удалить все сохранённые изображения DSS/SDSS"
 
 #. i18n: ectx: property (text), widget (QPushButton, DeleteAllImages)
 #: tools/observinglist.ui:262
@@ -101825,7 +101825,7 @@ msgid ""
 msgstr ""
 "<html><head></head><body><p>Добро пожаловать в Мастер создания списка "
 "наблюдений</p><p></p><p>С помощью этого инструмента вы можете создать список "
-"наблюдений путем разной фильтрации из всех объектов. Во-первых, вам будет "
+"наблюдений путём разной фильтрации из всех объектов. Во-первых, вам будет "
 "предложено выбрать объекты по их <span style=\" font-weight:600;\">типу</"
 "span>.  Во-вторых, можно выбрать только те объекты, которые входят только в "
 "определённую <span style=\" font-weight:600;\">область неба</span>.  В "
@@ -102149,7 +102149,7 @@ msgstr "Ваш список наблюдений пуст."
 #: tools/obslistwizard.ui:1042
 #, kde-format
 msgid "Update Count"
-msgstr "Обновить счетчик"
+msgstr "Обновить счётчик"
 
 #. i18n: ectx: property (text), widget (QTreeWidget, OptionsList)
 #: tools/optionstreeview.ui:23
@@ -102783,7 +102783,7 @@ msgstr "Использовать временные надписи при нав
 #: tools/scriptbuilder.cpp:668
 #, kde-format
 msgid "Planet trails fade to sky color? (otherwise color is constant)"
-msgstr "Блекнущие траектории планет"
+msgstr "Блёкнущие траектории планет"
 
 #. i18n( "magnitude of faintest star drawn on map when zoomed in" ) << i18n( "double" );
 #. new QTreeWidgetItem( opsLimit, fields );
@@ -103319,7 +103319,7 @@ msgstr ""
 "засветки</span>. Оценка <span style=\" font-weight:600;\">1</span> "
 "символизирует <span style=\" font-weight:600;\">очень тёмное небо</span>, "
 "оценка <span style=\" font-weight:600;\">9</span> символизирует <span style="
-"\" font-weight:600;\">ярко освещенное городское небо</span>.</p></body></"
+"\" font-weight:600;\">ярко освещённое городское небо</span>.</p></body></"
 "html>"
 
 #. i18n: ectx: property (text), widget (QLabel, bortleClassLabel1)
