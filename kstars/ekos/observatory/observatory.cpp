@@ -70,9 +70,7 @@ Observatory::Observatory()
     m_WarningActions.stopScheduler = false;
     m_AlertActions.stopScheduler = false;
 
-    warningTimer.setInterval(static_cast<int>(m_WarningActions.delay * 1000));
     warningTimer.setSingleShot(true);
-    alertTimer.setInterval(static_cast<int>(m_AlertActions.delay * 1000));
     alertTimer.setSingleShot(true);
 
     connect(&warningTimer, &QTimer::timeout, [this]()
@@ -965,8 +963,6 @@ void Observatory::setWarningActions(WeatherActions actions)
         Options::setWeatherWarningCloseDome(actions.parkDome);
         Options::setWeatherWarningCloseShutter(actions.closeShutter);
         Options::setWeatherWarningDelay(actions.delay);
-        if (!warningTimer.isActive())
-            warningTimer.setInterval(static_cast<int>(actions.delay * 1000));
 
         if (m_WeatherSource->status() == ISD::Weather::WEATHER_WARNING)
             startWarningTimer();
@@ -987,8 +983,6 @@ void Observatory::setAlertActions(WeatherActions actions)
         Options::setWeatherAlertCloseDome(actions.parkDome);
         Options::setWeatherAlertCloseShutter(actions.closeShutter);
         Options::setWeatherAlertDelay(actions.delay);
-        if (!alertTimer.isActive())
-            alertTimer.setInterval(static_cast<int>(actions.delay * 1000));
 
         if (m_WeatherSource->status() == ISD::Weather::WEATHER_ALERT)
             startAlertTimer();
@@ -1067,7 +1061,7 @@ void Observatory::startWarningTimer()
     if (warningActionsActive && (m_WarningActions.parkDome || m_WarningActions.closeShutter || m_WarningActions.stopScheduler))
     {
         if (!warningTimer.isActive())
-            warningTimer.start();
+            warningTimer.start(static_cast<int>(m_WarningActions.delay * 1000));
     }
     else if (warningTimer.isActive())
         warningTimer.stop();
@@ -1097,7 +1091,7 @@ void Observatory::startAlertTimer()
     if (alertActionsActive && (m_AlertActions.parkDome || m_AlertActions.closeShutter || m_AlertActions.stopScheduler))
     {
         if (!alertTimer.isActive())
-            alertTimer.start();
+            alertTimer.start(static_cast<int>(m_AlertActions.delay * 1000));
     }
     else if (alertTimer.isActive())
         alertTimer.stop();

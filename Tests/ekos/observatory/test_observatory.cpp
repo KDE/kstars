@@ -145,6 +145,7 @@ class TestObservatory : public QObject
         void testCountdownCancelled();
         void testActionsDeactivated();
         void testAlertBeforeModuleStarts();
+        void testDelayChangedDuringCountdown();
 
         void testSecondWeatherSource();
         void testDefaultWeatherSource();
@@ -327,6 +328,27 @@ void TestObservatory::testAlertBeforeModuleStarts()
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 5000);
     QVERIFY(dome.closeShutterSent());
+}
+
+// A delay that is changed during a countdown must apply to the next alert at the latest
+void TestObservatory::testDelayChangedDuringCountdown()
+{
+    Options::setWeatherAlertDelay(600);
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.report(ISD::Weather::WEATHER_ALERT);
+    observatory.weatherAlertDelaySB->setValue(0);
+    QCOMPARE(Options::weatherAlertDelay(), 0U);
+    weather.report(ISD::Weather::WEATHER_OK);
+    QVERIFY(!dome.parkSent());
+
+    weather.report(ISD::Weather::WEATHER_ALERT);
+    QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 2000);
 }
 
 // A second weather source must not stop KStars from listening to the one in use
