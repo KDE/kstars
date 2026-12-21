@@ -146,6 +146,7 @@ class TestObservatory : public QObject
         void testActionsDeactivated();
         void testAlertBeforeModuleStarts();
 
+        void testSecondWeatherSource();
         void testDefaultWeatherSource();
         void testRemoveActiveWeatherSource();
 
@@ -324,6 +325,32 @@ void TestObservatory::testAlertBeforeModuleStarts()
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 5000);
     QVERIFY(dome.closeShutterSent());
+}
+
+// A second weather source must not stop KStars from listening to the one in use
+void TestObservatory::testSecondWeatherSource()
+{
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather first("Weather A", &m_ClientManager);
+    FakeWeather second("Weather B", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(first.weather.get()));
+    QVERIFY(observatory.addWeatherSource(second.weather.get()));
+    QVERIFY(!observatory.addWeatherSource(second.weather.get()));
+    QCOMPARE(observatory.weatherSourceCombo->count(), 2);
+    QCOMPARE(observatory.weatherSourceCombo->currentText(), QString("Weather A"));
+
+    // The source that is not selected is ignored
+    second.report(ISD::Weather::WEATHER_ALERT);
+    QTest::qWait(SETTLE_MS);
+    QCOMPARE(observatory.status(), ISD::Weather::WEATHER_OK);
+    QVERIFY(!dome.parkSent());
+
+    first.report(ISD::Weather::WEATHER_ALERT);
+    QTest::qWait(SETTLE_MS);
+    QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
+    QVERIFY(dome.parkSent());
 }
 
 // The saved default source takes over from the one that happened to connect first

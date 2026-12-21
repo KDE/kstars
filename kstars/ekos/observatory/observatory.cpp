@@ -508,10 +508,6 @@ bool Observatory::addWeatherSource(ISD::Weather *device)
     if (m_WeatherSources.contains(device))
         return false;
 
-    // Disconnect all
-    for (auto &oneWeatherSource : m_WeatherSources)
-        oneWeatherSource->disconnect(this);
-
     m_WeatherSources.append(device);
     QString deviceName = device->getDeviceName();
 
