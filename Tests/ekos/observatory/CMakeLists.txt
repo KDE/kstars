@@ -1,19 +1,10 @@
 # Tests for kstars/ekos/observatory/
-#
-# TODO: Add tests for:
-#   - ObservatoryModel state machine (weather alert, auto-park, auto-unpark)
-#   - ObservatoryDomeModel (parking, shutter open/close, slaving)
-#   - ObservatoryWeatherModel (warning/alert thresholds, grace period)
-#
-# These models contain testable state machine logic that does not require
-# a live INDI dome or weather station.  Mock the INDI device signals directly.
-#
-# Example target structure (uncomment and complete when adding tests):
-#
-# IF (INDI_FOUND)
-# INCLUDE_DIRECTORIES(${INDI_INCLUDE_DIR})
-# ADD_EXECUTABLE( test_observatorymodel test_observatorymodel.cpp )
-# TARGET_LINK_LIBRARIES( test_observatorymodel ${TEST_LIBRARIES} )
-# ADD_TEST( NAME TestObservatoryModel COMMAND test_observatorymodel )
-# SET_TESTS_PROPERTIES( TestObservatoryModel PROPERTIES LABELS "stable" )
-# ENDIF()
+
+IF (INDI_FOUND)
+INCLUDE_DIRECTORIES(${INDI_INCLUDE_DIR})
+
+ADD_EXECUTABLE( test_observatory test_observatory.cpp )
+TARGET_LINK_LIBRARIES( test_observatory ${TEST_LIBRARIES} )
+ADD_TEST( NAME TestObservatory COMMAND test_observatory )
+SET_TESTS_PROPERTIES( TestObservatory PROPERTIES LABELS "stable" )
+ENDIF()

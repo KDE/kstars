@@ -279,7 +279,7 @@ These are set automatically by `Tests/testhelpers.h` via the `KTest::setupTestEn
 | [`ekos/focus/`](ekos/focus/README.md) | `kstars/ekos/focus/` algorithms | ✅ | ✅ |
 | [`ekos/guide/`](ekos/guide/README.md) | `kstars/ekos/guide/internalguide/` | ✅ | ✅ |
 | [`ekos/mount/`](ekos/mount/README.md) | `kstars/ekos/mount/` meridian flip state | ✅ | ✅ |
-| [`ekos/observatory/`](ekos/observatory/README.md) | `kstars/ekos/observatory/` | 🔲 | ✅ |
+| [`ekos/observatory/`](ekos/observatory/README.md) | `kstars/ekos/observatory/` | ✅ | ✅ |
 | [`ekos/scheduler/`](ekos/scheduler/README.md) | `kstars/ekos/scheduler/` (unit) | ✅ | ✅ |
 | [`kstars_ui/`](kstars_ui/README.md) | Full Ekos UI integration (scheduler, capture, focus, guide, align, mount, meridian flip) | ✅ | ✅ |
 | [`kstars_lite_ui/`](kstars_lite_ui/README.md) | KStars Lite UI smoke tests | ⚠️ | ✅ |
@@ -302,7 +302,6 @@ Contributions are welcome — see the stub `README.md` in each directory marked
 | `KSParser` (binary data reader) | `datahandlers/ksparser.cpp` | Reading star catalogue binary files |
 | `RobustStatistics` | `kstars/auxiliary/robuststatistics.cpp` | Median, IQR, Q-estimator — used by focus and guide |
 | Sky components | `kstars/skycomponents/` | `ArtificialHorizonComponent`, `StarComponent` loading |
-| Observatory model | `kstars/ekos/observatory/` | Dome, weather model state machines |
 
 ### Medium-priority gaps (require display or more infrastructure)
 

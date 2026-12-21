@@ -1,59 +1,23 @@
-# Observatory Tests — Stub
+# Observatory Tests
 
-This directory is a stub for tests of `kstars/ekos/observatory/`.
+Tests of `kstars/ekos/observatory/`.
 
-**No tests have been written yet.** See `Tests/README.md` for the full
-coverage gap analysis.
+`Ekos::Observatory` (`observatory.cpp`) holds all of the module's logic: the reaction to the weather, the choice of
+the weather source, and the dome and shutter controls. `ObservatoryModel`, `ObservatoryDomeModel` and
+`ObservatoryWeatherModel` are not part of the build, so there is nothing to test in them.
 
----
+The thresholds for warnings and alerts belong to the INDI weather drivers. KStars only sees the resulting status.
 
-## Source subsystem
+## Test inventory
 
-`kstars/ekos/observatory/` contains three model classes that drive the
-KStars Observatory panel:
-
-| Class | Source file | Responsibility |
+| Test | File | What it covers |
 |---|---|---|
-| `ObservatoryModel` | `observatorymodel.cpp` | Top-level state machine: auto-park on weather alert, auto-unpark on weather OK, park/unpark sequencing |
-| `ObservatoryDomeModel` | `observatorydomemodel.cpp` | Dome parking state, shutter open/close, azimuth slaving to mount |
-| `ObservatoryWeatherModel` | `observatoryweathermodel.cpp` | Weather sensor thresholds (warning / alert), grace period, status transitions |
+| `TestObservatory` | `test_observatory.cpp` | Actions on a warning or an alert, their delay and its cancellation, several weather sources, connection order of dome and weather, park, shutter and slaving controls |
 
----
+The tests create the module without the KStars main window and give it fake INDI devices, which are not connected to a
+server. A command changes the properties of the fake device, where the test reads it back.
 
-## What to test
+## Not covered
 
-### `ObservatoryWeatherModel`
-
-- **Status transitions** — `OK → WARNING → ALERT` when sensor values cross
-  thresholds; `ALERT → OK` after grace period expires.
-- **Grace period** — Sensor briefly crosses back to OK during the alert grace
-  period; status must remain ALERT until the full grace period has elapsed.
-- **Threshold updates** — Changing warning/alert thresholds at runtime
-  correctly re-evaluates the current sensor value.
-
-### `ObservatoryDomeModel`
-
-- **Parking state machine** — `canPark()` / `park()` / `unpark()` transitions.
-- **Shutter** — `openShutter()` and `closeShutter()` fire the correct INDI
-  property signals.
-- **Slaving** — When slaving is enabled, `syncDomeWithTelescope()` sets the
-  dome azimuth to match the mount azimuth.
-
-### `ObservatoryModel`
-
-- **Auto-park on alert** — When the weather model emits ALERT, the
-  observatory model parks the dome and mount within the configured timeout.
-- **Auto-unpark on recovery** — When weather returns to OK, the observatory
-  model unparks and resumes the scheduler.
-- **Manual override** — A manual park command takes priority over auto-unpark.
-
----
-
-## Adding tests
-
-1. Create `test_observatorymodel.cpp` (mock INDI signals using
-   `QSignalSpy` or a lightweight mock device).
-2. Uncomment and fill in the `ADD_EXECUTABLE` / `ADD_TEST` block in
-   `CMakeLists.txt`.
-3. `Tests/ekos/CMakeLists.txt` already has `add_subdirectory(observatory)`.
-4. Update this README with the test inventory.
+- Connecting and disconnecting a dome or weather device: the INDI classes need the KStars main window for that.
+- The sensor values and their graphs.
