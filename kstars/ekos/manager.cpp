@@ -1124,6 +1124,7 @@ void Manager::reset()
 
     DarkLibrary::Release();
     m_PortSelector.reset();
+    m_PortSelectionDismissed = false;
     m_PortSelectorTimer.stop();
 
     Ekos::CommunicationStatus previousStatus;
@@ -1173,6 +1174,7 @@ void Manager::stop()
 {
     cleanDevices();
     m_PortSelector.reset();
+    m_PortSelectionDismissed = false;
     m_PortSelectorTimer.stop();
     m_CountdownTimer.stop();
     portSelectorB->setEnabled(false);
@@ -2404,6 +2406,14 @@ void Manager::processNewProperty(INDI::Property prop)
         {
             m_PortSelector.reset(new Selector::Dialog(KStars::Instance()));
             connect(m_PortSelector.get(), &Selector::Dialog::accepted, this, &Manager::setPortSelectionComplete);
+            // Closing the port selector without Connect All keeps the profile's port selector setting,
+            // but the user is done with it for this session: stop holding module creation back, or the
+            // devices connected so far, and any connected later, never get their modules.
+            connect(m_PortSelector.get(), &Selector::Dialog::rejected, this, [this]()
+            {
+                m_PortSelectionDismissed = true;
+                syncPendingReadyDevices();
+            });
             // However the dialog is closed (locally or via EkosLive invoke_method), tell clients to close theirs.
             connect(m_PortSelector.get(), &Selector::Dialog::finished, this, [this]()
             {
@@ -4305,6 +4315,11 @@ void Manager::setPortSelectionComplete()
 
     if (m_CurrentProfile->autoConnect)
         connectDevices();
+
+    // Devices that are already connected and ready, e.g. all of them when the port selector
+    // connected each one before Connect All, report ready no more. connectDevices() returns early
+    // then, so create their modules now.
+    syncPendingReadyDevices();
 }
 
 void Manager::activateModule(const QString &name, bool popup)
@@ -4446,8 +4461,36 @@ void Manager::setDeviceReady()
         }
     }
 
+    syncReadyDevices(device);
+}
+
+bool Manager::isPortSelectionPending() const
+{
+    return m_CurrentProfile && m_CurrentProfile->portSelector && m_PortSelector && m_PortSelectionDismissed == false;
+}
+
+void Manager::syncPendingReadyDevices()
+{
+    // While the port selector is open, every device that becomes ready is left without modules.
+    // Once it is accepted or dismissed, a device that is still to connect reports ready again and
+    // creates its modules then. One that was already connected and ready by that time, e.g. connected
+    // from the port selector or by the INDI Web Manager, never does, so create its modules here.
+    // Do nothing while no such device exists, so the regular ready events stay in charge.
+    for (auto &oneDevice : INDIListener::devices())
+    {
+        if (oneDevice->isConnected() && oneDevice->isReady() &&
+                !m_syncedDevices.contains(oneDevice->getDeviceName()))
+        {
+            syncReadyDevices(nullptr);
+            return;
+        }
+    }
+}
+
+void Manager::syncReadyDevices(ISD::GenericDevice *trigger)
+{
     // If port selector is active, then do not show optical train dialog unless it is dismissed first.
-    if (m_DriverDevicesCount <= 0 && (m_CurrentProfile->portSelector == false || !m_PortSelector))
+    if (m_DriverDevicesCount <= 0 && isPortSelectionPending() == false)
     {
         // Phase 1: Create Ekos modules for any newly-ready device.
         // m_syncedDevices guards this so each device only triggers module creation once.
@@ -4483,11 +4526,10 @@ void Manager::setDeviceReady()
         else
         {
             // Only the device that triggered setDeviceReady() needs binding.
-            auto senderDevice = static_cast<ISD::GenericDevice *>(sender());
-            if (senderDevice)
+            if (trigger)
             {
                 QSharedPointer<ISD::GenericDevice> sharedDevice;
-                if (INDIListener::findDevice(senderDevice->getDeviceName(), sharedDevice))
+                if (INDIListener::findDevice(trigger->getDeviceName(), sharedDevice))
                     bindDeviceToModules(sharedDevice);
             }
         }

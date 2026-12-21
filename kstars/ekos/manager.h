@@ -694,6 +694,16 @@ class Manager : public QDialog, public Ui::Manager
         }
         // Port Selector Save profile when connect all is pressed
         void setPortSelectionComplete();
+        // True while the port selector holds back module creation: it is enabled in the profile,
+        // it exists for this session, and it was neither accepted nor closed yet.
+        bool isPortSelectionPending() const;
+        // Create modules for, and bind, every connected and ready device that has none yet,
+        // unless the port selector is pending or devices are still expected. trigger is the
+        // device that just became ready, if any, and is bound even when no module is created.
+        void syncReadyDevices(ISD::GenericDevice *trigger);
+        // Run syncReadyDevices() if a connected and ready device has no modules yet, which happens
+        // when it became ready while the port selector was pending.
+        void syncPendingReadyDevices();
         // Check if the driver binary must be one only to avoid duplicate instances
         // Some driver binaries support multiple devices per binary
         // so we only need to start a single instance to handle them all.
@@ -762,6 +772,8 @@ class Manager : public QDialog, public Ui::Manager
         // Port Selector
         std::unique_ptr<Selector::Dialog> m_PortSelector;
         QTimer m_PortSelectorTimer;
+        // The port selector was closed without Connect All during this session.
+        bool m_PortSelectionDismissed { false };
 
         QMap<QString, QSharedPointer<FilterManager >> m_FilterManagers;
         QMap<QString, QSharedPointer<RotatorSettings >> m_RotatorControllers;
