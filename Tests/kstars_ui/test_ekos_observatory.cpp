@@ -1,0 +1,171 @@
+/*  KStars observatory tests with the INDI simulators
+    SPDX-FileCopyrightText: 2026 Ed Lee
+
+    SPDX-License-Identifier: GPL-2.0-or-later
+*/
+
+// These tests start Ekos with the dome and weather simulators and check that the
+// observatory module reacts to the weather. The logic is covered in detail by
+// Tests/ekos/observatory, with fake devices that cannot connect or disconnect.
+// Each test must run in a process of its own. CMake registers one test per function for this.
+
+#include "../testhelpers.h"
+#include "test_ekos_observatory.h"
+
+#if defined(HAVE_INDI)
+
+#include "kstars_ui_tests.h"
+#include "test_ekos.h"
+#include "test_ekos_helper.h"
+#include "test_ekos_simulator.h"
+#include "ekos/observatory/observatory.h"
+#include "indi/indilistener.h"
+#include "Options.h"
+
+namespace
+{
+const QString domeName = "Dome Simulator";
+const QString weatherName = "Weather Simulator";
+
+QSharedPointer<ISD::GenericDevice> findDevice(const QString &name)
+{
+    QSharedPointer<ISD::GenericDevice> device;
+    INDIListener::findDevice(name, device);
+    return device;
+}
+
+// The switch is on and the driver has finished the operation
+bool switchDone(const char *property, const char *element)
+{
+    auto device = findDevice(domeName);
+    if (device.isNull())
+        return false;
+    auto prop = device->getProperty(property);
+    if (!prop.isValid() || prop.getType() != INDI_SWITCH || prop.getState() == IPS_BUSY || prop.getState() == IPS_ALERT)
+        return false;
+    auto widget = prop.getSwitch()->findWidgetByName(element);
+    return widget != nullptr && widget->getState() == ISS_ON;
+}
+
+bool setWeather(bool alert)
+{
+    const QString control = QString("%1.WEATHER_CONTROL.Weather=%2").arg(weatherName).arg(alert ? 1 : 0);
+    const QString refresh = QString("%1.WEATHER_REFRESH.REFRESH=On").arg(weatherName);
+    return QProcess::execute("indi_setprop", {"-n", control}) == 0
+           && QProcess::execute("indi_setprop", {"-s", refresh}) == 0;
+}
+
+Ekos::Observatory *observatory()
+{
+    return Ekos::Manager::Instance()->findChild<Ekos::Observatory *>();
+}
+}
+
+// There is no mount in the profile, so KTRY_EKOS_START_PROFILE (which waits for the mount module) is not used.
+#define KTRY_START_OBSERVATORY_PROFILE(profile) do { \
+    TestEkosHelper helper; \
+    helper.m_CCDDevice = "CCD Simulator"; \
+    helper.m_DomeDevice = domeName; \
+    helper.m_ExtraDevices = QStringList() << weatherName; \
+    QVERIFY(helper.setupEkosProfile(profile, false)); \
+    KTRY_EKOS_SELECT_PROFILE(profile); \
+    KTRY_EKOS_CLICK(processINDIB); \
+    QTRY_VERIFY_WITH_TIMEOUT(Ekos::Manager::Instance()->indiStatus() == Ekos::Success, 30000); \
+    QTRY_VERIFY_WITH_TIMEOUT(observatory() != nullptr, 30000); \
+    QVERIFY(setWeather(false)); \
+    QTRY_VERIFY_WITH_TIMEOUT(observatory()->status() == ISD::Weather::WEATHER_OK, 30000); } while(false)
+
+// The buttons are disabled if the simulator is unparked or open already
+#define KTRY_OPEN_OBSERVATORY() do { \
+    QTRY_VERIFY_WITH_TIMEOUT(observatory()->domeBox->isEnabled(), 10000); \
+    observatory()->domeUnpark->click(); \
+    QTRY_VERIFY_WITH_TIMEOUT(switchDone("DOME_PARK", "UNPARK"), 60000); \
+    observatory()->shutterOpen->click(); \
+    QTRY_VERIFY_WITH_TIMEOUT(switchDone("DOME_SHUTTER", "SHUTTER_OPEN"), 60000); } while(false)
+
+#define KTRY_ALERT_CLOSES_OBSERVATORY() do { \
+    QVERIFY(setWeather(true)); \
+    QTRY_COMPARE_WITH_TIMEOUT(observatory()->status(), ISD::Weather::WEATHER_ALERT, 20000); \
+    QTRY_VERIFY_WITH_TIMEOUT(switchDone("DOME_SHUTTER", "SHUTTER_CLOSE"), 60000); \
+    QTRY_VERIFY_WITH_TIMEOUT(switchDone("DOME_PARK", "PARK"), 60000); } while(false)
+
+TestEkosObservatory::TestEkosObservatory(QObject *parent) : QObject(parent)
+{
+}
+
+void TestEkosObservatory::init()
+{
+    Options::setDefaultObservatoryWeatherSource(QString());
+    Options::setWarningActionsActive(false);
+    Options::setAlertActionsActive(true);
+    Options::setWeatherAlertCloseDome(true);
+    Options::setWeatherAlertCloseShutter(true);
+    Options::setWeatherAlertDelay(1);
+}
+
+void TestEkosObservatory::testWeatherAlertSimulator()
+{
+    KTRY_OPEN_EKOS();
+    KVERIFY_EKOS_IS_OPENED();
+    KTRY_START_OBSERVATORY_PROFILE("Simulators+Observatory");
+    KTRY_OPEN_OBSERVATORY();
+
+    KTRY_ALERT_CLOSES_OBSERVATORY();
+
+    // Better weather does not open the observatory
+    QVERIFY(setWeather(false));
+    QTRY_COMPARE_WITH_TIMEOUT(observatory()->status(), ISD::Weather::WEATHER_OK, 20000);
+    QTest::qWait(3000);
+    QVERIFY(switchDone("DOME_SHUTTER", "SHUTTER_CLOSE"));
+    QVERIFY(switchDone("DOME_PARK", "PARK"));
+
+    KTRY_EKOS_STOP_SIMULATORS();
+    KTRY_CLOSE_EKOS();
+}
+
+void TestEkosObservatory::testReconnectSimulator()
+{
+    KTRY_OPEN_EKOS();
+    KVERIFY_EKOS_IS_OPENED();
+    KTRY_START_OBSERVATORY_PROFILE("Simulators+Observatory");
+    KTRY_OPEN_OBSERVATORY();
+    QVERIFY(observatory()->weatherBox->isEnabled());
+    QVERIFY(observatory()->weatherActionsBox->isEnabled());
+
+    for (const QString &name :
+            {
+                domeName, weatherName
+            })
+    {
+        auto device = findDevice(name);
+        QVERIFY(!device.isNull());
+        device->Disconnect();
+        QTRY_VERIFY_WITH_TIMEOUT(!device->isConnected(), 10000);
+    }
+    QTRY_VERIFY_WITH_TIMEOUT(!observatory()->domeBox->isEnabled(), 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(!observatory()->weatherBox->isEnabled(), 10000);
+
+    for (const QString &name :
+            {
+                domeName, weatherName
+            })
+    {
+        auto device = findDevice(name);
+        QVERIFY(!device.isNull());
+        device->Connect();
+        QTRY_VERIFY_WITH_TIMEOUT(device->isConnected(), 10000);
+    }
+    QTRY_VERIFY_WITH_TIMEOUT(observatory()->domeBox->isEnabled(), 10000);
+    QTRY_COMPARE_WITH_TIMEOUT(observatory()->status(), ISD::Weather::WEATHER_OK, 20000);
+    QTRY_VERIFY_WITH_TIMEOUT(observatory()->weatherBox->isEnabled(), 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(observatory()->weatherActionsBox->isEnabled(), 10000);
+
+    KTRY_ALERT_CLOSES_OBSERVATORY();
+
+    KTRY_EKOS_STOP_SIMULATORS();
+    KTRY_CLOSE_EKOS();
+}
+
+QTEST_KSTARS_MAIN(TestEkosObservatory)
+
+#endif // HAVE_INDI

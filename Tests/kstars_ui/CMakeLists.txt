@@ -225,6 +225,20 @@ FOREACH(dome_test ${TASKQUEUE_DOME_TESTS})
     LIST(APPEND TASKQUEUE_DOME_TEST_NAMES TestEkosTaskQueueDome_${dome_test})
 ENDFOREACH()
 
+# Observatory module with the INDI dome and weather simulators. Each test function starts its own
+# profile and must run in a process of its own.
+ADD_EXECUTABLE(test_ekos_observatory ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_observatory.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_observatory ${KSTARS_UI_EKOS_LIBS})
+SET(OBSERVATORY_TESTS
+    testWeatherAlertSimulator
+    testReconnectSimulator)
+SET(OBSERVATORY_TEST_NAMES)
+FOREACH(observatory_test ${OBSERVATORY_TESTS})
+    ADD_TEST(NAME TestEkosObservatory_${observatory_test} COMMAND test_ekos_observatory ${observatory_test})
+    SET_TESTS_PROPERTIES( TestEkosObservatory_${observatory_test} PROPERTIES LABELS "stable;ui" TIMEOUT 400 )
+    LIST(APPEND OBSERVATORY_TEST_NAMES TestEkosObservatory_${observatory_test})
+ENDFOREACH()
+
 ADD_EXECUTABLE(test_artificial_horizon ${KSTARS_UI_EKOS_SRC} test_artificial_horizon.cpp)
 TARGET_LINK_LIBRARIES(test_artificial_horizon ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestArtificialHorizon COMMAND test_artificial_horizon)
@@ -327,6 +341,7 @@ set_tests_properties(
     TestEkosSchedulerOps
     ${SCHEDULER_WEATHER_TEST_NAMES}
     ${TASKQUEUE_DOME_TEST_NAMES}
+    ${OBSERVATORY_TEST_NAMES}
     TestArtificialHorizon
     TestFITSViewer
     TestEkosMount
