@@ -150,6 +150,7 @@ class TestObservatory : public QObject
         void testDefaultWeatherSource();
         void testRemoveActiveWeatherSource();
 
+        void testWeatherBeforeDome();
         void testAlertWithoutDome();
 
         void testDomeButtons();
@@ -398,6 +399,31 @@ void TestObservatory::testRemoveActiveWeatherSource()
     QTest::qWait(SETTLE_MS);
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QVERIFY(dome.parkSent());
+}
+
+// The devices connect in any order. The alert actions must stay as saved, and be shown as such.
+void TestObservatory::testWeatherBeforeDome()
+{
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+    QVERIFY(observatory.setDome(dome.dome.get()));
+
+    QVERIFY(observatory.weatherWarningDomeCB->isChecked());
+    QVERIFY(observatory.weatherWarningShutterCB->isChecked());
+    QVERIFY(observatory.weatherAlertDomeCB->isChecked());
+    QVERIFY(observatory.weatherAlertShutterCB->isChecked());
+
+    // Changing the delay saves all alert actions
+    observatory.weatherAlertDelaySB->setValue(1);
+    QCOMPARE(Options::weatherAlertDelay(), 1U);
+    QVERIFY(Options::weatherAlertCloseDome());
+    QVERIFY(Options::weatherAlertCloseShutter());
+
+    weather.report(ISD::Weather::WEATHER_ALERT);
+    QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 5000);
+    QVERIFY(dome.closeShutterSent());
 }
 
 void TestObservatory::testAlertWithoutDome()

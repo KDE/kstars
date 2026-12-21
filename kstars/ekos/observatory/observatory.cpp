@@ -975,15 +975,9 @@ void Observatory::setWarningActions(WeatherActions actions)
 
 void Observatory::setAlertActions(WeatherActions actions)
 {
-    if (m_Dome != nullptr)
-        weatherAlertDomeCB->setChecked(actions.parkDome);
-    else
-        weatherAlertDomeCB->setChecked(false);
-
-    if (m_Dome != nullptr && m_Dome->hasShutter())
-        weatherAlertShutterCB->setChecked(actions.closeShutter);
-    else
-        weatherAlertShutterCB->setChecked(false);
+    // Show the saved actions even if the dome is not known yet: any later change saves what the boxes show
+    weatherAlertDomeCB->setChecked(actions.parkDome);
+    weatherAlertShutterCB->setChecked(actions.closeShutter);
 
     weatherAlertDelaySB->setValue(static_cast<int>(actions.delay));
 
