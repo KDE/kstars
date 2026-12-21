@@ -17,6 +17,8 @@
 #include "../../testhelpers.h"
 
 #include <QDir>
+#include <QFile>
+#include <QTemporaryDir>
 #include <QFileInfo>
 #include <QTest>
 
@@ -24,6 +26,9 @@ class TestQueueManager : public QObject
 {
         Q_OBJECT
     private Q_SLOTS:
+        void testCollectionStructure();
+        void testCollectionIntegrity_data();
+        void testCollectionIntegrity();
         void initTestCase();
         void cleanupTestCase();
         void init();
@@ -143,6 +148,77 @@ void TestQueueManager::testAddTaskKeepsLoadedTemplates()
     // A reload would have deleted and recreated the templates
     QCOMPARE(manager->getTemplate("mount_unpark"), unparkTemplate);
     QCOMPARE(manager->allTemplates().size(), templateCount);
+}
+
+void TestQueueManager::testCollectionStructure()
+{
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    QFile input(tmp.filePath("queue.json"));
+    Ekos::QueueManager queue;
+    QVERIFY(input.open(QIODevice::WriteOnly));
+    input.write(R"({"tasks":{}})");
+    input.close();
+    QVERIFY(!queue.loadQueue(input.fileName()));
+
+    QVERIFY(input.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    input.write(R"({"tasks":[]})");
+    input.close();
+    QVERIFY(queue.loadQueue(input.fileName()));
+    QCOMPARE(queue.count(), 0);
+}
+
+void TestQueueManager::testCollectionIntegrity_data()
+{
+    QTest::addColumn<QByteArray>("value");
+    QTest::addColumn<bool>("valid");
+    QTest::newRow("lower") << QByteArray("30") << true;
+    QTest::newRow("inside") << QByteArray("31") << true;
+    QTest::newRow("upper") << QByteArray("3600") << true;
+    QTest::newRow("numeric-string") << QByteArray("\"30\"") << true;
+    QTest::newRow("malformed") << QByteArray("\"bad\"") << false;
+    QTest::newRow("null") << QByteArray("null") << false;
+    QTest::newRow("missing") << QByteArray() << false;
+    QTest::newRow("zero") << QByteArray("0") << false;
+    QTest::newRow("negative") << QByteArray("-1") << false;
+    QTest::newRow("original") << QByteArray("10") << false;
+    QTest::newRow("below") << QByteArray("29") << false;
+    QTest::newRow("unknown template") << QByteArray("unknown") << false;
+    QTest::newRow("invalid entry") << QByteArray("invalid") << false;
+    QTest::newRow("above") << QByteArray("3601") << false;
+}
+
+void TestQueueManager::testCollectionIntegrity()
+{
+    QFETCH(QByteArray, value);
+    QFETCH(bool, valid);
+    const QByteArray prefix = R"({"template_id":"script_execute","parameters":{"script_path":"/bin/true")";
+    const QByteArray control = prefix + ",\"timeout\":30}}";
+    QByteArray target = prefix;
+    if (!value.isEmpty())
+        target += ",\"timeout\":" + value;
+    target += "}}";
+    if (value == "unknown")
+        target = R"({"template_id":"unknown_template"})";
+    if (value == "invalid")
+        target = "null";
+
+    const bool combinations[] = { true, false };
+    for (bool mixed : combinations)
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QFile input(tmp.filePath("queue.json"));
+        QVERIFY(input.open(QIODevice::WriteOnly));
+        const QByteArray tasks = mixed ? control + "," + target + "," + control : target;
+        const QByteArray document = "{\"version\":\"1.0\",\"name\":\"QA\",\"tasks\":[" + tasks + "]}";
+        QCOMPARE(input.write(document), qint64(document.size()));
+        input.close();
+        Ekos::QueueManager queue;
+        const bool loaded = queue.loadQueue(input.fileName());
+        QCOMPARE(loaded, valid);
+        QCOMPARE(queue.count(), valid ? (mixed ? 3 : 1) : 0);
+    }
 }
 
 QTEST_GUILESS_MAIN(TestQueueManager)

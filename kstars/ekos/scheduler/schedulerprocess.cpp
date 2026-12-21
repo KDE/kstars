@@ -1901,7 +1901,10 @@ bool SchedulerProcess::completeShutdown()
                     }
                     else
                     {
-                        appendLogText(i18n("Failed to load post-shutdown queue from %1", queueFile));
+                        const QString error = i18n("Failed to load post-shutdown queue from %1", queueFile);
+                        appendLogText(error);
+                        if (m_lastShutdownQueueError.isEmpty())
+                            m_lastShutdownQueueError = error;
                         moduleState()->setShutdownState(SHUTDOWN_ERROR);
                         return false;
                     }
@@ -2302,7 +2305,11 @@ bool SchedulerProcess::checkShutdownState()
                 }
                 else
                 {
-                    appendLogText(i18n("Failed to load pre-shutdown queue from %1", queueFile));
+                    const QString error = i18n("Failed to load pre-shutdown queue from %1", queueFile);
+                    appendLogText(error);
+                    if (m_lastShutdownQueueError.isEmpty())
+                        m_lastShutdownQueueError = error;
+                    m_preShutdownQueueFailed = true;
                     moduleState()->setShutdownState(SHUTDOWN_ERROR);
                     return false;
                 }

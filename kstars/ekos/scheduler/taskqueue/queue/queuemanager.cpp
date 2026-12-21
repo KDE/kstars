@@ -9,6 +9,7 @@
 #include "../tasktemplate.h"
 #include "../templatemanager.h"
 #include "Options.h"
+#include <ekos_scheduler_debug.h>
 
 #include <QFile>
 #include <QJsonDocument>
@@ -417,8 +418,12 @@ bool QueueManager::addDelayTask(int delaySeconds)
 
 bool QueueManager::loadCollectionFromJson(const QJsonObject &json)
 {
-    // Clear existing queue
+    if (m_state == RUNNING)
+        return false;
+
     clear();
+    if (!json["tasks"].isArray())
+        return false;
 
     // Get template manager and ensure it's initialized
     TemplateManager *templateMgr = TemplateManager::Instance();
@@ -451,7 +456,11 @@ bool QueueManager::loadCollectionFromJson(const QJsonObject &json)
         // Find the template
         TaskTemplate *tmpl = templateMgr->getTemplate(templateId);
         if (!tmpl)
-            continue;
+        {
+            qCWarning(KSTARS_EKOS_SCHEDULER) << "Unknown task template" << templateId;
+            clear();
+            return false;
+        }
 
         // Create task from template
         Task *task = new Task(this);
@@ -472,7 +481,11 @@ bool QueueManager::loadCollectionFromJson(const QJsonObject &json)
         }
         else
         {
+            // Never execute a partial collection, even if later tasks would succeed.
+            qCWarning(KSTARS_EKOS_SCHEDULER) << "Cannot create task" << templateId << task->errorMessage();
             delete task;
+            clear();
+            return false;
         }
     }
 

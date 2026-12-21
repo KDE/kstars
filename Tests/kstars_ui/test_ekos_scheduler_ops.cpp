@@ -4015,6 +4015,71 @@ void TestEkosSchedulerOps::testWeatherAlertBeforeFirstJobCheck()
             scheduler->moduleState()->weatherShutdownMonitoring());
 }
 
+// A rejected protection task must not be treated as an empty queue during weather grace.
+void TestEkosSchedulerOps::testInvalidShutdownCollection_data()
+{
+    QTest::addColumn<bool>("weather");
+    QTest::addColumn<bool>("post");
+    QTest::newRow("Weather") << true << false;
+    QTest::newRow("PreShutdown") << false << false;
+    QTest::newRow("PostShutdown") << false << true;
+}
+
+void TestEkosSchedulerOps::testInvalidShutdownCollection()
+{
+    QFETCH(bool, weather);
+    QFETCH(bool, post);
+    KStarsDateTime currentUTime;
+    int sleepMs = 0;
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    TestEkosSchedulerHelper::CompletionCondition loop;
+    loop.type = weather ? Ekos::FINISH_LOOP : Ekos::FINISH_SEQUENCE;
+    startWeatherTestJob(15, loop, currentUTime, sleepMs, dir);
+    if (QTest::currentTestFailed())
+        return;
+
+    QFile file(dir.filePath("weather.json"));
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    const QByteArray content = R"({"tasks":[{"template_id":"script_execute",
+        "parameters":{"script_path":"/bin/true","timeout":10}}]})";
+    QCOMPARE(file.write(content), qint64(content.size()));
+    file.close();
+
+    auto state = scheduler->moduleState();
+    const auto savedURL = state->preShutdownScriptURL();
+    const auto savedPostURL = state->postShutdownScriptURL();
+    const bool enabled = Options::schedulerShutdownEnabled();
+    const auto restore = qScopeGuard([&]()
+    {
+        state->setPreShutdownScriptURL(savedURL);
+        state->setPostShutdownScriptURL(savedPostURL);
+        Options::setSchedulerShutdownEnabled(enabled);
+    });
+    Options::setSchedulerShutdownEnabled(true);
+    const QUrl url = QUrl::fromLocalFile(file.fileName());
+    state->setPreShutdownScriptURL(post ? QUrl() : url);
+    state->setPostShutdownScriptURL(post ? url : QUrl());
+    m_schedulerLog.clear();
+    if (!weather)
+    {
+        capture->setStatus(Ekos::CAPTURE_COMPLETE);
+        QVERIFY(iterateScheduler("Wait for shutdown", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+        {
+            return state->schedulerState() == Ekos::SCHEDULER_IDLE;
+        }));
+        QCOMPARE(schedulerLogCount(kShutdownCompleteLog), 0);
+        QCOMPARE(schedulerLogCount(kShutdownFailedLog), 1);
+        return;
+    }
+
+    injectWeather(ISD::Weather::WEATHER_ALERT);
+    QTRY_VERIFY_WITH_TIMEOUT(state->weatherGracePeriodActive(), 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(state->shutdownState() == Ekos::SHUTDOWN_ERROR ||
+                             state->shutdownState() == Ekos::SHUTDOWN_COMPLETE, 5000);
+    QCOMPARE(state->shutdownState(), Ekos::SHUTDOWN_ERROR);
+    QCOMPARE(schedulerLogCount("soft shutdown complete"), 0);
+}
+
 void TestEkosSchedulerOps::testWeatherShutdownWaitsForMountMotion_data()
 {
     // Mount status and flip state when the alert arrives
