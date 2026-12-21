@@ -70,8 +70,7 @@ Weather::Status Weather::status()
     if (!weatherLP)
         return WEATHER_IDLE;
 
-    m_WeatherStatus = static_cast<Status>(weatherLP.getState());
-
+    // Do not update m_WeatherStatus here, otherwise processLight() would miss the change and not report it
     return static_cast<Status>(weatherLP.getState());
 }
 

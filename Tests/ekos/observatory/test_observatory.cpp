@@ -149,6 +149,7 @@ class TestObservatory : public QObject
         void testSecondWeatherSource();
         void testDefaultWeatherSource();
         void testRemoveActiveWeatherSource();
+        void testStatusReadBeforeUpdate();
 
         void testWeatherBeforeDome();
         void testAlertWithoutDome();
@@ -396,6 +397,24 @@ void TestObservatory::testRemoveActiveWeatherSource()
     QCOMPARE(observatory.weatherSourceCombo->currentText(), QString("Weather B"));
 
     second.report(ISD::Weather::WEATHER_ALERT);
+    QTest::qWait(SETTLE_MS);
+    QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
+    QVERIFY(dome.parkSent());
+}
+
+// The INDI client changes the property in its own thread before KStars is notified. Reading the status in
+// between, for example over D-Bus, must not hide the change.
+void TestObservatory::testStatusReadBeforeUpdate()
+{
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.changeProperty(ISD::Weather::WEATHER_ALERT);
+    QCOMPARE(weather.weather->status(), ISD::Weather::WEATHER_ALERT);
+    weather.notify();
     QTest::qWait(SETTLE_MS);
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QVERIFY(dome.parkSent());
