@@ -453,6 +453,10 @@ void CameraState::updateMFMountState(MeridianFlipState::MeridianFlipMountState s
             setCaptureState(CAPTURE_MERIDIAN_FLIP);
             break;
 
+        case MeridianFlipState::MOUNT_FLIP_ERROR:
+            Q_EMIT abortCapture();
+            break;
+
         case MeridianFlipState::MOUNT_FLIP_COMPLETED:
             updateMeridianFlipStage(MeridianFlipState::MF_COMPLETED);
             break;

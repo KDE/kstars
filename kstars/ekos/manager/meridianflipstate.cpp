@@ -346,13 +346,8 @@ void MeridianFlipState::startMeridianFlip()
 
     if (m_MountStatus != ISD::Mount::MOUNT_TRACKING)
     {
-        // this should never happen
-        if (m_hasMount == false)
-            qCWarning(KSTARS_EKOS_MOUNT()) << "No mount connected!";
-
-        // no meridian flip necessary
-        qCInfo(KSTARS_EKOS_MOUNT) << "No meridian flip: mount not tracking, current state:" <<
-                                  ISD::Mount::mountStates[m_MountStatus].untranslatedText();
+        appendLogText(i18n("Meridian flip cannot start because the mount is no longer tracking."));
+        updateMFMountState(MOUNT_FLIP_ERROR);
         return;
     }
 

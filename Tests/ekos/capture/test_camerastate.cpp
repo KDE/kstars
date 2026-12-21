@@ -8,6 +8,7 @@
 #include "ekos/capture/capturedeviceadaptor.h"
 #include "ekos/capture/refocusstate.h"
 #include "ekos/capture/sequencejob.h"
+#include "ekos/manager/meridianflipstate.h"
 #include "kstarsdata.h"
 #include "Options.h"
 
@@ -27,6 +28,7 @@ class TestCameraState : public QObject
 
     private Q_SLOTS:
         void initTestCase();
+        void testTrackingLossAfterFlipAcceptance();
         void cleanupTestCase();
         void init();
         void cleanup();
@@ -421,6 +423,38 @@ void TestCameraState::testFocusAbortedAbortsOnlyRunningCapture()
         QCOMPARE(abortSpy.count(), 0);
     // the focus state is recorded in any case
     QCOMPARE(m_State->getFocusState(), Ekos::FOCUS_ABORTED);
+}
+
+void TestCameraState::testTrackingLossAfterFlipAcceptance()
+{
+    using Flip = Ekos::MeridianFlipState;
+    Ekos::CameraState camera;
+    auto flip = QSharedPointer<Flip>::create();
+    camera.setMeridianFlipState(flip);
+    flip->setMountConnected(true);
+    flip->setHasCaptureInterface(true);
+    flip->setEnabled(true);
+    flip->setMountParkStatus(ISD::PARK_UNPARKED);
+    flip->setMountStatus(ISD::Mount::MOUNT_TRACKING);
+    SkyPoint target(1.0, 30.0);
+    flip->setTargetPosition(&target);
+    camera.setCaptureState(Ekos::CAPTURE_CAPTURING);
+    flip->updateMFMountState(Flip::MOUNT_FLIP_PLANNED);
+    flip->updateMeridianFlipStage(Flip::MF_READY);
+    QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_ACCEPTED);
+
+    QSignalSpy aborts(&camera, &Ekos::CameraState::abortCapture);
+    int slews = 0;
+    connect(flip.data(), &Flip::slewTelescope, this, [&slews]()
+    {
+        ++slews;
+    });
+    flip->setMountStatus(ISD::Mount::MOUNT_IDLE);
+    flip->updateTelescopeCoord(target, ISD::Mount::PIER_WEST, dms(1.0));
+    QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_ERROR);
+    flip->updateTelescopeCoord(target, ISD::Mount::PIER_WEST, dms(1.0));
+    QCOMPARE(aborts.count(), 1);
+    QCOMPARE(slews, 0);
 }
 
 QTEST_MAIN(TestCameraState)
