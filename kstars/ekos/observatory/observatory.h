@@ -157,6 +157,7 @@ class Observatory : public QWidget, public Ui::Observatory
         void initWeather();
         void enableWeather(bool enable);
         void clearSensorDataHistory();
+        void startupWeather();
         void shutdownWeather();
         void setWeatherStatus(ISD::Weather::Status status);
         void setWeatherDefaultSource();

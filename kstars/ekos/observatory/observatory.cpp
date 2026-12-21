@@ -604,20 +604,25 @@ void Observatory::showAutoSync(bool enabled)
 
 void Observatory::initWeather()
 {
-    enableWeather(true);
-    weatherBox->setEnabled(true);
-
     connect(m_WeatherSource, &ISD::Weather::newStatus, this, &Ekos::Observatory::setWeatherStatus);
     connect(m_WeatherSource, &ISD::Weather::newData, this, &Ekos::Observatory::newWeatherData);
     connect(m_WeatherSource, &ISD::Weather::newData, this, &Ekos::Observatory::updateSensorData);
     connect(m_WeatherSource, &ISD::Weather::Disconnected, this, &Ekos::Observatory::shutdownWeather);
+    // The properties of a device that connects again are only known once it is ready
+    connect(m_WeatherSource, &ISD::Weather::ready, this, &Ekos::Observatory::startupWeather);
 
     autoscaleValuesCB->setChecked(autoScaleValues());
     weatherWarningBox->setChecked(getWarningActionsActive());
     weatherAlertBox->setChecked(getAlertActionsActive());
-    setWeatherStatus(m_WeatherSource->status());
+    startupWeather();
     setWarningActions(getWarningActions());
     setAlertActions(getAlertActions());
+}
+
+void Observatory::startupWeather()
+{
+    enableWeather(true);
+    setWeatherStatus(m_WeatherSource->status());
     initWeatherActions(true);
     weatherStatusTimer.start(1000);
 }

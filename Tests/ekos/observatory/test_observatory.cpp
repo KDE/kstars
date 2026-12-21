@@ -151,6 +151,8 @@ class TestObservatory : public QObject
         void testDefaultWeatherSource();
         void testRemoveActiveWeatherSource();
         void testStatusReadBeforeUpdate();
+        void testWeatherReconnects_data();
+        void testWeatherReconnects();
 
         void testWeatherBeforeDome();
         void testAlertWithoutDome();
@@ -440,6 +442,50 @@ void TestObservatory::testStatusReadBeforeUpdate()
     QTest::qWait(SETTLE_MS);
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QVERIFY(dome.parkSent());
+}
+
+void TestObservatory::testWeatherReconnects_data()
+{
+    QTest::addColumn<ISD::Weather::Status>("before");
+    QTest::addColumn<ISD::Weather::Status>("after");
+    QTest::addColumn<bool>("delayed");
+
+    QTest::newRow("still OK") << ISD::Weather::WEATHER_OK << ISD::Weather::WEATHER_OK << false;
+    QTest::newRow("still OK, reported later") << ISD::Weather::WEATHER_OK << ISD::Weather::WEATHER_OK << true;
+    QTest::newRow("alert") << ISD::Weather::WEATHER_OK << ISD::Weather::WEATHER_ALERT << false;
+    QTest::newRow("alert, reported later") << ISD::Weather::WEATHER_OK << ISD::Weather::WEATHER_ALERT << true;
+}
+
+// KStars must pick up the weather again after the device was disconnected, whether the device reports
+// its status as soon as it is ready or with its next update
+void TestObservatory::testWeatherReconnects()
+{
+    QFETCH(ISD::Weather::Status, before);
+    QFETCH(ISD::Weather::Status, after);
+    QFETCH(bool, delayed);
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+    weather.report(before);
+    QCOMPARE(observatory.status(), before);
+    QVERIFY(observatory.weatherBox->isEnabled());
+
+    // The device cannot really connect without the KStars main window, so send its signals
+    Q_EMIT weather.weather->Disconnected();
+    QCOMPARE(observatory.status(), ISD::Weather::WEATHER_IDLE);
+    QVERIFY(!observatory.weatherBox->isEnabled());
+
+    weather.changeProperty(delayed ? ISD::Weather::WEATHER_IDLE : after);
+    Q_EMIT weather.weather->ready();
+    QVERIFY(observatory.weatherBox->isEnabled());
+    if (delayed)
+        weather.report(after);
+    QCOMPARE(observatory.status(), after);
+    QTest::qWait(SETTLE_MS);
+    QCOMPARE(dome.parkSent(), after == ISD::Weather::WEATHER_ALERT);
 }
 
 // The devices connect in any order. The alert actions must stay as saved, and be shown as such.

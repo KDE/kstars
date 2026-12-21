@@ -22,6 +22,12 @@ Weather::Weather(GenericDevice *parent) : ConcreteDevice(parent)
     new WeatherAdaptor(this);
     m_DBusObjectPath = QString("/KStars/INDI/Weather/%1").arg(getID());
     QDBusConnection::sessionBus().registerObject(m_DBusObjectPath, this);
+
+    // Report the status again after the device has reconnected, even if it is still the same
+    connect(this, &ConcreteDevice::Disconnected, this, [this]()
+    {
+        m_WeatherStatus = WEATHER_IDLE;
+    });
 }
 
 void Weather::processLight(INDI::Property prop)
