@@ -20,6 +20,9 @@
 
 #include <QCheckBox>
 #include <QElapsedTimer>
+#include <QGridLayout>
+#include <QLineEdit>
+#include <QPushButton>
 #include <QMap>
 #include <QRegularExpression>
 #include <QTcpServer>
@@ -134,6 +137,26 @@ struct FakeWeather : FakeDevice
         notify();
     }
 
+    // The readings of a weather station are the numbers of WEATHER_PARAMETERS, with the sensor as label
+    void addSensors(const QStringList &labels)
+    {
+        INDI::PropertyNumber np(labels.size());
+        for (int i = 0; i < labels.size(); i++)
+        {
+            const QByteArray name = QString("SENSOR_%1").arg(i).toLatin1(), label = labels.at(i).toLatin1();
+            np[i].fill(name.constData(), label.constData(), "%.2f", -1000, 1000, 0, 0);
+        }
+        np.fill(base.getDeviceName(), "WEATHER_PARAMETERS", "Parameters", "Main", IP_RO, 0, IPS_OK);
+        base.registerProperty(np);
+    }
+    void reportValues(const QList<double> &values)
+    {
+        auto np = base.getNumber("WEATHER_PARAMETERS");
+        for (int i = 0; i < values.size(); i++)
+            np[i].setValue(values.at(i));
+        generic->updateProperty(np);
+    }
+
     std::unique_ptr<ISD::Weather> weather;
 };
 
@@ -170,6 +193,39 @@ struct RecordingServer
 
 // Long enough for a zero delay to expire
 constexpr int SETTLE_MS = 100;
+
+const QString TEMPERATURE = "Temperature (C)";
+const QString WIND = "Wind (kph)";
+
+// The name button of a sensor in the readings box
+QAbstractButton *sensorButton(Ekos::Observatory &observatory, const QString &label)
+{
+    return observatory.sensorData->findChild<QPushButton *>(label);
+}
+
+// The value box next to the name button of a sensor
+QString sensorValue(Ekos::Observatory &observatory, const QString &label)
+{
+    auto layout = qobject_cast<QGridLayout *>(observatory.sensorData->layout());
+    auto button = sensorButton(observatory, label);
+    if (layout == nullptr || button == nullptr)
+        return QString();
+    int row, column, rowSpan, columnSpan;
+    layout->getItemPosition(layout->indexOf(button), &row, &column, &rowSpan, &columnSpan);
+    auto item = layout->itemAtPosition(row, 1);
+    auto value = item ? qobject_cast<QLineEdit *>(item->widget()) : nullptr;
+    return value ? value->text() : QString();
+}
+
+// The values the graph shows
+QList<double> graphValues(Ekos::Observatory &observatory)
+{
+    QList<double> values;
+    auto data = observatory.sensorGraphs->graph()->data();
+    for (auto it = data->constBegin(); it != data->constEnd(); ++it)
+        values << it->value;
+    return values;
+}
 }
 
 /**
@@ -224,6 +280,15 @@ class TestObservatory : public QObject
         void testStatusControlSettings();
         void testWarningActionsBox();
         void testAutoScaleSetting();
+
+        // Sensor readings and their graph
+        void testSensorReadings();
+        void testFirstSensorShown();
+        void testSelectSensor();
+        void testGraphScaling_data();
+        void testGraphScaling();
+        void testClearHistory();
+        void testSensorsOfNewSource();
 
     private:
         ClientManager m_ClientManager;
@@ -1035,6 +1100,165 @@ void TestObservatory::testAutoScaleSetting()
         QCOMPARE(observatory.autoscaleValuesCB->isChecked(), !saved);
         QCOMPARE(Options::weatherAutoScaleValues(), !saved);
     }
+}
+
+// Each sensor gets a name button and a value box, which follows its readings
+void TestObservatory::testSensorReadings()
+{
+    FakeWeather weather("Weather A", &m_ClientManager);
+    weather.addSensors({TEMPERATURE, WIND});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.reportValues({12.345, 3});
+    QVERIFY(sensorButton(observatory, TEMPERATURE) != nullptr);
+    QVERIFY(sensorButton(observatory, WIND) != nullptr);
+    QCOMPARE(sensorValue(observatory, TEMPERATURE), QString("12.35"));
+    QCOMPARE(sensorValue(observatory, WIND), QString("3.00"));
+
+    weather.reportValues({-1.5, 20});
+    QCOMPARE(observatory.sensorData->findChildren<QPushButton *>().size(), 2);
+    QCOMPARE(sensorValue(observatory, TEMPERATURE), QString("-1.50"));
+    QCOMPARE(sensorValue(observatory, WIND), QString("20.00"));
+}
+
+// Before any sensor is clicked, the graph shows the first sensor that has a unit
+void TestObservatory::testFirstSensorShown()
+{
+    FakeWeather weather("Weather A", &m_ClientManager);
+    weather.addSensors({"Forecast", TEMPERATURE, WIND});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.reportValues({0, 12, 3});
+    weather.reportValues({0, 13, 4});
+    QVERIFY(sensorButton(observatory, TEMPERATURE) != nullptr);
+    // updateSensorData() only picks a sensor when one is already selected, so none is shown until one is clicked
+    QEXPECT_FAIL("", "No sensor is shown before one is clicked", Abort);
+    QVERIFY(sensorButton(observatory, TEMPERATURE)->isChecked());
+    QCOMPARE(graphValues(observatory), QList<double>({12, 13}));
+}
+
+// The graph shows the readings of the sensor clicked, including those from before the click
+void TestObservatory::testSelectSensor()
+{
+    FakeWeather weather("Weather A", &m_ClientManager);
+    weather.addSensors({TEMPERATURE, WIND});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.reportValues({12, 3});
+    weather.reportValues({13, 4});
+    sensorButton(observatory, WIND)->click();
+    QVERIFY(sensorButton(observatory, WIND)->isChecked());
+    QCOMPARE(graphValues(observatory), QList<double>({3, 4}));
+
+    weather.reportValues({14, 5});
+    QCOMPARE(graphValues(observatory), QList<double>({3, 4, 5}));
+
+    sensorButton(observatory, TEMPERATURE)->click();
+    QVERIFY(sensorButton(observatory, TEMPERATURE)->isChecked());
+    QVERIFY(!sensorButton(observatory, WIND)->isChecked());
+    QCOMPARE(graphValues(observatory), QList<double>({12, 13, 14}));
+}
+
+void TestObservatory::testGraphScaling_data()
+{
+    QTest::addColumn<bool>("autoScale");
+    QTest::addColumn<QList<double>>("values");
+    QTest::addColumn<double>("lower");
+    QTest::addColumn<double>("upper");
+
+    // Without auto-scaling the graph keeps 0 in view, unless the values are on both sides of it
+    QTest::newRow("above 0") << false << QList<double> {10, 12} << 0.0 << 12.0;
+    QTest::newRow("below 0") << false << QList<double> {-12, -10} << -12.0 << 0.0;
+    QTest::newRow("both sides of 0") << false << QList<double> {-2, 5} << -2.0 << 5.0;
+    QTest::newRow("auto-scaled") << true << QList<double> {10, 12} << 10.0 << 12.0;
+}
+
+void TestObservatory::testGraphScaling()
+{
+    QFETCH(bool, autoScale);
+    QFETCH(QList<double>, values);
+    QFETCH(double, lower);
+    QFETCH(double, upper);
+
+    Options::setWeatherAutoScaleValues(autoScale);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    weather.addSensors({TEMPERATURE});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.reportValues({values.first()});
+    sensorButton(observatory, TEMPERATURE)->click();
+    for (int i = 1; i < values.size(); i++)
+        weather.reportValues({values.at(i)});
+
+    QCOMPARE(graphValues(observatory), values);
+    QCOMPARE(observatory.sensorGraphs->yAxis->range().lower, lower);
+    QCOMPARE(observatory.sensorGraphs->yAxis->range().upper, upper);
+}
+
+// Clearing the history keeps the last reading of each sensor
+void TestObservatory::testClearHistory()
+{
+    FakeWeather weather("Weather A", &m_ClientManager);
+    weather.addSensors({TEMPERATURE, WIND});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.reportValues({12, 3});
+    weather.reportValues({13, 4});
+    weather.reportValues({14, 5});
+    sensorButton(observatory, TEMPERATURE)->click();
+    QCOMPARE(graphValues(observatory), QList<double>({12, 13, 14}));
+
+    QVERIFY(observatory.clearGraphHistory->isEnabled());
+    observatory.clearGraphHistory->click();
+    QCOMPARE(graphValues(observatory), QList<double>({14}));
+    sensorButton(observatory, WIND)->click();
+    QCOMPARE(graphValues(observatory), QList<double>({5}));
+
+    weather.reportValues({15, 6});
+    QCOMPARE(graphValues(observatory), QList<double>({5, 6}));
+    QCOMPARE(sensorValue(observatory, WIND), QString("6.00"));
+}
+
+// Another weather source replaces the readings and the graph of the one before
+void TestObservatory::testSensorsOfNewSource()
+{
+    FakeWeather first("Weather A", &m_ClientManager);
+    first.addSensors({TEMPERATURE, WIND});
+    FakeWeather second("Weather B", &m_ClientManager);
+    second.addSensors({TEMPERATURE});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(first.weather.get()));
+    QVERIFY(observatory.addWeatherSource(second.weather.get()));
+    QCOMPARE(observatory.weatherSourceCombo->currentText(), QString("Weather A"));
+
+    first.reportValues({12, 3});
+    first.reportValues({13, 4});
+    sensorButton(observatory, TEMPERATURE)->click();
+    QCOMPARE(graphValues(observatory), QList<double>({12, 13}));
+
+    observatory.weatherSourceCombo->setCurrentText("Weather B");
+    // The old widgets are deleted later
+    QTest::qWait(SETTLE_MS);
+    QVERIFY(sensorButton(observatory, WIND) == nullptr);
+    QVERIFY(sensorButton(observatory, TEMPERATURE) == nullptr);
+
+    // Readings of the source no longer in use do not show
+    first.reportValues({20, 9});
+    QVERIFY(sensorButton(observatory, WIND) == nullptr);
+
+    second.reportValues({-5});
+    QVERIFY(sensorButton(observatory, TEMPERATURE) != nullptr);
+    QCOMPARE(sensorValue(observatory, TEMPERATURE), QString("-5.00"));
+    sensorButton(observatory, TEMPERATURE)->click();
+    // The readings are kept by sensor name and not cleared when the source changes, so the graph adds the new
+    // source's temperature to the old one's
+    QEXPECT_FAIL("", "The graph keeps the readings of the previous weather source", Abort);
+    QCOMPARE(graphValues(observatory), QList<double>({-5}));
 }
 
 QTEST_MAIN(TestObservatory)
