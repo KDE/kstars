@@ -105,6 +105,8 @@ Observatory::Observatory()
         weatherAlertStatusLabel->setText(getAlertActionsStatus());
     });
 
+    connectDomeButtons();
+
 
 }
 
@@ -148,14 +150,6 @@ bool Observatory::setDome(ISD::Dome *device)
 
         // slaving
         showAutoSync(m_Dome->isAutoSync());
-        connect(slavingEnableButton, &QPushButton::clicked, this, [this]()
-        {
-            enableAutoSync(true);
-        });
-        connect(slavingDisableButton, &QPushButton::clicked, this, [this]()
-        {
-            enableAutoSync(false);
-        });
     }
 
     // shutter handling
@@ -163,8 +157,6 @@ bool Observatory::setDome(ISD::Dome *device)
     {
         shutterBox->setVisible(true);
         shutterBox->setEnabled(true);
-        connect(shutterOpen, &QPushButton::clicked, m_Dome, &ISD::Dome::openShutter);
-        connect(shutterClosed, &QPushButton::clicked, m_Dome, &ISD::Dome::closeShutter);
         shutterClosed->setEnabled(true);
         shutterOpen->setEnabled(true);
         setShutterStatus(m_Dome->shutterStatus());
@@ -245,57 +237,79 @@ void Observatory::connectDomeSignals()
     connect(m_Dome, &ISD::Dome::newShutterStatus, this, &Ekos::Observatory::setShutterStatus);
     connect(m_Dome, &ISD::Dome::positionChanged, this, &Ekos::Observatory::domeAzimuthChanged);
     connect(m_Dome, &ISD::Dome::newAutoSyncStatus, this, &Ekos::Observatory::showAutoSync);
+}
+
+void Observatory::connectDomeButtons()
+{
+    // Connected once, for whichever dome is current. Connecting them each time a dome connects made every click send
+    // its command again for each connection.
 
     // motion controls
-    connect(motionMoveAbsButton, &QCheckBox::clicked, [this]()
+    connect(motionMoveAbsButton, &QPushButton::clicked, this, [this]()
     {
-        m_Dome->setPosition(absoluteMotionSB->value());
+        if (m_Dome)
+            m_Dome->setPosition(absoluteMotionSB->value());
     });
-
-    connect(motionMoveRelButton, &QCheckBox::clicked, [this]()
+    connect(motionMoveRelButton, &QPushButton::clicked, this, [this]()
     {
-        m_Dome->setRelativePosition(relativeMotionSB->value());
+        if (m_Dome)
+            m_Dome->setRelativePosition(relativeMotionSB->value());
     });
 
     // abort button
-    connect(motionAbortButton, &QPushButton::clicked, m_Dome, &ISD::Dome::abort);
+    connect(motionAbortButton, &QPushButton::clicked, this, [this]()
+    {
+        if (m_Dome)
+            m_Dome->abort();
+    });
 
     // dome motion buttons
-    connect(motionCWButton, &QPushButton::clicked, [ = ](bool checked)
+    connect(motionCWButton, &QPushButton::clicked, this, [this](bool checked)
     {
-        m_Dome->moveDome(ISD::Dome::DOME_CW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
+        if (m_Dome)
+            m_Dome->moveDome(ISD::Dome::DOME_CW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
     });
-    connect(motionCCWButton, &QPushButton::clicked, [ = ](bool checked)
+    connect(motionCCWButton, &QPushButton::clicked, this, [this](bool checked)
     {
-        m_Dome->moveDome(ISD::Dome::DOME_CCW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
+        if (m_Dome)
+            m_Dome->moveDome(ISD::Dome::DOME_CCW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
     });
 
     // Park/Unpark buttons
-    if (m_Dome->canPark())
+    connect(domePark, &QPushButton::clicked, this, [this]()
     {
-        connect(domePark, &QPushButton::clicked, m_Dome, &ISD::Dome::park);
-        connect(domeUnpark, &QPushButton::clicked, m_Dome, &ISD::Dome::unpark);
-    }
+        if (m_Dome && m_Dome->canPark())
+            m_Dome->park();
+    });
+    connect(domeUnpark, &QPushButton::clicked, this, [this]()
+    {
+        if (m_Dome && m_Dome->canPark())
+            m_Dome->unpark();
+    });
 
     // Slaving buttons (only if not rolloff)
-    if (!m_Dome->isRolloffRoof())
+    connect(slavingEnableButton, &QPushButton::clicked, this, [this]()
     {
-        connect(slavingEnableButton, &QPushButton::clicked, this, [this]()
-        {
+        if (m_Dome && !m_Dome->isRolloffRoof())
             enableAutoSync(true);
-        });
-        connect(slavingDisableButton, &QPushButton::clicked, this, [this]()
-        {
+    });
+    connect(slavingDisableButton, &QPushButton::clicked, this, [this]()
+    {
+        if (m_Dome && !m_Dome->isRolloffRoof())
             enableAutoSync(false);
-        });
-    }
+    });
 
     // Shutter buttons (only if has shutter)
-    if (m_Dome->hasShutter())
+    connect(shutterOpen, &QPushButton::clicked, this, [this]()
     {
-        connect(shutterOpen, &QPushButton::clicked, m_Dome, &ISD::Dome::openShutter);
-        connect(shutterClosed, &QPushButton::clicked, m_Dome, &ISD::Dome::closeShutter);
-    }
+        if (m_Dome && m_Dome->hasShutter())
+            m_Dome->openShutter();
+    });
+    connect(shutterClosed, &QPushButton::clicked, this, [this]()
+    {
+        if (m_Dome && m_Dome->hasShutter())
+            m_Dome->closeShutter();
+    });
 }
 
 void Observatory::setDomeStatus(ISD::Dome::Status status)

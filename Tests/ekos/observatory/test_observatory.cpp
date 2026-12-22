@@ -20,6 +20,9 @@
 
 #include <QElapsedTimer>
 #include <QMap>
+#include <QRegularExpression>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -61,9 +64,22 @@ struct FakeDevice
 
 struct FakeDome : FakeDevice
 {
-    FakeDome(ClientManager *manager, bool withShutter, bool rolloffRoof = false) : FakeDevice("Fake Dome", manager)
+    FakeDome(ClientManager *manager, bool withShutter, bool rolloffRoof = false, bool withMotion = false)
+        : FakeDevice("Fake Dome", manager)
     {
         addSwitch("DOME_PARK", "PARK", "UNPARK");
+        if (withMotion)
+        {
+            addSwitch("DOME_MOTION", "DOME_CW", "DOME_CCW");
+            INDI::PropertySwitch abort(1);
+            abort[0].fill("ABORT", "Abort", ISS_OFF);
+            abort.fill(base.getDeviceName(), "DOME_ABORT_MOTION", "Abort", "Main", IP_RW, ISR_ATMOST1, 0, IPS_IDLE);
+            base.registerProperty(abort);
+            INDI::PropertyNumber relative(1);
+            relative[0].fill("DOME_RELATIVE_POSITION", "Degrees", "%6.2f", -180, 180, 1, 0);
+            relative.fill(base.getDeviceName(), "REL_DOME_POSITION", "Relative Position", "Main", IP_RW, 0, IPS_IDLE);
+            base.registerProperty(relative);
+        }
         if (withShutter)
             addSwitch("DOME_SHUTTER", "SHUTTER_OPEN", "SHUTTER_CLOSE");
         if (!rolloffRoof)
@@ -120,6 +136,37 @@ struct FakeWeather : FakeDevice
     std::unique_ptr<ISD::Weather> weather;
 };
 
+// Stands in for an INDI server and records the commands KStars sends to it
+struct RecordingServer
+{
+    bool start(ClientManager *manager)
+    {
+        if (!server.listen(QHostAddress::LocalHost))
+            return false;
+        manager->setServer("127.0.0.1", server.serverPort());
+        return manager->connectServer() && server.waitForNewConnection(5000)
+               && (socket = server.nextPendingConnection()) != nullptr;
+    }
+
+    // How many commands for each property arrived since the last call
+    QMap<QString, int> commands()
+    {
+        while (socket->waitForReadyRead(200))
+            received += socket->readAll();
+        QMap<QString, int> counts;
+        static const QRegularExpression command("<new\\w+Vector[^>]*\\sname=[\"']([A-Z_]+)[\"']");
+        auto matches = command.globalMatch(QString::fromLatin1(received));
+        while (matches.hasNext())
+            counts[matches.next().captured(1)]++;
+        received.clear();
+        return counts;
+    }
+
+    QTcpServer server;
+    QTcpSocket *socket {nullptr};
+    QByteArray received;
+};
+
 // Long enough for a zero delay to expire
 constexpr int SETTLE_MS = 100;
 }
@@ -161,6 +208,8 @@ class TestObservatory : public QObject
         void testAlertWithoutDome();
 
         void testDomeButtons();
+        void testDomeButtonsAfterReconnection_data();
+        void testDomeButtonsAfterReconnection();
         void testParkStatus_data();
         void testParkStatus();
         void testSlaving();
@@ -600,6 +649,61 @@ void TestObservatory::testDomeButtons()
     observatory.shutterClosed->click();
     QVERIFY(!dome.isOn("DOME_SHUTTER", "SHUTTER_OPEN"));
     QVERIFY(dome.isOn("DOME_SHUTTER", "SHUTTER_CLOSE"));
+}
+
+void TestObservatory::testDomeButtonsAfterReconnection_data()
+{
+    QTest::addColumn<int>("connections");
+
+    QTest::newRow("set, not yet connected") << 0;
+    QTest::newRow("connected") << 1;
+    QTest::newRow("reconnected twice") << 3;
+}
+
+// Each click sends its command once, however often the dome has connected. A relative move sent twice turns the dome
+// twice as far.
+void TestObservatory::testDomeButtonsAfterReconnection()
+{
+    QFETCH(int, connections);
+
+    ClientManager manager;
+    RecordingServer server;
+    QVERIFY(server.start(&manager));
+    FakeDome dome(&manager, true, false, true);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+
+    // The device cannot really connect without the KStars main window, so send its signals
+    for (int i = 0; i < connections; i++)
+    {
+        if (i > 0)
+            Q_EMIT dome.dome->Disconnected();
+        Q_EMIT dome.dome->Connected();
+    }
+    server.commands();
+
+    const QList<QPair<QAbstractButton *, QString>> buttons
+    {
+        {observatory.motionMoveAbsButton, "ABS_DOME_POSITION"},
+        {observatory.motionMoveRelButton, "REL_DOME_POSITION"},
+        {observatory.motionCWButton, "DOME_MOTION"},
+        {observatory.motionCCWButton, "DOME_MOTION"},
+        {observatory.motionAbortButton, "DOME_ABORT_MOTION"},
+        {observatory.domePark, "DOME_PARK"},
+        {observatory.domeUnpark, "DOME_PARK"},
+        {observatory.shutterOpen, "DOME_SHUTTER"},
+        {observatory.shutterClosed, "DOME_SHUTTER"},
+        {observatory.slavingEnableButton, "DOME_AUTOSYNC"},
+        {observatory.slavingDisableButton, "DOME_AUTOSYNC"},
+    };
+    for (const auto &button : buttons)
+    {
+        Q_EMIT button.first->clicked(false);
+        const QMap<QString, int> expected{{button.second, 1}};
+        QCOMPARE(server.commands(), expected);
+    }
+
+    manager.disconnectServer();
 }
 
 void TestObservatory::testParkStatus_data()

@@ -231,7 +231,8 @@ ADD_EXECUTABLE(test_ekos_observatory ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp 
 TARGET_LINK_LIBRARIES(test_ekos_observatory ${KSTARS_UI_EKOS_LIBS})
 SET(OBSERVATORY_TESTS
     testWeatherAlertSimulator
-    testReconnectSimulator)
+    testReconnectSimulator
+    testRelativeMoveSimulator)
 SET(OBSERVATORY_TEST_NAMES)
 FOREACH(observatory_test ${OBSERVATORY_TESTS})
     ADD_TEST(NAME TestEkosObservatory_${observatory_test} COMMAND test_ekos_observatory ${observatory_test})

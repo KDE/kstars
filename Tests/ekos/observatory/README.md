@@ -12,14 +12,15 @@ The thresholds for warnings and alerts belong to the INDI weather drivers. KStar
 
 | Test | File | What it covers |
 |---|---|---|
-| `TestObservatory` | `test_observatory.cpp` | Actions on a warning or an alert, their delay and its cancellation, several weather sources, a reconnected weather source, connection order of dome and weather, park, shutter and slaving controls |
+| `TestObservatory` | `test_observatory.cpp` | Actions on a warning or an alert, their delay and its cancellation, several weather sources, a reconnected weather source, connection order of dome and weather, removed weather sources, park, shutter and slaving controls, one command per click after reconnections |
 
 The tests create the module without the KStars main window and give it fake INDI devices, which are not connected to a
-server. A command changes the properties of the fake device, where the test reads it back.
+server. A command changes the properties of the fake device, where the test reads it back. To count the commands a
+click sends, `testDomeButtonsAfterReconnection` connects a client manager to a local TCP server that records them.
 
 ## Not covered
 
 - Really connecting and disconnecting a device: the INDI classes need the KStars main window for that. The tests
-  here only send the signals of a weather device. `TestEkosObservatory` in `Tests/kstars_ui` does it with the INDI
-  simulators.
+  here only send the signals of a weather device or a dome. `TestEkosObservatory` in `Tests/kstars_ui` does it with
+  the INDI simulators.
 - The sensor values and their graphs.

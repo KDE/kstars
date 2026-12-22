@@ -22,6 +22,8 @@
 #include "indi/indilistener.h"
 #include "Options.h"
 
+#include <cmath>
+
 namespace
 {
 const QString domeName = "Dome Simulator";
@@ -58,6 +60,24 @@ bool setWeather(bool alert)
 Ekos::Observatory *observatory()
 {
     return Ekos::Manager::Instance()->findChild<Ekos::Observatory *>();
+}
+
+// The dome azimuth, once the simulator has stopped moving; -1 while it moves or is unknown
+double settledDomeAzimuth()
+{
+    auto device = findDevice(domeName);
+    if (device.isNull())
+        return -1;
+    auto prop = device->getProperty("ABS_DOME_POSITION");
+    if (!prop.isValid() || prop.getType() != INDI_NUMBER || prop.getState() == IPS_BUSY)
+        return -1;
+    return prop.getNumber()->at(0)->getValue();
+}
+
+// The angle the dome turned by, between -180 and 180 degrees
+double turned(double from, double to)
+{
+    return std::fmod(to - from + 540.0, 360.0) - 180.0;
 }
 }
 
@@ -161,6 +181,57 @@ void TestEkosObservatory::testReconnectSimulator()
     QTRY_VERIFY_WITH_TIMEOUT(observatory()->weatherActionsBox->isEnabled(), 10000);
 
     KTRY_ALERT_CLOSES_OBSERVATORY();
+
+    KTRY_EKOS_STOP_SIMULATORS();
+    KTRY_CLOSE_EKOS();
+}
+
+void TestEkosObservatory::testRelativeMoveSimulator()
+{
+    KTRY_OPEN_EKOS();
+    KVERIFY_EKOS_IS_OPENED();
+    KTRY_START_OBSERVATORY_PROFILE("Simulators+Observatory");
+    KTRY_OPEN_OBSERVATORY();
+
+    auto dome = findDevice(domeName);
+    QVERIFY(!dome.isNull());
+    for (int connection = 1; connection <= 3; connection++)
+    {
+        if (connection > 1)
+        {
+            dome->Disconnect();
+            QTRY_VERIFY_WITH_TIMEOUT(!dome->isConnected(), 10000);
+            QTRY_VERIFY_WITH_TIMEOUT(!observatory()->domeBox->isEnabled(), 10000);
+            dome->Connect();
+            QTRY_VERIFY_WITH_TIMEOUT(dome->isConnected(), 10000);
+            QTRY_VERIFY_WITH_TIMEOUT(observatory()->domeBox->isEnabled(), 10000);
+        }
+
+        // Each click sends the relative move once, whatever the number of connections. The simulator answers each
+        // command it gets with Busy. It aims a repeated command at the same target, so the angle alone would not show
+        // a repeat, but a real dome may turn again.
+        QTRY_VERIFY_WITH_TIMEOUT(settledDomeAzimuth() >= 0, 30000);
+        const double start = settledDomeAzimuth();
+        QTRY_VERIFY_WITH_TIMEOUT(observatory()->motionMoveRelButton->isEnabled(), 10000);
+        observatory()->relativeMotionSB->setValue(10);
+        QStringList replies;
+        auto watch = connect(dome.get(), &ISD::GenericDevice::propertyUpdated, this, [&replies](INDI::Property prop)
+        {
+            if (prop.isNameMatch("REL_DOME_POSITION"))
+                replies << QString(pstateStr(prop.getState()));
+        });
+        observatory()->motionMoveRelButton->click();
+        QTRY_VERIFY_WITH_TIMEOUT(settledDomeAzimuth() >= 0 && std::abs(turned(start, settledDomeAzimuth())) > 1, 60000);
+        QTest::qWait(3000);
+        QTRY_VERIFY_WITH_TIMEOUT(settledDomeAzimuth() >= 0, 60000);
+        const double angle = turned(start, settledDomeAzimuth());
+        disconnect(watch);
+        qInfo() << "Connection" << connection << ": the dome turned by" << angle << "degrees; REL_DOME_POSITION replies" << replies;
+        QVERIFY2(replies.count("Busy") == 1, qPrintable(QString("connection %1: the relative move was sent %2 times")
+                 .arg(connection).arg(replies.count("Busy"))));
+        QVERIFY2(std::abs(angle - 10) < 1, qPrintable(QString("connection %1: turned by %2 degrees, not 10")
+                 .arg(connection).arg(angle)));
+    }
 
     KTRY_EKOS_STOP_SIMULATORS();
     KTRY_CLOSE_EKOS();

@@ -27,6 +27,8 @@ class TestEkosObservatory : public QObject
         void testWeatherAlertSimulator();
         // The same after the dome and the weather station were disconnected and connected again
         void testReconnectSimulator();
+        // A relative move turns the dome once by the set angle, also after reconnections
+        void testRelativeMoveSimulator();
 };
 
 #endif // HAVE_INDI
