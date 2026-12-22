@@ -446,11 +446,7 @@ if (INDI_FOUND)
             ekos/guide/externalguide/linguider.cpp
 
             #Observatory
-            # Needs to migrate Observatory
             ekos/observatory/observatory.cpp
-#            ekos/observatory/observatorymodel.cpp
-#            ekos/observatory/observatorydomemodel.cpp
-#            ekos/observatory/observatoryweathermodel.cpp
 
             # Ekos Live
             ekos/ekoslive/ekosliveclient.cpp

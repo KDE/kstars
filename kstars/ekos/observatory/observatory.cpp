@@ -35,7 +35,6 @@ Observatory::Observatory()
     connect(useShutterCB, &QCheckBox::clicked, this, &Ekos::Observatory::statusControlSettingsChanged);
     connect(useWeatherCB, &QCheckBox::clicked, this, &Ekos::Observatory::statusControlSettingsChanged);
     // ready button deactivated
-    // connect(statusReadyButton, &QPushButton::clicked, mObservatoryModel, &Ekos::ObservatoryModel::makeReady);
     statusReadyButton->setEnabled(false);
 
     // weather controls

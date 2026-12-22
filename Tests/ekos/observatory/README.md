@@ -3,8 +3,7 @@
 Tests of `kstars/ekos/observatory/`.
 
 `Ekos::Observatory` (`observatory.cpp`) holds all of the module's logic: the reaction to the weather, the choice of
-the weather source, and the dome and shutter controls. `ObservatoryModel`, `ObservatoryDomeModel` and
-`ObservatoryWeatherModel` are not part of the build, so there is nothing to test in them.
+the weather source, and the dome and shutter controls.
 
 The thresholds for warnings and alerts belong to the INDI weather drivers. KStars only sees the resulting status.
 
