@@ -33,6 +33,8 @@ class TestQueueExecutor : public QObject
         void testNormalCompletion();
         void testScriptAbortDoesNotRetry();
         void testStopBeforeScriptLaunch();
+        void testKilledScript_data();
+        void testKilledScript();
 
     private:
         static QueueItem *addTask(QueueManager &manager, const QJsonArray &actions);
@@ -219,6 +221,61 @@ void TestQueueExecutor::testScriptAbortDoesNotRetry()
     QCOMPARE(started.count(), 1);
     QCOMPARE(completed.count(), 0);
     QCOMPARE(failed.count(), 0);
+}
+
+void TestQueueExecutor::testKilledScript_data()
+{
+    QTest::addColumn<QString>("command");
+    QTest::addColumn<int>("retries");
+    QTest::addColumn<int>("runs");
+    QTest::addColumn<bool>("succeeds");
+
+    QTest::newRow("Killed") << "kill -9 $$" << 2 << 3 << false;
+    QTest::newRow("KilledNoRetry") << "kill -9 $$" << 0 << 1 << false;
+    QTest::newRow("KilledOnce") << "[ $(wc -l < \"$0.runs\") -gt 1 ] || kill -9 $$" << 2 << 2 << true;
+    QTest::newRow("Timeout") << "exec sleep 30" << 2 << 3 << false;
+    QTest::newRow("TimeoutNoRetry") << "exec sleep 30" << 0 << 1 << false;
+    QTest::newRow("TimeoutOnce") << "[ $(wc -l < \"$0.runs\") -gt 1 ] || exec sleep 30" << 2 << 2 << true;
+    // The exit code after the timeout doesn't count
+    QTest::newRow("TimeoutExitsNormally") << "trap 'exit 0' TERM; while :; do sleep 0.1; done" << 2 << 3 << false;
+    QTest::newRow("TimeoutIgnoresTerm") << "trap '' TERM; exec sleep 30" << 1 << 2 << false;
+}
+
+void TestQueueExecutor::testKilledScript()
+{
+    QFETCH(QString, command);
+    QFETCH(int, retries);
+    QFETCH(int, runs);
+    QFETCH(bool, succeeds);
+
+    QTemporaryDir dir;
+    QFile script(dir.filePath("script.sh"));
+    QVERIFY(script.open(QIODevice::WriteOnly));
+    script.write(QString("#!/bin/sh\necho run >> \"$0.runs\"\n%1\n").arg(command).toUtf8());
+    script.close();
+    QVERIFY(script.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+
+    // The task after the script, e.g. the unpark after the roof script, must run only if the script succeeds
+    QueueManager manager;
+    QueueExecutor executor(&manager);
+    auto *item = addTask(manager, {QJsonObject{{"type", "SCRIPT"}, {"script_path", script.fileName()}, {"timeout", 1},
+        {"retries", retries}, {"failure_action", static_cast<int>(TaskAction::ABORT_QUEUE)}}});
+    auto *next = addTask(manager, {delay(0)});
+    QVERIFY(item && next);
+    QSignalSpy completed(item->task()->actions().first(), &TaskAction::completed);
+    QSignalSpy failed(item->task()->actions().first(), &TaskAction::failed);
+    QVERIFY(executor.start());
+    QTRY_VERIFY_WITH_TIMEOUT(!executor.isRunning(), 20000);
+    // Late signals of a terminated process
+    QTest::qWait(200);
+
+    QCOMPARE(completed.count(), succeeds ? 1 : 0);
+    QCOMPARE(failed.count(), succeeds ? 0 : 1);
+    QCOMPARE(item->status(), succeeds ? QueueItem::COMPLETED : QueueItem::FAILED);
+    QCOMPARE(next->status() == QueueItem::COMPLETED, succeeds);
+    QFile log(script.fileName() + ".runs");
+    QVERIFY(log.open(QIODevice::ReadOnly));
+    QCOMPARE(log.readAll().count('\n'), runs);
 }
 
 void TestQueueExecutor::testStopBeforeScriptLaunch()

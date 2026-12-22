@@ -50,6 +50,7 @@ ScriptAction::~ScriptAction()
 bool ScriptAction::start()
 {
     m_abortRequested = false;
+    m_timedOut = false;
     qCInfo(KSTARS_EKOS_SCHEDULER) << "SCRIPT action starting:" << m_scriptPath;
 
     // Validate script
@@ -184,7 +185,8 @@ bool ScriptAction::validateScript()
 
 void ScriptAction::processFinished(int exitCode, QProcess::ExitStatus exitStatus)
 {
-    if (m_abortRequested)
+    // After a timeout handleTimeout() decides, whatever the exit code of the terminated script is
+    if (m_abortRequested || m_timedOut)
         return;
 
     m_timeoutTimer->stop();
@@ -275,8 +277,6 @@ void ScriptAction::processError(QProcess::ProcessError error)
     if (m_abortRequested)
         return;
 
-    m_timeoutTimer->stop();
-
     QString errorString;
     switch (error)
     {
@@ -304,24 +304,9 @@ void ScriptAction::processError(QProcess::ProcessError error)
     setErrorMessage(QString("Script process error (%1): %2").arg(errorString).arg(m_scriptPath));
     qCWarning(KSTARS_EKOS_SCHEDULER) << m_errorMessage;
 
-    // Don't retry on FailedToStart as it's already handled in start()
-    if (error != QProcess::FailedToStart)
-    {
-        if (incrementRetry())
-        {
-            qCInfo(KSTARS_EKOS_SCHEDULER) << "Retrying SCRIPT action (process error)" << m_currentRetry << "/" << m_retries;
-            Q_EMIT progress(QString("Process error (%1), retry %2/%3")
-                            .arg(errorString).arg(m_currentRetry).arg(m_retries));
-            if (m_abortRequested)
-                return;
-            start();
-        }
-        else
-        {
-            setStatus(FAILED);
-            Q_EMIT failed(m_errorMessage);
-        }
-    }
+    // Only log the error, the retry is decided elsewhere: start() handles FailedToStart, and after any other error
+    // the process still ends with finished() or the timeout. Crashed arrives just before finished(). Restarting the
+    // process here would make that finished() report the new run as a normal exit with code 0.
 }
 
 void ScriptAction::readStandardOutput()
@@ -391,14 +376,24 @@ void ScriptAction::handleTimeout()
 
     if (m_process && m_process->state() != QProcess::NotRunning)
     {
+        // The process ends while waiting here
+        m_timedOut = true;
         m_process->terminate();
         if (!m_process->waitForFinished(3000))
+        {
             m_process->kill();
+            m_process->waitForFinished(1000);
+        }
+        if (m_abortRequested)
+            return;
     }
+    m_stdoutBuffer.clear();
+    m_stderrBuffer.clear();
 
     setErrorMessage(QString("Script execution timed out after %1 seconds: %2").arg(m_timeout).arg(m_scriptPath));
 
-    if (incrementRetry())
+    // A process that survives even the kill can't be started again
+    if (m_process->state() == QProcess::NotRunning && incrementRetry())
     {
         qCInfo(KSTARS_EKOS_SCHEDULER) << "Retrying SCRIPT action (timeout)" << m_currentRetry << "/" << m_retries;
         Q_EMIT progress(QString("Timeout, retry %1/%2").arg(m_currentRetry).arg(m_retries));

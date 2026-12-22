@@ -63,6 +63,8 @@ class ScriptAction : public TaskAction
         bool validateScript();
 
         bool m_abortRequested = false;
+        // The script ran into its timeout and is being terminated
+        bool m_timedOut = false;
         QString m_scriptPath;
         QString m_stdoutBuffer;
         QString m_stderrBuffer;
