@@ -19,6 +19,7 @@
 #include "../../testhelpers.h"
 
 #include <QElapsedTimer>
+#include <QMap>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -150,6 +151,8 @@ class TestObservatory : public QObject
         void testSecondWeatherSource();
         void testDefaultWeatherSource();
         void testRemoveActiveWeatherSource();
+        void testRemoveWeatherSource_data();
+        void testRemoveWeatherSource();
         void testStatusReadBeforeUpdate();
         void testWeatherReconnects_data();
         void testWeatherReconnects();
@@ -424,6 +427,55 @@ void TestObservatory::testRemoveActiveWeatherSource()
     QTest::qWait(SETTLE_MS);
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QVERIFY(dome.parkSent());
+}
+
+void TestObservatory::testRemoveWeatherSource_data()
+{
+    QTest::addColumn<QString>("removed");
+    QTest::addColumn<QStringList>("remaining");
+
+    QTest::newRow("first") << "Weather A" << QStringList{"Weather B", "Weather C"};
+    QTest::newRow("middle") << "Weather B" << QStringList{"Weather A", "Weather C"};
+    QTest::newRow("last") << "Weather C" << QStringList{"Weather A", "Weather B"};
+    QTest::newRow("not a weather source") << "Fake Dome" << QStringList{"Weather A", "Weather B", "Weather C"};
+}
+
+// Removing one of several weather sources leaves the others listed and usable
+void TestObservatory::testRemoveWeatherSource()
+{
+    QFETCH(QString, removed);
+    QFETCH(QStringList, remaining);
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather a("Weather A", &m_ClientManager);
+    FakeWeather b("Weather B", &m_ClientManager);
+    FakeWeather c("Weather C", &m_ClientManager);
+    QMap<QString, FakeWeather *> sources{{"Weather A", &a}, {"Weather B", &b}, {"Weather C", &c}};
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    for (auto source : sources)
+        QVERIFY(observatory.addWeatherSource(source->weather.get()));
+
+    observatory.removeDevice(removed == "Fake Dome" ? dome.generic : sources[removed]->generic);
+
+    QStringList listed;
+    for (int i = 0; i < observatory.weatherSourceCombo->count(); i++)
+        listed << observatory.weatherSourceCombo->itemText(i);
+    QCOMPARE(listed, remaining);
+
+    // Each remaining source can still be selected, and the observatory follows it
+    for (const auto &name : remaining)
+    {
+        observatory.weatherSourceCombo->setCurrentText(name);
+        sources[name]->report(ISD::Weather::WEATHER_WARNING);
+        QCOMPARE(observatory.status(), ISD::Weather::WEATHER_WARNING);
+        sources[name]->report(ISD::Weather::WEATHER_OK);
+        QCOMPARE(observatory.status(), ISD::Weather::WEATHER_OK);
+    }
+
+    // A removed source is no longer held, so it can be added again when it comes back
+    if (sources.contains(removed))
+        QVERIFY(observatory.addWeatherSource(sources[removed]->weather.get()));
 }
 
 // The INDI client changes the property in its own thread before KStars is notified. Reading the status in

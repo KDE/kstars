@@ -1164,12 +1164,12 @@ void Observatory::removeDevice(const QSharedPointer<ISD::GenericDevice> &deviceR
         shutdownWeather();
     }
 
-    // Check in Weather Sources.
-    for (auto &oneSource : m_WeatherSources)
+    // Check in Weather Sources. Count backwards, so that removing an entry does not move the ones still to check.
+    for (int i = m_WeatherSources.size() - 1; i >= 0; i--)
     {
-        if (oneSource->getDeviceName() == name)
+        if (m_WeatherSources.at(i)->getDeviceName() == name)
         {
-            m_WeatherSources.removeAll(oneSource);
+            m_WeatherSources.removeAt(i);
             weatherSourceCombo->removeItem(weatherSourceCombo->findText(name));
         }
     }
