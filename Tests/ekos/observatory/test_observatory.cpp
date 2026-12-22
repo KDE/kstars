@@ -18,6 +18,7 @@
 
 #include "../../testhelpers.h"
 
+#include <QCheckBox>
 #include <QElapsedTimer>
 #include <QMap>
 #include <QRegularExpression>
@@ -212,7 +213,17 @@ class TestObservatory : public QObject
         void testDomeButtonsAfterReconnection();
         void testParkStatus_data();
         void testParkStatus();
+        void testDomeStatus_data();
+        void testDomeStatus();
+        void testShutterStatus_data();
+        void testShutterStatus();
         void testSlaving();
+
+        // Settings
+        void testStatusControlSettings_data();
+        void testStatusControlSettings();
+        void testWarningActionsBox();
+        void testAutoScaleSetting();
 
     private:
         ClientManager m_ClientManager;
@@ -741,6 +752,184 @@ void TestObservatory::testParkStatus()
         QVERIFY(observatory.motionMoveAbsButton->isEnabled());
 }
 
+void TestObservatory::testDomeStatus_data()
+{
+    QTest::addColumn<bool>("rolloffRoof");
+    QTest::addColumn<ISD::ParkStatus>("before");
+    QTest::addColumn<ISD::ParkStatus>("parkStatus");
+    QTest::addColumn<QList<ISD::Dome::Status>>("statuses");
+    QTest::addColumn<QString>("checkedButton");
+    QTest::addColumn<QString>("parkText");
+    QTest::addColumn<bool>("parkEnabled");
+    QTest::addColumn<QString>("unparkText");
+    QTest::addColumn<bool>("unparkEnabled");
+    QTest::addColumn<QString>("position");
+    QTest::addColumn<bool>("canMove");
+    QTest::addColumn<QString>("log");
+
+    using S = ISD::Dome;
+    const auto parked = ISD::PARK_PARKED, unparked = ISD::PARK_UNPARKED, none = ISD::PARK_UNKNOWN;
+
+    // A roll-off roof opens and closes. "Unchanged" means the dome keeps showing its azimuth.
+    // ISD::Dome reports a new park status just before the dome status that goes with it. A roof moved with DOME_MOTION
+    // reports the dome status first and then parking or unparking, which the panel does not show.
+    // canMove only applies to a dome.
+    QTest::newRow("roof unparks") << true << parked << none << QList<S::Status> {S::DOME_UNPARKING}
+                                  << "open" << "Park" << true << "Unparking" << false << "Opening"
+                                  << true << "Rolloff roof is unparking...";
+    QTest::newRow("roof is open") << true << parked << unparked << QList<S::Status> {S::DOME_UNPARKING, S::DOME_IDLE}
+                                  << "" << "Park" << true << "Unparked" << false << "Open" << true << "Rolloff roof is idle.";
+    QTest::newRow("roof parks") << true << unparked << none << QList<S::Status> {S::DOME_PARKING}
+                                << "close" << "Parking" << false << "Unpark" << true << "Closing"
+                                << true << "Rolloff roof is parking...";
+    QTest::newRow("roof is closed") << true << unparked << parked << QList<S::Status> {S::DOME_PARKING, S::DOME_PARKED}
+                                    << "" << "Parked" << false << "Unpark" << true << "Closed"
+                                    << true << "Rolloff roof is parked.";
+    QTest::newRow("roof opened with Open") << true << parked << none << QList<S::Status> {S::DOME_MOVING_CW}
+                                           << "open" << "Park" << true << "Unparking" << false << "Opening"
+                                           << true << "Rolloff roof opening...";
+    QTest::newRow("roof closed with Close") << true << unparked << none << QList<S::Status> {S::DOME_MOVING_CCW}
+                                            << "close" << "Parking" << false << "Unpark" << true << "Closing"
+                                            << true << "Rolloff roof is closing...";
+    QTest::newRow("roof error") << true << unparked << none << QList<S::Status> {S::DOME_ERROR}
+                                << "" << "Park" << true << "Unparked" << false << "Open"
+                                << true << "Rolloff roof error. See INDI log for details.";
+
+    // A dome turns, and parks at its park position
+    QTest::newRow("dome turns clockwise") << false << unparked << none << QList<S::Status> {S::DOME_MOVING_CW}
+                                          << "open" << "Park" << true << "Unparked" << false << "unchanged"
+                                          << true << "Dome is moving clockwise...";
+    QTest::newRow("dome turns counter clockwise") << false << unparked << none << QList<S::Status> {S::DOME_MOVING_CCW}
+            << "close" << "Park" << true << "Unparked" << false << "unchanged"
+            << true << "Dome is moving counter clockwise...";
+    QTest::newRow("dome parks") << false << unparked << none << QList<S::Status> {S::DOME_PARKING}
+                                << "skip" << "Parking" << false << "Unpark" << true << "unchanged" << false << "Dome is parking...";
+    QTest::newRow("dome unparks") << false << parked << none << QList<S::Status> {S::DOME_UNPARKING}
+                                  << "skip" << "Park" << true << "Unparking" << false << "unchanged" << false << "Dome is unparking...";
+    QTest::newRow("dome is parked") << false << unparked << parked << QList<S::Status> {S::DOME_PARKING, S::DOME_PARKED}
+                                    << "" << "Parked" << false << "Unpark" << true << "unchanged" << false << "Dome is parked.";
+    QTest::newRow("dome is unparked") << false << parked << unparked << QList<S::Status> {S::DOME_UNPARKING, S::DOME_IDLE}
+                                      << "" << "Park" << true << "Unparked" << false << "unchanged" << true << "Dome is idle.";
+    QTest::newRow("dome error") << false << unparked << none << QList<S::Status> {S::DOME_MOVING_CW, S::DOME_ERROR}
+                                << "" << "Park" << true << "Unparked" << false << "unchanged"
+                                << true << "Dome error. See INDI log for details.";
+}
+
+// The panel shows what the roof or dome is doing, and offers the actions that make sense
+void TestObservatory::testDomeStatus()
+{
+    QFETCH(bool, rolloffRoof);
+    QFETCH(ISD::ParkStatus, before);
+    QFETCH(ISD::ParkStatus, parkStatus);
+    QFETCH(QList<ISD::Dome::Status>, statuses);
+    QFETCH(QString, checkedButton);
+    QFETCH(QString, parkText);
+    QFETCH(bool, parkEnabled);
+    QFETCH(QString, unparkText);
+    QFETCH(bool, unparkEnabled);
+    QFETCH(QString, position);
+    QFETCH(bool, canMove);
+    QFETCH(QString, log);
+
+    // Only a dome can turn and so has relative motion, which makes it no roll-off roof
+    FakeDome dome(&m_ClientManager, false, rolloffRoof, !rolloffRoof);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QCOMPARE(dome.dome->isRolloffRoof(), rolloffRoof);
+    // The roof's motion buttons open and close it
+    if (rolloffRoof)
+    {
+        QCOMPARE(observatory.motionCWButton->text(), QString("Open"));
+        QCOMPARE(observatory.motionCCWButton->text(), QString("Close"));
+    }
+
+    Q_EMIT dome.dome->newParkStatus(before);
+    const QString azimuth = observatory.domeAzimuthPosition->text();
+    QSignalSpy logSpy(&observatory, &Ekos::Observatory::newLog);
+
+    for (int i = 0; i < statuses.size(); i++)
+    {
+        if (i == statuses.size() - 1 && parkStatus != ISD::PARK_UNKNOWN)
+            Q_EMIT dome.dome->newParkStatus(parkStatus);
+        Q_EMIT dome.dome->newStatus(statuses.at(i));
+    }
+
+    if (checkedButton != "skip")
+    {
+        QCOMPARE(observatory.motionCWButton->isChecked(), checkedButton == "open");
+        QCOMPARE(observatory.motionCCWButton->isChecked(), checkedButton == "close");
+    }
+    QCOMPARE(observatory.domePark->text(), parkText);
+    QCOMPARE(observatory.domePark->isEnabled(), parkEnabled);
+    QCOMPARE(observatory.domeUnpark->text(), unparkText);
+    QCOMPARE(observatory.domeUnpark->isEnabled(), unparkEnabled);
+    QCOMPARE(observatory.domeAzimuthPosition->text(), position == "unchanged" ? azimuth : position);
+    // A dome cannot be moved while it parks, unparks or is parked
+    if (!rolloffRoof)
+    {
+        QCOMPARE(observatory.motionMoveRelButton->isEnabled(), canMove);
+        QCOMPARE(observatory.motionMoveAbsButton->isEnabled(), canMove);
+    }
+    QVERIFY(!logSpy.isEmpty());
+    QCOMPARE(logSpy.last().at(0).toString(), log);
+}
+
+void TestObservatory::testShutterStatus_data()
+{
+    QTest::addColumn<QList<ISD::Dome::ShutterStatus>>("statuses");
+    QTest::addColumn<QString>("openText");
+    QTest::addColumn<bool>("openEnabled");
+    QTest::addColumn<QString>("closeText");
+    QTest::addColumn<bool>("closeEnabled");
+    QTest::addColumn<QString>("log");
+
+    using S = ISD::Dome;
+    QTest::newRow("opening") << QList<S::ShutterStatus> {S::SHUTTER_OPENING}
+                             << "Opening" << false << "Close" << true << "Shutter is opening...";
+    QTest::newRow("open") << QList<S::ShutterStatus> {S::SHUTTER_OPENING, S::SHUTTER_OPEN}
+                          << "Opened" << false << "Close" << true << "Shutter is open.";
+    QTest::newRow("closing") << QList<S::ShutterStatus> {S::SHUTTER_OPEN, S::SHUTTER_CLOSING}
+                             << "Open" << true << "Closing" << false << "Shutter is closing...";
+    QTest::newRow("closed") << QList<S::ShutterStatus> {S::SHUTTER_CLOSING, S::SHUTTER_CLOSED}
+                            << "Open" << true << "Closed" << false << "Shutter is closed.";
+    // On an alert ISD::Dome reports an error, and then the state the shutter was in before it moved
+    QTest::newRow("opening fails") << QList<S::ShutterStatus> {S::SHUTTER_OPENING, S::SHUTTER_ERROR, S::SHUTTER_CLOSED}
+                                   << "Open" << true << "Closed" << false << "Shutter is closed.";
+    QTest::newRow("closing fails") << QList<S::ShutterStatus> {S::SHUTTER_CLOSING, S::SHUTTER_ERROR, S::SHUTTER_OPEN}
+                                   << "Opened" << false << "Close" << true << "Shutter is open.";
+}
+
+// The opening and closing of a dome is that of its shutter, shown on the shutter buttons. The dome's position keeps
+// showing its azimuth.
+void TestObservatory::testShutterStatus()
+{
+    QFETCH(QList<ISD::Dome::ShutterStatus>, statuses);
+    QFETCH(QString, openText);
+    QFETCH(bool, openEnabled);
+    QFETCH(QString, closeText);
+    QFETCH(bool, closeEnabled);
+    QFETCH(QString, log);
+
+    FakeDome dome(&m_ClientManager, true);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(!dome.dome->isRolloffRoof());
+    QVERIFY(!observatory.shutterBox->isHidden());
+    const QString azimuth = observatory.domeAzimuthPosition->text();
+    QSignalSpy logSpy(&observatory, &Ekos::Observatory::newLog);
+
+    for (const auto status : statuses)
+        Q_EMIT dome.dome->newShutterStatus(status);
+
+    QCOMPARE(observatory.shutterOpen->text(), openText);
+    QCOMPARE(observatory.shutterOpen->isEnabled(), openEnabled);
+    QCOMPARE(observatory.shutterClosed->text(), closeText);
+    QCOMPARE(observatory.shutterClosed->isEnabled(), closeEnabled);
+    QCOMPARE(observatory.domeAzimuthPosition->text(), azimuth);
+    QVERIFY(!logSpy.isEmpty());
+    QCOMPARE(logSpy.last().at(0).toString(), log);
+}
+
 void TestObservatory::testSlaving()
 {
     FakeDome dome(&m_ClientManager, false);
@@ -753,6 +942,99 @@ void TestObservatory::testSlaving()
     observatory.slavingDisableButton->click();
     QVERIFY(!dome.dome->isAutoSync());
     QVERIFY(!observatory.slavingEnableButton->isChecked());
+}
+
+void TestObservatory::testStatusControlSettings_data()
+{
+    QTest::addColumn<QString>("box");
+
+    QTest::newRow("dome") << "dome";
+    QTest::newRow("shutter") << "shutter";
+    QTest::newRow("weather") << "weather";
+}
+
+// Each box of the observatory status is saved on its own
+void TestObservatory::testStatusControlSettings()
+{
+    QFETCH(QString, box);
+
+    Options::setObservatoryStatusUseDome(false);
+    Options::setObservatoryStatusUseShutter(false);
+    Options::setObservatoryStatusUseWeather(false);
+
+    FakeDome dome(&m_ClientManager, true);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+
+    QCheckBox *checkBox = (box == "dome") ? observatory.useDomeCB :
+                          (box == "shutter") ? observatory.useShutterCB : observatory.useWeatherCB;
+    QVERIFY(checkBox->isEnabled());
+
+    const QList<bool> clicks {true, false};
+    for (const bool checked : clicks)
+    {
+        checkBox->click();
+        QCOMPARE(checkBox->isChecked(), checked);
+        QCOMPARE(Options::observatoryStatusUseDome(), box == "dome" && checked);
+        QCOMPARE(Options::observatoryStatusUseShutter(), box == "shutter" && checked);
+        QCOMPARE(Options::observatoryStatusUseWeather(), box == "weather" && checked);
+        QCOMPARE(observatory.statusControl().useDome, box == "dome" && checked);
+        QCOMPARE(observatory.statusControl().useShutter, box == "shutter" && checked);
+        QCOMPARE(observatory.statusControl().useWeather, box == "weather" && checked);
+    }
+}
+
+// Switching the warning actions off stops their countdown, and switching them on during a warning starts it
+void TestObservatory::testWarningActionsBox()
+{
+    Options::setWeatherWarningDelay(1);
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+    QVERIFY(observatory.weatherWarningBox->isChecked());
+
+    // Without a warning, the setting changes and nothing else happens. The box is disabled while the dome is not
+    // connected, so send the signal of a click.
+    Q_EMIT observatory.weatherWarningBox->clicked(false);
+    QVERIFY(!Options::warningActionsActive());
+    Q_EMIT observatory.weatherWarningBox->clicked(true);
+    QVERIFY(Options::warningActionsActive());
+    QTest::qWait(1500);
+    QVERIFY(!dome.parkSent());
+
+    weather.report(ISD::Weather::WEATHER_WARNING);
+    Q_EMIT observatory.weatherWarningBox->clicked(false);
+    QVERIFY(!Options::warningActionsActive());
+    QTest::qWait(1500);
+    QVERIFY(!dome.parkSent());
+    QVERIFY(!dome.closeShutterSent());
+
+    Q_EMIT observatory.weatherWarningBox->clicked(true);
+    QVERIFY(Options::warningActionsActive());
+    QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 5000);
+    QVERIFY(dome.closeShutterSent());
+}
+
+// The sensor graphs scale to their values if the box is checked, and the box shows the saved setting
+void TestObservatory::testAutoScaleSetting()
+{
+    const QList<bool> settings {true, false};
+    for (const bool saved : settings)
+    {
+        Options::setWeatherAutoScaleValues(saved);
+
+        FakeWeather weather("Weather A", &m_ClientManager);
+        Ekos::Observatory observatory;
+        QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+        QCOMPARE(observatory.autoscaleValuesCB->isChecked(), saved);
+
+        observatory.autoscaleValuesCB->click();
+        QCOMPARE(observatory.autoscaleValuesCB->isChecked(), !saved);
+        QCOMPARE(Options::weatherAutoScaleValues(), !saved);
+    }
 }
 
 QTEST_MAIN(TestObservatory)
