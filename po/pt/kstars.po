@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 02:26+0000\n"
+"POT-Creation-Date: 2026-12-22 02:30+0000\n"
 "PO-Revision-Date: 2023-07-13 00:41+0100\n"
 "Last-Translator: Pedro Morais <morais@kde.org>\n"
 "Language-Team: pt <kde-i18n-pt@kde.org>\n"
@@ -1767,7 +1767,7 @@ msgstr "Cancelar"
 #: ekos/align/opsastrometryindexfiles.cpp:709
 #: ekos/align/opsastrometryindexfiles.cpp:731
 #: ekos/align/opsastrometryindexfiles.cpp:742 ekos/capture/sequencejob.cpp:36
-#: ekos/manager.cpp:1637 ekos/manager.cpp:1652 ekos/manager.cpp:1668
+#: ekos/manager.cpp:1639 ekos/manager.cpp:1654 ekos/manager.cpp:1670
 #: ekos/scheduler/scheduler.cpp:1796
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:409
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:419
@@ -3258,7 +3258,7 @@ msgstr "Estado:"
 #: ekos/ekos.h:20 ekos/ekos.h:71 ekos/ekos.h:118 ekos/ekos.h:138
 #: ekos/ekos.h:161 ekos/ekos.h:198 ekos/guide/guidestatewidget.cpp:178
 #: ekos/guide/guidestatewidget.cpp:185 ekos/guide/guidestatewidget.ui:38
-#: ekos/manager.cpp:1153 ekos/manager/guidemanager.cpp:135
+#: ekos/manager.cpp:1154 ekos/manager/guidemanager.cpp:135
 #: ekos/manager/guidemanager.ui:117 ekos/scheduler/scheduler.cpp:1789
 #: ekos/scheduler/scheduler.cpp:2436 ekos/scheduler/scheduler.cpp:2607
 #: ekos/scheduler/scheduler.cpp:2615 ekos/scheduler/scheduler.cpp:2625
@@ -6585,7 +6585,7 @@ msgstr "Calcular o CDV"
 #: ekos/align/aligndiagnosis.cpp:1327 ekos/analyze/analyze.cpp:2807
 #: ekos/auxiliary/opticaltrainmanager.cpp:1422
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:169
-#: ekos/focus/focusdiagnosis.cpp:431 ekos/manager.cpp:2595
+#: ekos/focus/focusdiagnosis.cpp:431 ekos/manager.cpp:2605
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:487
 #, kde-format
 msgid "Camera"
@@ -7526,7 +7526,7 @@ msgstr ""
 
 #: ekos/align/align.cpp:277 ekos/analyze/analyze.cpp:5141
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
-#: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2543 ekos/mount/mount.cpp:780
+#: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2553 ekos/mount/mount.cpp:780
 #: ekos/observatory/observatory.cpp:1048
 #: ekos/scheduler/schedulerprocess.cpp:3946
 #, kde-format
@@ -8215,7 +8215,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, alignStepCheck)
 #. i18n: ectx: property (text), widget (QCheckBox, schedulerAlignStep)
 #: ekos/align/align_diagnosis.cpp:307 ekos/align/pushtoassistant.ui:199
-#: ekos/analyze/analyze.cpp:2915 ekos/manager.cpp:2658
+#: ekos/analyze/analyze.cpp:2915 ekos/manager.cpp:2668
 #: ekos/scheduler/framingassistant.ui:1276 ekos/scheduler/scheduler.ui:240
 #: fitsviewer/fitsviewer.cpp:611
 #, kde-format
@@ -9630,7 +9630,7 @@ msgstr "O deslocamento foi mal-sucedido."
 #: ekos/align/aligndiagnosis.cpp:561 ekos/align/pushtoassistant.ui:206
 #: ekos/analyze/analyze.cpp:2918 ekos/auxiliary/opslogs.ui:77
 #: ekos/auxiliary/opslogs.ui:413 ekos/auxiliary/opticaltrainmanager.cpp:1421
-#: ekos/manager.cpp:2884 ekos/manager.ui:778
+#: ekos/manager.cpp:2894 ekos/manager.ui:778
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:485
 #, kde-format
 msgid "Mount"
@@ -13721,7 +13721,7 @@ msgstr ""
 #: ekos/align/polaralignmentassistant.ui:810
 #: ekos/align/polaralignmentassistant.ui:813 ekos/auxiliary/darklibrary.ui:575
 #: ekos/guide/aiguidewizard.cpp:224 ekos/guide/aiguidewizard.cpp:519
-#: ekos/manager.cpp:166 ekos/manager.cpp:292 ekos/manager.cpp:1161
+#: ekos/manager.cpp:166 ekos/manager.cpp:292 ekos/manager.cpp:1162
 #: ekos/observatory/observatorydomemodel.cpp:132
 #: ekos/observatory/observatorydomemodel.cpp:135
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:93
@@ -14108,7 +14108,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, focusStepCheck)
 #. i18n: ectx: property (text), widget (QCheckBox, schedulerFocusStep)
 #: ekos/analyze/analyze.cpp:2904 ekos/auxiliary/opslogs.ui:370
-#: ekos/focus/focus_diagnosis.cpp:433 ekos/manager.cpp:2711
+#: ekos/focus/focus_diagnosis.cpp:433 ekos/manager.cpp:2721
 #: ekos/manager/focusprogresswidget.ui:101
 #: ekos/scheduler/framingassistant.ui:1502 ekos/scheduler/scheduler.ui:287
 #: fitsviewer/fitsviewer.cpp:603
@@ -14122,7 +14122,7 @@ msgstr "Foco"
 #. i18n: ectx: property (text), widget (QCheckBox, schedulerGuideStep)
 #: ekos/analyze/analyze.cpp:2916 ekos/auxiliary/opslogs.ui:120
 #: ekos/guide/guide.cpp:72 ekos/guide/guide.ui:129
-#: ekos/guide/guide_diagnosis.cpp:197 ekos/manager.cpp:2968
+#: ekos/guide/guide_diagnosis.cpp:197 ekos/manager.cpp:2978
 #: ekos/scheduler/framingassistant.ui:1240 ekos/scheduler/scheduler.ui:262
 #: fitsviewer/fitsviewer.cpp:607
 #, kde-format
@@ -16790,7 +16790,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ObservatoryLogging)
 #. i18n: ectx: property (windowTitle), widget (QWidget, Observatory)
-#: ekos/auxiliary/opslogs.ui:321 ekos/manager.cpp:3034
+#: ekos/auxiliary/opslogs.ui:321 ekos/manager.cpp:3044
 #: ekos/observatory/observatory.ui:14
 #, kde-format
 msgid "Observatory"
@@ -32815,19 +32815,19 @@ msgstr "Não foi possível iniciar a guia."
 msgid "Imported profile '%1' from INDI Web Manager."
 msgstr "A iniciar o perfil no Gestor Web remoto do INDI..."
 
-#: ekos/manager.cpp:1182
+#: ekos/manager.cpp:1184
 #, kde-format
 msgctxt "@title:window"
 msgid "Ekos"
 msgstr "Ekos"
 
-#: ekos/manager.cpp:1337 ekos/manager.cpp:1362
+#: ekos/manager.cpp:1339 ekos/manager.cpp:1364
 #, fuzzy, kde-format
 #| msgid "Ekos requires at least one CCD or Guider to operate."
 msgid "Ekos requires at least one Camera to operate."
 msgstr "O Ekos precisa de pelo menos um CCD ou guia para funcionar."
 
-#: ekos/manager.cpp:1427
+#: ekos/manager.cpp:1429
 #, kde-format
 msgid ""
 "Ekos detected that PTP Camera is running and may prevent a Canon or Nikon "
@@ -32837,17 +32837,17 @@ msgstr ""
 "impedir que uma câmara Canon ou Nikon se ligue ao Ekos. Deseja sair agora da "
 "Câmara PTP?"
 
-#: ekos/manager.cpp:1428
+#: ekos/manager.cpp:1430
 #, kde-format
 msgid "PTP Camera"
 msgstr "Câmara PTP"
 
-#: ekos/manager.cpp:1442
+#: ekos/manager.cpp:1444
 #, kde-format
 msgid "Starting INDI services..."
 msgstr "A iniciar os serviços INDI..."
 
-#: ekos/manager.cpp:1473
+#: ekos/manager.cpp:1475
 #, kde-format
 msgid ""
 "Ekos detected an instance of INDI server running. Do you wish to shut down "
@@ -32857,50 +32857,50 @@ msgstr ""
 "encerrar a instância existente antes de iniciar uma nova?"
 
 #. i18n: ectx: property (title), widget (QGroupBox, indiServerGroup)
-#: ekos/manager.cpp:1475 indi/opsindi.ui:248
+#: ekos/manager.cpp:1477 indi/opsindi.ui:248
 #, kde-format
 msgid "INDI Server"
 msgstr "Servidor INDI"
 
-#: ekos/manager.cpp:1490
+#: ekos/manager.cpp:1492
 #, kde-format
 msgid "Connecting to remote INDI server at %1 on port %2 ..."
 msgstr "A ligar ao servidor de INDI remoto em %1 no porto %2 ..."
 
-#: ekos/manager.cpp:1511
+#: ekos/manager.cpp:1513
 #, kde-format
 msgid "Failed to start profile on remote INDI Web Manager."
 msgstr "Não foi possível iniciar o perfil no Gestor Web do INDI remoto."
 
-#: ekos/manager.cpp:1515
+#: ekos/manager.cpp:1517
 #, kde-format
 msgid "Starting profile on remote INDI Web Manager..."
 msgstr "A iniciar o perfil no Gestor Web remoto do INDI..."
 
-#: ekos/manager.cpp:1528
+#: ekos/manager.cpp:1530
 #, kde-format
 msgid "Establishing communication with remote INDI Web Manager..."
 msgstr "A estabelecer a comunicação com o Gestor Web remoto do INDI..."
 
-#: ekos/manager.cpp:1547
+#: ekos/manager.cpp:1549
 #, fuzzy, kde-format
 #| msgid "Warning: INDI Web Manager is not online."
 msgid "Error: INDI Web Manager is not online at %1:%2"
 msgstr "Atenção: O Gestor Web do INDI não está activo."
 
-#: ekos/manager.cpp:1588
+#: ekos/manager.cpp:1590
 #, kde-format
 msgid "INDI services started on port %1."
 msgstr "Os serviços do INDI foram iniciados no porto %1."
 
-#: ekos/manager.cpp:1591
+#: ekos/manager.cpp:1593
 #, kde-format
 msgid "INDI services started on port %1. Please connect devices."
 msgstr ""
 "Os serviços do INDI foram iniciados no porto %1. Por favor, ligue os "
 "dispositivos."
 
-#: ekos/manager.cpp:1596
+#: ekos/manager.cpp:1598
 #, kde-format
 msgid ""
 "INDI services started. Connection to remote INDI server %1:%2 is successful. "
@@ -32909,27 +32909,27 @@ msgstr ""
 "Os serviços do INDI foram iniciados. A ligação ao servidor de INDI remoto %1:"
 "%2 foi bem-sucedida. À espera dos dispositivos..."
 
-#: ekos/manager.cpp:1628
+#: ekos/manager.cpp:1630
 #, kde-format
 msgid "Failed to connect to local INDI server %1:%2"
 msgstr "Não foi possível ligar ao servidor de INDI local %1:%2"
 
-#: ekos/manager.cpp:1630
+#: ekos/manager.cpp:1632
 #, kde-format
 msgid "Failed to connect to remote INDI server %1:%2"
 msgstr "Não foi possível ligar ao servidor de INDI remoto %1:%2"
 
-#: ekos/manager.cpp:1643
+#: ekos/manager.cpp:1645
 #, kde-format
 msgid "Lost connection to local INDI server %1:%2"
 msgstr "Perdeu-se a ligação ao servidor de INDI local %1:%2"
 
-#: ekos/manager.cpp:1645
+#: ekos/manager.cpp:1647
 #, kde-format
 msgid "Lost connection to remote INDI server %1:%2"
 msgstr "Perdeu-se a ligação ao servidor de INDI remoto %1:%2"
 
-#: ekos/manager.cpp:1712
+#: ekos/manager.cpp:1714
 #, kde-format
 msgid ""
 "Failed to connect to %1. Please ensure device is connected and powered on."
@@ -32937,7 +32937,7 @@ msgstr ""
 "Não foi possível ligar ao %1. Certifique-se por favor que o dispositivo está "
 "ligado e activo."
 
-#: ekos/manager.cpp:1714
+#: ekos/manager.cpp:1716
 #, kde-format
 msgid ""
 "Failed to connect to \n"
@@ -32948,7 +32948,7 @@ msgstr ""
 "%1\n"
 "Certifique-se por favor que o dispositivo está ligado e activo."
 
-#: ekos/manager.cpp:1753
+#: ekos/manager.cpp:1755
 #, kde-format
 msgid ""
 "Unable to establish:\n"
@@ -32959,13 +32959,13 @@ msgstr ""
 "%1\n"
 "Certifique-se por favor que o dispositivo está ligado e activo."
 
-#: ekos/manager.cpp:1757 ekos/manager.cpp:1765 ekos/manager.cpp:1790
-#: ekos/manager.cpp:1798
+#: ekos/manager.cpp:1759 ekos/manager.cpp:1767 ekos/manager.cpp:1792
+#: ekos/manager.cpp:1800
 #, kde-format
 msgid "Ekos startup error"
 msgstr "Erro no arranque do Ekos"
 
-#: ekos/manager.cpp:1761
+#: ekos/manager.cpp:1763
 #, kde-format
 msgid ""
 "Unable to establish the following devices:\n"
@@ -32976,7 +32976,7 @@ msgstr ""
 "%1\n"
 "Certifique-se por favor que cada um dos dispositivos está ligado e activo."
 
-#: ekos/manager.cpp:1786
+#: ekos/manager.cpp:1788
 #, kde-format
 msgid ""
 "Unable to remotely establish:\n"
@@ -32987,7 +32987,7 @@ msgstr ""
 "%1\n"
 "Certifique-se por favor que o dispositivo está ligado e activo."
 
-#: ekos/manager.cpp:1794
+#: ekos/manager.cpp:1796
 #, kde-format
 msgid ""
 "Unable to remotely establish the following devices:\n"
@@ -32998,34 +32998,34 @@ msgstr ""
 "%1\n"
 "Certifique-se por favor que cada um dos dispositivos está ligado e activo."
 
-#: ekos/manager.cpp:1887
+#: ekos/manager.cpp:1889
 #, kde-format
 msgid "Connecting INDI devices..."
 msgstr "A ligar aos dispositivos INDI..."
 
-#: ekos/manager.cpp:1906
+#: ekos/manager.cpp:1908
 #, kde-format
 msgid "Disconnecting INDI devices..."
 msgstr "A desligar os dispositivos INDI..."
 
-#: ekos/manager.cpp:1946
+#: ekos/manager.cpp:1948
 #, kde-format
 msgid "INDI services stopped."
 msgstr "Os serviços do INDI pararam."
 
-#: ekos/manager.cpp:2024
+#: ekos/manager.cpp:2026
 #, kde-format
 msgid "Remote devices established."
 msgstr "Os dispositivos remotos foram estabelecidos."
 
-#: ekos/manager.cpp:2026
+#: ekos/manager.cpp:2028
 #, kde-format
 msgid "Remote devices established. Please connect devices."
 msgstr ""
 "Os dispositivos remotos foram estabelecidos. Por favor, ligue os "
 "dispositivos."
 
-#: ekos/manager.cpp:2090
+#: ekos/manager.cpp:2092
 #, kde-format
 msgid ""
 "%1 failed to connect.\n"
@@ -33034,121 +33034,121 @@ msgstr ""
 "Não foi possível ligar ao %1.\n"
 "Certifique-se por favor que o dispositivo está ligado e activo."
 
-#: ekos/manager.cpp:2097
+#: ekos/manager.cpp:2099
 #, kde-format
 msgid "%1 is disconnected."
 msgstr "O %1 está desligado."
 
-#: ekos/manager.cpp:2117 ekos/manager.cpp:2126 ekos/manager.cpp:2159
+#: ekos/manager.cpp:2119 ekos/manager.cpp:2128 ekos/manager.cpp:2161
 #: indi/indistd.cpp:837
 #, kde-format
 msgid "%1 is online."
 msgstr "O %1 está ligado."
 
-#: ekos/manager.cpp:2134
+#: ekos/manager.cpp:2136
 #, kde-format
 msgid "%1 filter is online."
 msgstr "O filtro %1 está ligado."
 
-#: ekos/manager.cpp:2143
+#: ekos/manager.cpp:2145
 #, kde-format
 msgid "%1 focuser is online."
 msgstr "O sistema de focagem %1 está ligado."
 
-#: ekos/manager.cpp:2150
+#: ekos/manager.cpp:2152
 #, kde-format
 msgid "Rotator %1 is online."
 msgstr "O rotor %1 está ligado."
 
-#: ekos/manager.cpp:2166
+#: ekos/manager.cpp:2168
 #, kde-format
 msgid "%1 Weather is online."
 msgstr "O módulo meteorológico %1 está ligado."
 
-#: ekos/manager.cpp:2173
+#: ekos/manager.cpp:2175
 #, kde-format
 msgid "%1 GPS is online."
 msgstr "O GPS %1 está ligado."
 
-#: ekos/manager.cpp:2180
+#: ekos/manager.cpp:2182
 #, fuzzy, kde-format
 #| msgid "%1 GPS is online."
 msgid "%1 PAC is online."
 msgstr "O GPS %1 está ligado."
 
-#: ekos/manager.cpp:2189
+#: ekos/manager.cpp:2191
 #, kde-format
 msgid "%1 Dust cap is online."
 msgstr "A tampa de pó %1 está ligada."
 
-#: ekos/manager.cpp:2196
+#: ekos/manager.cpp:2198
 #, kde-format
 msgid "%1 Light box is online."
 msgstr "A caixa de luz %1 está ligada."
 
-#: ekos/manager.cpp:2341
+#: ekos/manager.cpp:2343
 #, kde-format
 msgid "%1 is offline."
 msgstr "O %1 está desligado."
 
-#: ekos/manager.cpp:3051
+#: ekos/manager.cpp:3061
 #, kde-format
 msgid "Guider port from %1 is ready."
 msgstr "O porto do guia de %1 está pronto."
 
-#: ekos/manager.cpp:3341
+#: ekos/manager.cpp:3351
 #, kde-format
 msgid "Are you sure you want to delete the profile?"
 msgstr "Tem a certeza que deseja remover o perfil?"
 
-#: ekos/manager.cpp:3342
+#: ekos/manager.cpp:3352
 #, kde-format
 msgid "Confirm Delete"
 msgstr "Confirmar a Remoção"
 
-#: ekos/manager.cpp:3394
+#: ekos/manager.cpp:3404
 #, kde-format
 msgid "Site location updated to %1."
 msgstr "A localização do sítio foi actualizada para %1."
 
-#: ekos/manager.cpp:3396
+#: ekos/manager.cpp:3406
 #, kde-format
 msgid "Failed to update site location to %1. City not found."
 msgstr ""
 "Não foi possível actualizar a localização do sítio para %1. A cidade não "
 "existe."
 
-#: ekos/manager.cpp:3669
+#: ekos/manager.cpp:3679
 #, kde-format
 msgid "Enabling debug logging for %1..."
 msgstr "A activar o registo de depuração de %1..."
 
-#: ekos/manager.cpp:3677
+#: ekos/manager.cpp:3687
 #, kde-format
 msgid "Disabling debug logging for %1..."
 msgstr "A desactivar o registo de depuração de %1..."
 
-#: ekos/manager.cpp:3705
+#: ekos/manager.cpp:3715
 #, kde-format
 msgid "Re-enabling debug logging for %1..."
 msgstr "A reactivar o registo de depuração de %1..."
 
-#: ekos/manager.cpp:3717
+#: ekos/manager.cpp:3727
 #, kde-format
 msgid "Re-disabling debug logging for %1..."
 msgstr "A desactivar de novo o registo de depuração de %1..."
 
-#: ekos/manager.cpp:4581
+#: ekos/manager.cpp:4623
 #, kde-format
 msgid "Preview source set to external"
 msgstr ""
 
-#: ekos/manager.cpp:4588
+#: ekos/manager.cpp:4630
 #, kde-format
 msgid "Preview source reset to internal"
 msgstr ""
 
-#: ekos/manager.cpp:4595
+#: ekos/manager.cpp:4637
 #, kde-format
 msgid "Received external preview file"
 msgstr ""
