@@ -454,6 +454,8 @@ void CameraState::updateMFMountState(MeridianFlipState::MeridianFlipMountState s
             break;
 
         case MeridianFlipState::MOUNT_FLIP_ERROR:
+            // the request is over, otherwise aborting would accept it again
+            updateMeridianFlipStage(MeridianFlipState::MF_NONE);
             Q_EMIT abortCapture();
             break;
 

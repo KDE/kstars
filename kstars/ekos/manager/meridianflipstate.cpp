@@ -329,6 +329,12 @@ bool MeridianFlipState::checkMeridianFlip(dms lst)
             updateMFMountState(MOUNT_FLIP_NONE);
             break;
 
+        case MOUNT_FLIP_ERROR:
+            // a mount that tracks again may need a flip later on
+            if (m_MountStatus == ISD::Mount::MOUNT_TRACKING)
+                updateMFMountState(MOUNT_FLIP_NONE);
+            break;
+
         default:
             break;
     }

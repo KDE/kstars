@@ -62,7 +62,8 @@ class MeridianFlipState : public QObject
             MOUNT_FLIP_COMPLETED, // this checks that the flip was completed successfully or not and after tidying up
             // moves to MOUNT_FLIP_NONE to wait for the next flip requirement.
             // Capture sees this and resumes.
-            MOUNT_FLIP_ERROR      // errors in the flip process should end up here
+            MOUNT_FLIP_ERROR      // the flip could not be started or completed. Capture aborts. The state is left
+            // when the mount tracks again or slews to a target.
         } MeridianFlipMountState;
 
         // overall meridian flip stage
@@ -267,7 +268,7 @@ class MeridianFlipState : public QObject
         // flag if meridian flip is enabled
         bool m_enabled = false;
         // offset post meridian (in degrees)
-        double m_offset;
+        double m_offset { 0 };
         // flag if alignment should be executed after the meridian flip
         bool m_resumeAlignmentAfterFlip { false };
         // flag if guiding should be resetarted after the meridian flip
