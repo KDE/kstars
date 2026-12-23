@@ -275,6 +275,8 @@ class TestObservatory : public QObject
         void testDomeStatus();
         void testTurnAfterTurn_data();
         void testTurnAfterTurn();
+        void testParkError_data();
+        void testParkError();
         void testShutterStatus_data();
         void testShutterStatus();
         void testSlaving();
@@ -975,6 +977,61 @@ void TestObservatory::testTurnAfterTurn()
 
     observatory.motionCCWButton->click();
     QVERIFY(dome.isOn("DOME_MOTION", "DOME_CCW"));
+}
+
+void TestObservatory::testParkError_data()
+{
+    QTest::addColumn<bool>("rolloffRoof");
+    QTest::addColumn<bool>("parking");
+    QTest::addColumn<QString>("log");
+
+    QTest::newRow("dome parking fails") << false << true << "Dome parking or unparking failed. See INDI log for details.";
+    QTest::newRow("dome unparking fails") << false << false << "Dome parking or unparking failed. See INDI log for details.";
+    QTest::newRow("roof parking fails") << true << true
+                                        << "Rolloff roof parking or unparking failed. See INDI log for details.";
+    QTest::newRow("roof unparking fails") << true << false
+                                          << "Rolloff roof parking or unparking failed. See INDI log for details.";
+}
+
+// After a failed park or unpark both can be tried again. ISD::Dome reports the failure as a park error only.
+void TestObservatory::testParkError()
+{
+    QFETCH(bool, rolloffRoof);
+    QFETCH(bool, parking);
+    QFETCH(QString, log);
+
+    FakeDome dome(&m_ClientManager, false, rolloffRoof, !rolloffRoof);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    Q_EMIT dome.dome->newParkStatus(parking ? ISD::PARK_UNPARKED : ISD::PARK_PARKED);
+    const QString azimuth = observatory.domeAzimuthPosition->text();
+
+    Q_EMIT dome.dome->newParkStatus(parking ? ISD::PARK_PARKING : ISD::PARK_UNPARKING);
+    Q_EMIT dome.dome->newStatus(parking ? ISD::Dome::DOME_PARKING : ISD::Dome::DOME_UNPARKING);
+    QSignalSpy logSpy(&observatory, &Ekos::Observatory::newLog);
+    Q_EMIT dome.dome->newParkStatus(ISD::PARK_ERROR);
+
+    QCOMPARE(observatory.domePark->text(), QString("Park"));
+    QVERIFY(observatory.domePark->isEnabled());
+    QCOMPARE(observatory.domeUnpark->text(), QString("Unpark"));
+    QVERIFY(observatory.domeUnpark->isEnabled());
+    QVERIFY(!observatory.motionCWButton->isChecked());
+    QVERIFY(!observatory.motionCCWButton->isChecked());
+    // A roof may have stopped part-way
+    if (rolloffRoof)
+        QCOMPARE(observatory.domeAzimuthPosition->text(), QString("Unknown"));
+    else
+    {
+        QCOMPARE(observatory.domeAzimuthPosition->text(), azimuth);
+        QVERIFY(observatory.motionMoveRelButton->isEnabled());
+        QVERIFY(observatory.motionMoveAbsButton->isEnabled());
+    }
+    QVERIFY(!logSpy.isEmpty());
+    QCOMPARE(logSpy.last().at(0).toString(), log);
+
+    // The same action can be sent again
+    (parking ? observatory.domePark : observatory.domeUnpark)->click();
+    QVERIFY(dome.isOn("DOME_PARK", parking ? "PARK" : "UNPARK"));
 }
 
 void TestObservatory::testShutterStatus_data()

@@ -445,6 +445,22 @@ void Observatory::setDomeParkStatus(ISD::ParkStatus status)
                 enableMotionControl(false);
             break;
 
+        case ISD::PARK_ERROR:
+            // Parking or unparking failed: offer both again. ISD::Dome does not say which one failed.
+            activateButton(domePark, i18n("Park"));
+            activateButton(domeUnpark, i18n("Unpark"));
+            motionCWButton->setChecked(false);
+            motionCCWButton->setChecked(false);
+
+            if (m_Dome->isRolloffRoof())
+                // the roof may have stopped part-way
+                domeAzimuthPosition->setText(i18nc("Rolloff roof state", "Unknown"));
+            enableMotionControl(true);
+
+            appendLogText(i18n("%1 parking or unparking failed. See INDI log for details.",
+                               m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
+            break;
+
         default:
             break;
     }
