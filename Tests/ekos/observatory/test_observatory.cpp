@@ -68,10 +68,12 @@ struct FakeDevice
 
 struct FakeDome : FakeDevice
 {
-    FakeDome(ClientManager *manager, bool withShutter, bool rolloffRoof = false, bool withMotion = false)
+    FakeDome(ClientManager *manager, bool withShutter, bool rolloffRoof = false, bool withMotion = false,
+             bool withPark = true)
         : FakeDevice("Fake Dome", manager)
     {
-        addSwitch("DOME_PARK", "PARK", "UNPARK");
+        if (withPark)
+            addSwitch("DOME_PARK", "PARK", "UNPARK");
         // A roll-off roof opens and closes with DOME_MOTION too, but has no position
         if (withMotion || rolloffRoof)
             addSwitch("DOME_MOTION", "DOME_CW", "DOME_CCW");
@@ -252,7 +254,10 @@ class TestObservatory : public QObject
         void testCountdownCancelled();
         void testActionsDeactivated();
         void testAlertBeforeModuleStarts();
+        void testDelayChangedDuringCountdown_data();
         void testDelayChangedDuringCountdown();
+        void testActionsClearedDuringCountdown_data();
+        void testActionsClearedDuringCountdown();
 
         void testSecondWeatherSource();
         void testDefaultWeatherSource();
@@ -267,6 +272,8 @@ class TestObservatory : public QObject
         void testAlertWithoutDome();
 
         void testDomeButtons();
+        void testDomeWithoutPark();
+        void testDomeReplaced();
         void testDomeButtonsAfterReconnection_data();
         void testDomeButtonsAfterReconnection();
         void testParkStatus_data();
@@ -466,10 +473,21 @@ void TestObservatory::testAlertBeforeModuleStarts()
     QVERIFY(dome.closeShutterSent());
 }
 
-// A delay that is changed during a countdown must apply to the next alert at the latest
+void TestObservatory::testDelayChangedDuringCountdown_data()
+{
+    QTest::addColumn<ISD::Weather::Status>("status");
+
+    QTest::newRow("alert") << ISD::Weather::WEATHER_ALERT;
+    QTest::newRow("warning") << ISD::Weather::WEATHER_WARNING;
+}
+
+// A delay that is changed during a countdown must apply to the next alert or warning at the latest
 void TestObservatory::testDelayChangedDuringCountdown()
 {
+    QFETCH(ISD::Weather::Status, status);
+    const bool alert = (status == ISD::Weather::WEATHER_ALERT);
     Options::setWeatherAlertDelay(600);
+    Options::setWeatherWarningDelay(600);
 
     FakeDome dome(&m_ClientManager, true);
     FakeWeather weather("Weather A", &m_ClientManager);
@@ -477,14 +495,65 @@ void TestObservatory::testDelayChangedDuringCountdown()
     QVERIFY(observatory.setDome(dome.dome.get()));
     QVERIFY(observatory.addWeatherSource(weather.weather.get()));
 
-    weather.report(ISD::Weather::WEATHER_ALERT);
-    observatory.weatherAlertDelaySB->setValue(0);
-    QCOMPARE(Options::weatherAlertDelay(), 0U);
+    weather.report(status);
+    (alert ? observatory.weatherAlertDelaySB : observatory.weatherWarningDelaySB)->setValue(0);
+    QCOMPARE(alert ? Options::weatherAlertDelay() : Options::weatherWarningDelay(), 0U);
     weather.report(ISD::Weather::WEATHER_OK);
     QVERIFY(!dome.parkSent());
 
-    weather.report(ISD::Weather::WEATHER_ALERT);
+    weather.report(status);
     QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 2000);
+}
+
+void TestObservatory::testActionsClearedDuringCountdown_data()
+{
+    QTest::addColumn<ISD::Weather::Status>("status");
+
+    QTest::newRow("alert") << ISD::Weather::WEATHER_ALERT;
+    QTest::newRow("warning") << ISD::Weather::WEATHER_WARNING;
+}
+
+// Clearing both actions during a countdown stops it, so the panel no longer counts down, and nothing is done when the
+// delay ends. Choosing an action again while the weather is still bad starts a new countdown.
+void TestObservatory::testActionsClearedDuringCountdown()
+{
+    QFETCH(ISD::Weather::Status, status);
+    const bool alert = (status == ISD::Weather::WEATHER_ALERT);
+    Options::setWeatherAlertDelay(10);
+    Options::setWeatherWarningDelay(10);
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+    // The panel updates the countdown once a second
+    auto countdown = alert ? observatory.weatherAlertStatusLabel : observatory.weatherWarningStatusLabel;
+
+    weather.report(status);
+    QTRY_VERIFY_WITH_TIMEOUT(countdown->text().endsWith("seconds remaining"), 2500);
+
+    // The boxes are disabled while the dome is not connected, so set them and send the signal of a click
+    for (auto box : alert ? QList<QCheckBox *> {observatory.weatherAlertDomeCB, observatory.weatherAlertShutterCB}
+            : QList<QCheckBox *> {observatory.weatherWarningDomeCB, observatory.weatherWarningShutterCB})
+    {
+        box->setChecked(false);
+        Q_EMIT box->clicked(false);
+    }
+    QVERIFY(!(alert ? Options::weatherAlertCloseDome() : Options::weatherWarningCloseDome()));
+    QVERIFY(!(alert ? Options::weatherAlertCloseShutter() : Options::weatherWarningCloseShutter()));
+    QTRY_COMPARE_WITH_TIMEOUT(countdown->text(), QString("Status: inactive"), 2500);
+    QVERIFY(!dome.parkSent());
+    QVERIFY(!dome.closeShutterSent());
+
+    (alert ? observatory.weatherAlertDelaySB : observatory.weatherWarningDelaySB)->setValue(1);
+    QTest::qWait(1500);
+    QVERIFY(!dome.parkSent());
+    auto parkBox = alert ? observatory.weatherAlertDomeCB : observatory.weatherWarningDomeCB;
+    parkBox->setChecked(true);
+    Q_EMIT parkBox->clicked(true);
+    QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 5000);
+    QVERIFY(!dome.closeShutterSent());
 }
 
 // A second weather source must not stop KStars from listening to the one in use
@@ -731,6 +800,44 @@ void TestObservatory::testDomeButtons()
     observatory.shutterClosed->click();
     QVERIFY(!dome.isOn("DOME_SHUTTER", "SHUTTER_OPEN"));
     QVERIFY(dome.isOn("DOME_SHUTTER", "SHUTTER_CLOSE"));
+}
+
+// A dome whose driver has no DOME_PARK cannot be parked from the panel
+void TestObservatory::testDomeWithoutPark()
+{
+    FakeDome dome(&m_ClientManager, false, false, false, false);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(!dome.dome->canPark());
+
+    QVERIFY(!observatory.domePark->isEnabled());
+    QVERIFY(!observatory.domeUnpark->isEnabled());
+}
+
+// Once another dome is set, the panel follows that one only, and sends its commands to it
+void TestObservatory::testDomeReplaced()
+{
+    FakeDome first(&m_ClientManager, false);
+    FakeDome second(&m_ClientManager, false);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(first.dome.get()));
+    QVERIFY(observatory.setDome(second.dome.get()));
+
+    Q_EMIT second.dome->newParkStatus(ISD::PARK_UNPARKED);
+    Q_EMIT second.dome->positionChanged(90);
+    QSignalSpy logSpy(&observatory, &Ekos::Observatory::newLog);
+
+    Q_EMIT first.dome->newParkStatus(ISD::PARK_PARKED);
+    Q_EMIT first.dome->newStatus(ISD::Dome::DOME_PARKED);
+    Q_EMIT first.dome->positionChanged(180);
+    QCOMPARE(observatory.domePark->text(), QString("Park"));
+    QVERIFY(observatory.domePark->isEnabled());
+    QCOMPARE(observatory.domeAzimuthPosition->text(), QString("90.00"));
+    QVERIFY(logSpy.isEmpty());
+
+    observatory.domePark->click();
+    QVERIFY(second.parkSent());
+    QVERIFY(!first.parkSent());
 }
 
 void TestObservatory::testDomeButtonsAfterReconnection_data()
