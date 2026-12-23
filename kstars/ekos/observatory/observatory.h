@@ -182,6 +182,8 @@ class Observatory : public QWidget, public Ui::Observatory
         void shutdownDome();
         void startupDome();
         void connectDomeSignals();
+        // Shows the dome controls as the dome's capabilities and state are now
+        void initDomeControls();
         void connectDomeButtons();
 
         void setDomeStatus(ISD::Dome::Status status);
@@ -216,6 +218,8 @@ class Observatory : public QWidget, public Ui::Observatory
 
     private:
         ISD::Dome *m_Dome {nullptr};
+        // The dome disconnected, and its controls wait for it to be ready again
+        bool m_DomeDisconnected {false};
         ISD::Weather *m_WeatherSource {nullptr};
         QList<ISD::Weather *> m_WeatherSources;
 

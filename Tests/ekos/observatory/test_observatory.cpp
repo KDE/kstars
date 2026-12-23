@@ -1014,7 +1014,9 @@ void TestObservatory::testDomeDisconnects_data()
     QTest::newRow("dome without shutter or park") << false << false;
 }
 
-// The dome controls are disabled while the dome is disconnected, and come back as they were when it connects again
+// The dome controls are disabled while the dome is disconnected, and come back as setDome() left them once the dome
+// is ready again. A driver defines its properties again only after it reports the connection, and ISD::Dome forgets
+// that the dome can park when it disconnects, so until then the panel cannot know what the dome can do.
 void TestObservatory::testDomeDisconnects()
 {
     QFETCH(bool, withShutter);
@@ -1041,21 +1043,18 @@ void TestObservatory::testDomeDisconnects()
     QVERIFY(disabledItself(observatory.shutterClosed));
 
     Q_EMIT dome.dome->Connected();
+    QVERIFY(!observatory.domeBox->isEnabled());
+    Q_EMIT dome.dome->ready();
     QVERIFY(observatory.domeBox->isEnabled());
     QVERIFY(!observatory.statusDefinitionBox->isHidden());
+    QCOMPARE(!observatory.shutterBox->isHidden(), withShutter);
     if (withShutter)
     {
         QVERIFY(observatory.shutterBox->isEnabled());
         QVERIFY(observatory.shutterOpen->isEnabled());
         QVERIFY(observatory.shutterClosed->isEnabled());
-        QEXPECT_FAIL("", "startupDome() enables the shutter box but does not show it again", Continue);
     }
-    QCOMPARE(!observatory.shutterBox->isHidden(), withShutter);
-    if (!withPark)
-        QEXPECT_FAIL("", "startupDome() enables Park even if the dome cannot park", Continue);
     QCOMPARE(observatory.domePark->isEnabled(), withPark);
-    if (!withPark)
-        QEXPECT_FAIL("", "startupDome() enables UnPark even if the dome cannot park", Continue);
     QCOMPARE(observatory.domeUnpark->isEnabled(), withPark);
 }
 
@@ -1087,6 +1086,7 @@ void TestObservatory::testDomeButtonsAfterReconnection()
         if (i > 0)
             Q_EMIT dome.dome->Disconnected();
         Q_EMIT dome.dome->Connected();
+        Q_EMIT dome.dome->ready();
     }
     server.commands();
 

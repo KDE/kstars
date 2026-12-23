@@ -26,8 +26,3 @@ click sends, `testDomeButtonsAfterReconnection` connects a client manager to a l
 - The weather action boxes: they are enabled only for a dome that is really connected.
 - The INDI properties behind a dome's status: the tests send the signals `ISD::Dome` emits for them, in the same
   order. `ISD::Dome` announces a shutter change through `Ekos::Manager`, which needs the KStars main window.
-
-## Expected failures
-
-`testDomeDisconnects` marks with `QEXPECT_FAIL` what `startupDome()` gets wrong when a dome connects again: a dome's
-shutter box stays hidden, and Park and UnPark are enabled for a dome that cannot park.

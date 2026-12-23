@@ -121,11 +121,19 @@ bool Observatory::setDome(ISD::Dome *device)
         m_Dome->disconnect(this);
 
     m_Dome = device;
-
-    domeBox->setEnabled(true);
+    m_DomeDisconnected = false;
 
     // Connect signals
     connectDomeSignals();
+
+    initDomeControls();
+
+    return true;
+}
+
+void Observatory::initDomeControls()
+{
+    domeBox->setEnabled(true);
 
     if (m_Dome->canPark())
     {
@@ -183,12 +191,12 @@ bool Observatory::setDome(ISD::Dome *device)
 
     // enable the UI controls for dome weather actions
     initWeatherActions(m_Dome && m_WeatherSource);
-
-    return true;
 }
 
 void Observatory::shutdownDome()
 {
+    m_DomeDisconnected = true;
+
     shutterBox->setEnabled(false);
     shutterBox->setVisible(false);
     domePark->setEnabled(false);
@@ -207,20 +215,13 @@ void Observatory::shutdownDome()
 
 void Observatory::startupDome()
 {
-    shutterBox->setEnabled(true);
-    domePark->setEnabled(true);
-    domeUnpark->setEnabled(true);
-    shutterClosed->setEnabled(true);
-    shutterOpen->setEnabled(true);
+    // A driver defines its properties again only after it reports the connection, and ISD::Dome forgets that the
+    // dome can park when it disconnects. Once the dome is ready, the controls can be shown as setDome() shows them.
+    if (m_Dome == nullptr || !m_DomeDisconnected)
+        return;
 
-    // Reconnect signals if dome is valid
-    if (m_Dome)
-        connectDomeSignals();
-
-    // enable the UI controls for dome weather actions
-    initWeatherActions(m_Dome && m_WeatherSource);
-    statusDefinitionBox->setVisible(true);
-    domeBox->setEnabled(true);
+    m_DomeDisconnected = false;
+    initDomeControls();
 }
 
 void Observatory::connectDomeSignals()
@@ -231,7 +232,8 @@ void Observatory::connectDomeSignals()
     // Disconnect first to avoid duplicate connections if called multiple times
     disconnect(m_Dome, nullptr, this, nullptr);
 
-    connect(m_Dome, &ISD::Dome::Connected, this, &Ekos::Observatory::startupDome);
+    // The properties of a dome that connects again are only known once it is ready
+    connect(m_Dome, &ISD::Dome::ready, this, &Ekos::Observatory::startupDome);
     connect(m_Dome, &ISD::Dome::Disconnected, this, &Ekos::Observatory::shutdownDome);
 
     connect(m_Dome, &ISD::Dome::newStatus, this, &Ekos::Observatory::setDomeStatus);

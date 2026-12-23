@@ -176,6 +176,13 @@ void TestEkosObservatory::testReconnectSimulator()
         QTRY_VERIFY_WITH_TIMEOUT(device->isConnected(), 10000);
     }
     QTRY_VERIFY_WITH_TIMEOUT(observatory()->domeBox->isEnabled(), 10000);
+    // The Dome Simulator has a shutter, and Park, Unpark and the shutter buttons show its state again
+    QVERIFY(!observatory()->shutterBox->isHidden());
+    QVERIFY(observatory()->shutterBox->isEnabled());
+    QVERIFY(!observatory()->shutterOpen->isEnabled());
+    QVERIFY(observatory()->shutterClosed->isEnabled());
+    QVERIFY(!observatory()->domeUnpark->isEnabled());
+    QVERIFY(observatory()->domePark->isEnabled());
     QTRY_COMPARE_WITH_TIMEOUT(observatory()->status(), ISD::Weather::WEATHER_OK, 20000);
     QTRY_VERIFY_WITH_TIMEOUT(observatory()->weatherBox->isEnabled(), 10000);
     QTRY_VERIFY_WITH_TIMEOUT(observatory()->weatherActionsBox->isEnabled(), 10000);
