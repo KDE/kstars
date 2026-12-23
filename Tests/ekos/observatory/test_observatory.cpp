@@ -295,6 +295,7 @@ class TestObservatory : public QObject
         void testWarningActionsBox();
         void testAutoScaleSetting();
         void testClearLog();
+        void testStopSchedulerHidden();
 
         // Sensor readings and their graph
         void testSensorReadings();
@@ -1338,6 +1339,21 @@ void TestObservatory::testClearLog()
     QVERIFY(observatory.getLogText().isEmpty());
     QCOMPARE(logSpy.count(), 1);
     QCOMPARE(logSpy.at(0).at(0).toString(), QString());
+}
+
+// Stopping the scheduler on a warning or an alert is not implemented, so its boxes are not shown
+void TestObservatory::testStopSchedulerHidden()
+{
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.weatherWarningSchedulerCB->isHidden());
+    QVERIFY(observatory.weatherAlertSchedulerCB->isHidden());
+
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+    QVERIFY(observatory.weatherWarningSchedulerCB->isHidden());
+    QVERIFY(observatory.weatherAlertSchedulerCB->isHidden());
 }
 
 // Each sensor gets a name button and a value box, which follows its readings

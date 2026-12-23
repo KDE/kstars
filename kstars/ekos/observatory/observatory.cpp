@@ -38,6 +38,9 @@ Observatory::Observatory()
     statusReadyButton->setEnabled(false);
 
     // weather controls
+    // stopping the scheduler on a warning or an alert is not implemented yet
+    weatherWarningSchedulerCB->setVisible(false);
+    weatherAlertSchedulerCB->setVisible(false);
     connect(weatherWarningShutterCB, &QCheckBox::clicked, this, &Observatory::weatherWarningSettingsChanged);
     connect(weatherWarningDomeCB, &QCheckBox::clicked, this, &Observatory::weatherWarningSettingsChanged);
     connect(weatherWarningDelaySB, static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged), [this](int i)
@@ -1250,10 +1253,6 @@ void Observatory::setWeatherSource(const QString &name)
             }
         }
     }
-
-    // make invisible, since not implemented yet
-    weatherWarningSchedulerCB->setVisible(false);
-    weatherAlertSchedulerCB->setVisible(false);
 }
 
 void Observatory::setWeatherDefaultSource()
