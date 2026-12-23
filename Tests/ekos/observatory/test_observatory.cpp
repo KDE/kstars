@@ -1133,8 +1133,6 @@ void TestObservatory::testFirstSensorShown()
     weather.reportValues({0, 12, 3});
     weather.reportValues({0, 13, 4});
     QVERIFY(sensorButton(observatory, TEMPERATURE) != nullptr);
-    // updateSensorData() only picks a sensor when one is already selected, so none is shown until one is clicked
-    QEXPECT_FAIL("", "No sensor is shown before one is clicked", Abort);
     QVERIFY(sensorButton(observatory, TEMPERATURE)->isChecked());
     QCOMPARE(graphValues(observatory), QList<double>({12, 13}));
 }

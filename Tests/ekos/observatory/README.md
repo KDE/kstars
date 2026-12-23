@@ -28,7 +28,6 @@ click sends, `testDomeButtonsAfterReconnection` connects a client manager to a l
 
 ## Expected failures
 
-Two checks are marked `QEXPECT_FAIL` for bugs that are not fixed yet. When a fix makes one pass, remove its mark.
+One check is marked `QEXPECT_FAIL` for a bug that is not fixed yet. When a fix makes it pass, remove its mark.
 
-- `testFirstSensorShown`: no sensor is shown in the graph before one is clicked.
 - `testSensorsOfNewSource`: after a change of weather source, the graph keeps the readings of the previous source.

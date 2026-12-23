@@ -752,8 +752,8 @@ void Observatory::updateSensorData(const QJsonArray &data)
             sensorDataBoxLayout->addWidget(labelWidget, sensorDataBoxLayout->rowCount(), 0);
             sensorDataBoxLayout->addWidget(valueWidget, sensorDataBoxLayout->rowCount() - 1, 1);
 
-            // initial graph selection
-            if (!selectedSensorID.isEmpty() && id.indexOf('(') > 0 && id.indexOf('(') < id.indexOf(')'))
+            // initial graph selection: the first sensor with a unit, until one is clicked
+            if (selectedSensorID.isEmpty() && id.indexOf('(') > 0 && id.indexOf('(') < id.indexOf(')'))
             {
                 selectedSensorID = id;
                 labelWidget->setChecked(true);
