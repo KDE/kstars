@@ -72,9 +72,11 @@ struct FakeDome : FakeDevice
         : FakeDevice("Fake Dome", manager)
     {
         addSwitch("DOME_PARK", "PARK", "UNPARK");
+        // A roll-off roof opens and closes with DOME_MOTION too, but has no position
+        if (withMotion || rolloffRoof)
+            addSwitch("DOME_MOTION", "DOME_CW", "DOME_CCW");
         if (withMotion)
         {
-            addSwitch("DOME_MOTION", "DOME_CW", "DOME_CCW");
             INDI::PropertySwitch abort(1);
             abort[0].fill("ABORT", "Abort", ISS_OFF);
             abort.fill(base.getDeviceName(), "DOME_ABORT_MOTION", "Abort", "Main", IP_RW, ISR_ATMOST1, 0, IPS_IDLE);
@@ -271,6 +273,8 @@ class TestObservatory : public QObject
         void testParkStatus();
         void testDomeStatus_data();
         void testDomeStatus();
+        void testTurnAfterTurn_data();
+        void testTurnAfterTurn();
         void testShutterStatus_data();
         void testShutterStatus();
         void testSlaving();
@@ -875,6 +879,10 @@ void TestObservatory::testDomeStatus_data()
                                     << "" << "Parked" << false << "Unpark" << true << "unchanged" << false << "Dome is parked.";
     QTest::newRow("dome is unparked") << false << parked << unparked << QList<S::Status> {S::DOME_UNPARKING, S::DOME_IDLE}
                                       << "" << "Park" << true << "Unparked" << false << "unchanged" << true << "Dome is idle.";
+    // DOME_MOTION going back to OK after a turn makes ISD::Dome report tracking
+    QTest::newRow("dome stops turning") << false << unparked << none << QList<S::Status> {S::DOME_MOVING_CW, S::DOME_TRACKING}
+                                        << "" << "Park" << true << "Unparked" << false << "unchanged"
+                                        << true << "Dome is tracking.";
     QTest::newRow("dome error") << false << unparked << none << QList<S::Status> {S::DOME_MOVING_CW, S::DOME_ERROR}
                                 << "" << "Park" << true << "Unparked" << false << "unchanged"
                                 << true << "Dome error. See INDI log for details.";
@@ -937,6 +945,36 @@ void TestObservatory::testDomeStatus()
     }
     QVERIFY(!logSpy.isEmpty());
     QCOMPARE(logSpy.last().at(0).toString(), log);
+}
+
+void TestObservatory::testTurnAfterTurn_data()
+{
+    QTest::addColumn<bool>("rolloffRoof");
+    QTest::addColumn<ISD::ParkStatus>("before");
+
+    QTest::newRow("dome") << false << ISD::PARK_UNPARKED;
+    QTest::newRow("roof") << true << ISD::PARK_PARKED;
+}
+
+// Once a turn clockwise, or a roof's opening, has ended, one click on the other button starts the motion back
+void TestObservatory::testTurnAfterTurn()
+{
+    QFETCH(bool, rolloffRoof);
+    QFETCH(ISD::ParkStatus, before);
+
+    FakeDome dome(&m_ClientManager, false, rolloffRoof, !rolloffRoof);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    Q_EMIT dome.dome->newParkStatus(before);
+
+    Q_EMIT dome.dome->newStatus(ISD::Dome::DOME_MOVING_CW);
+    Q_EMIT dome.dome->newStatus(ISD::Dome::DOME_TRACKING);
+    QVERIFY(!observatory.motionCWButton->isChecked());
+    QVERIFY(!observatory.motionCCWButton->isChecked());
+    QVERIFY(observatory.motionCCWButton->isEnabled());
+
+    observatory.motionCCWButton->click();
+    QVERIFY(dome.isOn("DOME_MOTION", "DOME_CCW"));
 }
 
 void TestObservatory::testShutterStatus_data()

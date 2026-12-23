@@ -404,9 +404,11 @@ void Observatory::setDomeStatus(ISD::Dome::Status status)
             break;
 
         case ISD::Dome::DOME_TRACKING:
+            // The motion has ended: a checked button would send a stop on its next click
             enableMotionControl(true);
             motionCWButton->setEnabled(true);
-            motionCCWButton->setChecked(true);
+            motionCWButton->setChecked(false);
+            motionCCWButton->setChecked(false);
             appendLogText(i18n("%1 is tracking.", m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             break;
     }
