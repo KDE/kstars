@@ -261,6 +261,7 @@ class TestObservatory : public QObject
 
         void testSecondWeatherSource();
         void testDefaultWeatherSource();
+        void testUnknownWeatherSource();
         void testRemoveActiveWeatherSource();
         void testRemoveWeatherSource_data();
         void testRemoveWeatherSource();
@@ -293,6 +294,7 @@ class TestObservatory : public QObject
         void testStatusControlSettings();
         void testWarningActionsBox();
         void testAutoScaleSetting();
+        void testClearLog();
 
         // Sensor readings and their graph
         void testSensorReadings();
@@ -606,6 +608,22 @@ void TestObservatory::testDefaultWeatherSource()
     QTest::qWait(SETTLE_MS);
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QVERIFY(dome.parkSent());
+}
+
+// A name that is not one of the weather sources leaves the one in use
+void TestObservatory::testUnknownWeatherSource()
+{
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    observatory.setWeatherSource("Weather X");
+    QCOMPARE(observatory.weatherSourceCombo->currentText(), QString("Weather A"));
+    weather.report(ISD::Weather::WEATHER_ALERT);
+    QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
+    QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 2000);
 }
 
 // When the source in use goes away, the remaining one takes over
@@ -1302,6 +1320,24 @@ void TestObservatory::testAutoScaleSetting()
         QCOMPARE(observatory.autoscaleValuesCB->isChecked(), !saved);
         QCOMPARE(Options::weatherAutoScaleValues(), !saved);
     }
+}
+
+// The Clear button of the Ekos log empties the observatory's log
+void TestObservatory::testClearLog()
+{
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+    weather.report(ISD::Weather::WEATHER_WARNING);
+    QVERIFY(!observatory.logText().isEmpty());
+    QVERIFY(observatory.getLogText().contains("Weather Warning"));
+
+    QSignalSpy logSpy(&observatory, &Ekos::Observatory::newLog);
+    observatory.clearLog();
+    QVERIFY(observatory.logText().isEmpty());
+    QVERIFY(observatory.getLogText().isEmpty());
+    QCOMPARE(logSpy.count(), 1);
+    QCOMPARE(logSpy.at(0).at(0).toString(), QString());
 }
 
 // Each sensor gets a name button and a value box, which follows its readings
