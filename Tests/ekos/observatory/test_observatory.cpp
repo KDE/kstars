@@ -21,6 +21,8 @@
 #include <QCheckBox>
 #include <QElapsedTimer>
 #include <QGridLayout>
+#include <QIcon>
+#include <QImage>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QMap>
@@ -60,6 +62,15 @@ struct FakeDevice
         auto sp = base.getSwitch(property);
         auto widget = sp.isValid() ? sp.findWidgetByName(element) : nullptr;
         return widget != nullptr && widget->getState() == ISS_ON;
+    }
+
+    // Puts a switch into the state its driver reports, without telling KStars
+    void setSwitch(const char *property, const char *element, IPState state)
+    {
+        auto sp = base.getSwitch(property);
+        sp.reset();
+        sp.findWidgetByName(element)->setState(ISS_ON);
+        sp.setState(state);
     }
 
     INDI::ParentDevice base;
@@ -221,6 +232,12 @@ QString sensorValue(Ekos::Observatory &observatory, const QString &label)
     return value ? value->text() : QString();
 }
 
+// Whether the widget itself is disabled, whatever the state of the box it sits in
+bool disabledItself(const QWidget *widget)
+{
+    return widget->testAttribute(Qt::WA_ForceDisabled);
+}
+
 // The values the graph shows
 QList<double> graphValues(Ekos::Observatory &observatory)
 {
@@ -261,6 +278,11 @@ class TestObservatory : public QObject
 
         void testSecondWeatherSource();
         void testDefaultWeatherSource();
+        void testChosenWeatherSourceSaved();
+        void testSavedWeatherSettingsShown_data();
+        void testSavedWeatherSettingsShown();
+        void testWeatherStatusShown_data();
+        void testWeatherStatusShown();
         void testUnknownWeatherSource();
         void testRemoveActiveWeatherSource();
         void testRemoveWeatherSource_data();
@@ -275,6 +297,9 @@ class TestObservatory : public QObject
         void testDomeButtons();
         void testDomeWithoutPark();
         void testDomeReplaced();
+        void testDomeInitialState();
+        void testDomeDisconnects_data();
+        void testDomeDisconnects();
         void testDomeButtonsAfterReconnection_data();
         void testDomeButtonsAfterReconnection();
         void testParkStatus_data();
@@ -611,6 +636,93 @@ void TestObservatory::testDefaultWeatherSource()
     QVERIFY(dome.parkSent());
 }
 
+// The source chosen in the list is saved, to be used the next time. Sources that merely connect save nothing.
+void TestObservatory::testChosenWeatherSourceSaved()
+{
+    FakeWeather first("Weather A", &m_ClientManager);
+    FakeWeather second("Weather B", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(first.weather.get()));
+    QVERIFY(observatory.addWeatherSource(second.weather.get()));
+    QCOMPARE(Options::defaultObservatoryWeatherSource(), QString());
+
+    observatory.weatherSourceCombo->setCurrentText("Weather B");
+    QCOMPARE(Options::defaultObservatoryWeatherSource(), QString("Weather B"));
+}
+
+void TestObservatory::testSavedWeatherSettingsShown_data()
+{
+    QTest::addColumn<bool>("warningActive");
+    QTest::addColumn<bool>("alertActive");
+    QTest::addColumn<bool>("warningShutter");
+
+    QTest::newRow("warning actions off") << false << true << true;
+    QTest::newRow("alert actions off") << true << false << false;
+}
+
+// The weather boxes show the settings saved earlier, and showing them changes none of them
+void TestObservatory::testSavedWeatherSettingsShown()
+{
+    QFETCH(bool, warningActive);
+    QFETCH(bool, alertActive);
+    QFETCH(bool, warningShutter);
+
+    Options::setWarningActionsActive(warningActive);
+    Options::setAlertActionsActive(alertActive);
+    Options::setWeatherWarningCloseShutter(warningShutter);
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    QCOMPARE(observatory.weatherWarningBox->isChecked(), warningActive);
+    QCOMPARE(observatory.weatherAlertBox->isChecked(), alertActive);
+    QCOMPARE(observatory.weatherWarningShutterCB->isChecked(), warningShutter);
+    QCOMPARE(Options::warningActionsActive(), warningActive);
+    QCOMPARE(Options::alertActionsActive(), alertActive);
+    QCOMPARE(Options::weatherWarningCloseShutter(), warningShutter);
+}
+
+void TestObservatory::testWeatherStatusShown_data()
+{
+    QTest::addColumn<ISD::Weather::Status>("status");
+    QTest::addColumn<QString>("icon");
+    QTest::addColumn<QString>("log");
+
+    QTest::newRow("OK") << ISD::Weather::WEATHER_OK << "security-high" << "Weather is OK";
+    QTest::newRow("warning") << ISD::Weather::WEATHER_WARNING << "security-medium" << "Weather Warning";
+    QTest::newRow("alert") << ISD::Weather::WEATHER_ALERT << "security-low" << "Weather Alert";
+}
+
+// Each weather status has its own icon and log entry. A disconnected source shows none.
+void TestObservatory::testWeatherStatusShown()
+{
+    QFETCH(ISD::Weather::Status, status);
+    QFETCH(QString, icon);
+    QFETCH(QString, log);
+
+    const QImage expected = QIcon::fromTheme(icon).pixmap(QSize(28, 28)).toImage();
+    if (expected.isNull())
+        QSKIP(qPrintable(QString("The icon theme \"%1\" has no %2 icon").arg(QIcon::themeName(), icon)));
+
+    FakeWeather weather("Weather A", &m_ClientManager, ISD::Weather::WEATHER_IDLE);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+    QVERIFY(observatory.weatherStatusLabel->pixmap().isNull());
+    QSignalSpy logSpy(&observatory, &Ekos::Observatory::newLog);
+
+    weather.report(status);
+    QCOMPARE(observatory.status(), status);
+    QVERIFY(!logSpy.isEmpty());
+    QCOMPARE(logSpy.first().at(0).toString(), log);
+    QCOMPARE(observatory.weatherStatusLabel->pixmap().toImage(), expected);
+
+    Q_EMIT weather.weather->Disconnected();
+    QVERIFY(observatory.weatherStatusLabel->pixmap().isNull());
+}
+
 // A name that is not one of the weather sources leaves the one in use
 void TestObservatory::testUnknownWeatherSource()
 {
@@ -857,6 +969,94 @@ void TestObservatory::testDomeReplaced()
     observatory.domePark->click();
     QVERIFY(second.parkSent());
     QVERIFY(!first.parkSent());
+}
+
+// A dome that already has a position, slaving, an open shutter and a failed park when it is set shows all of them
+// at once, without waiting for the driver's next update
+void TestObservatory::testDomeInitialState()
+{
+    FakeDome dome(&m_ClientManager, true, false, true);
+    dome.base.getNumber("ABS_DOME_POSITION")[0].setValue(123.4);
+    dome.setSwitch("DOME_AUTOSYNC", "DOME_AUTOSYNC_ENABLE", IPS_OK);
+    dome.setSwitch("DOME_SHUTTER", "SHUTTER_OPEN", IPS_OK);
+    // ISD::Dome learns the park status from the driver's updates only. A failed park is the one it can take in here:
+    // the others also change the actions of the KStars main window.
+    dome.setSwitch("DOME_PARK", "PARK", IPS_ALERT);
+    dome.generic->updateProperty(dome.base.getSwitch("DOME_PARK"));
+    QCOMPARE(dome.dome->parkStatus(), ISD::PARK_ERROR);
+
+    Ekos::Observatory observatory;
+    QVERIFY(!observatory.motionAbortButton->isEnabled());
+    QSignalSpy logSpy(&observatory, &Ekos::Observatory::newLog);
+    QVERIFY(observatory.setDome(dome.dome.get()));
+
+    QCOMPARE(observatory.domeAzimuthPosition->text(), QString("123.40"));
+    QVERIFY(observatory.slavingEnableButton->isChecked());
+    QVERIFY(!observatory.slavingDisableButton->isChecked());
+    QCOMPARE(observatory.shutterOpen->text(), QString("Opened"));
+    QVERIFY(!observatory.shutterOpen->isEnabled());
+    QVERIFY(observatory.shutterClosed->isEnabled());
+    QVERIFY(observatory.motionAbortButton->isEnabled());
+
+    QStringList logs;
+    for (const auto &entry : logSpy)
+        logs << entry.at(0).toString();
+    QVERIFY2(logs.contains("Shutter is open."), qPrintable(logs.join(" | ")));
+    QVERIFY2(logs.contains("Dome parking or unparking failed. See INDI log for details."), qPrintable(logs.join(" | ")));
+}
+
+void TestObservatory::testDomeDisconnects_data()
+{
+    QTest::addColumn<bool>("withShutter");
+    QTest::addColumn<bool>("withPark");
+
+    QTest::newRow("dome with shutter and park") << true << true;
+    QTest::newRow("dome without shutter or park") << false << false;
+}
+
+// The dome controls are disabled while the dome is disconnected, and come back as they were when it connects again
+void TestObservatory::testDomeDisconnects()
+{
+    QFETCH(bool, withShutter);
+    QFETCH(bool, withPark);
+
+    FakeDome dome(&m_ClientManager, withShutter, false, false, withPark);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.domeBox->isEnabled());
+    QVERIFY(!observatory.statusDefinitionBox->isHidden());
+    QCOMPARE(!observatory.shutterBox->isHidden(), withShutter);
+    QCOMPARE(observatory.domePark->isEnabled(), withPark);
+
+    // The device cannot really connect without the KStars main window, so send its signals
+    Q_EMIT dome.dome->Disconnected();
+    QVERIFY(!observatory.domeBox->isEnabled());
+    QVERIFY(observatory.statusDefinitionBox->isHidden());
+    QVERIFY(observatory.shutterBox->isHidden());
+    // Each is disabled itself, not only through the box it sits in
+    QVERIFY(disabledItself(observatory.shutterBox));
+    QVERIFY(disabledItself(observatory.domePark));
+    QVERIFY(disabledItself(observatory.domeUnpark));
+    QVERIFY(disabledItself(observatory.shutterOpen));
+    QVERIFY(disabledItself(observatory.shutterClosed));
+
+    Q_EMIT dome.dome->Connected();
+    QVERIFY(observatory.domeBox->isEnabled());
+    QVERIFY(!observatory.statusDefinitionBox->isHidden());
+    if (withShutter)
+    {
+        QVERIFY(observatory.shutterBox->isEnabled());
+        QVERIFY(observatory.shutterOpen->isEnabled());
+        QVERIFY(observatory.shutterClosed->isEnabled());
+        QEXPECT_FAIL("", "startupDome() enables the shutter box but does not show it again", Continue);
+    }
+    QCOMPARE(!observatory.shutterBox->isHidden(), withShutter);
+    if (!withPark)
+        QEXPECT_FAIL("", "startupDome() enables Park even if the dome cannot park", Continue);
+    QCOMPARE(observatory.domePark->isEnabled(), withPark);
+    if (!withPark)
+        QEXPECT_FAIL("", "startupDome() enables UnPark even if the dome cannot park", Continue);
+    QCOMPARE(observatory.domeUnpark->isEnabled(), withPark);
 }
 
 void TestObservatory::testDomeButtonsAfterReconnection_data()
@@ -1498,6 +1698,7 @@ void TestObservatory::testSensorsOfNewSource()
     QTest::qWait(SETTLE_MS);
     QVERIFY(sensorButton(observatory, WIND) == nullptr);
     QVERIFY(sensorButton(observatory, TEMPERATURE) == nullptr);
+    QVERIFY(observatory.sensorData->findChildren<QLineEdit *>().isEmpty());
 
     // Readings of the source no longer in use do not show
     first.reportValues({20, 9});
@@ -1506,6 +1707,7 @@ void TestObservatory::testSensorsOfNewSource()
     second.reportValues({-5});
     QVERIFY(sensorButton(observatory, TEMPERATURE) != nullptr);
     QCOMPARE(sensorValue(observatory, TEMPERATURE), QString("-5.00"));
+    QCOMPARE(observatory.sensorData->findChildren<QLineEdit *>().size(), 1);
     // The new source's sensors start with an empty history, and the first one with a unit is shown
     QVERIFY(sensorButton(observatory, TEMPERATURE)->isChecked());
     QCOMPARE(graphValues(observatory), QList<double>({-5}));
