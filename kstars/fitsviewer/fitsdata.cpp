@@ -2427,7 +2427,7 @@ void FITSData::stackFITSLoaded()
                 QString target;
                 if (getRecordValue("OBJECT", value, true))
                     target = value.toString();
-                double exposure;
+                double exposure = 0;
                 if (getRecordValue("EXPTIME", value, true))
                     exposure = value.toDouble();
                 initLiveStackMetadata(target, exposure);
@@ -2656,7 +2656,7 @@ void FITSData::solverDone(const bool timedOut, const bool success, const double 
         QString target;
         if (getRecordValue("OBJECT", value, true))
             target = value.toString();
-        double exposure;
+        double exposure = 0;
         if (getRecordValue("EXPTIME", value, true))
             exposure = value.toDouble();
         initLiveStackMetadata(target, exposure);
