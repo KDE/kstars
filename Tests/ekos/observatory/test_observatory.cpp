@@ -1252,10 +1252,10 @@ void TestObservatory::testSensorsOfNewSource()
     second.reportValues({-5});
     QVERIFY(sensorButton(observatory, TEMPERATURE) != nullptr);
     QCOMPARE(sensorValue(observatory, TEMPERATURE), QString("-5.00"));
+    // The new source's sensors start with an empty history, and the first one with a unit is shown
+    QVERIFY(sensorButton(observatory, TEMPERATURE)->isChecked());
+    QCOMPARE(graphValues(observatory), QList<double>({-5}));
     sensorButton(observatory, TEMPERATURE)->click();
-    // The readings are kept by sensor name and not cleared when the source changes, so the graph adds the new
-    // source's temperature to the old one's
-    QEXPECT_FAIL("", "The graph keeps the readings of the previous weather source", Abort);
     QCOMPARE(graphValues(observatory), QList<double>({-5}));
 }
 

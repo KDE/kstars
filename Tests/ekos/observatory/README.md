@@ -25,9 +25,3 @@ click sends, `testDomeButtonsAfterReconnection` connects a client manager to a l
 - The tooltip over the sensor graph.
 - The INDI properties behind a dome's status: the tests send the signals `ISD::Dome` emits for them, in the same
   order. `ISD::Dome` announces a shutter change through `Ekos::Manager`, which needs the KStars main window.
-
-## Expected failures
-
-One check is marked `QEXPECT_FAIL` for a bug that is not fixed yet. When a fix makes it pass, remove its mark.
-
-- `testSensorsOfNewSource`: after a change of weather source, the graph keeps the readings of the previous source.

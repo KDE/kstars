@@ -1214,8 +1214,19 @@ void Observatory::setWeatherSource(const QString &name)
                     sensorDataBoxLayout->removeWidget(pair->second);
                     pair->first->deleteLater();
                     pair->second->deleteLater();
+                    delete pair;
                 }
                 sensorDataWidgets.clear();
+
+                // The readings of the previous source do not belong to the new one, even for sensors of the same name
+                for (auto &oneHistory : sensorGraphData)
+                    delete oneHistory.second;
+                sensorGraphData.clear();
+                sensorRanges.clear();
+                selectedSensorID.clear();
+                sensorGraphs->graph()->data()->clear();
+                sensorGraphs->replot();
+
                 initWeather();
                 return;
             }
