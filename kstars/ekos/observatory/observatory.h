@@ -26,12 +26,6 @@ struct ObservatoryStatusControl
     bool useDome, useShutter, useWeather;
 };
 
-struct WeatherActions
-{
-    bool parkDome, closeShutter, stopScheduler;
-    uint delay;
-};
-
 
 class Observatory : public QWidget, public Ui::Observatory
 {
@@ -95,7 +89,7 @@ class Observatory : public QWidget, public Ui::Observatory
         // timer for refreshing the observatory status
         QTimer weatherStatusTimer;
 
-        // reacting on weather changes
+        // Shows the weather actions and passes them on to the process
         void setWarningActions(WeatherActions actions);
         void setAlertActions(WeatherActions actions);
 
@@ -132,15 +126,6 @@ class Observatory : public QWidget, public Ui::Observatory
         QJsonArray m_WeatherData;
 
         /**
-         * @brief Activate or deactivate the weather warning actions
-         */
-        void setWarningActionsActive(bool active);
-        /**
-         * @brief Activate or deactivate the weather alert actions
-         */
-        void setAlertActionsActive(bool active);
-
-        /**
          * @brief Flag whether the X axis should be visible in the sensor graph
          */
         bool autoScaleValues()
@@ -162,15 +147,13 @@ class Observatory : public QWidget, public Ui::Observatory
         void clearSensorDataHistory();
         void startupWeather();
         void shutdownWeather();
-        // Shows the weather status, and starts or stops the warning and alert countdowns
+        // Shows the weather status
         void showWeatherStatus(ISD::Weather::Status status);
         void setWeatherDefaultSource();
 
         // sensor data graphs
         void mouseOverLine(QMouseEvent *event);
         void refreshSensorGraph();
-
-        void execute(WeatherActions actions);
 
         // reacting on weather changes
         void weatherWarningSettingsChanged();
@@ -194,31 +177,9 @@ class Observatory : public QWidget, public Ui::Observatory
         void setDomeParkStatus(ISD::ParkStatus status);
         void setShutterStatus(ISD::Dome::ShutterStatus status);
 
-        /**
-         * @brief Actions to be taken when a weather warning occurs
-         */
-        WeatherActions getWarningActions()
-        {
-            return m_WarningActions;
-        }
+        // The countdown of the warning or alert actions, as shown
         QString getWarningActionsStatus();
-        bool getWarningActionsActive()
-        {
-            return warningActionsActive;
-        }
-
-        /**
-         * @brief Actions to be taken when a weather alert occurs
-         */
-        WeatherActions getAlertActions()
-        {
-            return m_AlertActions;
-        }
         QString getAlertActionsStatus();
-        bool getAlertActionsActive()
-        {
-            return alertActionsActive;
-        }
 
     private:
         ISD::Dome *m_Dome {nullptr};
@@ -227,10 +188,6 @@ class Observatory : public QWidget, public Ui::Observatory
 
         ObservatoryStatusControl m_StatusControl;
 
-        QTimer warningTimer, alertTimer;
-        struct WeatherActions m_WarningActions, m_AlertActions;
-        bool warningActionsActive, alertActionsActive, m_autoScaleValues;
-        void startAlertTimer();
-        void startWarningTimer();
+        bool m_autoScaleValues;
 };
 }

@@ -378,7 +378,7 @@ void TestObservatory::testCountdownLastSecond()
     // Read the text at a moment well inside the last second. The panel itself updates its labels from a timer that
     // runs once a second, and with the timer's tolerance that update can miss the last second.
     weather.report(status);
-    const QTimer &countdown = alert ? observatory.alertTimer : observatory.warningTimer;
+    const QTimer &countdown = alert ? observatory.m_Process->m_AlertTimer : observatory.m_Process->m_WarningTimer;
     QTRY_VERIFY_WITH_TIMEOUT(countdown.isActive() && countdown.remainingTime() > 100 && countdown.remainingTime() < 900,
                              2500);
     QCOMPARE(alert ? observatory.getAlertActionsStatus() : observatory.getWarningActionsStatus(),

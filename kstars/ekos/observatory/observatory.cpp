@@ -22,7 +22,6 @@ Observatory::Observatory()
 {
     m_Process = new ObservatoryProcess(this);
     connect(m_Process, &ObservatoryProcess::newLog, this, &Observatory::newLog);
-    // The countdowns start or stop before the new status is passed on
     connect(m_Process, &ObservatoryProcess::newStatus, this, &Observatory::showWeatherStatus);
     connect(m_Process, &ObservatoryProcess::newStatus, this, &Observatory::newStatus);
     connect(m_Process, &ObservatoryProcess::newWeatherData, this, &Observatory::newWeatherData);
@@ -74,31 +73,7 @@ Observatory::Observatory()
     });
 
     // read the default values
-    warningActionsActive = Options::warningActionsActive();
-    m_WarningActions.parkDome = Options::weatherWarningCloseDome();
-    m_WarningActions.closeShutter = Options::weatherWarningCloseShutter();
-    m_WarningActions.delay = Options::weatherWarningDelay();
-    alertActionsActive = Options::alertActionsActive();
-    m_AlertActions.parkDome = Options::weatherAlertCloseDome();
-    m_AlertActions.closeShutter = Options::weatherAlertCloseShutter();
-    m_AlertActions.delay = Options::weatherAlertDelay();
     m_autoScaleValues = Options::weatherAutoScaleValues();
-
-    // not implemented yet
-    m_WarningActions.stopScheduler = false;
-    m_AlertActions.stopScheduler = false;
-
-    warningTimer.setSingleShot(true);
-    alertTimer.setSingleShot(true);
-
-    connect(&warningTimer, &QTimer::timeout, [this]()
-    {
-        execute(m_WarningActions);
-    });
-    connect(&alertTimer, &QTimer::timeout, [this]()
-    {
-        execute(m_AlertActions);
-    });
 
     connect(weatherSourceCombo, &QComboBox::currentTextChanged, this, &Observatory::setWeatherDefaultSource);
 
@@ -108,8 +83,8 @@ Observatory::Observatory()
 
     initSensorGraphs();
 
-    connect(weatherWarningBox, &QGroupBox::clicked, this, &Observatory::setWarningActionsActive);
-    connect(weatherAlertBox, &QGroupBox::clicked, this, &Observatory::setAlertActionsActive);
+    connect(weatherWarningBox, &QGroupBox::clicked, m_Process, &ObservatoryProcess::setWarningActionsActive);
+    connect(weatherAlertBox, &QGroupBox::clicked, m_Process, &ObservatoryProcess::setAlertActionsActive);
 
     connect(clearGraphHistory, &QPushButton::clicked, this, &Observatory::clearSensorDataHistory);
     connect(autoscaleValuesCB, &QCheckBox::clicked, [this](bool checked)
@@ -138,6 +113,7 @@ bool Observatory::setDome(ISD::Dome *device)
 
     m_Dome = device;
     m_DomeDisconnected = false;
+    m_Process->setDome(device);
 
     // No dome: forget it, as when it is removed
     if (!m_Dome)
@@ -658,11 +634,11 @@ void Observatory::initWeather()
     sensorGraphs->replot();
 
     autoscaleValuesCB->setChecked(autoScaleValues());
-    weatherWarningBox->setChecked(getWarningActionsActive());
-    weatherAlertBox->setChecked(getAlertActionsActive());
+    weatherWarningBox->setChecked(m_Process->warningActionsActive());
+    weatherAlertBox->setChecked(m_Process->alertActionsActive());
     startupWeather();
-    setWarningActions(getWarningActions());
-    setAlertActions(getAlertActions());
+    setWarningActions(m_Process->warningActions());
+    setAlertActions(m_Process->alertActions());
 }
 
 void Observatory::startupWeather()
@@ -865,18 +841,12 @@ void Observatory::showWeatherStatus(ISD::Weather::Status status)
     {
         case ISD::Weather::WEATHER_OK:
             label = "security-high";
-            warningTimer.stop();
-            alertTimer.stop();
             break;
         case ISD::Weather::WEATHER_WARNING:
             label = "security-medium";
-            alertTimer.stop();
-            startWarningTimer();
             break;
         case ISD::Weather::WEATHER_ALERT:
             label = "security-low";
-            warningTimer.stop();
-            startAlertTimer();
             break;
         default:
             label = QString();
@@ -993,16 +963,7 @@ void Observatory::setWarningActions(WeatherActions actions)
 
     weatherWarningDelaySB->setValue(static_cast<int>(actions.delay));
 
-    if (m_Process->weatherSource())
-    {
-        m_WarningActions = actions;
-        Options::setWeatherWarningCloseDome(actions.parkDome);
-        Options::setWeatherWarningCloseShutter(actions.closeShutter);
-        Options::setWeatherWarningDelay(actions.delay);
-
-        if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_WARNING)
-            startWarningTimer();
-    }
+    m_Process->setWarningActions(actions);
 }
 
 void Observatory::setAlertActions(WeatherActions actions)
@@ -1013,16 +974,7 @@ void Observatory::setAlertActions(WeatherActions actions)
 
     weatherAlertDelaySB->setValue(static_cast<int>(actions.delay));
 
-    if (m_Process->weatherSource())
-    {
-        m_AlertActions = actions;
-        Options::setWeatherAlertCloseDome(actions.parkDome);
-        Options::setWeatherAlertCloseShutter(actions.closeShutter);
-        Options::setWeatherAlertDelay(actions.delay);
-
-        if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_ALERT)
-            startAlertTimer();
-    }
+    m_Process->setAlertActions(actions);
 }
 
 void Observatory::toggleButtons(QPushButton *buttonPressed, QString titlePressed, QPushButton *buttonCounterpart,
@@ -1073,93 +1025,29 @@ void Observatory::clearLog()
     m_Process->clearLog();
 }
 
-void Observatory::setWarningActionsActive(bool active)
-{
-    warningActionsActive = active;
-    Options::setWarningActionsActive(active);
-
-    // stop warning actions if deactivated
-    if (!active && warningTimer.isActive())
-        warningTimer.stop();
-    // start warning timer if activated
-    else if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_WARNING)
-        startWarningTimer();
-}
-
-void Observatory::startWarningTimer()
-{
-    if (warningActionsActive && (m_WarningActions.parkDome || m_WarningActions.closeShutter || m_WarningActions.stopScheduler))
-    {
-        if (!warningTimer.isActive())
-            warningTimer.start(static_cast<int>(m_WarningActions.delay * 1000));
-    }
-    else if (warningTimer.isActive())
-        warningTimer.stop();
-}
-
-void Observatory::setAlertActionsActive(bool active)
-{
-    alertActionsActive = active;
-    Options::setAlertActionsActive(active);
-
-    // stop alert actions if deactivated
-    if (!active && alertTimer.isActive())
-        alertTimer.stop();
-    // start alert timer if activated
-    else if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_ALERT)
-        startAlertTimer();
-}
-
 void Observatory::setAutoScaleValues(bool value)
 {
     m_autoScaleValues = value;
     Options::setWeatherAutoScaleValues(value);
 }
 
-void Observatory::startAlertTimer()
-{
-    if (alertActionsActive && (m_AlertActions.parkDome || m_AlertActions.closeShutter || m_AlertActions.stopScheduler))
-    {
-        if (!alertTimer.isActive())
-            alertTimer.start(static_cast<int>(m_AlertActions.delay * 1000));
-    }
-    else if (alertTimer.isActive())
-        alertTimer.stop();
-}
-
 QString Observatory::getWarningActionsStatus()
 {
-    if (warningTimer.isActive())
-    {
-        int remaining = warningTimer.remainingTime() / 1000;
+    const int remaining = m_Process->warningCountdown();
+    if (remaining >= 0)
         return i18np("%1 second remaining", "%1 seconds remaining", remaining);
-    }
 
     return i18n("Status: inactive");
 }
 
 QString Observatory::getAlertActionsStatus()
 {
-    if (alertTimer.isActive())
-    {
-        int remaining = alertTimer.remainingTime() / 1000;
+    const int remaining = m_Process->alertCountdown();
+    if (remaining >= 0)
         return i18np("%1 second remaining", "%1 seconds remaining", remaining);
-    }
 
     return i18n("Status: inactive");
 }
-
-void Observatory::execute(WeatherActions actions)
-{
-    if (!m_Dome)
-        return;
-
-    if (m_Dome->hasShutter() && actions.closeShutter)
-        m_Dome->closeShutter();
-    if (actions.parkDome)
-        m_Dome->park();
-}
-
 
 void Observatory::setStatusControl(ObservatoryStatusControl control)
 {

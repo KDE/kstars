@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "indi/indidome.h"
 #include "indi/indiweather.h"
 
 #include <QJsonArray>
@@ -14,9 +15,18 @@
 #include <QObject>
 #include <QSharedPointer>
 #include <QStringList>
+#include <QTimer>
+
+class TestObservatory;
 
 namespace Ekos
 {
+
+struct WeatherActions
+{
+    bool parkDome, closeShutter, stopScheduler;
+    uint delay;
+};
 
 /**
  * @class ObservatoryProcess
@@ -74,6 +84,57 @@ class ObservatoryProcess : public QObject
             return m_WeatherStatus;
         }
 
+        // Weather actions
+
+        /**
+         * @brief The actions taken when a weather warning lasts for their delay, and whether they are switched on
+         */
+        WeatherActions warningActions() const
+        {
+            return m_WarningActions;
+        }
+        bool warningActionsActive() const
+        {
+            return m_WarningActionsActive;
+        }
+        /**
+         * @brief The actions taken when a weather alert lasts for their delay, and whether they are switched on
+         */
+        WeatherActions alertActions() const
+        {
+            return m_AlertActions;
+        }
+        bool alertActionsActive() const
+        {
+            return m_AlertActionsActive;
+        }
+        /**
+         * @brief Change and save the warning actions. Nothing changes while no weather source is in use.
+         */
+        void setWarningActions(WeatherActions actions);
+        /**
+         * @brief Change and save the alert actions. Nothing changes while no weather source is in use.
+         */
+        void setAlertActions(WeatherActions actions);
+        void setWarningActionsActive(bool active);
+        void setAlertActionsActive(bool active);
+        /**
+         * @brief Seconds left until the warning actions are taken, or -1 if they are not counting down
+         */
+        int warningCountdown() const;
+        /**
+         * @brief Seconds left until the alert actions are taken, or -1 if they are not counting down
+         */
+        int alertCountdown() const;
+
+        /**
+         * @brief The dome the weather actions park and close
+         */
+        void setDome(ISD::Dome *device)
+        {
+            m_Dome = device;
+        }
+
         /**
          * @brief Forget a device that has gone. If it is the weather source in use, the next one listed takes over,
          * or the one before it if it was the last. The saved default source does not change.
@@ -97,7 +158,13 @@ class ObservatoryProcess : public QObject
         void weatherSourceDisconnected();
 
     private:
+        // The panel's unit test times its reading of a countdown with the timers (Tests/ekos/observatory)
+        friend class ::TestObservatory;
+
         void setWeatherStatus(ISD::Weather::Status status);
+        void startWarningTimer();
+        void startAlertTimer();
+        void execute(WeatherActions actions);
 
         // Newest entry first
         QStringList m_LogText;
@@ -105,5 +172,11 @@ class ObservatoryProcess : public QObject
         ISD::Weather *m_WeatherSource {nullptr};
         QList<ISD::Weather *> m_WeatherSources;
         ISD::Weather::Status m_WeatherStatus { ISD::Weather::WEATHER_IDLE };
+
+        ISD::Dome *m_Dome {nullptr};
+
+        QTimer m_WarningTimer, m_AlertTimer;
+        WeatherActions m_WarningActions, m_AlertActions;
+        bool m_WarningActionsActive {false}, m_AlertActionsActive {false};
 };
 }

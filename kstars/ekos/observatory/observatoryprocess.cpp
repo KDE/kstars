@@ -26,6 +26,32 @@ ObservatoryProcess::ObservatoryProcess(QObject *parent) : QObject(parent)
 
     new ObservatoryAdaptor(this);
     QDBusConnection::sessionBus().registerObject("/KStars/Ekos/Observatory", this);
+
+    // read the default values
+    m_WarningActionsActive = Options::warningActionsActive();
+    m_WarningActions.parkDome = Options::weatherWarningCloseDome();
+    m_WarningActions.closeShutter = Options::weatherWarningCloseShutter();
+    m_WarningActions.delay = Options::weatherWarningDelay();
+    m_AlertActionsActive = Options::alertActionsActive();
+    m_AlertActions.parkDome = Options::weatherAlertCloseDome();
+    m_AlertActions.closeShutter = Options::weatherAlertCloseShutter();
+    m_AlertActions.delay = Options::weatherAlertDelay();
+
+    // not implemented yet
+    m_WarningActions.stopScheduler = false;
+    m_AlertActions.stopScheduler = false;
+
+    m_WarningTimer.setSingleShot(true);
+    m_AlertTimer.setSingleShot(true);
+
+    connect(&m_WarningTimer, &QTimer::timeout, this, [this]()
+    {
+        execute(m_WarningActions);
+    });
+    connect(&m_AlertTimer, &QTimer::timeout, this, [this]()
+    {
+        execute(m_AlertActions);
+    });
 }
 
 void ObservatoryProcess::appendLogText(const QString &text)
@@ -115,6 +141,9 @@ void ObservatoryProcess::removeDevice(const QSharedPointer<ISD::GenericDevice> &
 {
     auto name = deviceRemoved->getDeviceName();
 
+    if (m_Dome && m_Dome->getDeviceName() == name)
+        m_Dome = nullptr;
+
     const bool inUse = m_WeatherSource && m_WeatherSource->getDeviceName() == name;
     if (inUse)
     {
@@ -151,12 +180,18 @@ void ObservatoryProcess::setWeatherStatus(ISD::Weather::Status status)
         {
             case ISD::Weather::WEATHER_OK:
                 appendLogText(i18n("Weather is OK"));
+                m_WarningTimer.stop();
+                m_AlertTimer.stop();
                 break;
             case ISD::Weather::WEATHER_WARNING:
                 appendLogText(i18n("Weather Warning"));
+                m_AlertTimer.stop();
+                startWarningTimer();
                 break;
             case ISD::Weather::WEATHER_ALERT:
                 appendLogText(i18n("Weather Alert"));
+                m_WarningTimer.stop();
+                startAlertTimer();
                 break;
             default:
                 break;
@@ -170,4 +205,103 @@ void ObservatoryProcess::setWeatherStatus(ISD::Weather::Status status)
     if (m_WeatherSource)
         Q_EMIT newWeatherData(m_WeatherSource->data());
 }
+
+void ObservatoryProcess::setWarningActions(WeatherActions actions)
+{
+    if (m_WeatherSource)
+    {
+        m_WarningActions = actions;
+        Options::setWeatherWarningCloseDome(actions.parkDome);
+        Options::setWeatherWarningCloseShutter(actions.closeShutter);
+        Options::setWeatherWarningDelay(actions.delay);
+
+        if (m_WeatherSource->status() == ISD::Weather::WEATHER_WARNING)
+            startWarningTimer();
+    }
+}
+
+void ObservatoryProcess::setAlertActions(WeatherActions actions)
+{
+    if (m_WeatherSource)
+    {
+        m_AlertActions = actions;
+        Options::setWeatherAlertCloseDome(actions.parkDome);
+        Options::setWeatherAlertCloseShutter(actions.closeShutter);
+        Options::setWeatherAlertDelay(actions.delay);
+
+        if (m_WeatherSource->status() == ISD::Weather::WEATHER_ALERT)
+            startAlertTimer();
+    }
+}
+
+void ObservatoryProcess::setWarningActionsActive(bool active)
+{
+    m_WarningActionsActive = active;
+    Options::setWarningActionsActive(active);
+
+    // stop warning actions if deactivated
+    if (!active && m_WarningTimer.isActive())
+        m_WarningTimer.stop();
+    // start warning timer if activated
+    else if (m_WeatherSource && m_WeatherSource->status() == ISD::Weather::WEATHER_WARNING)
+        startWarningTimer();
+}
+
+void ObservatoryProcess::setAlertActionsActive(bool active)
+{
+    m_AlertActionsActive = active;
+    Options::setAlertActionsActive(active);
+
+    // stop alert actions if deactivated
+    if (!active && m_AlertTimer.isActive())
+        m_AlertTimer.stop();
+    // start alert timer if activated
+    else if (m_WeatherSource && m_WeatherSource->status() == ISD::Weather::WEATHER_ALERT)
+        startAlertTimer();
+}
+
+void ObservatoryProcess::startWarningTimer()
+{
+    if (m_WarningActionsActive && (m_WarningActions.parkDome || m_WarningActions.closeShutter
+                                   || m_WarningActions.stopScheduler))
+    {
+        if (!m_WarningTimer.isActive())
+            m_WarningTimer.start(static_cast<int>(m_WarningActions.delay * 1000));
+    }
+    else if (m_WarningTimer.isActive())
+        m_WarningTimer.stop();
+}
+
+void ObservatoryProcess::startAlertTimer()
+{
+    if (m_AlertActionsActive && (m_AlertActions.parkDome || m_AlertActions.closeShutter || m_AlertActions.stopScheduler))
+    {
+        if (!m_AlertTimer.isActive())
+            m_AlertTimer.start(static_cast<int>(m_AlertActions.delay * 1000));
+    }
+    else if (m_AlertTimer.isActive())
+        m_AlertTimer.stop();
+}
+
+int ObservatoryProcess::warningCountdown() const
+{
+    return m_WarningTimer.isActive() ? m_WarningTimer.remainingTime() / 1000 : -1;
+}
+
+int ObservatoryProcess::alertCountdown() const
+{
+    return m_AlertTimer.isActive() ? m_AlertTimer.remainingTime() / 1000 : -1;
+}
+
+void ObservatoryProcess::execute(WeatherActions actions)
+{
+    if (!m_Dome)
+        return;
+
+    if (m_Dome->hasShutter() && actions.closeShutter)
+        m_Dome->closeShutter();
+    if (actions.parkDome)
+        m_Dome->park();
+}
+
 }
