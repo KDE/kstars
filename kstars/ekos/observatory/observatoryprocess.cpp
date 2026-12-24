@@ -304,4 +304,13 @@ void ObservatoryProcess::execute(WeatherActions actions)
         m_Dome->park();
 }
 
+
+void ObservatoryProcess::setStatusControl(ObservatoryStatusControl control)
+{
+    m_StatusControl = control;
+    Options::setObservatoryStatusUseDome(control.useDome);
+    Options::setObservatoryStatusUseShutter(control.useShutter);
+    Options::setObservatoryStatusUseWeather(control.useWeather);
+}
+
 }

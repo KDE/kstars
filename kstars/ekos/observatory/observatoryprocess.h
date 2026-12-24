@@ -22,6 +22,11 @@ class TestObservatory;
 namespace Ekos
 {
 
+struct ObservatoryStatusControl
+{
+    bool useDome {false}, useShutter {false}, useWeather {false};
+};
+
 struct WeatherActions
 {
     bool parkDome, closeShutter, stopScheduler;
@@ -127,6 +132,21 @@ class ObservatoryProcess : public QObject
          */
         int alertCountdown() const;
 
+        // Observatory status
+
+        /**
+         * @brief Retrieve the settings that define, from which states the
+         * "ready" state of the observatory is derived from.
+         */
+        ObservatoryStatusControl statusControl() const
+        {
+            return m_StatusControl;
+        }
+        /**
+         * @brief Change and save the settings of the observatory status
+         */
+        void setStatusControl(ObservatoryStatusControl control);
+
         /**
          * @brief The dome the weather actions park and close
          */
@@ -174,6 +194,8 @@ class ObservatoryProcess : public QObject
         ISD::Weather::Status m_WeatherStatus { ISD::Weather::WEATHER_IDLE };
 
         ISD::Dome *m_Dome {nullptr};
+
+        ObservatoryStatusControl m_StatusControl;
 
         QTimer m_WarningTimer, m_AlertTimer;
         WeatherActions m_WarningActions, m_AlertActions;

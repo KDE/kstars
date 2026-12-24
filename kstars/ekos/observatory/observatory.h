@@ -21,11 +21,6 @@ class TestObservatory;
 namespace Ekos
 {
 
-struct ObservatoryStatusControl
-{
-    bool useDome, useShutter, useWeather;
-};
-
 
 class Observatory : public QWidget, public Ui::Observatory
 {
@@ -60,9 +55,12 @@ class Observatory : public QWidget, public Ui::Observatory
          */
         ObservatoryStatusControl statusControl()
         {
-            return m_StatusControl;
+            return m_Process->statusControl();
         }
-        void setStatusControl(ObservatoryStatusControl control);
+        void setStatusControl(ObservatoryStatusControl control)
+        {
+            m_Process->setStatusControl(control);
+        }
         void removeDevice(const QSharedPointer<ISD::GenericDevice> &deviceRemoved);
         void setWeatherSource(const QString &name);
 
@@ -185,8 +183,6 @@ class Observatory : public QWidget, public Ui::Observatory
         ISD::Dome *m_Dome {nullptr};
         // The dome disconnected, and its controls wait for it to be ready again
         bool m_DomeDisconnected {false};
-
-        ObservatoryStatusControl m_StatusControl;
 
         bool m_autoScaleValues;
 };

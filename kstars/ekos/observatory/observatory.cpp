@@ -1049,14 +1049,6 @@ QString Observatory::getAlertActionsStatus()
     return i18n("Status: inactive");
 }
 
-void Observatory::setStatusControl(ObservatoryStatusControl control)
-{
-    m_StatusControl = control;
-    Options::setObservatoryStatusUseDome(control.useDome);
-    Options::setObservatoryStatusUseShutter(control.useShutter);
-    Options::setObservatoryStatusUseWeather(control.useWeather);
-}
-
 void Observatory::removeDevice(const QSharedPointer<ISD::GenericDevice> &deviceRemoved)
 {
     auto name = deviceRemoved->getDeviceName();
