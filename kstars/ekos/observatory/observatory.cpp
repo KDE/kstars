@@ -719,6 +719,10 @@ void Observatory::updateSensorGraph(const QString &sensor_label, QDateTime now, 
     // store the data
     sensorGraphData[id]->append(QCPGraphData(static_cast<double>(now.toSecsSinceEpoch()), value));
 
+    // determine where the x axis is relatively to the value ranges, also for the sensors not shown
+    if ((sensorRanges[id] > 0 && value < 0) || (sensorRanges[id] < 0 && value > 0))
+        sensorRanges[id] = 0;
+
     // add data for the graphs we display
     if (selectedSensorID == id)
     {
@@ -731,10 +735,6 @@ void Observatory::updateSensorGraph(const QString &sensor_label, QDateTime now, 
 
         // display data point
         sensorGraphs->graph()->addData(sensorGraphData[id]->last().key, sensorGraphData[id]->last().value);
-
-        // determine where the x axis is relatively to the value ranges
-        if ((sensorRanges[id] > 0 && value < 0) || (sensorRanges[id] < 0 && value > 0))
-            sensorRanges[id] = 0;
 
         refreshSensorGraph();
     }

@@ -328,6 +328,7 @@ class TestObservatory : public QObject
         void testSelectSensor();
         void testGraphScaling_data();
         void testGraphScaling();
+        void testGraphScalingOfHiddenSensor();
         void testClearHistory();
         void testSensorsOfNewSource();
 
@@ -1649,6 +1650,25 @@ void TestObservatory::testGraphScaling()
     QCOMPARE(graphValues(observatory), values);
     QCOMPARE(observatory.sensorGraphs->yAxis->range().lower, lower);
     QCOMPARE(observatory.sensorGraphs->yAxis->range().upper, upper);
+}
+
+// A sensor whose readings cross 0 while another one is shown keeps both sides of 0 in view once it is shown
+void TestObservatory::testGraphScalingOfHiddenSensor()
+{
+    Options::setWeatherAutoScaleValues(false);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    weather.addSensors({TEMPERATURE, WIND});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.reportValues({12, 5});
+    sensorButton(observatory, TEMPERATURE)->click();
+    weather.reportValues({13, -3});
+    sensorButton(observatory, WIND)->click();
+
+    QCOMPARE(graphValues(observatory), QList<double>({5, -3}));
+    QCOMPARE(observatory.sensorGraphs->yAxis->range().lower, -3.0);
+    QCOMPARE(observatory.sensorGraphs->yAxis->range().upper, 5.0);
 }
 
 // Clearing the history keeps the last reading of each sensor
