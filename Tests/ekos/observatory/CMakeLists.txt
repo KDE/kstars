@@ -7,6 +7,11 @@ ADD_EXECUTABLE( test_observatory test_observatory.cpp )
 TARGET_LINK_LIBRARIES( test_observatory ${TEST_LIBRARIES} )
 ADD_TEST( NAME TestObservatory COMMAND test_observatory )
 SET_TESTS_PROPERTIES( TestObservatory PROPERTIES LABELS "stable" )
+
+ADD_EXECUTABLE( test_observatoryprocess test_observatoryprocess.cpp )
+TARGET_LINK_LIBRARIES( test_observatoryprocess ${TEST_LIBRARIES} )
+ADD_TEST( NAME TestObservatoryProcess COMMAND test_observatoryprocess )
+SET_TESTS_PROPERTIES( TestObservatoryProcess PROPERTIES LABELS "stable" )
 ENDIF()
 
 # The observatory logic holds no widgets, so that it can be used and tested without the panel
