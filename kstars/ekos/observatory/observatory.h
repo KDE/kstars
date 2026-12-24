@@ -36,9 +36,6 @@ struct WeatherActions
 class Observatory : public QWidget, public Ui::Observatory
 {
         Q_OBJECT
-        Q_CLASSINFO("D-Bus Interface", "org.kde.kstars.Ekos.Observatory")
-        Q_PROPERTY(QStringList logText READ logText NOTIFY newLog)
-        Q_PROPERTY(ISD::Weather::Status status READ status NOTIFY newStatus)
 
     public:
         Observatory();
@@ -48,7 +45,7 @@ class Observatory : public QWidget, public Ui::Observatory
 
         ISD::Weather::Status status()
         {
-            return m_WeatherStatus;
+            return m_Process->status();
         }
 
         // Logging
@@ -77,9 +74,9 @@ class Observatory : public QWidget, public Ui::Observatory
 
 
     Q_SIGNALS:
-        Q_SCRIPTABLE void newLog(const QString &text);
-        Q_SCRIPTABLE void newWeatherData(const QJsonArray &data);
-        Q_SCRIPTABLE void newStatus(ISD::Weather::Status status);
+        void newLog(const QString &text);
+        void newWeatherData(const QJsonArray &data);
+        void newStatus(ISD::Weather::Status status);
 
     private:
         // motion control
@@ -124,8 +121,6 @@ class Observatory : public QWidget, public Ui::Observatory
         // button group for sensor names to ensure, that only one button is pressed
         QButtonGroup *sensorDataNamesGroup {nullptr};
 
-        ISD::Weather::Status m_WeatherStatus { ISD::Weather::WEATHER_IDLE };
-
         // Initialize the UI controls that configure reactions upon weather events
         void initWeatherActions(bool enabled);
 
@@ -167,7 +162,8 @@ class Observatory : public QWidget, public Ui::Observatory
         void clearSensorDataHistory();
         void startupWeather();
         void shutdownWeather();
-        void setWeatherStatus(ISD::Weather::Status status);
+        // Shows the weather status, and starts or stops the warning and alert countdowns
+        void showWeatherStatus(ISD::Weather::Status status);
         void setWeatherDefaultSource();
 
         // sensor data graphs
@@ -228,8 +224,6 @@ class Observatory : public QWidget, public Ui::Observatory
         ISD::Dome *m_Dome {nullptr};
         // The dome disconnected, and its controls wait for it to be ready again
         bool m_DomeDisconnected {false};
-        ISD::Weather *m_WeatherSource {nullptr};
-        QList<ISD::Weather *> m_WeatherSources;
 
         ObservatoryStatusControl m_StatusControl;
 

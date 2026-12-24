@@ -7,7 +7,6 @@
 #include "kstarsdata.h"
 
 #include "observatory.h"
-#include "observatoryadaptor.h"
 #include "Options.h"
 
 #include "ekos_observatory_debug.h"
@@ -21,14 +20,27 @@ namespace Ekos
 {
 Observatory::Observatory()
 {
-    qRegisterMetaType<ISD::Weather::Status>("ISD::Weather::Status");
-    qDBusRegisterMetaType<ISD::Weather::Status>();
-
-    new ObservatoryAdaptor(this);
-    QDBusConnection::sessionBus().registerObject("/KStars/Ekos/Observatory", this);
-
     m_Process = new ObservatoryProcess(this);
     connect(m_Process, &ObservatoryProcess::newLog, this, &Observatory::newLog);
+    // The countdowns start or stop before the new status is passed on
+    connect(m_Process, &ObservatoryProcess::newStatus, this, &Observatory::showWeatherStatus);
+    connect(m_Process, &ObservatoryProcess::newStatus, this, &Observatory::newStatus);
+    connect(m_Process, &ObservatoryProcess::newWeatherData, this, &Observatory::newWeatherData);
+    connect(m_Process, &ObservatoryProcess::newWeatherData, this, &Observatory::updateSensorData);
+    // The list shows the process's sources. Choosing one in the list makes it the default.
+    connect(m_Process, &ObservatoryProcess::weatherSourceAdded, this, [this](const QString & name)
+    {
+        QSignalBlocker blocker(weatherSourceCombo);
+        weatherSourceCombo->addItem(name);
+    });
+    connect(m_Process, &ObservatoryProcess::weatherSourceRemoved, this, [this](const QString & name)
+    {
+        QSignalBlocker blocker(weatherSourceCombo);
+        weatherSourceCombo->removeItem(weatherSourceCombo->findText(name));
+    });
+    connect(m_Process, &ObservatoryProcess::weatherSourceChanged, this, &Observatory::initWeather);
+    connect(m_Process, &ObservatoryProcess::weatherSourceReady, this, &Observatory::startupWeather);
+    connect(m_Process, &ObservatoryProcess::weatherSourceDisconnected, this, &Observatory::shutdownWeather);
 
     setupUi(this);
 
@@ -201,7 +213,7 @@ void Observatory::initDomeControls()
     setDomeParkStatus(m_Dome->parkStatus());
 
     // enable the UI controls for dome weather actions
-    initWeatherActions(m_Dome && m_WeatherSource);
+    initWeatherActions(m_Dome && m_Process->weatherSource());
 }
 
 void Observatory::shutdownDome()
@@ -549,39 +561,7 @@ void Observatory::clearSensorDataHistory()
 
 bool Observatory::addWeatherSource(ISD::Weather *device)
 {
-    // No duplicates
-    if (m_WeatherSources.contains(device))
-        return false;
-
-    m_WeatherSources.append(device);
-    QString deviceName = device->getDeviceName();
-
-    // Prevent populating the QComboBox list from setting the default
-    weatherSourceCombo->blockSignals(true);
-    // If first in list, init weather
-    if (weatherSourceCombo->count() == 0)
-    {
-        weatherSourceCombo->addItem(deviceName);
-        weatherSourceCombo->setCurrentText(deviceName);
-        setWeatherSource(deviceName);
-    }
-    else
-        // If default set currentText explicitly and init weather
-        if (deviceName == Options::defaultObservatoryWeatherSource())
-        {
-            weatherSourceCombo->addItem(deviceName);
-            weatherSourceCombo->setCurrentText(deviceName);
-            setWeatherSource(deviceName);
-        }
-        else
-            // If just another source (not first and not default) don't set as current
-            if ((weatherSourceCombo->count() > 0) && !(deviceName == Options::defaultObservatoryWeatherSource()))
-            {
-                weatherSourceCombo->addItem(deviceName);
-            }
-    weatherSourceCombo->blockSignals(false);
-
-    return true;
+    return m_Process->addWeatherSource(device);
 }
 
 void Observatory::enableMotionControl(bool enabled)
@@ -651,12 +631,31 @@ void Observatory::showAutoSync(bool enabled)
 
 void Observatory::initWeather()
 {
-    connect(m_WeatherSource, &ISD::Weather::newStatus, this, &Ekos::Observatory::setWeatherStatus);
-    connect(m_WeatherSource, &ISD::Weather::newData, this, &Ekos::Observatory::newWeatherData);
-    connect(m_WeatherSource, &ISD::Weather::newData, this, &Ekos::Observatory::updateSensorData);
-    connect(m_WeatherSource, &ISD::Weather::Disconnected, this, &Ekos::Observatory::shutdownWeather);
-    // The properties of a device that connects again are only known once it is ready
-    connect(m_WeatherSource, &ISD::Weather::ready, this, &Ekos::Observatory::startupWeather);
+    {
+        QSignalBlocker blocker(weatherSourceCombo);
+        weatherSourceCombo->setCurrentText(m_Process->weatherSource()->getDeviceName());
+    }
+
+    // Must delete all the Buttons and Line-edits
+    for (auto &oneWidget : sensorDataWidgets)
+    {
+        auto pair = oneWidget.second;
+        sensorDataBoxLayout->removeWidget(pair->first);
+        sensorDataBoxLayout->removeWidget(pair->second);
+        pair->first->deleteLater();
+        pair->second->deleteLater();
+        delete pair;
+    }
+    sensorDataWidgets.clear();
+
+    // The readings of the previous source do not belong to the new one, even for sensors of the same name
+    for (auto &oneHistory : sensorGraphData)
+        delete oneHistory.second;
+    sensorGraphData.clear();
+    sensorRanges.clear();
+    selectedSensorID.clear();
+    sensorGraphs->graph()->data()->clear();
+    sensorGraphs->replot();
 
     autoscaleValuesCB->setChecked(autoScaleValues());
     weatherWarningBox->setChecked(getWarningActionsActive());
@@ -669,7 +668,6 @@ void Observatory::initWeather()
 void Observatory::startupWeather()
 {
     enableWeather(true);
-    setWeatherStatus(m_WeatherSource->status());
     initWeatherActions(true);
     weatherStatusTimer.start(1000);
 }
@@ -677,7 +675,6 @@ void Observatory::startupWeather()
 void Observatory::shutdownWeather()
 {
     weatherStatusTimer.stop();
-    setWeatherStatus(ISD::Weather::WEATHER_IDLE);
     enableWeather(false);
     // disable the UI controls for weather actions
     initWeatherActions(false);
@@ -861,45 +858,32 @@ void Observatory::selectedSensorChanged(QString id)
     }
 }
 
-void Observatory::setWeatherStatus(ISD::Weather::Status status)
+void Observatory::showWeatherStatus(ISD::Weather::Status status)
 {
     QString label;
-    if (status != m_WeatherStatus)
+    switch (status)
     {
-        switch (status)
-        {
-            case ISD::Weather::WEATHER_OK:
-                label = "security-high";
-                appendLogText(i18n("Weather is OK"));
-                warningTimer.stop();
-                alertTimer.stop();
-                break;
-            case ISD::Weather::WEATHER_WARNING:
-                label = "security-medium";
-                appendLogText(i18n("Weather Warning"));
-                alertTimer.stop();
-                startWarningTimer();
-                break;
-            case ISD::Weather::WEATHER_ALERT:
-                label = "security-low";
-                appendLogText(i18n("Weather Alert"));
-                warningTimer.stop();
-                startAlertTimer();
-                break;
-            default:
-                label = QString();
-                break;
-        }
-
-        weatherStatusLabel->setPixmap(QIcon::fromTheme(label).pixmap(QSize(28, 28)));
-        m_WeatherStatus = status;
-        Q_EMIT newStatus(m_WeatherStatus);
+        case ISD::Weather::WEATHER_OK:
+            label = "security-high";
+            warningTimer.stop();
+            alertTimer.stop();
+            break;
+        case ISD::Weather::WEATHER_WARNING:
+            label = "security-medium";
+            alertTimer.stop();
+            startWarningTimer();
+            break;
+        case ISD::Weather::WEATHER_ALERT:
+            label = "security-low";
+            warningTimer.stop();
+            startAlertTimer();
+            break;
+        default:
+            label = QString();
+            break;
     }
 
-    // update weather sensor data
-    if (m_WeatherSource)
-        updateSensorData(m_WeatherSource->data());
-
+    weatherStatusLabel->setPixmap(QIcon::fromTheme(label).pixmap(QSize(28, 28)));
 }
 
 void Observatory::initSensorGraphs()
@@ -1009,14 +993,14 @@ void Observatory::setWarningActions(WeatherActions actions)
 
     weatherWarningDelaySB->setValue(static_cast<int>(actions.delay));
 
-    if (m_WeatherSource)
+    if (m_Process->weatherSource())
     {
         m_WarningActions = actions;
         Options::setWeatherWarningCloseDome(actions.parkDome);
         Options::setWeatherWarningCloseShutter(actions.closeShutter);
         Options::setWeatherWarningDelay(actions.delay);
 
-        if (m_WeatherSource->status() == ISD::Weather::WEATHER_WARNING)
+        if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_WARNING)
             startWarningTimer();
     }
 }
@@ -1029,14 +1013,14 @@ void Observatory::setAlertActions(WeatherActions actions)
 
     weatherAlertDelaySB->setValue(static_cast<int>(actions.delay));
 
-    if (m_WeatherSource)
+    if (m_Process->weatherSource())
     {
         m_AlertActions = actions;
         Options::setWeatherAlertCloseDome(actions.parkDome);
         Options::setWeatherAlertCloseShutter(actions.closeShutter);
         Options::setWeatherAlertDelay(actions.delay);
 
-        if (m_WeatherSource->status() == ISD::Weather::WEATHER_ALERT)
+        if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_ALERT)
             startAlertTimer();
     }
 }
@@ -1098,7 +1082,7 @@ void Observatory::setWarningActionsActive(bool active)
     if (!active && warningTimer.isActive())
         warningTimer.stop();
     // start warning timer if activated
-    else if (m_WeatherSource->status() == ISD::Weather::WEATHER_WARNING)
+    else if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_WARNING)
         startWarningTimer();
 }
 
@@ -1122,7 +1106,7 @@ void Observatory::setAlertActionsActive(bool active)
     if (!active && alertTimer.isActive())
         alertTimer.stop();
     // start alert timer if activated
-    else if (m_WeatherSource->status() == ISD::Weather::WEATHER_ALERT)
+    else if (m_Process->weatherSource()->status() == ISD::Weather::WEATHER_ALERT)
         startAlertTimer();
 }
 
@@ -1198,82 +1182,18 @@ void Observatory::removeDevice(const QSharedPointer<ISD::GenericDevice> &deviceR
         shutdownDome();
     }
 
-    if (m_WeatherSource && m_WeatherSource->getDeviceName() == name)
-    {
-        m_WeatherSource->disconnect(this);
-        m_WeatherSource = nullptr;
-        shutdownWeather();
-    }
-
-    // Check in Weather Sources. Count backwards, so that removing an entry does not move the ones still to check.
-    for (int i = m_WeatherSources.size() - 1; i >= 0; i--)
-    {
-        if (m_WeatherSources.at(i)->getDeviceName() == name)
-        {
-            m_WeatherSources.removeAt(i);
-            // Removing the entry shown must not save the next one as the default: only the user's choice in the
-            // list changes it, and the saved source is used again when it comes back.
-            QSignalBlocker blocker(weatherSourceCombo);
-            weatherSourceCombo->removeItem(weatherSourceCombo->findText(name));
-        }
-    }
-
-    // If the source in use went, the one the list shows now takes over: the next one, or the one before it if it was
-    // the last.
-    if (!m_WeatherSource && !weatherSourceCombo->currentText().isEmpty())
-        setWeatherSource(weatherSourceCombo->currentText());
+    // Check in Weather Sources
+    m_Process->removeDevice(deviceRemoved);
 }
 
 void Observatory::setWeatherSource(const QString &name)
 {
-    // If requested name is in the comboBox list use it
-    if (weatherSourceCombo->findText(name) >= 0)
-    {
-        for (auto &oneWeatherSource : m_WeatherSources)
-        {
-            if (oneWeatherSource->getDeviceName() == name)
-            {
-                // Same source, ignore and return
-                if (m_WeatherSource == oneWeatherSource)
-                    return;
-
-                if (m_WeatherSource)
-                    m_WeatherSource->disconnect(this);
-
-                m_WeatherSource = oneWeatherSource;
-
-                // Must delete all the Buttons and Line-edits
-                for (auto &oneWidget : sensorDataWidgets)
-                {
-                    auto pair = oneWidget.second;
-                    sensorDataBoxLayout->removeWidget(pair->first);
-                    sensorDataBoxLayout->removeWidget(pair->second);
-                    pair->first->deleteLater();
-                    pair->second->deleteLater();
-                    delete pair;
-                }
-                sensorDataWidgets.clear();
-
-                // The readings of the previous source do not belong to the new one, even for sensors of the same name
-                for (auto &oneHistory : sensorGraphData)
-                    delete oneHistory.second;
-                sensorGraphData.clear();
-                sensorRanges.clear();
-                selectedSensorID.clear();
-                sensorGraphs->graph()->data()->clear();
-                sensorGraphs->replot();
-
-                initWeather();
-                return;
-            }
-        }
-    }
+    m_Process->setWeatherSource(name);
 }
 
 void Observatory::setWeatherDefaultSource()
 {
-    Options::setDefaultObservatoryWeatherSource(weatherSourceCombo->currentText());
-    setWeatherSource(weatherSourceCombo->currentText());
+    m_Process->setDefaultWeatherSource(weatherSourceCombo->currentText());
 }
 
 }

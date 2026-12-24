@@ -4,7 +4,8 @@ Tests of `kstars/ekos/observatory/`.
 
 `Ekos::Observatory` (`observatory.cpp`) is the panel. The module's logic (the reaction to the weather, the choice of
 the weather source, and the dome and shutter controls) is moving from it into `Ekos::ObservatoryProcess`
-(`observatoryprocess.cpp`), which holds no widgets. So far the process holds the log.
+(`observatoryprocess.cpp`), which holds no widgets. So far the process holds the log, the weather sources, the
+weather status and the module's D-Bus interface.
 
 The thresholds for warnings and alerts belong to the INDI weather drivers. KStars only sees the resulting status.
 
