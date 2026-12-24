@@ -10397,8 +10397,8 @@ msgid ""
 "The lower end of the imager scale, calculated as a little smaller than the "
 "shorter dimension of the image."
 msgstr ""
-"El límit inferior de l'escala del capturador d'imatges, calculat com una "
-"mica més xicotet que la dimensió més xicoteta de la imatge."
+"El límit inferior de l'escala del capturador d'imatges, calculat com un "
+"pocmés xicotet que la dimensió més xicoteta de la imatge."
 
 #. i18n: ectx: property (text), widget (QLineEdit, lineEdit_41)
 #: ekos/align/opsastrometry.ui:50
@@ -10458,8 +10458,8 @@ msgid ""
 "The high end of the imager scale, calculated as a little bigger than the "
 "longer dimension of the image."
 msgstr ""
-"El límit superior de l'escala del capturador d'imatges, calculat com una "
-"mica més gran que la dimensió més llarga de la imatge."
+"El límit superior de l'escala del capturador d'imatges, calculat com un "
+"pocmés gran que la dimensió més llarga de la imatge."
 
 #. i18n: ectx: property (text), widget (QLineEdit, lineEdit_42)
 #. i18n: ectx: property (text), widget (QLabel, label_10)
@@ -49353,10 +49353,9 @@ msgid ""
 "images of deep-sky objects. This option configures the total (both sides) "
 "padding added to either dimension of the field."
 msgstr ""
-"Per tal d'incloure parts del camp estel·lar, afegim una mica d'espai "
-"addicional al voltant de les imatges DSS dels objectes del cel profund. Esta "
-"opció configura el marge total (ambdós costats) afegit a cada dimensió del "
-"camp."
+"Per tal d'incloure parts del camp estel·lar, afegim un pocd'espai addicional "
+"al voltant de les imatges DSS dels objectes del cel profund. Esta opció "
+"configura el marge total (ambdós costats) afegit a cada dimensió del camp."
 
 #. i18n: ectx: label, entry (VerboseLogging), group (General)
 #: kstars.kcfg:1600
