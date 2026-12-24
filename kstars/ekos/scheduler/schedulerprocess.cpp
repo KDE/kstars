@@ -2311,6 +2311,8 @@ bool SchedulerProcess::checkShutdownState()
                         m_lastShutdownQueueError = error;
                     m_preShutdownQueueFailed = true;
                     moduleState()->setShutdownState(SHUTDOWN_ERROR);
+                    // A weather shutdown sleeps until the grace period ends: report the failure now
+                    moduleState()->setupNextIteration(RUN_SHUTDOWN);
                     return false;
                 }
             }

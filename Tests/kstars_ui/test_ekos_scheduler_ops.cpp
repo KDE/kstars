@@ -4078,6 +4078,16 @@ void TestEkosSchedulerOps::testInvalidShutdownCollection()
                              state->shutdownState() == Ekos::SHUTDOWN_COMPLETE, 5000);
     QCOMPARE(state->shutdownState(), Ekos::SHUTDOWN_ERROR);
     QCOMPARE(schedulerLogCount("soft shutdown complete"), 0);
+
+    // The failure is reported at once, not when the grace period ends
+    const KStarsDateTime alertAt = currentUTime;
+    sleepMs = state->timerInterval();
+    QVERIFY(iterateScheduler("Wait for the failure report", 200, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return schedulerLogCount(kShutdownFailedLog) > 0;
+    }));
+    const auto delay = alertAt.secsTo(currentUTime);
+    QVERIFY2(delay <= 60, qPrintable(QString("Failure reported %1 s after the alert").arg(delay)));
 }
 
 void TestEkosSchedulerOps::testWeatherShutdownWaitsForMountMotion_data()
