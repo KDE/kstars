@@ -22,6 +22,9 @@
 #include "indi/indilistener.h"
 #include "Options.h"
 
+#include <QDBusInterface>
+#include <QSignalSpy>
+
 #include <cmath>
 
 namespace
@@ -132,9 +135,21 @@ void TestEkosObservatory::testWeatherAlertSimulator()
 
     KTRY_ALERT_CLOSES_OBSERVATORY();
 
+    // The module's D-Bus interface, which the scheduler reads as it does here, reports the same
+    QDBusInterface dbus("org.kde.kstars", "/KStars/Ekos/Observatory", "org.kde.kstars.Ekos.Observatory",
+                        QDBusConnection::sessionBus());
+    QVERIFY(dbus.isValid());
+    QCOMPARE(dbus.property("status").toInt(), static_cast<int>(ISD::Weather::WEATHER_ALERT));
+    QVERIFY(dbus.property("logText").toStringList().join("\n").contains("Weather Alert"));
+    QSignalSpy dbusStatus(&dbus, SIGNAL(newStatus(ISD::Weather::Status)));
+    QVERIFY(dbusStatus.isValid());
+
     // Better weather does not open the observatory
     QVERIFY(setWeather(false));
     QTRY_COMPARE_WITH_TIMEOUT(observatory()->status(), ISD::Weather::WEATHER_OK, 20000);
+    QTRY_COMPARE_WITH_TIMEOUT(dbusStatus.count(), 1, 5000);
+    QCOMPARE(dbusStatus.first().first().value<ISD::Weather::Status>(), ISD::Weather::WEATHER_OK);
+    QCOMPARE(dbus.property("status").toInt(), static_cast<int>(ISD::Weather::WEATHER_OK));
     QTest::qWait(3000);
     QVERIFY(switchDone("DOME_SHUTTER", "SHUTTER_CLOSE"));
     QVERIFY(switchDone("DOME_PARK", "PARK"));
