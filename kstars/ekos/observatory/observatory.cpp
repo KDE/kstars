@@ -27,6 +27,9 @@ Observatory::Observatory()
     new ObservatoryAdaptor(this);
     QDBusConnection::sessionBus().registerObject("/KStars/Ekos/Observatory", this);
 
+    m_Process = new ObservatoryProcess(this);
+    connect(m_Process, &ObservatoryProcess::newLog, this, &Observatory::newLog);
+
     setupUi(this);
 
     // status control
@@ -1078,18 +1081,12 @@ void Observatory::statusControlSettingsChanged()
 
 void Observatory::appendLogText(const QString &text)
 {
-    m_LogText.insert(0, i18nc("log entry; %1 is the date, %2 is the text", "%1 %2",
-                              KStarsData::Instance()->lt().toString("yyyy-MM-ddThh:mm:ss"), text));
-
-    qCInfo(KSTARS_EKOS_OBSERVATORY) << text;
-
-    Q_EMIT newLog(text);
+    m_Process->appendLogText(text);
 }
 
 void Observatory::clearLog()
 {
-    m_LogText.clear();
-    Q_EMIT newLog(QString());
+    m_Process->clearLog();
 }
 
 void Observatory::setWarningActionsActive(bool active)

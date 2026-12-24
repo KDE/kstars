@@ -7,6 +7,7 @@
 #pragma once
 
 #include "ui_observatory.h"
+#include "observatoryprocess.h"
 
 #include "indi/indidome.h"
 #include "indi/indiweather.h"
@@ -53,11 +54,11 @@ class Observatory : public QWidget, public Ui::Observatory
         // Logging
         QStringList logText()
         {
-            return m_LogText;
+            return m_Process->logText();
         }
         QString getLogText()
         {
-            return m_LogText.join("\n");
+            return m_Process->getLogText();
         }
 
         void clearLog();
@@ -88,8 +89,10 @@ class Observatory : public QWidget, public Ui::Observatory
         void enableAutoSync(bool enabled);
         void showAutoSync(bool enabled);
 
+        // The observatory's logic, shown and controlled by this panel
+        ObservatoryProcess *m_Process {nullptr};
+
         // Logging
-        QStringList m_LogText;
         void appendLogText(const QString &);
 
         // timer for refreshing the observatory status

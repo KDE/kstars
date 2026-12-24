@@ -447,6 +447,7 @@ if (INDI_FOUND)
 
             #Observatory
             ekos/observatory/observatory.cpp
+            ekos/observatory/observatoryprocess.cpp
 
             # Ekos Live
             ekos/ekoslive/ekosliveclient.cpp
