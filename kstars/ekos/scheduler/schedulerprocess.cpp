@@ -713,6 +713,7 @@ void SchedulerProcess::start()
     }
 
     m_mountMotionWaitStart = QDateTime();
+    m_shutdownWaitsForQueue = false;
     m_lastShutdownQueueError.clear();
     m_preShutdownQueueFailed = false;
     m_trackingOffRequestedAt = QDateTime();
@@ -753,6 +754,7 @@ void SchedulerProcess::stop()
     moduleState()->cancelGuidingTimer();
     moduleState()->tickleTimer().stop();
     m_mountMotionWaitStart = QDateTime();
+    m_shutdownWaitsForQueue = false;
 
     moduleState()->setSchedulerState(SCHEDULER_IDLE);
     moduleState()->setParkWaitState(PARKWAIT_IDLE);
@@ -2236,8 +2238,10 @@ bool SchedulerProcess::checkShutdownState()
             // try to park the mount, and the driver refuses a park while slewing. Check again every iteration.
             if (observatoryStarted)
             {
-                const bool waited = m_mountMotionWaitStart.isValid();
-                if (!waitForMountMotion())
+                // The same while other tasks still run, e.g. the startup tasks when a safety alert arrives: the
+                // tasks of the shutdown would be added to that queue and run in the wrong state, or not at all.
+                const bool waited = m_mountMotionWaitStart.isValid() || m_shutdownWaitsForQueue;
+                if (!waitForRunningQueue() || !waitForMountMotion())
                 {
                     moduleState()->setupNextIteration(RUN_SHUTDOWN);
                     return false;
@@ -2402,6 +2406,22 @@ bool SchedulerProcess::mountMotionPending(QString &reason)
         }
     }
 
+    return false;
+}
+
+bool SchedulerProcess::waitForRunningQueue()
+{
+    if (m_queueExecutor == nullptr || m_queueExecutor->isRunning() == false)
+    {
+        m_shutdownWaitsForQueue = false;
+        return true;
+    }
+
+    if (m_shutdownWaitsForQueue == false)
+    {
+        m_shutdownWaitsForQueue = true;
+        appendLogText(i18n("Waiting for the running tasks to finish before the shutdown starts."));
+    }
     return false;
 }
 
@@ -3640,6 +3660,13 @@ void SchedulerProcess::queueExecutionCompleted()
         appendLogText(i18n("Post-startup queue completed successfully."));
         moduleState()->setStartupState(STARTUP_COMPLETE);
 
+        // The shutdown that waits for these tasks goes next, not a job
+        if (m_shutdownWaitsForQueue)
+        {
+            moduleState()->setupNextIteration(RUN_SHUTDOWN);
+            return;
+        }
+
         // If we just completed post-startup queue after weather recovery (not during normal startup),
         // we need to explicitly resume scheduler execution since we returned early from wakeUpScheduler()
         if (moduleState()->schedulerState() == SCHEDULER_IDLE || moduleState()->schedulerState() == SCHEDULER_PAUSED)
@@ -4473,6 +4500,7 @@ void SchedulerProcess::setWeatherStatus(ISD::Weather::Status status, bool fromSt
             newStatus == ISD::Weather::WEATHER_OK)
     {
         appendLogText(i18n("Safety has improved. Resuming operations."));
+        m_shutdownWaitsForQueue = false;
         moduleState()->setWeatherGracePeriodActive(false);
         moduleState()->setWeatherShutdownMonitoring(false);
         // Wake up on the next iteration. setupNextIteration() restarts a running iteration

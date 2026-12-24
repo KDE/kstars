@@ -271,6 +271,14 @@ class SchedulerProcess : public QObject, public ModuleLogger
         bool waitForMountMotion();
 
         /**
+         * @brief waitForRunningQueue Wait before the shutdown while the queue executor still runs other tasks,
+         * e.g. the startup tasks when a safety alert arrives. Logs once when the wait starts. The wait has no
+         * limit of its own, the timeouts of the running tasks end it.
+         * @return True if no tasks are running, false to wait.
+         */
+        bool waitForRunningQueue();
+
+        /**
          * @brief mountMotionWaitTimeout Maximum time waitForMountMotion() waits.
          * @return WEATHER_MOUNT_MOTION_WAIT_TIMEOUT_S during a weather (safety) shutdown, so that a mount that keeps
          * reporting a slew delays closing the dome only by that time, else MOUNT_MOTION_WAIT_TIMEOUT_S.
@@ -854,6 +862,8 @@ class SchedulerProcess : public QObject, public ModuleLogger
         static constexpr int WEATHER_MOUNT_MOTION_WAIT_TIMEOUT_S = 120;
         // Start of the current wait for mount motion (simulated clock), invalid if not waiting
         QDateTime m_mountMotionWaitStart;
+        // The shutdown waits for running tasks, see waitForRunningQueue()
+        bool m_shutdownWaitsForQueue { false };
         // Target of the current slew (as sent to the mount) and the tracking request for a slew that ended idle
         SkyPoint m_slewTarget;
         bool m_slewTrackingRequested { false };

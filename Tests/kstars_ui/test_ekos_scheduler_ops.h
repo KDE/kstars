@@ -123,6 +123,9 @@ class TestEkosSchedulerOps : public QObject
         // 2 minutes, and the grace period wakeup stays where it was.
         void testWeatherShutdownWaitsForMountMotion_data();
         void testWeatherShutdownWaitsForMountMotion();
+        // A weather alert while the post-startup tasks run: the pre-shutdown tasks start when those are done.
+        void testWeatherAlertDuringStartupQueue_data();
+        void testWeatherAlertDuringStartupQueue();
 
         // Weather tests with the INDI simulators are in test_ekos_scheduler_weather.
 

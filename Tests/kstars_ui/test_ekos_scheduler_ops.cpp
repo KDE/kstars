@@ -42,6 +42,7 @@
 #include "linelist.h"
 #include "mockmodules.h"
 #include "ekos/manager.h"
+#include "ekos/scheduler/taskqueue/actions/taskaction.h"
 #include "ekos/scheduler/taskqueue/queue/queuemanager.h"
 #include "ekos/scheduler/taskqueue/templatemanager.h"
 #include "Options.h"
@@ -4164,6 +4165,172 @@ void TestEkosSchedulerOps::testWeatherShutdownWaitsForMountMotion()
         QCOMPARE(schedulerLogCount(waitLog), 0);
     }
     QCOMPARE(schedulerLogCount(kMotionTimeoutLog), 0);
+}
+
+namespace
+{
+// Write an executable script that appends its name to run.log in dir, waits a second and appends "<name>-done".
+// If the name contains "fails" the script fails instead after the wait. Returns its path, empty on error.
+QString writeLoggingScript(const QTemporaryDir &dir, const QString &name)
+{
+    QFile script(dir.filePath(name + ".sh"));
+    const QString text = QString("#!/bin/sh\necho %1 >> '%2'\nsleep 1\n%3\n")
+                         .arg(name, dir.filePath("run.log"),
+                              name.contains("fails") ? QString("exit 3") :
+                              QString("echo %1-done >> '%2'").arg(name, dir.filePath("run.log")));
+    if (!script.open(QIODevice::WriteOnly) || script.write(text.toUtf8()) < 0)
+        return QString();
+    script.close();
+    if (!script.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner))
+        return QString();
+    return script.fileName();
+}
+
+// Write a queue file as the queue manager saves it, with one task per script
+bool writeStartupQueue(const QTemporaryDir &dir, const QString &fileName, const QStringList &names)
+{
+    QJsonArray items;
+    for (const auto &name : names)
+    {
+        const QString script = writeLoggingScript(dir, name);
+        if (script.isEmpty())
+            return false;
+        const QJsonObject action{{"type", "SCRIPT"}, {"script_path", script}, {"timeout", 30}, {"retries", 0},
+            {"failure_action", static_cast<int>(Ekos::TaskAction::ABORT_QUEUE)}};
+        const QJsonObject task{{"name", name}, {"template_id", "script_execute"}, {"device", ""},
+            {"actions", QJsonArray{action}}};
+        items.append(QJsonObject{{"id", name}, {"task", task}});
+    }
+    QFile file(dir.filePath(fileName));
+    return file.open(QIODevice::WriteOnly) &&
+           file.write(QJsonDocument(QJsonObject{{"version", "1.0"}, {"items", items}}).toJson()) > 0;
+}
+
+// Write a collection file (the format of a shutdown queue edited by the user) that runs the script "close"
+bool writeCloseQueue(const QTemporaryDir &dir, const QString &fileName)
+{
+    const QString script = writeLoggingScript(dir, "close");
+    const QJsonObject task{{"template_id", "script_execute"},
+        {"parameters", QJsonObject{{"script_path", script}, {"timeout", 30}}}};
+    QFile file(dir.filePath(fileName));
+    return !script.isEmpty() && file.open(QIODevice::WriteOnly) &&
+           file.write(QJsonDocument(QJsonObject{{"version", "1.0"}, {"tasks", QJsonArray{task}}}).toJson()) > 0;
+}
+
+// The scripts that ran so far
+QString scriptsRun(const QTemporaryDir &dir)
+{
+    QFile file(dir.filePath("run.log"));
+    return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()).simplified() : QString();
+}
+}
+
+void TestEkosSchedulerOps::testWeatherAlertDuringStartupQueue_data()
+{
+    QTest::addColumn<QStringList>("tasks");
+    QTest::addColumn<QString>("startupRun");
+    QTest::addColumn<int>("gracePeriodMinutes");
+    QTest::addColumn<bool>("clearWhileWaiting");
+
+    const QStringList tasks{"cool", "unpark"}, failing{"cool", "unpark-fails"};
+    const QString startupRun("cool cool-done unpark unpark-done");
+    QTest::newRow("GracePeriod") << tasks << startupRun << 60 << false;
+    QTest::newRow("IndefiniteGracePeriod") << tasks << startupRun << 0 << false;
+    QTest::newRow("ClearsWhileWaiting") << tasks << startupRun << 60 << true;
+    QTest::newRow("StartupFails") << failing << "cool cool-done unpark-fails" << 60 << false;
+}
+
+// A weather alert while the post-startup tasks run. The pre-shutdown tasks start when the startup tasks are done,
+// they run once, and no job starts before the weather is good again.
+void TestEkosSchedulerOps::testWeatherAlertDuringStartupQueue()
+{
+    QFETCH(QStringList, tasks);
+    QFETCH(QString, startupRun);
+    QFETCH(int, gracePeriodMinutes);
+    QFETCH(bool, clearWhileWaiting);
+    const QString closedRun = startupRun + " close close-done";
+
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("weather-startup")));
+    QVERIFY(writeStartupQueue(dir, "startup.json", tasks));
+    QVERIFY(writeCloseQueue(dir, "weather.json"));
+
+    auto state = scheduler->moduleState();
+    const auto preStartupURL = state->preStartupScriptURL();
+    const auto postStartupURL = state->postStartupScriptURL();
+    const auto preShutdownURL = state->preShutdownScriptURL();
+    const bool startupEnabled = Options::schedulerStartupEnabled();
+    const bool shutdownEnabled = Options::schedulerShutdownEnabled();
+    const auto restore = qScopeGuard([ = ]()
+    {
+        state->setPreStartupScriptURL(preStartupURL);
+        state->setPostStartupScriptURL(postStartupURL);
+        state->setPreShutdownScriptURL(preShutdownURL);
+        Options::setSchedulerStartupEnabled(startupEnabled);
+        Options::setSchedulerShutdownEnabled(shutdownEnabled);
+    });
+    Options::setSchedulerWeather(true);
+    Options::setSchedulerWeatherGracePeriod(gracePeriodMinutes);
+    Options::setSchedulerWeatherShutdownDelay(0);
+    connect(scheduler->process().data(), &Ekos::SchedulerProcess::newLog, this, [this](const QString & text)
+    {
+        m_schedulerLog.append(text);
+    });
+
+    GeoLocation geo(dms(-122, 10), dms(37, 26, 30), "Silicon Valley", "CA", "USA", -8);
+    SkyObject *targetObject = KStars::Instance()->data()->skyComposite()->findByName("Altair");
+    const QDateTime startUTime(QDate(2021, 6, 14), QTime(10, 10, 0), QTimeZone::utc());
+    KStarsDateTime currentUTime;
+    int sleepMs = 0;
+    startupJob(geo, startUTime, &dir, TestEkosSchedulerHelper::getSchedulerFile(targetObject, m_startupCondition,
+               m_completionCondition, {true, true, true, true}, true, true),
+               TestEkosSchedulerHelper::getDefaultEsqContent(), QDateTime(), currentUTime, sleepMs);
+    if (QTest::currentTestFailed())
+        return;
+    Options::setSchedulerStartupEnabled(true);
+    Options::setSchedulerShutdownEnabled(true);
+    state->setPreStartupScriptURL(QUrl());
+    state->setPostStartupScriptURL(QUrl::fromLocalFile(dir.filePath("startup.json")));
+    state->setPreShutdownScriptURL(QUrl::fromLocalFile(dir.filePath("weather.json")));
+
+    QVERIFY2(iterateScheduler("Wait for the startup queue", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return state->startupState() == Ekos::STARTUP_POST_DEVICES_RUNNING;
+    }), qPrintable(m_schedulerLog.join(" | ")));
+    QTRY_VERIFY_WITH_TIMEOUT(scriptsRun(dir) == "cool", 10000);
+    QVERIFY(scheduler->activeJob() != nullptr);
+    const int slews = mount->slewCount;
+
+    injectWeather(ISD::Weather::WEATHER_ALERT);
+    QTRY_VERIFY_WITH_TIMEOUT(state->weatherGracePeriodActive(), 500);
+    QCOMPARE(scriptsRun(dir), QString("cool"));
+
+    if (clearWhileWaiting)
+    {
+        // The startup goes on and the job starts, nothing is closed
+        injectWeather(ISD::Weather::WEATHER_OK);
+        QVERIFY2(iterateScheduler("Wait for the job", 2000, &sleepMs, &currentUTime, [&]() -> bool
+        {
+            return mount->slewCount != slews;
+        }), qPrintable(scriptsRun(dir) + " | " + m_schedulerLog.join(" | ")));
+        QCOMPARE(scriptsRun(dir), startupRun);
+        return;
+    }
+
+    const bool closed = iterateScheduler("Wait for the pre-shutdown tasks", 2000, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return mount->slewCount != slews || scriptsRun(dir).endsWith("close-done");
+    });
+    QVERIFY2(closed && mount->slewCount == slews && scriptsRun(dir) == closedRun,
+             qPrintable(scriptsRun(dir) + " | " + m_schedulerLog.join(" | ")));
+    QTRY_VERIFY_WITH_TIMEOUT(state->shutdownState() != Ekos::SHUTDOWN_PRE_QUEUE_RUNNING, 5000);
+    QCOMPARE(schedulerLogCount("Pre-shutdown queue completed successfully."), 1);
+
+    // The alert stays. With a grace period the next step would be its end, an hour later.
+    if (gracePeriodMinutes == 0)
+        QVERIFY(!iterateScheduler("Alert stays", 10, &sleepMs, &currentUTime, []() { return false; }));
+    QTest::qWait(1500);
+    QCOMPARE(scriptsRun(dir), closedRun);
+    QCOMPARE(mount->slewCount, slews);
 }
 
 // Expect the job to start running at startJobUTime.
