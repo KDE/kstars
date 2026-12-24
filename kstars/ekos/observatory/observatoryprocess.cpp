@@ -111,8 +111,12 @@ void ObservatoryProcess::setWeatherSource(const QString &name)
 
         m_WeatherSource = oneWeatherSource;
 
+        // The readings of the previous source do not belong to the new one, even for sensors of the same name
+        m_SensorHistory.clear();
+        m_SensorRanges.clear();
+
         connect(m_WeatherSource, &ISD::Weather::newStatus, this, &ObservatoryProcess::setWeatherStatus);
-        connect(m_WeatherSource, &ISD::Weather::newData, this, &ObservatoryProcess::newWeatherData);
+        connect(m_WeatherSource, &ISD::Weather::newData, this, &ObservatoryProcess::processWeatherData);
         connect(m_WeatherSource, &ISD::Weather::Disconnected, this, [this]()
         {
             setWeatherStatus(ISD::Weather::WEATHER_IDLE);
@@ -203,7 +207,7 @@ void ObservatoryProcess::setWeatherStatus(ISD::Weather::Status status)
 
     // update weather sensor data
     if (m_WeatherSource)
-        Q_EMIT newWeatherData(m_WeatherSource->data());
+        processWeatherData(m_WeatherSource->data());
 }
 
 void ObservatoryProcess::setWarningActions(WeatherActions actions)
@@ -311,6 +315,45 @@ void ObservatoryProcess::setStatusControl(ObservatoryStatusControl control)
     Options::setObservatoryStatusUseDome(control.useDome);
     Options::setObservatoryStatusUseShutter(control.useShutter);
     Options::setObservatoryStatusUseWeather(control.useWeather);
+}
+
+
+void ObservatoryProcess::processWeatherData(const QJsonArray &data)
+{
+    if (!data.empty())
+    {
+        const qint64 now = KStarsData::Instance()->lt().toSecsSinceEpoch();
+
+        for (const auto &oneEntry : std::as_const(data))
+        {
+            const QString label = oneEntry[QString("label")].toString();
+            const double value = oneEntry[QString("value")].toDouble();
+            const SensorRange side = value > 0 ? SensorRange::AboveZero :
+                                     (value < 0 ? SensorRange::BelowZero : SensorRange::BothSides);
+
+            if (!m_SensorHistory.contains(label))
+                m_SensorRanges[label] = side;
+            // a sensor whose readings cross 0 keeps both sides in view
+            else if (m_SensorRanges[label] != side && side != SensorRange::BothSides)
+                m_SensorRanges[label] = SensorRange::BothSides;
+
+            m_SensorHistory[label].append({now, value});
+        }
+    }
+
+    Q_EMIT newWeatherData(data);
+}
+
+void ObservatoryProcess::clearSensorHistory()
+{
+    for (auto &oneHistory : m_SensorHistory)
+    {
+        // we keep only the last one
+        if (oneHistory.size() > 1)
+            oneHistory.remove(0, oneHistory.size() - 1);
+    }
+
+    Q_EMIT sensorHistoryCleared();
 }
 
 }

@@ -4,8 +4,6 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "kstarsdata.h"
-
 #include "observatory.h"
 #include "Options.h"
 
@@ -40,6 +38,15 @@ Observatory::Observatory()
     connect(m_Process, &ObservatoryProcess::weatherSourceChanged, this, &Observatory::initWeather);
     connect(m_Process, &ObservatoryProcess::weatherSourceReady, this, &Observatory::startupWeather);
     connect(m_Process, &ObservatoryProcess::weatherSourceDisconnected, this, &Observatory::shutdownWeather);
+    connect(m_Process, &ObservatoryProcess::sensorHistoryCleared, this, [this]()
+    {
+        if (selectedSensorID.isEmpty())
+            return;
+        // the last reading kept, then the graph rebuilt from the history
+        if (!m_Process->sensorHistory(selectedSensorID).isEmpty())
+            showSensorReading(selectedSensorID);
+        selectedSensorChanged(selectedSensorID);
+    });
 
     setupUi(this);
 
@@ -86,7 +93,7 @@ Observatory::Observatory()
     connect(weatherWarningBox, &QGroupBox::clicked, m_Process, &ObservatoryProcess::setWarningActionsActive);
     connect(weatherAlertBox, &QGroupBox::clicked, m_Process, &ObservatoryProcess::setAlertActionsActive);
 
-    connect(clearGraphHistory, &QPushButton::clicked, this, &Observatory::clearSensorDataHistory);
+    connect(clearGraphHistory, &QPushButton::clicked, m_Process, &ObservatoryProcess::clearSensorHistory);
     connect(autoscaleValuesCB, &QCheckBox::clicked, [this](bool checked)
     {
         setAutoScaleValues(checked);
@@ -512,29 +519,6 @@ void Observatory::enableWeather(bool enable)
     sensorGraphs->setVisible(enable);
 }
 
-void Observatory::clearSensorDataHistory()
-{
-    std::map<QString, QVector<QCPGraphData>*>::iterator it;
-
-    for (it = sensorGraphData.begin(); it != sensorGraphData.end(); ++it)
-    {
-        QVector<QCPGraphData>* graphDataVector = it->second;
-        if (graphDataVector->size() > 0)
-        {
-            // we keep only the last one
-            QCPGraphData last = graphDataVector->last();
-            graphDataVector->clear();
-            QDateTime when = QDateTime();
-            when.setSecsSinceEpoch(static_cast<uint>(last.key));
-            updateSensorGraph(it->first, when, last.value);
-        }
-    }
-
-    // force an update to the current graph
-    if (!selectedSensorID.isEmpty())
-        selectedSensorChanged(selectedSensorID);
-}
-
 bool Observatory::addWeatherSource(ISD::Weather *device)
 {
     return m_Process->addWeatherSource(device);
@@ -624,11 +608,7 @@ void Observatory::initWeather()
     }
     sensorDataWidgets.clear();
 
-    // The readings of the previous source do not belong to the new one, even for sensors of the same name
-    for (auto &oneHistory : sensorGraphData)
-        delete oneHistory.second;
-    sensorGraphData.clear();
-    sensorRanges.clear();
+    // The process forgot the readings of the previous source
     selectedSensorID.clear();
     sensorGraphs->graph()->data()->clear();
     sensorGraphs->replot();
@@ -688,48 +668,31 @@ void Observatory::initWeatherActions(bool enabled)
 }
 
 
-void Observatory::updateSensorGraph(const QString &sensor_label, QDateTime now, double value)
+void Observatory::showSensorReading(const QString &id)
 {
-    // we assume that labels are unique and use the full label as identifier
-    QString id = sensor_label;
-
-    // lazy instantiation of the sensor data storage
-    if (sensorGraphData[id] == nullptr)
-    {
-        sensorGraphData[id] = new QVector<QCPGraphData>();
-        sensorRanges[id] = value > 0 ? 1 : (value < 0 ? -1 : 0);
-    }
-
-    // store the data
-    sensorGraphData[id]->append(QCPGraphData(static_cast<double>(now.toSecsSinceEpoch()), value));
-
-    // determine where the x axis is relatively to the value ranges, also for the sensors not shown
-    if ((sensorRanges[id] > 0 && value < 0) || (sensorRanges[id] < 0 && value > 0))
-        sensorRanges[id] = 0;
-
     // add data for the graphs we display
-    if (selectedSensorID == id)
-    {
-        // display first point in scattered style
-        if (sensorGraphData[id]->size() == 1)
-            sensorGraphs->graph()->setScatterStyle(QCPScatterStyle(QCPScatterStyle::ssCircle, QPen(Qt::black, 0), QBrush(Qt::green),
-                                                   5));
-        else
-            sensorGraphs->graph()->setScatterStyle(QCPScatterStyle(QCPScatterStyle::ssNone));
+    if (selectedSensorID != id)
+        return;
 
-        // display data point
-        sensorGraphs->graph()->addData(sensorGraphData[id]->last().key, sensorGraphData[id]->last().value);
+    const QVector<SensorReading> history = m_Process->sensorHistory(id);
 
-        refreshSensorGraph();
-    }
+    // display first point in scattered style
+    if (history.size() == 1)
+        sensorGraphs->graph()->setScatterStyle(QCPScatterStyle(QCPScatterStyle::ssCircle, QPen(Qt::black, 0), QBrush(Qt::green),
+                                               5));
+    else
+        sensorGraphs->graph()->setScatterStyle(QCPScatterStyle(QCPScatterStyle::ssNone));
+
+    // display data point
+    sensorGraphs->graph()->addData(static_cast<double>(history.last().time), history.last().value);
+
+    refreshSensorGraph();
 }
 
 void Observatory::updateSensorData(const QJsonArray &data)
 {
     if (data.empty())
         return;
-
-    QDateTime now = KStarsData::Instance()->lt();
 
     for (const auto &oneEntry : std::as_const(data))
     {
@@ -774,8 +737,8 @@ void Observatory::updateSensorData(const QJsonArray &data)
             sensorDataWidgets[id]->second->setText(QString().setNum(value, 'f', 2));
         }
 
-        // store sensor data unit if necessary
-        updateSensorGraph(label, now, value);
+        // the process has stored the reading
+        showSensorReading(label);
     }
 }
 
@@ -808,9 +771,10 @@ void Observatory::refreshSensorGraph()
     // restrict the y-Axis to the values range
     if (autoScaleValues() == false)
     {
-        if (sensorRanges[selectedSensorID] > 0)
+        const SensorRange range = m_Process->sensorRange(selectedSensorID);
+        if (range == SensorRange::AboveZero)
             sensorGraphs->yAxis->setRangeLower(0);
-        else if (sensorRanges[selectedSensorID] < 0)
+        else if (range == SensorRange::BelowZero)
             sensorGraphs->yAxis->setRangeUpper(0);
     }
 
@@ -819,14 +783,12 @@ void Observatory::refreshSensorGraph()
 
 void Observatory::selectedSensorChanged(QString id)
 {
-    QVector<QCPGraphData> *data = sensorGraphData[id];
-
-    if (data != nullptr)
+    if (m_Process->hasSensorHistory(id))
     {
         // copy the graph data to the graph container
         QCPGraphDataContainer *container = new QCPGraphDataContainer();
-        for (QVector<QCPGraphData>::iterator it = data->begin(); it != data->end(); ++it)
-            container->add(QCPGraphData(it->key, it->value));
+        for (const auto &oneReading : m_Process->sensorHistory(id))
+            container->add(QCPGraphData(static_cast<double>(oneReading.time), oneReading.value));
 
         sensorGraphs->graph()->setData(QSharedPointer<QCPGraphDataContainer>(container));
         selectedSensorID = id;

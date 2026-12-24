@@ -12,10 +12,12 @@
 
 #include <QJsonArray>
 #include <QList>
+#include <QMap>
 #include <QObject>
 #include <QSharedPointer>
 #include <QStringList>
 #include <QTimer>
+#include <QVector>
 
 class TestObservatory;
 
@@ -25,6 +27,22 @@ namespace Ekos
 struct ObservatoryStatusControl
 {
     bool useDome {false}, useShutter {false}, useWeather {false};
+};
+
+// One reading of a weather sensor
+struct SensorReading
+{
+    // seconds since the epoch
+    qint64 time;
+    double value;
+};
+
+// On which side of 0 the readings of a sensor have been
+enum class SensorRange
+{
+    BelowZero,
+    BothSides,
+    AboveZero
 };
 
 struct WeatherActions
@@ -155,6 +173,34 @@ class ObservatoryProcess : public QObject
             m_Dome = device;
         }
 
+        // Sensor readings of the weather source in use
+
+        /**
+         * @brief Whether the sensor of this label has sent a reading since the weather source was chosen
+         */
+        bool hasSensorHistory(const QString &sensor) const
+        {
+            return m_SensorHistory.contains(sensor);
+        }
+        /**
+         * @brief The readings of the sensor of this label, oldest first
+         */
+        QVector<SensorReading> sensorHistory(const QString &sensor) const
+        {
+            return m_SensorHistory.value(sensor);
+        }
+        /**
+         * @brief On which side of 0 the readings of the sensor have been. BothSides for a sensor without readings.
+         */
+        SensorRange sensorRange(const QString &sensor) const
+        {
+            return m_SensorRanges.value(sensor, SensorRange::BothSides);
+        }
+        /**
+         * @brief Forget all readings but the last of each sensor
+         */
+        void clearSensorHistory();
+
         /**
          * @brief Forget a device that has gone. If it is the weather source in use, the next one listed takes over,
          * or the one before it if it was the last. The saved default source does not change.
@@ -165,8 +211,11 @@ class ObservatoryProcess : public QObject
         // A new log entry, or an empty text when the log was cleared
         Q_SCRIPTABLE void newLog(const QString &text);
         Q_SCRIPTABLE void newStatus(ISD::Weather::Status status);
-        // The readings of the weather source in use: when they change, and again with each status it reports
+        // The readings of the weather source in use: when they change, and again with each status it reports. They
+        // are in the sensor history by then.
         void newWeatherData(const QJsonArray &data);
+        // All readings but the last of each sensor are forgotten
+        void sensorHistoryCleared();
 
         void weatherSourceAdded(const QString &name);
         void weatherSourceRemoved(const QString &name);
@@ -182,6 +231,8 @@ class ObservatoryProcess : public QObject
         friend class ::TestObservatory;
 
         void setWeatherStatus(ISD::Weather::Status status);
+        // Adds the readings to the sensor history and passes them on
+        void processWeatherData(const QJsonArray &data);
         void startWarningTimer();
         void startAlertTimer();
         void execute(WeatherActions actions);
@@ -192,6 +243,10 @@ class ObservatoryProcess : public QObject
         ISD::Weather *m_WeatherSource {nullptr};
         QList<ISD::Weather *> m_WeatherSources;
         ISD::Weather::Status m_WeatherStatus { ISD::Weather::WEATHER_IDLE };
+
+        // sensor label -> readings, oldest first; the labels are assumed to be unique
+        QMap<QString, QVector<SensorReading>> m_SensorHistory;
+        QMap<QString, SensorRange> m_SensorRanges;
 
         ISD::Dome *m_Dome {nullptr};
 

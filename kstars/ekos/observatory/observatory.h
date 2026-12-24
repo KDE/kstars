@@ -101,12 +101,6 @@ class Observatory : public QWidget, public Ui::Observatory
         QGridLayout* sensorDataBoxLayout;
         // map id -> (label, widget)
         std::map<QString, QPair<QAbstractButton*, QLineEdit*>*> sensorDataWidgets = {};
-        // map id -> graph key x value vector
-        std::map<QString, QVector<QCPGraphData>*> sensorGraphData = {};
-
-        // map id -> range (+1: values only > 0, 0: values > 0 and < 0; -1: values < 0)
-        std::map<QString, int> sensorRanges = {};
-
         // selected sensor for graph display
         QString selectedSensorID;
 
@@ -118,10 +112,8 @@ class Observatory : public QWidget, public Ui::Observatory
 
         void initSensorGraphs();
         void updateSensorData(const QJsonArray &data);
-        void updateSensorGraph(const QString &sensor_label, QDateTime now, double value);
-
-        // hold all sensor data received from the weather station
-        QJsonArray m_WeatherData;
+        // Draws the newest reading of the sensor, if it is the one shown
+        void showSensorReading(const QString &id);
 
         /**
          * @brief Flag whether the X axis should be visible in the sensor graph
@@ -142,7 +134,6 @@ class Observatory : public QWidget, public Ui::Observatory
 
         void initWeather();
         void enableWeather(bool enable);
-        void clearSensorDataHistory();
         void startupWeather();
         void shutdownWeather();
         // Shows the weather status
