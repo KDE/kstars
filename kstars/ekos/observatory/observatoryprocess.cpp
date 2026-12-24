@@ -146,7 +146,7 @@ void ObservatoryProcess::removeDevice(const QSharedPointer<ISD::GenericDevice> &
     auto name = deviceRemoved->getDeviceName();
 
     if (m_Dome && m_Dome->getDeviceName() == name)
-        m_Dome = nullptr;
+        setDome(nullptr);
 
     const bool inUse = m_WeatherSource && m_WeatherSource->getDeviceName() == name;
     if (inUse)
@@ -354,6 +354,198 @@ void ObservatoryProcess::clearSensorHistory()
     }
 
     Q_EMIT sensorHistoryCleared();
+}
+
+
+bool ObservatoryProcess::setDome(ISD::Dome *device)
+{
+    if (m_Dome == device)
+        return false;
+
+    if (m_Dome)
+        m_Dome->disconnect(this);
+
+    m_Dome = device;
+
+    if (m_Dome == nullptr)
+    {
+        m_DomeDisconnected = true;
+        Q_EMIT domeDisconnected();
+        return true;
+    }
+
+    m_DomeDisconnected = false;
+
+    // A driver defines its properties again only after it reports the connection, and ISD::Dome forgets that the
+    // dome can park when it disconnects. Once the dome is ready, its controls can be shown as when it was set.
+    connect(m_Dome, &ISD::Dome::ready, this, [this]()
+    {
+        if (!m_DomeDisconnected)
+            return;
+
+        m_DomeDisconnected = false;
+        Q_EMIT domeReady();
+        logDomeState();
+    });
+    connect(m_Dome, &ISD::Dome::Disconnected, this, [this]()
+    {
+        m_DomeDisconnected = true;
+        Q_EMIT domeDisconnected();
+    });
+
+    connect(m_Dome, &ISD::Dome::newStatus, this, [this](ISD::Dome::Status status)
+    {
+        qCDebug(KSTARS_EKOS_OBSERVATORY) << "Setting dome status to " << status;
+        Q_EMIT newDomeStatus(status);
+        logDomeStatus(status);
+    });
+    connect(m_Dome, &ISD::Dome::newParkStatus, this, [this](ISD::ParkStatus status)
+    {
+        qCDebug(KSTARS_EKOS_OBSERVATORY) << "Setting dome park status to " << status;
+        Q_EMIT newDomeParkStatus(status);
+        logDomeParkStatus(status);
+    });
+    connect(m_Dome, &ISD::Dome::newShutterStatus, this, [this](ISD::Dome::ShutterStatus status)
+    {
+        qCDebug(KSTARS_EKOS_OBSERVATORY) << "Setting shutter status to " << status;
+        Q_EMIT newShutterStatus(status);
+        logShutterStatus(status);
+    });
+    connect(m_Dome, &ISD::Dome::positionChanged, this, &ObservatoryProcess::domePositionChanged);
+    connect(m_Dome, &ISD::Dome::newAutoSyncStatus, this, &ObservatoryProcess::domeAutoSyncChanged);
+
+    Q_EMIT domeReady();
+    logDomeState();
+
+    return true;
+}
+
+void ObservatoryProcess::setDomePosition(double azimuth)
+{
+    if (m_Dome)
+        m_Dome->setPosition(azimuth);
+}
+
+void ObservatoryProcess::setDomeRelativePosition(double degrees)
+{
+    if (m_Dome)
+        m_Dome->setRelativePosition(degrees);
+}
+
+void ObservatoryProcess::moveDome(ISD::Dome::DomeDirection direction, ISD::Dome::DomeMotionCommand command)
+{
+    if (m_Dome)
+        m_Dome->moveDome(direction, command);
+}
+
+void ObservatoryProcess::abortDome()
+{
+    if (m_Dome)
+        m_Dome->abort();
+}
+
+void ObservatoryProcess::parkDome()
+{
+    if (m_Dome && m_Dome->canPark())
+        m_Dome->park();
+}
+
+void ObservatoryProcess::unparkDome()
+{
+    if (m_Dome && m_Dome->canPark())
+        m_Dome->unpark();
+}
+
+void ObservatoryProcess::openShutter()
+{
+    if (m_Dome && m_Dome->hasShutter())
+        m_Dome->openShutter();
+}
+
+void ObservatoryProcess::closeShutter()
+{
+    if (m_Dome && m_Dome->hasShutter())
+        m_Dome->closeShutter();
+}
+
+bool ObservatoryProcess::setAutoSync(bool enabled)
+{
+    if (m_Dome == nullptr || m_Dome->isRolloffRoof())
+        return false;
+
+    m_Dome->setAutoSync(enabled);
+    return true;
+}
+
+QString ObservatoryProcess::domeName() const
+{
+    return m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome");
+}
+
+void ObservatoryProcess::logDomeState()
+{
+    if (m_Dome->hasShutter())
+        logShutterStatus(m_Dome->shutterStatus());
+    logDomeParkStatus(m_Dome->parkStatus());
+}
+
+void ObservatoryProcess::logDomeStatus(ISD::Dome::Status status)
+{
+    switch (status)
+    {
+        case ISD::Dome::DOME_ERROR:
+            appendLogText(i18n("%1 error. See INDI log for details.", domeName()));
+            break;
+        case ISD::Dome::DOME_IDLE:
+            appendLogText(i18n("%1 is idle.", domeName()));
+            break;
+        case ISD::Dome::DOME_MOVING_CW:
+            appendLogText(m_Dome->isRolloffRoof() ? i18n("Rolloff roof opening...") : i18n("Dome is moving clockwise..."));
+            break;
+        case ISD::Dome::DOME_MOVING_CCW:
+            appendLogText(m_Dome->isRolloffRoof() ? i18n("Rolloff roof is closing...") :
+                          i18n("Dome is moving counter clockwise..."));
+            break;
+        case ISD::Dome::DOME_PARKED:
+            appendLogText(i18n("%1 is parked.", domeName()));
+            break;
+        case ISD::Dome::DOME_PARKING:
+            appendLogText(i18n("%1 is parking...", domeName()));
+            break;
+        case ISD::Dome::DOME_UNPARKING:
+            appendLogText(i18n("%1 is unparking...", domeName()));
+            break;
+        case ISD::Dome::DOME_TRACKING:
+            appendLogText(i18n("%1 is tracking.", domeName()));
+            break;
+    }
+}
+
+void ObservatoryProcess::logDomeParkStatus(ISD::ParkStatus status)
+{
+    if (status == ISD::PARK_ERROR)
+        appendLogText(i18n("%1 parking or unparking failed. See INDI log for details.", domeName()));
+}
+
+void ObservatoryProcess::logShutterStatus(ISD::Dome::ShutterStatus status)
+{
+    switch (status)
+    {
+        case ISD::Dome::SHUTTER_OPEN:
+            appendLogText(i18n("Shutter is open."));
+            break;
+        case ISD::Dome::SHUTTER_OPENING:
+            appendLogText(i18n("Shutter is opening..."));
+            break;
+        case ISD::Dome::SHUTTER_CLOSED:
+            appendLogText(i18n("Shutter is closed."));
+            break;
+        case ISD::Dome::SHUTTER_CLOSING:
+            appendLogText(i18n("Shutter is closing..."));
+            break;
+        default:
+            break;
+    }
 }
 
 }

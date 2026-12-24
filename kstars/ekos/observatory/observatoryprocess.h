@@ -165,13 +165,35 @@ class ObservatoryProcess : public QObject
          */
         void setStatusControl(ObservatoryStatusControl control);
 
+        // Dome
+
         /**
-         * @brief The dome the weather actions park and close
+         * @brief Use this dome. Passing nullptr forgets the dome, as removing it does.
+         * @return false if it is the dome in use already
          */
-        void setDome(ISD::Dome *device)
+        bool setDome(ISD::Dome *device);
+        /**
+         * @brief The dome in use, for reading its capabilities and state. Commands go through the methods below.
+         */
+        ISD::Dome *dome() const
         {
-            m_Dome = device;
+            return m_Dome;
         }
+
+        // Dome commands. Each does nothing without a dome, or for a dome that cannot do it.
+        void setDomePosition(double azimuth);
+        void setDomeRelativePosition(double degrees);
+        void moveDome(ISD::Dome::DomeDirection direction, ISD::Dome::DomeMotionCommand command);
+        void abortDome();
+        void parkDome();
+        void unparkDome();
+        void openShutter();
+        void closeShutter();
+        /**
+         * @brief Switch slaving to the mount on or off, for a dome that is not a roll-off roof
+         * @return whether the command was sent
+         */
+        bool setAutoSync(bool enabled);
 
         // Sensor readings of the weather source in use
 
@@ -217,6 +239,18 @@ class ObservatoryProcess : public QObject
         // All readings but the last of each sensor are forgotten
         void sensorHistoryCleared();
 
+        // The dome was set, or connected again and its properties are known: its capabilities and state can be shown.
+        // It is in use when this is emitted.
+        void domeReady();
+        // The dome in use disconnected, or was removed
+        void domeDisconnected();
+        // What the dome in use reports
+        void newDomeStatus(ISD::Dome::Status status);
+        void newDomeParkStatus(ISD::ParkStatus status);
+        void newShutterStatus(ISD::Dome::ShutterStatus status);
+        void domePositionChanged(double azimuth);
+        void domeAutoSyncChanged(bool enabled);
+
         void weatherSourceAdded(const QString &name);
         void weatherSourceRemoved(const QString &name);
         // Another weather source is in use. Its status follows.
@@ -237,6 +271,14 @@ class ObservatoryProcess : public QObject
         void startAlertTimer();
         void execute(WeatherActions actions);
 
+        // Logs the dome's shutter and park state, as it is when the dome is ready
+        void logDomeState();
+        void logDomeStatus(ISD::Dome::Status status);
+        void logDomeParkStatus(ISD::ParkStatus status);
+        void logShutterStatus(ISD::Dome::ShutterStatus status);
+        // "Dome" or "Rolloff roof"
+        QString domeName() const;
+
         // Newest entry first
         QStringList m_LogText;
 
@@ -249,6 +291,8 @@ class ObservatoryProcess : public QObject
         QMap<QString, SensorRange> m_SensorRanges;
 
         ISD::Dome *m_Dome {nullptr};
+        // The dome disconnected, and waits to be ready again
+        bool m_DomeDisconnected {false};
 
         ObservatoryStatusControl m_StatusControl;
 

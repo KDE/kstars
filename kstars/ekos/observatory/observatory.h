@@ -75,14 +75,10 @@ class Observatory : public QWidget, public Ui::Observatory
         void enableMotionControl(bool enabled);
 
         // slaving control
-        void enableAutoSync(bool enabled);
         void showAutoSync(bool enabled);
 
         // The observatory's logic, shown and controlled by this panel
         ObservatoryProcess *m_Process {nullptr};
-
-        // Logging
-        void appendLogText(const QString &);
 
         // timer for refreshing the observatory status
         QTimer weatherStatusTimer;
@@ -156,8 +152,6 @@ class Observatory : public QWidget, public Ui::Observatory
         void domeAzimuthChanged(double position);
 
         void shutdownDome();
-        void startupDome();
-        void connectDomeSignals();
         // Shows the dome controls as the dome's capabilities and state are now
         void initDomeControls();
         void connectDomeButtons();
@@ -171,9 +165,11 @@ class Observatory : public QWidget, public Ui::Observatory
         QString getAlertActionsStatus();
 
     private:
-        ISD::Dome *m_Dome {nullptr};
-        // The dome disconnected, and its controls wait for it to be ready again
-        bool m_DomeDisconnected {false};
+        // The dome in use, for reading its capabilities and state
+        ISD::Dome *dome() const
+        {
+            return m_Process->dome();
+        }
 
         bool m_autoScaleValues;
 };

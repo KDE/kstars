@@ -38,6 +38,13 @@ Observatory::Observatory()
     connect(m_Process, &ObservatoryProcess::weatherSourceChanged, this, &Observatory::initWeather);
     connect(m_Process, &ObservatoryProcess::weatherSourceReady, this, &Observatory::startupWeather);
     connect(m_Process, &ObservatoryProcess::weatherSourceDisconnected, this, &Observatory::shutdownWeather);
+    connect(m_Process, &ObservatoryProcess::domeReady, this, &Observatory::initDomeControls);
+    connect(m_Process, &ObservatoryProcess::domeDisconnected, this, &Observatory::shutdownDome);
+    connect(m_Process, &ObservatoryProcess::newDomeStatus, this, &Observatory::setDomeStatus);
+    connect(m_Process, &ObservatoryProcess::newDomeParkStatus, this, &Observatory::setDomeParkStatus);
+    connect(m_Process, &ObservatoryProcess::newShutterStatus, this, &Observatory::setShutterStatus);
+    connect(m_Process, &ObservatoryProcess::domePositionChanged, this, &Observatory::domeAzimuthChanged);
+    connect(m_Process, &ObservatoryProcess::domeAutoSyncChanged, this, &Observatory::showAutoSync);
     connect(m_Process, &ObservatoryProcess::sensorHistoryCleared, this, [this]()
     {
         if (selectedSensorID.isEmpty())
@@ -112,36 +119,14 @@ Observatory::Observatory()
 
 bool Observatory::setDome(ISD::Dome *device)
 {
-    if (m_Dome == device)
-        return false;
-
-    if (m_Dome)
-        m_Dome->disconnect(this);
-
-    m_Dome = device;
-    m_DomeDisconnected = false;
-    m_Process->setDome(device);
-
-    // No dome: forget it, as when it is removed
-    if (!m_Dome)
-    {
-        shutdownDome();
-        return true;
-    }
-
-    // Connect signals
-    connectDomeSignals();
-
-    initDomeControls();
-
-    return true;
+    return m_Process->setDome(device);
 }
 
 void Observatory::initDomeControls()
 {
     domeBox->setEnabled(true);
 
-    if (m_Dome->canPark())
+    if (dome()->canPark())
     {
         domePark->setEnabled(true);
         domeUnpark->setEnabled(true);
@@ -154,7 +139,7 @@ void Observatory::initDomeControls()
 
     enableMotionControl(true);
 
-    if (m_Dome->isRolloffRoof())
+    if (dome()->isRolloffRoof())
     {
         SlavingBox->setVisible(false);
         domeAzimuthPosition->setText(i18nc("Not Applicable", "N/A"));
@@ -162,20 +147,20 @@ void Observatory::initDomeControls()
     else
     {
         // initialize the dome motion controls
-        domeAzimuthChanged(m_Dome->position());
+        domeAzimuthChanged(dome()->position());
 
         // slaving
-        showAutoSync(m_Dome->isAutoSync());
+        showAutoSync(dome()->isAutoSync());
     }
 
     // shutter handling
-    if (m_Dome->hasShutter())
+    if (dome()->hasShutter())
     {
         shutterBox->setVisible(true);
         shutterBox->setEnabled(true);
         shutterClosed->setEnabled(true);
         shutterOpen->setEnabled(true);
-        setShutterStatus(m_Dome->shutterStatus());
+        setShutterStatus(dome()->shutterStatus());
         useShutterCB->setVisible(true);
     }
     else
@@ -193,16 +178,14 @@ void Observatory::initDomeControls()
     statusDefinitionBox->setEnabled(true);
 
     // update the dome parking status
-    setDomeParkStatus(m_Dome->parkStatus());
+    setDomeParkStatus(dome()->parkStatus());
 
     // enable the UI controls for dome weather actions
-    initWeatherActions(m_Dome && m_Process->weatherSource());
+    initWeatherActions(dome() && m_Process->weatherSource());
 }
 
 void Observatory::shutdownDome()
 {
-    m_DomeDisconnected = true;
-
     shutterBox->setEnabled(false);
     shutterBox->setVisible(false);
     domePark->setEnabled(false);
@@ -210,43 +193,10 @@ void Observatory::shutdownDome()
     shutterClosed->setEnabled(false);
     shutterOpen->setEnabled(false);
 
-    if (m_Dome)
-        disconnect(m_Dome);
-
     // disable the UI controls for dome weather actions
     initWeatherActions(false);
     statusDefinitionBox->setVisible(false);
     domeBox->setEnabled(false);
-}
-
-void Observatory::startupDome()
-{
-    // A driver defines its properties again only after it reports the connection, and ISD::Dome forgets that the
-    // dome can park when it disconnects. Once the dome is ready, the controls can be shown as setDome() shows them.
-    if (m_Dome == nullptr || !m_DomeDisconnected)
-        return;
-
-    m_DomeDisconnected = false;
-    initDomeControls();
-}
-
-void Observatory::connectDomeSignals()
-{
-    if (!m_Dome)
-        return;
-
-    // Disconnect first to avoid duplicate connections if called multiple times
-    disconnect(m_Dome, nullptr, this, nullptr);
-
-    // The properties of a dome that connects again are only known once it is ready
-    connect(m_Dome, &ISD::Dome::ready, this, &Ekos::Observatory::startupDome);
-    connect(m_Dome, &ISD::Dome::Disconnected, this, &Ekos::Observatory::shutdownDome);
-
-    connect(m_Dome, &ISD::Dome::newStatus, this, &Ekos::Observatory::setDomeStatus);
-    connect(m_Dome, &ISD::Dome::newParkStatus, this, &Ekos::Observatory::setDomeParkStatus);
-    connect(m_Dome, &ISD::Dome::newShutterStatus, this, &Ekos::Observatory::setShutterStatus);
-    connect(m_Dome, &ISD::Dome::positionChanged, this, &Ekos::Observatory::domeAzimuthChanged);
-    connect(m_Dome, &ISD::Dome::newAutoSyncStatus, this, &Ekos::Observatory::showAutoSync);
 }
 
 void Observatory::connectDomeButtons()
@@ -257,80 +207,52 @@ void Observatory::connectDomeButtons()
     // motion controls
     connect(motionMoveAbsButton, &QPushButton::clicked, this, [this]()
     {
-        if (m_Dome)
-            m_Dome->setPosition(absoluteMotionSB->value());
+        m_Process->setDomePosition(absoluteMotionSB->value());
     });
     connect(motionMoveRelButton, &QPushButton::clicked, this, [this]()
     {
-        if (m_Dome)
-            m_Dome->setRelativePosition(relativeMotionSB->value());
+        m_Process->setDomeRelativePosition(relativeMotionSB->value());
     });
 
     // abort button
-    connect(motionAbortButton, &QPushButton::clicked, this, [this]()
-    {
-        if (m_Dome)
-            m_Dome->abort();
-    });
+    connect(motionAbortButton, &QPushButton::clicked, m_Process, &ObservatoryProcess::abortDome);
 
     // dome motion buttons
     connect(motionCWButton, &QPushButton::clicked, this, [this](bool checked)
     {
-        if (m_Dome)
-            m_Dome->moveDome(ISD::Dome::DOME_CW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
+        m_Process->moveDome(ISD::Dome::DOME_CW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
     });
     connect(motionCCWButton, &QPushButton::clicked, this, [this](bool checked)
     {
-        if (m_Dome)
-            m_Dome->moveDome(ISD::Dome::DOME_CCW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
+        m_Process->moveDome(ISD::Dome::DOME_CCW, checked ? ISD::Dome::MOTION_START : ISD::Dome::MOTION_STOP);
     });
 
     // Park/Unpark buttons
-    connect(domePark, &QPushButton::clicked, this, [this]()
-    {
-        if (m_Dome && m_Dome->canPark())
-            m_Dome->park();
-    });
-    connect(domeUnpark, &QPushButton::clicked, this, [this]()
-    {
-        if (m_Dome && m_Dome->canPark())
-            m_Dome->unpark();
-    });
+    connect(domePark, &QPushButton::clicked, m_Process, &ObservatoryProcess::parkDome);
+    connect(domeUnpark, &QPushButton::clicked, m_Process, &ObservatoryProcess::unparkDome);
 
     // Slaving buttons (only if not rolloff)
     connect(slavingEnableButton, &QPushButton::clicked, this, [this]()
     {
-        if (m_Dome && !m_Dome->isRolloffRoof())
-            enableAutoSync(true);
+        if (m_Process->setAutoSync(true))
+            showAutoSync(true);
     });
     connect(slavingDisableButton, &QPushButton::clicked, this, [this]()
     {
-        if (m_Dome && !m_Dome->isRolloffRoof())
-            enableAutoSync(false);
+        if (m_Process->setAutoSync(false))
+            showAutoSync(false);
     });
 
     // Shutter buttons (only if has shutter)
-    connect(shutterOpen, &QPushButton::clicked, this, [this]()
-    {
-        if (m_Dome && m_Dome->hasShutter())
-            m_Dome->openShutter();
-    });
-    connect(shutterClosed, &QPushButton::clicked, this, [this]()
-    {
-        if (m_Dome && m_Dome->hasShutter())
-            m_Dome->closeShutter();
-    });
+    connect(shutterOpen, &QPushButton::clicked, m_Process, &ObservatoryProcess::openShutter);
+    connect(shutterClosed, &QPushButton::clicked, m_Process, &ObservatoryProcess::closeShutter);
 }
 
 void Observatory::setDomeStatus(ISD::Dome::Status status)
 {
-    qCDebug(KSTARS_EKOS_OBSERVATORY) << "Setting dome status to " << status;
-
     switch (status)
     {
         case ISD::Dome::DOME_ERROR:
-            appendLogText(i18n("%1 error. See INDI log for details.",
-                               m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             motionCWButton->setChecked(false);
             motionCCWButton->setChecked(false);
             break;
@@ -340,8 +262,6 @@ void Observatory::setDomeStatus(ISD::Dome::Status status)
             motionCWButton->setEnabled(true);
             motionCCWButton->setChecked(false);
             motionCCWButton->setEnabled(true);
-
-            appendLogText(i18n("%1 is idle.", m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             break;
 
         case ISD::Dome::DOME_MOVING_CW:
@@ -349,15 +269,10 @@ void Observatory::setDomeStatus(ISD::Dome::Status status)
             motionCWButton->setEnabled(false);
             motionCCWButton->setChecked(false);
             motionCCWButton->setEnabled(true);
-            if (m_Dome->isRolloffRoof())
+            if (dome()->isRolloffRoof())
             {
                 domeAzimuthPosition->setText(i18n("Opening"));
                 toggleButtons(domeUnpark, i18n("Unparking"), domePark, i18n("Park"));
-                appendLogText(i18n("Rolloff roof opening..."));
-            }
-            else
-            {
-                appendLogText(i18n("Dome is moving clockwise..."));
             }
             break;
 
@@ -366,52 +281,41 @@ void Observatory::setDomeStatus(ISD::Dome::Status status)
             motionCWButton->setEnabled(true);
             motionCCWButton->setChecked(true);
             motionCCWButton->setEnabled(false);
-            if (m_Dome->isRolloffRoof())
+            if (dome()->isRolloffRoof())
             {
                 domeAzimuthPosition->setText(i18n("Closing"));
                 toggleButtons(domePark, i18n("Parking"), domeUnpark, i18n("Unpark"));
-                appendLogText(i18n("Rolloff roof is closing..."));
-            }
-            else
-            {
-                appendLogText(i18n("Dome is moving counter clockwise..."));
             }
             break;
 
         case ISD::Dome::DOME_PARKED:
             setDomeParkStatus(ISD::PARK_PARKED);
-
-            appendLogText(i18n("%1 is parked.", m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             break;
 
         case ISD::Dome::DOME_PARKING:
             toggleButtons(domePark, i18n("Parking"), domeUnpark, i18n("Unpark"));
             motionCWButton->setEnabled(true);
 
-            if (m_Dome->isRolloffRoof())
+            if (dome()->isRolloffRoof())
                 domeAzimuthPosition->setText(i18n("Closing"));
             else
                 enableMotionControl(false);
 
             motionCWButton->setChecked(false);
             motionCCWButton->setChecked(true);
-
-            appendLogText(i18n("%1 is parking...", m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             break;
 
         case ISD::Dome::DOME_UNPARKING:
             toggleButtons(domeUnpark, i18n("Unparking"), domePark, i18n("Park"));
             motionCCWButton->setEnabled(true);
 
-            if (m_Dome->isRolloffRoof())
+            if (dome()->isRolloffRoof())
                 domeAzimuthPosition->setText(i18n("Opening"));
             else
                 enableMotionControl(false);
 
             motionCWButton->setChecked(true);
             motionCCWButton->setChecked(false);
-
-            appendLogText(i18n("%1 is unparking...", m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             break;
 
         case ISD::Dome::DOME_TRACKING:
@@ -420,14 +324,12 @@ void Observatory::setDomeStatus(ISD::Dome::Status status)
             motionCWButton->setEnabled(true);
             motionCWButton->setChecked(false);
             motionCCWButton->setChecked(false);
-            appendLogText(i18n("%1 is tracking.", m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             break;
     }
 }
 
 void Observatory::setDomeParkStatus(ISD::ParkStatus status)
 {
-    qCDebug(KSTARS_EKOS_OBSERVATORY) << "Setting dome park status to " << status;
     switch (status)
     {
         case ISD::PARK_UNPARKED:
@@ -437,7 +339,7 @@ void Observatory::setDomeParkStatus(ISD::ParkStatus status)
             motionCWButton->setEnabled(true);
             motionCCWButton->setChecked(false);
 
-            if (m_Dome->isRolloffRoof())
+            if (dome()->isRolloffRoof())
                 domeAzimuthPosition->setText(i18nc("Rolloff roof state", "Open"));
             else
                 enableMotionControl(true);
@@ -450,7 +352,7 @@ void Observatory::setDomeParkStatus(ISD::ParkStatus status)
             motionCCWButton->setChecked(false);
             motionCCWButton->setEnabled(false);
 
-            if (m_Dome->isRolloffRoof())
+            if (dome()->isRolloffRoof())
                 domeAzimuthPosition->setText(i18n("Closed"));
             else
                 enableMotionControl(false);
@@ -463,13 +365,10 @@ void Observatory::setDomeParkStatus(ISD::ParkStatus status)
             motionCWButton->setChecked(false);
             motionCCWButton->setChecked(false);
 
-            if (m_Dome->isRolloffRoof())
+            if (dome()->isRolloffRoof())
                 // the roof may have stopped part-way
                 domeAzimuthPosition->setText(i18nc("Rolloff roof state", "Unknown"));
             enableMotionControl(true);
-
-            appendLogText(i18n("%1 parking or unparking failed. See INDI log for details.",
-                               m_Dome->isRolloffRoof() ? i18n("Rolloff roof") : i18n("Dome")));
             break;
 
         default:
@@ -480,29 +379,23 @@ void Observatory::setDomeParkStatus(ISD::ParkStatus status)
 
 void Observatory::setShutterStatus(ISD::Dome::ShutterStatus status)
 {
-    qCDebug(KSTARS_EKOS_OBSERVATORY) << "Setting shutter status to " << status;
-
     switch (status)
     {
         case ISD::Dome::SHUTTER_OPEN:
             buttonPressed(shutterOpen, i18n("Opened"));
             activateButton(shutterClosed, i18n("Close"));
-            appendLogText(i18n("Shutter is open."));
             break;
 
         case ISD::Dome::SHUTTER_OPENING:
             toggleButtons(shutterOpen, i18n("Opening"), shutterClosed, i18n("Close"));
-            appendLogText(i18n("Shutter is opening..."));
             break;
 
         case ISD::Dome::SHUTTER_CLOSED:
             buttonPressed(shutterClosed, i18n("Closed"));
             activateButton(shutterOpen, i18nc("Shutter action", "Open"));
-            appendLogText(i18n("Shutter is closed."));
             break;
         case ISD::Dome::SHUTTER_CLOSING:
             toggleButtons(shutterClosed, i18n("Closing"), shutterOpen, i18nc("Shutter action", "Open"));
-            appendLogText(i18n("Shutter is closing..."));
             break;
         default:
             break;
@@ -529,7 +422,7 @@ void Observatory::enableMotionControl(bool enabled)
     MotionBox->setEnabled(enabled);
 
     // absolute motion controls
-    if (m_Dome->canAbsoluteMove())
+    if (dome()->canAbsoluteMove())
     {
         motionMoveAbsButton->setEnabled(enabled);
         absoluteMotionSB->setEnabled(enabled);
@@ -541,7 +434,7 @@ void Observatory::enableMotionControl(bool enabled)
     }
 
     // relative motion controls
-    if (m_Dome->canRelativeMove())
+    if (dome()->canRelativeMove())
     {
         motionMoveRelButton->setEnabled(enabled);
         relativeMotionSB->setEnabled(enabled);
@@ -557,7 +450,7 @@ void Observatory::enableMotionControl(bool enabled)
     }
 
     // special case for rolloff roofs
-    if (m_Dome->isRolloffRoof())
+    if (dome()->isRolloffRoof())
     {
         motionCWButton->setText(i18nc("Rolloff roof action", "Open"));
         motionCWButton->setToolTip(QString());
@@ -569,17 +462,6 @@ void Observatory::enableMotionControl(bool enabled)
         motionMoveRelButton->setVisible(false);
         absoluteMotionSB->setVisible(false);
         relativeMotionSB->setVisible(false);
-    }
-}
-
-void Observatory::enableAutoSync(bool enabled)
-{
-    if (m_Dome == nullptr)
-        showAutoSync(false);
-    else
-    {
-        m_Dome->setAutoSync(enabled);
-        showAutoSync(enabled);
     }
 }
 
@@ -638,7 +520,7 @@ void Observatory::shutdownWeather()
 
 void Observatory::initWeatherActions(bool enabled)
 {
-    if (enabled && m_Dome != nullptr && m_Dome->isConnected())
+    if (enabled && dome() != nullptr && dome()->isConnected())
     {
         // make the entire box visible
         weatherActionsBox->setVisible(true);
@@ -649,7 +531,7 @@ void Observatory::initWeatherActions(bool enabled)
         weatherWarningDomeCB->setEnabled(true);
 
         // only domes with shutters need shutter action controls
-        if (m_Dome->hasShutter())
+        if (dome()->hasShutter())
         {
             weatherAlertShutterCB->setEnabled(true);
             weatherWarningShutterCB->setEnabled(true);
@@ -913,12 +795,12 @@ void Observatory::domeAzimuthChanged(double position)
 
 void Observatory::setWarningActions(WeatherActions actions)
 {
-    if (m_Dome != nullptr)
+    if (dome() != nullptr)
         weatherWarningDomeCB->setChecked(actions.parkDome);
     else
         weatherWarningDomeCB->setChecked(actions.parkDome);
 
-    if (m_Dome != nullptr && m_Dome->hasShutter())
+    if (dome() != nullptr && dome()->hasShutter())
         weatherWarningShutterCB->setChecked(actions.closeShutter);
     else
         weatherWarningShutterCB->setChecked(actions.closeShutter);
@@ -977,11 +859,6 @@ void Observatory::statusControlSettingsChanged()
 }
 
 
-void Observatory::appendLogText(const QString &text)
-{
-    m_Process->appendLogText(text);
-}
-
 void Observatory::clearLog()
 {
     m_Process->clearLog();
@@ -1013,18 +890,6 @@ QString Observatory::getAlertActionsStatus()
 
 void Observatory::removeDevice(const QSharedPointer<ISD::GenericDevice> &deviceRemoved)
 {
-    auto name = deviceRemoved->getDeviceName();
-
-    // Check in Dome
-
-    if (m_Dome && m_Dome->getDeviceName() == name)
-    {
-        m_Dome->disconnect(this);
-        m_Dome = nullptr;
-        shutdownDome();
-    }
-
-    // Check in Weather Sources
     m_Process->removeDevice(deviceRemoved);
 }
 
