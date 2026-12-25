@@ -33,3 +33,8 @@ ADD_EXECUTABLE( testguidediagnosis testguidediagnosis.cpp )
 TARGET_LINK_LIBRARIES( testguidediagnosis ${TEST_LIBRARIES})
 ADD_TEST( NAME GuideDiagnosisTest COMMAND testguidediagnosis )
 SET_TESTS_PROPERTIES( GuideDiagnosisTest PROPERTIES LABELS "stable")
+
+ADD_EXECUTABLE( testphd2 testphd2.cpp )
+TARGET_LINK_LIBRARIES( testphd2 ${TEST_LIBRARIES})
+ADD_TEST( NAME PHD2Test COMMAND testphd2 )
+SET_TESTS_PROPERTIES( PHD2Test PROPERTIES LABELS "stable")

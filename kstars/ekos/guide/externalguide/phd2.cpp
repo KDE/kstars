@@ -1073,7 +1073,8 @@ void PHD2::processPHD2Error(const QJsonObject &jsonError, const QByteArray &line
     {
         case SET_EXPOSURE_COMMAND_RECEIVED:
             Q_EMIT newLog(logValidExposureTimes);  //This will let the user know the valid exposure durations
-            QTimer::singleShot(300, [ = ] {requestExposureTime();}); //This will reset the Exposure time in Ekos to PHD2's current exposure time after a third of a second.
+            //This will reset the Exposure time in Ekos to PHD2's current exposure time after a third of a second.
+            QTimer::singleShot(300, this, [this] {requestExposureTime();});
             break;
 
         case CONNECTION_RESULT:
