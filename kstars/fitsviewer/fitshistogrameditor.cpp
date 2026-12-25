@@ -194,7 +194,10 @@ void FITSHistogramEditor::setImageData(const QSharedPointer<FITSData> &data)
     m_ImageData = data;
     ui->histogramPlot->setImageData(data);
 
-    connect(m_ImageData.data(), &FITSData::dataChanged, [this]
+    // The image may be set again, or outlive this editor: keep one connection, to the current image, and let it
+    // end with this editor.
+    disconnect(m_DataChangedConnection);
+    m_DataChangedConnection = connect(m_ImageData.data(), &FITSData::dataChanged, this, [this]
     {
         isGUISynced = false;
         syncGUI();

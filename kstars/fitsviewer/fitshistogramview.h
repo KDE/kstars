@@ -52,6 +52,8 @@ class FITSHistogramView : public QCustomPlot
         bool m_AxesLabelEnabled {true};
         bool m_Linear { true };
         QSharedPointer<FITSData> m_ImageData;
+        // To m_ImageData's dataChanged; replaced each time the image is set
+        QMetaObject::Connection m_DataChangedConnection;
         QVector<QVector<double>> m_HistogramIntensity;
         QVector<QVector<double>> m_HistogramFrequency;
 };

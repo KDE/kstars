@@ -64,4 +64,6 @@ class FITSHistogramEditor : public QDialog
         bool isGUISynced { false};
         bool m_Constructed { false };
         QSharedPointer<FITSData> m_ImageData;
+        // To m_ImageData's dataChanged; replaced each time the image is set
+        QMetaObject::Connection m_DataChangedConnection;
 };

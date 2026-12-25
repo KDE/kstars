@@ -234,7 +234,10 @@ void FITSHistogramView::setImageData(const QSharedPointer<FITSData> &data)
 {
     m_ImageData = data;
 
-    connect(m_ImageData.data(), &FITSData::dataChanged, [this]()
+    // The image may be set again, or outlive this view: keep one connection, to the current image, and let it
+    // end with this view.
+    disconnect(m_DataChangedConnection);
+    m_DataChangedConnection = connect(m_ImageData.data(), &FITSData::dataChanged, this, [this]()
     {
         if (m_Linear)
         {

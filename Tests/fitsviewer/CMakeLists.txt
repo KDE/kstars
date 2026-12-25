@@ -28,6 +28,11 @@ ADD_CUSTOM_COMMAND( TARGET testfitsdata POST_BUILD
 ADD_TEST( NAME FitsDataTest COMMAND testfitsdata )
 SET_TESTS_PROPERTIES( FitsDataTest PROPERTIES LABELS "stable")
 
+ADD_EXECUTABLE( testfitshistogram testfitshistogram.cpp )
+TARGET_LINK_LIBRARIES( testfitshistogram ${TEST_LIBRARIES})
+ADD_TEST( NAME FitsHistogramTest COMMAND testfitshistogram )
+SET_TESTS_PROPERTIES( FitsHistogramTest PROPERTIES LABELS "stable")
+
 ADD_EXECUTABLE( teststackmemoryestimator teststackmemoryestimator.cpp )
 TARGET_LINK_LIBRARIES( teststackmemoryestimator ${TEST_LIBRARIES})
 ADD_TEST( NAME StackMemoryEstimatorTest COMMAND teststackmemoryestimator )
