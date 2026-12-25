@@ -259,7 +259,8 @@ void TestQueueExecutor::testKilledScript()
     QueueManager manager;
     QueueExecutor executor(&manager);
     auto *item = addTask(manager, {QJsonObject{{"type", "SCRIPT"}, {"script_path", script.fileName()}, {"timeout", 1},
-        {"retries", retries}, {"failure_action", static_cast<int>(TaskAction::ABORT_QUEUE)}}});
+            {"retries", retries}, {"failure_action", static_cast<int>(TaskAction::ABORT_QUEUE)}}
+    });
     auto *next = addTask(manager, {delay(0)});
     QVERIFY(item && next);
     QSignalSpy completed(item->task()->actions().first(), &TaskAction::completed);
