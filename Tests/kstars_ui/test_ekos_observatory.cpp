@@ -237,7 +237,9 @@ void TestEkosObservatory::testRelativeMoveSimulator()
         QTRY_VERIFY_WITH_TIMEOUT(observatory()->motionMoveRelButton->isEnabled(), 10000);
         observatory()->relativeMotionSB->setValue(10);
         QStringList replies;
-        auto watch = connect(dome.get(), &ISD::GenericDevice::propertyUpdated, this, [&replies](INDI::Property prop)
+        // The lambda captures a local: its context object ends the connection on every return, also a failed check's.
+        QObject watchContext;
+        auto watch = connect(dome.get(), &ISD::GenericDevice::propertyUpdated, &watchContext, [&replies](INDI::Property prop)
         {
             if (prop.isNameMatch("REL_DOME_POSITION"))
                 replies << QString(pstateStr(prop.getState()));

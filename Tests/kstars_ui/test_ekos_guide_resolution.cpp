@@ -51,7 +51,9 @@ bool TestEkosGuideResolution::setResolution(const QString &resolution, const QSi
     // libindi updates the property in its own thread before the update reaches the modules on the main thread. Wait
     // for the update itself: this slot is connected after the Guide module's, so Guide has seen it when this runs.
     bool delivered = false;
-    auto connection = connect(m_Camera, &ISD::Camera::propertyUpdated, this, [this, size, &delivered](INDI::Property prop)
+    // The lambda captures a local: its context object ends the connection on every return, also a failed check's.
+    QObject context;
+    auto connection = connect(m_Camera, &ISD::Camera::propertyUpdated, &context, [this, size, &delivered](INDI::Property prop)
     {
         int minX, maxX, minY, maxY, minW, maxW, minH, maxH;
         if (prop.isNameMatch("CCD_FRAME") &&
@@ -143,7 +145,10 @@ void TestEkosGuideResolution::testResolutionChange()
     QVERIFY(captureAndCheck(fromSize));
 
     QStringList log;
-    auto connection = connect(Ekos::Manager::Instance()->guideModule(), &Ekos::Guide::newLog, this, [&log](const QString & text)
+    // The lambda captures a local: its context object ends the connection on every return, also a failed check's.
+    QObject logContext;
+    auto connection = connect(Ekos::Manager::Instance()->guideModule(), &Ekos::Guide::newLog,
+                              &logContext, [&log](const QString & text)
     {
         log << text;
     });

@@ -266,7 +266,9 @@ bool TestEkosRotatorLoadSlew::loadAndSlew(const QString &filename, Ekos::AlignSt
 
     // The file solve ends with the slew to the image position. Keep its position angle.
     double solvedFilePA = std::numeric_limits<double>::quiet_NaN();
-    QMetaObject::Connection slewing = connect(align, &Ekos::Align::newStatus, this, [&](Ekos::AlignState status)
+    // The lambda captures a local: its context object ends the connection on every return, also a failed check's.
+    QObject slewingContext;
+    QMetaObject::Connection slewing = connect(align, &Ekos::Align::newStatus, &slewingContext, [&](Ekos::AlignState status)
     {
         if (status == Ekos::ALIGN_SLEWING && std::isnan(solvedFilePA))
             solvedFilePA = KSUtils::rotationToPositionAngle(align->getSolutionResult()[0]);

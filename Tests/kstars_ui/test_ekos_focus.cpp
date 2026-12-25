@@ -516,7 +516,9 @@ void TestEkosFocus::testFocusAbortWhileFocuserMoves()
     KFocusProcedureSteps autofocus;
     bool moving = false;
     auto focuser = Ekos::Manager::Instance()->focusModule()->mainFocuser().get();
-    QMetaObject::Connection logConnection = connect(focuser, &Ekos::Focus::newLog, this, [&moving](const QString & text)
+    // The lambda captures a local: its context object ends the connection on every return, also a failed check's.
+    QObject logContext;
+    QMetaObject::Connection logConnection = connect(focuser, &Ekos::Focus::newLog, &logContext, [&moving](const QString & text)
     {
         if (text.contains("Focusing outward by") || text.contains("Focusing inward by"))
             moving = true;

@@ -92,7 +92,9 @@ void TestEkosCaptureVideo::testCaptureVideoLongRecording()
 
     Ekos::Capture *capture = Ekos::Manager::Instance()->captureModule();
     QStringList logs;
-    QMetaObject::Connection logConnection = connect(capture, &Ekos::Capture::newLog, this, [&logs](const QString & text)
+    // The lambda captures a local: its context object ends the connection on every return, also a failed check's.
+    QObject logContext;
+    QMetaObject::Connection logConnection = connect(capture, &Ekos::Capture::newLog, &logContext, [&logs](const QString & text)
     {
         logs.append(text);
     });
