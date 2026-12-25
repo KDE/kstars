@@ -324,6 +324,13 @@ TARGET_LINK_LIBRARIES(test_ekos_capture_settings ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosCaptureSettings COMMAND test_ekos_capture_settings)
 SET_TESTS_PROPERTIES( TestEkosCaptureSettings PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# The Align module's delayed steps (polar alignment settling) after Ekos stops.
+# Creates its own KStars instance; no INDI server is used.
+ADD_EXECUTABLE(test_ekos_align_timers ${KSTARS_UI_TESTS_SRC} test_ekos_align_timers.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_align_timers ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestEkosAlignTimers COMMAND test_ekos_align_timers)
+SET_TESTS_PROPERTIES( TestEkosAlignTimers PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # The sky objects the FITS Viewer finds in mono and color plate-solved images
 ADD_EXECUTABLE(test_fits_sky_objects ${KSTARS_UI_EKOS_SRC} test_fits_sky_objects.cpp)
 TARGET_LINK_LIBRARIES(test_fits_sky_objects ${KSTARS_UI_EKOS_LIBS})
@@ -350,6 +357,7 @@ set_tests_properties(
     TestKStarsCloseWhileLoading
     TestImagingPlannerCloseWhileLoading
     TestEkosCaptureSettings
+    TestEkosAlignTimers
     TestFITSSkyObjects
     TestEkosGuideManualDither
     PROPERTIES RESOURCE_LOCK kstars-ui

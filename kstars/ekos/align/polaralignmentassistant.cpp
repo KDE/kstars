@@ -655,7 +655,7 @@ void PolarAlignmentAssistant::processMountRotation(const dms &ra, double settleD
         updateDisplay(m_PAHStage, getPAHMessage());
 
         Q_EMIT newLog(i18n("Settling..."));
-        QTimer::singleShot(settleDurationMsec, [nextCapture, this]()
+        QTimer::singleShot(settleDurationMsec, this, [nextCapture, this]()
         {
             setPAHStage(nextCapture);
             updateDisplay(m_PAHStage, getPAHMessage());
