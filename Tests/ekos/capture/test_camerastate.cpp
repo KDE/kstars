@@ -31,6 +31,8 @@ class TestCameraState : public QObject
         void testTrackingLossAfterFlipAcceptance();
         void testFlipErrorAbortsOnce();
         void testFlipPossibleAfterError();
+        void testFlipNotCompleted_data();
+        void testFlipNotCompleted();
         void cleanupTestCase();
         void init();
         void cleanup();
@@ -527,6 +529,74 @@ void TestCameraState::testFlipPossibleAfterError()
     // A flip that is still due is requested again with the next update, as for any tracking mount
     flip->updateTelescopeCoord(target, ISD::Mount::PIER_WEST, dms(1.0));
     QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_WAITING);
+}
+
+void TestCameraState::testFlipNotCompleted_data()
+{
+    QTest::addColumn<int>("status");
+    QTest::addColumn<int>("okSeconds");
+    QTest::addColumn<int>("failedSeconds");
+    // the minimal flip duration is 20 seconds
+    QTest::newRow("stopped") << int(ISD::Mount::MOUNT_IDLE) << 25 << 40;
+    QTest::newRow("error") << int(ISD::Mount::MOUNT_ERROR) << 25 << 40;
+    QTest::newRow("still slewing") << int(ISD::Mount::MOUNT_SLEWING) << 590 << 610;
+}
+
+// The mount starts the flip, but never tracks again: capturing must not wait forever
+void TestCameraState::testFlipNotCompleted()
+{
+    using Flip = Ekos::MeridianFlipState;
+    QFETCH(int, status);
+    QFETCH(int, okSeconds);
+    QFETCH(int, failedSeconds);
+    Options::setMinFlipDuration(20);
+
+    Ekos::CameraState camera;
+    auto flip = QSharedPointer<Flip>::create();
+    camera.setMeridianFlipState(flip);
+    int aborts = 0;
+    connect(&camera, &Ekos::CameraState::abortCapture, this, [&]()
+    {
+        ++aborts;
+        camera.setCaptureState(Ekos::CAPTURE_ABORTED);
+    });
+    flip->setMountConnected(true);
+    flip->setHasCaptureInterface(true);
+    flip->setEnabled(true);
+    flip->setMountParkStatus(ISD::PARK_UNPARKED);
+    flip->setMountStatus(ISD::Mount::MOUNT_TRACKING);
+    SkyPoint target(1.0, 30.0);
+    flip->setTargetPosition(&target);
+    camera.setCaptureState(Ekos::CAPTURE_CAPTURING);
+    flip->updateMFMountState(Flip::MOUNT_FLIP_PLANNED);
+    flip->updateMeridianFlipStage(Flip::MF_READY);
+
+    auto *clock = KStarsData::Instance()->clock();
+    const KStarsDateTime start = clock->utc();
+    auto updateAt = [&](int seconds, ISD::Mount::Status mountStatus)
+    {
+        clock->setUTC(KStarsDateTime(start.addSecs(seconds)));
+        flip->setMountStatus(mountStatus);
+        flip->updateTelescopeCoord(target, ISD::Mount::PIER_WEST, dms(1.0));
+    };
+
+    updateAt(0, ISD::Mount::MOUNT_TRACKING);
+    QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_RUNNING);
+    updateAt(18, ISD::Mount::MOUNT_SLEWING);
+    updateAt(okSeconds, static_cast<ISD::Mount::Status>(status));
+    QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_RUNNING);
+    QCOMPARE(aborts, 0);
+
+    updateAt(failedSeconds, static_cast<ISD::Mount::Status>(status));
+    updateAt(failedSeconds + 1, static_cast<ISD::Mount::Status>(status));
+    QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_ERROR);
+    QCOMPARE(flip->getMeridianFlipStage(), Flip::MF_NONE);
+    QCOMPARE(aborts, 1);
+
+    // the mount tracks again
+    updateAt(failedSeconds + 2, ISD::Mount::MOUNT_TRACKING);
+    QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_NONE);
+    clock->setUTC(start);
 }
 
 QTEST_MAIN(TestCameraState)

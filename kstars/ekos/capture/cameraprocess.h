@@ -871,6 +871,8 @@ class CameraProcess : public QObject
         QSharedPointer < StreamWG > m_VideoWindow;
         FitsvViewerTabIDs m_fitsvViewerTabIDs = {-1, -1, -1, -1, -1};
         QElapsedTimer m_CaptureOperationsTimer;
+        // capturing has been refused after a failed meridian flip, and this has been logged
+        bool m_flipFailureLogged { false };
 
         // Pre-/post capture script process
         QProcess m_CaptureScript;

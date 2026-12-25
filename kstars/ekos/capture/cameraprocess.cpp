@@ -918,6 +918,18 @@ IPState CameraProcess::checkLightFramePendingTasks()
     if (state()->getCaptureState() == CAPTURE_ABORTED)
         return IPS_ALERT;
 
+    // no light frames after a failed flip, the state is left when the mount tracks or slews again
+    if (state()->getMeridianFlipState()->getMeridianFlipMountState() == MeridianFlipState::MOUNT_FLIP_ERROR)
+    {
+        // said once, the Scheduler tries to restart capturing several times
+        if (m_flipFailureLogged == false)
+            Q_EMIT newLog(i18n("The meridian flip failed, capturing stopped."));
+        m_flipFailureLogged = true;
+        stopCapturing(CAPTURE_ABORTED);
+        return IPS_ALERT;
+    }
+    m_flipFailureLogged = false;
+
     // step 2: check if pausing has been requested
     if (checkPausing(CAPTURE_CONTINUE_ACTION_NEXT_EXPOSURE) == true)
         return IPS_BUSY;
