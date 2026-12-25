@@ -917,6 +917,16 @@ class SchedulerProcess : public QObject, public ModuleLogger
          */
         bool reportShutdownQueueFailure();
         /**
+         * @brief loadShutdownQueue Load a pre- or post-shutdown queue. Entries that cannot be created are
+         * logged and reported when the shutdown ends, the other tasks still run.
+         * @return False if there is nothing that can run because the file or all its entries are unusable.
+         */
+        bool loadShutdownQueue(const QString &queueFile, bool preShutdown);
+        /**
+         * @brief checkShutdownQueues Log a warning for shutdown queues with entries that cannot be created.
+         */
+        void checkShutdownQueues();
+        /**
          * @brief switchTrackingOffIfUnparked Safety net at the end of a shutdown whose pre-shutdown queue failed: if the
          * mount isn't parked and is tracking, switch tracking off once and wait until the mount no longer reports
          * tracking, at most TRACKING_OFF_TIMEOUT_S. Only TELESCOPE_TRACK_STATE is sent (Mount D-Bus setTracking()), no

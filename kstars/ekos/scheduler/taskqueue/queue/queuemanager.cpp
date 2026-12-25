@@ -11,6 +11,8 @@
 #include "Options.h"
 #include <ekos_scheduler_debug.h>
 
+#include <KLocalizedString>
+
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonArray>
@@ -186,8 +188,9 @@ bool QueueManager::saveQueue(const QString &filePath)
     return true;
 }
 
-bool QueueManager::loadQueue(const QString &filePath)
+bool QueueManager::loadQueue(const QString &filePath, LoadMode mode)
 {
+    m_loadErrors.clear();
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly))
     {
@@ -215,11 +218,11 @@ bool QueueManager::loadQueue(const QString &filePath)
     // Check if this is a collection file (has "tasks" array) or queue file (has "items" array)
     if (json.contains("tasks"))
     {
-        return loadCollectionFromJson(json);
+        return loadCollectionFromJson(json, mode);
     }
     else
     {
-        return fromJson(json);
+        return fromJson(json, mode);
     }
 }
 
@@ -245,23 +248,37 @@ QJsonObject QueueManager::toJson() const
     return json;
 }
 
-bool QueueManager::fromJson(const QJsonObject &json)
+bool QueueManager::fromJson(const QJsonObject &json, LoadMode mode)
 {
+    if (m_state == RUNNING)
+        return false;
+
     // Clear existing queue
     clear();
+    if (!json["items"].isArray())
+        return false;
 
     // Load items
     QJsonArray itemsArray = json["items"].toArray();
     for (const QJsonValue &val : itemsArray)
     {
         QueueItem *item = new QueueItem(this);
-        if (item->loadFromJson(val.toObject()))
+        if (item->loadFromJson(val.toObject()) && item->task() != nullptr)
         {
             m_items.append(item);
         }
         else
         {
+            const QString name = val.toObject()["task"].toObject()["name"].toString();
+            m_loadErrors.append(i18n("Cannot load task %1",
+                                     name.isEmpty() ? QString::number(m_items.count() + m_loadErrors.count() + 1) : name));
+            qCWarning(KSTARS_EKOS_SCHEDULER) << m_loadErrors.last();
             delete item;
+            if (mode == LOAD_COMPLETE)
+            {
+                clear();
+                return false;
+            }
         }
     }
 
@@ -278,8 +295,6 @@ bool QueueManager::fromJson(const QJsonObject &json)
         }
     }
 
-    // Return true if the JSON was successfully processed, regardless of whether any items were added.
-    // Actual loading errors (file not found, malformed JSON) are handled earlier.
     return true;
 }
 
@@ -416,7 +431,7 @@ bool QueueManager::addDelayTask(int delaySeconds)
     return true;
 }
 
-bool QueueManager::loadCollectionFromJson(const QJsonObject &json)
+bool QueueManager::loadCollectionFromJson(const QJsonObject &json, LoadMode mode)
 {
     if (m_state == RUNNING)
         return false;
@@ -457,7 +472,10 @@ bool QueueManager::loadCollectionFromJson(const QJsonObject &json)
         TaskTemplate *tmpl = templateMgr->getTemplate(templateId);
         if (!tmpl)
         {
-            qCWarning(KSTARS_EKOS_SCHEDULER) << "Unknown task template" << templateId;
+            m_loadErrors.append(i18n("Unknown task template %1", templateId));
+            qCWarning(KSTARS_EKOS_SCHEDULER) << m_loadErrors.last();
+            if (mode == LOAD_VALID_TASKS)
+                continue;
             clear();
             return false;
         }
@@ -481,9 +499,13 @@ bool QueueManager::loadCollectionFromJson(const QJsonObject &json)
         }
         else
         {
-            // Never execute a partial collection, even if later tasks would succeed.
-            qCWarning(KSTARS_EKOS_SCHEDULER) << "Cannot create task" << templateId << task->errorMessage();
+            m_loadErrors.append(i18nc("task name, then the reason", "Cannot create task %1: %2", templateId,
+                                      task->errorMessage()));
+            qCWarning(KSTARS_EKOS_SCHEDULER) << m_loadErrors.last();
             delete task;
+            if (mode == LOAD_VALID_TASKS)
+                continue;
+            // A part of the list must not run as if it were the list
             clear();
             return false;
         }

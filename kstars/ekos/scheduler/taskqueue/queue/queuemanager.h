@@ -86,9 +86,20 @@ class QueueManager : public QObject
 
         // Persistence
         bool saveQueue(const QString &filePath);
-        bool loadQueue(const QString &filePath);
+        /** What loadQueue() does with an entry that cannot be created */
+        enum LoadMode
+        {
+            LOAD_COMPLETE,      ///< Reject the whole file, a part of a list must not run as if it were the list
+            LOAD_VALID_TASKS    ///< Keep the other entries, for lists where running a part is safer than nothing
+        };
+        bool loadQueue(const QString &filePath, LoadMode mode = LOAD_COMPLETE);
+        /** The entries that the last loadQueue() could not create, empty if there were none */
+        QStringList loadErrors() const
+        {
+            return m_loadErrors;
+        }
         QJsonObject toJson() const;
-        bool fromJson(const QJsonObject &json);
+        bool fromJson(const QJsonObject &json, LoadMode mode = LOAD_COMPLETE);
 
         // Statistics
         int completedCount() const;
@@ -141,7 +152,9 @@ class QueueManager : public QObject
         Task *createTaskFromTemplate(const QString &templateId, const QMap<QString, QVariant> &parameters);
 
         // Helper method to load collection files (with "tasks" array)
-        bool loadCollectionFromJson(const QJsonObject &json);
+        bool loadCollectionFromJson(const QJsonObject &json, LoadMode mode = LOAD_COMPLETE);
+
+        QStringList m_loadErrors;
 };
 
 } // namespace Ekos

@@ -4090,6 +4090,98 @@ void TestEkosSchedulerOps::testInvalidShutdownCollection()
     QVERIFY2(delay <= 60, qPrintable(QString("Failure reported %1 s after the alert").arg(delay)));
 }
 
+// A shutdown list with an entry that cannot be created still runs its other tasks, e.g. closes the roof.
+// The shutdown is reported as failed.
+void TestEkosSchedulerOps::testPartialShutdownCollection_data()
+{
+    QTest::addColumn<bool>("weather");
+    QTest::addColumn<bool>("post");
+    QTest::addColumn<bool>("editorFormat");
+    QTest::newRow("Weather") << true << false << false;
+    QTest::newRow("PreShutdown") << false << false << false;
+    QTest::newRow("PostShutdown") << false << true << false;
+    QTest::newRow("PreShutdown, queue editor file") << false << false << true;
+}
+
+void TestEkosSchedulerOps::testPartialShutdownCollection()
+{
+    QFETCH(bool, weather);
+    QFETCH(bool, post);
+    QFETCH(bool, editorFormat);
+    KStarsDateTime currentUTime;
+    int sleepMs = 0;
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    TestEkosSchedulerHelper::CompletionCondition loop;
+    loop.type = weather ? Ekos::FINISH_LOOP : Ekos::FINISH_SEQUENCE;
+    startWeatherTestJob(15, loop, currentUTime, sleepMs, dir);
+    if (QTest::currentTestFailed())
+        return;
+
+    // the valid task leaves a file behind
+    const QString marker = dir.filePath("roof-closed");
+    QFile script(dir.filePath("close-roof.sh"));
+    QVERIFY(script.open(QIODevice::WriteOnly));
+    script.write(QString("#!/bin/sh\ntouch '%1'\n").arg(marker).toUtf8());
+    script.close();
+    QVERIFY(script.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
+
+    QJsonObject queue;
+    if (editorFormat)
+    {
+        QJsonObject scriptAction{{"type", "SCRIPT"}, {"script_path", script.fileName()}, {"timeout", 30}, {"retries", 0},
+            {"failure_action", static_cast<int>(Ekos::TaskAction::ABORT_QUEUE)}};
+        QJsonObject unknownAction{{"type", "UNKNOWN"}};
+        QJsonObject valid{{"id", "valid"}, {"task", QJsonObject{{"name", "Close roof"}, {"template_id", "script_execute"},
+                    {"device", ""}, {"actions", QJsonArray{scriptAction}}}
+            }};
+        QJsonObject invalid{{"id", "invalid"}, {"task", QJsonObject{{"name", "Unknown"}, {"template_id", "unknown"},
+                    {"device", ""}, {"actions", QJsonArray{unknownAction}}}
+            }};
+        queue = QJsonObject{{"version", "1.0"}, {"items", QJsonArray{valid, invalid}}};
+    }
+    else
+    {
+        QJsonObject valid{{"template_id", "script_execute"},
+            {"parameters", QJsonObject{{"script_path", script.fileName()}, {"timeout", 30}}}};
+        QJsonObject invalid{{"template_id", "unknown_template"}};
+        queue = QJsonObject{{"tasks", QJsonArray{valid, invalid}}};
+    }
+    QFile file(dir.filePath("shutdown.json"));
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    QVERIFY(file.write(QJsonDocument(queue).toJson()) > 0);
+    file.close();
+
+    auto state = scheduler->moduleState();
+    const auto savedURL = state->preShutdownScriptURL();
+    const auto savedPostURL = state->postShutdownScriptURL();
+    const bool enabled = Options::schedulerShutdownEnabled();
+    const auto restore = qScopeGuard([&]()
+    {
+        state->setPreShutdownScriptURL(savedURL);
+        state->setPostShutdownScriptURL(savedPostURL);
+        Options::setSchedulerShutdownEnabled(enabled);
+    });
+    Options::setSchedulerShutdownEnabled(true);
+    const QUrl url = QUrl::fromLocalFile(file.fileName());
+    state->setPreShutdownScriptURL(post ? QUrl() : url);
+    state->setPostShutdownScriptURL(post ? url : QUrl());
+    m_schedulerLog.clear();
+    if (weather)
+        injectWeather(ISD::Weather::WEATHER_ALERT);
+    else
+        capture->setStatus(Ekos::CAPTURE_COMPLETE);
+
+    QVERIFY(iterateScheduler("Wait for the failure report", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return schedulerLogCount(kShutdownFailedLog) > 0;
+    }));
+    QVERIFY2(QFileInfo::exists(marker), "The valid shutdown task did not run");
+    QCOMPARE(schedulerLogCount(kShutdownFailedLog), 1);
+    QCOMPARE(schedulerLogCount(kShutdownCompleteLog), 0);
+    // the entry that could not be created is named
+    QVERIFY(m_schedulerLog.filter(kShutdownFailedLog).first().contains(editorFormat ? "Unknown" : "unknown_template"));
+}
+
 void TestEkosSchedulerOps::testWeatherShutdownWaitsForMountMotion_data()
 {
     // Mount status and flip state when the alert arrives

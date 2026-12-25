@@ -121,6 +121,8 @@ class TestEkosSchedulerOps : public QObject
         void testWeatherAlertBeforeFirstJobCheck();
         void testInvalidShutdownCollection_data();
         void testInvalidShutdownCollection();
+        void testPartialShutdownCollection_data();
+        void testPartialShutdownCollection();
         // A weather alert during a meridian flip, or with a mount stuck slewing: the soft shutdown waits at most
         // 2 minutes, and the grace period wakeup stays where it was.
         void testWeatherShutdownWaitsForMountMotion_data();

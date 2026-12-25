@@ -718,6 +718,9 @@ void SchedulerProcess::start()
     m_preShutdownQueueFailed = false;
     m_trackingOffRequestedAt = QDateTime();
 
+    // The night is the wrong time to learn that the shutdown tasks are incomplete
+    checkShutdownQueues();
+
     moduleState()->init();
     iterate();
 }
@@ -1883,7 +1886,7 @@ bool SchedulerProcess::completeShutdown()
                 if (Options::schedulerShutdownEnabled() && m_queueManager && !moduleState()->postShutdownScriptURL().isEmpty())
                 {
                     QString queueFile = moduleState()->postShutdownScriptURL().toLocalFile();
-                    if (m_queueManager->loadQueue(queueFile))
+                    if (loadShutdownQueue(queueFile, false))
                     {
                         if (m_queueManager->count() > 0)
                         {
@@ -1901,10 +1904,6 @@ bool SchedulerProcess::completeShutdown()
                     }
                     else
                     {
-                        const QString error = i18n("Failed to load post-shutdown queue from %1", queueFile);
-                        appendLogText(error);
-                        if (m_lastShutdownQueueError.isEmpty())
-                            m_lastShutdownQueueError = error;
                         moduleState()->setShutdownState(SHUTDOWN_ERROR);
                         return false;
                     }
@@ -1947,6 +1946,55 @@ bool SchedulerProcess::completeShutdown()
     stop();
 
     return true;
+}
+
+bool SchedulerProcess::loadShutdownQueue(const QString &queueFile, bool preShutdown)
+{
+    const bool loaded = m_queueManager->loadQueue(queueFile, QueueManager::LOAD_VALID_TASKS);
+    const QStringList skipped = m_queueManager->loadErrors();
+    if (loaded && skipped.isEmpty())
+        return true;
+
+    QString error = preShutdown ? i18n("Failed to load pre-shutdown queue from %1", queueFile)
+                    : i18n("Failed to load post-shutdown queue from %1", queueFile);
+    if (skipped.isEmpty() == false)
+        error = i18nc("what failed, then the reason", "%1: %2", error, skipped.join(QLatin1String("; ")));
+    appendLogText(error);
+    if (m_lastShutdownQueueError.isEmpty())
+        m_lastShutdownQueueError = error;
+    if (preShutdown)
+        m_preShutdownQueueFailed = true;
+
+    // Closing what can be closed is safer than doing nothing, the failure is reported when the shutdown ends
+    if (loaded && m_queueManager->count() > 0)
+    {
+        appendLogText(i18n("Running the other shutdown tasks."));
+        return true;
+    }
+    return false;
+}
+
+void SchedulerProcess::checkShutdownQueues()
+{
+    if (Options::schedulerShutdownEnabled() == false)
+        return;
+
+    for (const QUrl &url :
+            {
+                moduleState()->preShutdownScriptURL(), moduleState()->postShutdownScriptURL()
+            })
+    {
+        if (url.isEmpty())
+            continue;
+        // not the Scheduler's own queue, it may hold tasks
+        QueueManager queue;
+        const QString queueFile = url.toLocalFile();
+        if (queue.loadQueue(queueFile, QueueManager::LOAD_VALID_TASKS) == false)
+            appendLogText(i18n("Warning: shutdown queue %1 cannot be loaded.", queueFile));
+        else if (queue.loadErrors().isEmpty() == false)
+            appendLogText(i18n("Warning: shutdown queue %1 has tasks that cannot run: %2", queueFile,
+                               queue.loadErrors().join(QLatin1String("; "))));
+    }
 }
 
 bool SchedulerProcess::reportShutdownQueueFailure()
@@ -2293,7 +2341,7 @@ bool SchedulerProcess::checkShutdownState()
             if (Options::schedulerShutdownEnabled() && m_queueManager && !moduleState()->preShutdownScriptURL().isEmpty())
             {
                 QString queueFile = moduleState()->preShutdownScriptURL().toLocalFile();
-                if (m_queueManager->loadQueue(queueFile))
+                if (loadShutdownQueue(queueFile, true))
                 {
                     if (m_queueManager->count() > 0)
                     {
@@ -2305,11 +2353,6 @@ bool SchedulerProcess::checkShutdownState()
                 }
                 else
                 {
-                    const QString error = i18n("Failed to load pre-shutdown queue from %1", queueFile);
-                    appendLogText(error);
-                    if (m_lastShutdownQueueError.isEmpty())
-                        m_lastShutdownQueueError = error;
-                    m_preShutdownQueueFailed = true;
                     moduleState()->setShutdownState(SHUTDOWN_ERROR);
                     // A weather shutdown sleeps until the grace period ends: report the failure now
                     moduleState()->setupNextIteration(RUN_SHUTDOWN);
@@ -3704,6 +3747,8 @@ void SchedulerProcess::queueExecutionCompleted()
             qCDebug(KSTARS_EKOS_SCHEDULER) <<
             "queueExecutionCompleted: Weather grace period active, setting shutdownState to SHUTDOWN_COMPLETE";
             moduleState()->setShutdownState(SHUTDOWN_COMPLETE);
+            // Tasks that could not be created did not run
+            reportShutdownQueueFailure();
             // Because this is only a soft shutdown
             // Reset startup stage to POST_DEVICES we do not need to run
             // any pre-INDI steps.

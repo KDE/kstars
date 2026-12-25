@@ -886,8 +886,10 @@ void QueueViewerWidget::onLoadQueue()
     }
     else
     {
-        QMessageBox::critical(this, i18n("Error"),
-                              i18n("Failed to load queue from %1", filePath));
+        QString message = i18n("Failed to load queue from %1", filePath);
+        if (m_manager->loadErrors().isEmpty() == false)
+            message += QLatin1Char('\n') + m_manager->loadErrors().join(QLatin1Char('\n'));
+        QMessageBox::critical(this, i18n("Error"), message);
     }
 }
 

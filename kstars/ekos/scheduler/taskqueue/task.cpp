@@ -310,10 +310,10 @@ bool Task::loadFromJson(const QJsonObject &json)
     for (const QJsonValue &val : actionsArray)
     {
         TaskAction *action = TaskAction::fromJson(val.toObject(), this);
-        if (action)
-        {
-            m_actions.append(action);
-        }
+        // A task that lost one of its actions must not run
+        if (action == nullptr)
+            return false;
+        m_actions.append(action);
     }
 
     return !m_actions.isEmpty();

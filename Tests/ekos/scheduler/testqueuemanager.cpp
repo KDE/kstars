@@ -29,6 +29,8 @@ class TestQueueManager : public QObject
         void testCollectionStructure();
         void testCollectionIntegrity_data();
         void testCollectionIntegrity();
+        void testQueueFileIntegrity_data();
+        void testQueueFileIntegrity();
         void initTestCase();
         void cleanupTestCase();
         void init();
@@ -218,7 +220,60 @@ void TestQueueManager::testCollectionIntegrity()
         const bool loaded = queue.loadQueue(input.fileName());
         QCOMPARE(loaded, valid);
         QCOMPARE(queue.count(), valid ? (mixed ? 3 : 1) : 0);
+        QCOMPARE(queue.loadErrors().count(), valid ? 0 : 1);
+
+        // On request the other tasks are kept, and the entry is reported
+        QVERIFY(queue.loadQueue(input.fileName(), Ekos::QueueManager::LOAD_VALID_TASKS));
+        QCOMPARE(queue.count(), (mixed ? 2 : 0) + (valid ? 1 : 0));
+        QCOMPARE(queue.loadErrors().count(), valid ? 0 : 1);
     }
+}
+
+// Queue files saved by the queue editor follow the same rules as collections
+void TestQueueManager::testQueueFileIntegrity_data()
+{
+    QTest::addColumn<QByteArray>("entry");
+    QTest::addColumn<bool>("valid");
+    const QByteArray delay = R"({"type":"DELAY","duration":0,"unit":0,"timeout":30})";
+    QTest::newRow("valid") << QByteArray(R"({"id":"b","task":{"name":"B","actions":[)" + delay + "]}}") << true;
+    QTest::newRow("unknown action") << QByteArray(R"({"id":"b","task":{"name":"B","actions":[{"type":"UNKNOWN"}]}})") << false;
+    QTest::newRow("one of two actions unknown")
+            << QByteArray(R"({"id":"b","task":{"name":"B","actions":[)" + delay + R"(,{"type":"UNKNOWN"}]}})") << false;
+    QTest::newRow("no actions") << QByteArray(R"({"id":"b","task":{"name":"B","actions":[]}})") << false;
+    QTest::newRow("no task") << QByteArray(R"({"id":"b"})") << false;
+    QTest::newRow("invalid entry") << QByteArray("null") << false;
+}
+
+void TestQueueManager::testQueueFileIntegrity()
+{
+    QFETCH(QByteArray, entry);
+    QFETCH(bool, valid);
+    const QByteArray control =
+        R"({"id":"a","task":{"name":"A","actions":[{"type":"DELAY","duration":0,"unit":0,"timeout":30}]}})";
+
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    QFile input(tmp.filePath("queue.kstarsqueue"));
+    QVERIFY(input.open(QIODevice::WriteOnly));
+    const QByteArray document = "{\"version\":\"1.0\",\"items\":[" + control + "," + entry + "," + control + "]}";
+    QCOMPARE(input.write(document), qint64(document.size()));
+    input.close();
+
+    Ekos::QueueManager queue;
+    QCOMPARE(queue.loadQueue(input.fileName()), valid);
+    QCOMPARE(queue.count(), valid ? 3 : 0);
+    QCOMPARE(queue.loadErrors().count(), valid ? 0 : 1);
+
+    QVERIFY(queue.loadQueue(input.fileName(), Ekos::QueueManager::LOAD_VALID_TASKS));
+    QCOMPARE(queue.count(), valid ? 3 : 2);
+    QCOMPARE(queue.loadErrors().count(), valid ? 0 : 1);
+
+    // neither a collection nor a queue
+    QVERIFY(input.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    input.write(R"({"version":"1.0"})");
+    input.close();
+    QVERIFY(!queue.loadQueue(input.fileName()));
+    QVERIFY(!queue.loadQueue(input.fileName(), Ekos::QueueManager::LOAD_VALID_TASKS));
 }
 
 QTEST_GUILESS_MAIN(TestQueueManager)
