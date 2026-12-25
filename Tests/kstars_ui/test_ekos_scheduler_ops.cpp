@@ -4203,7 +4203,7 @@ bool writeStartupQueue(const QTemporaryDir &dir, const QString &fileName, const 
     }
     QFile file(dir.filePath(fileName));
     return file.open(QIODevice::WriteOnly) &&
-           file.write(QJsonDocument(QJsonObject{{"version", "1.0"}, {"items", items}}).toJson()) > 0;
+    file.write(QJsonDocument(QJsonObject{{"version", "1.0"}, {"items", items}}).toJson()) > 0;
 }
 
 // Write a collection file (the format of a shutdown queue edited by the user) that runs the script "close"
@@ -4214,7 +4214,7 @@ bool writeCloseQueue(const QTemporaryDir &dir, const QString &fileName)
         {"parameters", QJsonObject{{"script_path", script}, {"timeout", 30}}}};
     QFile file(dir.filePath(fileName));
     return !script.isEmpty() && file.open(QIODevice::WriteOnly) &&
-           file.write(QJsonDocument(QJsonObject{{"version", "1.0"}, {"tasks", QJsonArray{task}}}).toJson()) > 0;
+    file.write(QJsonDocument(QJsonObject{{"version", "1.0"}, {"tasks", QJsonArray{task}}}).toJson()) > 0;
 }
 
 // The scripts that ran so far
@@ -4327,7 +4327,10 @@ void TestEkosSchedulerOps::testWeatherAlertDuringStartupQueue()
 
     // The alert stays. With a grace period the next step would be its end, an hour later.
     if (gracePeriodMinutes == 0)
-        QVERIFY(!iterateScheduler("Alert stays", 10, &sleepMs, &currentUTime, []() { return false; }));
+        QVERIFY(!iterateScheduler("Alert stays", 10, &sleepMs, &currentUTime, []()
+    {
+        return false;
+    }));
     QTest::qWait(1500);
     QCOMPARE(scriptsRun(dir), closedRun);
     QCOMPARE(mount->slewCount, slews);
