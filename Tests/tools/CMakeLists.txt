@@ -39,6 +39,12 @@ TARGET_LINK_LIBRARIES( testmodcalcut ${TEST_LIBRARIES} )
 ADD_TEST( NAME ModCalcUTTest COMMAND testmodcalcut )
 SET_TESTS_PROPERTIES( ModCalcUTTest PROPERTIES LABELS "stable" TIMEOUT 600 )
 
+ADD_EXECUTABLE( testlunareclipsehandler testlunareclipsehandler.cpp )
+target_include_directories( testlunareclipsehandler PRIVATE ${CMAKE_SOURCE_DIR}/kstars )
+TARGET_LINK_LIBRARIES( testlunareclipsehandler ${TEST_LIBRARIES} )
+ADD_TEST( NAME LunarEclipseHandlerTest COMMAND testlunareclipsehandler )
+SET_TESTS_PROPERTIES( LunarEclipseHandlerTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
 ADD_EXECUTABLE( testnameresolver testnameresolver.cpp )
 target_include_directories( testnameresolver PRIVATE ${CMAKE_SOURCE_DIR}/kstars )
 TARGET_LINK_LIBRARIES( testnameresolver ${TEST_LIBRARIES} )

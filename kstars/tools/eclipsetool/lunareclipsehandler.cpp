@@ -23,21 +23,28 @@ EclipseHandler::EclipseVector LunarEclipseHandler::computeEclipses(long double s
     QVector<EclipseEvent_s> eclipses;
     QVector<long double> fullMoons = getFullMoons(startJD, endJD);
 
-    int total = fullMoons.length();
+    const int total = fullMoons.length();
     if (total == 0)
         return eclipses;
 
-    float step = 1 / total;
-    float progress = 0;
-
-    connect(this, &ApproachSolver::solverMadeProgress, this, [ &, this] (int dProgress)
+    // Each full moon gets an equal share of the progress bar. Within that share, the solver
+    // reports how far through its search window it is (0 to 100).
+    int done = 0;
+    int lastProgress = 0;
+    auto reportProgress = [this, &lastProgress](int progress)
     {
-        float tmpProgress = roundf(progress + step * dProgress);
-        if (tmpProgress > progress)
+        if (progress > lastProgress)
         {
-            progress = tmpProgress;
-            Q_EMIT signalProgress(static_cast<int>(progress));
+            lastProgress = progress;
+            Q_EMIT signalProgress(progress);
         }
+    };
+
+    // The lambda captures locals, so it must not outlive this call.
+    const QMetaObject::Connection progressConnection =
+        connect(this, &ApproachSolver::solverMadeProgress, this, [&done, total, &reportProgress](int windowProgress)
+    {
+        reportProgress(static_cast<int>(100.0 * (done + windowProgress / 100.0) / total));
     });
 
     for(auto date : fullMoons)
@@ -66,9 +73,11 @@ EclipseHandler::EclipseVector LunarEclipseHandler::computeEclipses(long double s
             eclipses.append(event);
         });
 
-        progress++;
-        Q_EMIT signalProgress(static_cast<int>(roundf(100 * (progress / total))));
+        ++done;
+        reportProgress(100 * done / total);
     }
+
+    disconnect(progressConnection);
 
     Q_EMIT signalProgress(100);
     Q_EMIT signalComputationFinished();
