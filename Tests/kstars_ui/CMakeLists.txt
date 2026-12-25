@@ -324,7 +324,7 @@ TARGET_LINK_LIBRARIES(test_ekos_capture_settings ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosCaptureSettings COMMAND test_ekos_capture_settings)
 SET_TESTS_PROPERTIES( TestEkosCaptureSettings PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
-# The Align module's delayed steps (polar alignment settling) after Ekos stops.
+# The Align module's delayed steps (polar alignment settling, rotator check) after Ekos stops.
 # Creates its own KStars instance; no INDI server is used.
 ADD_EXECUTABLE(test_ekos_align_timers ${KSTARS_UI_TESTS_SRC} test_ekos_align_timers.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_align_timers ${KSTARS_UI_EKOS_LIBS})

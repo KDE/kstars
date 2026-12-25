@@ -30,11 +30,12 @@
  * @brief Delayed steps of the Align module that run from single-shot timers.
  *
  * The polar alignment assistant starts the next capture from a timer when the mount has settled after a
- * rotation. The timer had no context object, so if Ekos stopped (deleting Align and its assistant) while it
- * was pending, it ran on the deleted assistant (AddressSanitizer: heap-use-after-free).
+ * rotation, and Align checks again from a timer whether a rotator that reported a wrong angle has really
+ * stopped. Neither timer had a context object, so if Ekos stopped (deleting Align and its assistant) while
+ * one was pending, it ran on the deleted object (AddressSanitizer: heap-use-after-free).
  *
  * Align needs the KStars main window, so the test creates its own KStars instance. No INDI server is used:
- * the mount is a device that no server sends.
+ * the mount is a device that no server sends, and the rotator angle is a property the test makes.
  */
 class TestEkosAlignTimers : public QObject
 {
@@ -46,9 +47,13 @@ class TestEkosAlignTimers : public QObject
 
         void testPolarAlignmentSettles();
         void testPolarAlignmentSettleAfterAlignDeleted();
+        void testRotatorRecheck();
+        void testRotatorRecheckAfterAlignDeleted();
 
     private:
         static void rotateFirstPolarAlignmentStep(Ekos::Align *align, ISD::Mount *mount);
+        static INDI::PropertyNumber rotatorAngle(double angle);
+        static void startManualRotation(Ekos::Align *align);
 
         QSharedPointer<ProfileInfo> m_Profile;
         ClientManager m_ClientManager;
@@ -130,6 +135,55 @@ void TestEkosAlignTimers::testPolarAlignmentSettleAfterAlignDeleted()
     QVERIFY(align.isNull());
     // longer than the settling time
     QTest::qWait(3000);
+}
+
+INDI::PropertyNumber TestEkosAlignTimers::rotatorAngle(double angle)
+{
+    INDI::PropertyNumber property(1);
+    property[0].fill("ANGLE", "Angle", "%.2f", 0, 360, 0, angle);
+    property.fill("Test Rotator", "ABS_ROTATOR_ANGLE", "Angle", "Main Control", IP_RW, 60, IPS_OK);
+    return property;
+}
+
+// Ask Align to turn the camera, by hand since there is no rotator, to 90 degrees from 0.
+void TestEkosAlignTimers::startManualRotation(Ekos::Align *align)
+{
+    Options::setAstrometryUseRotator(true);
+    align->setTargetPositionAngle(90);
+    QVERIFY(align->checkIfRotationRequired());
+    QCOMPARE(align->status(), Ekos::ALIGN_ROTATING);
+}
+
+// A rotator that reports it has stopped at the wrong angle fails the alignment, after Align has checked
+// again 300 ms later.
+void TestEkosAlignTimers::testRotatorRecheck()
+{
+    Ekos::Align align(m_Profile);
+    startManualRotation(&align);
+    if (QTest::currentTestFailed())
+        return;
+
+    INDI::PropertyNumber angle = rotatorAngle(0);
+    align.updateProperty(angle);
+    QCOMPARE(align.status(), Ekos::ALIGN_ROTATING);
+    QTRY_COMPARE_WITH_TIMEOUT(align.status(), Ekos::ALIGN_FAILED, 2000);
+}
+
+void TestEkosAlignTimers::testRotatorRecheckAfterAlignDeleted()
+{
+    QPointer<Ekos::Align> align(new Ekos::Align(m_Profile));
+    startManualRotation(align);
+    if (QTest::currentTestFailed())
+        return;
+
+    INDI::PropertyNumber angle = rotatorAngle(0);
+    align->updateProperty(angle);
+
+    // Ekos stops before Align checks again
+    delete align;
+    QVERIFY(align.isNull());
+    // longer than the 300 ms delay
+    QTest::qWait(600);
 }
 
 QTEST_MAIN(TestEkosAlignTimers)

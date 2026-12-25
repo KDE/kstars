@@ -419,7 +419,7 @@ void Align::updateProperty(INDI::Property prop)
             else
             {
                 // Sometimes update of "nvp->s" is a bit slow, so check state again, if it's really ok
-                QTimer::singleShot(300, [ = ]
+                QTimer::singleShot(300, this, [ = ]
                 {
                     if (nvp->s == IPS_OK)
                     {
