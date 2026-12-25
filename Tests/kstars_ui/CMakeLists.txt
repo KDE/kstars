@@ -302,6 +302,13 @@ TARGET_LINK_LIBRARIES(test_imagingplanner_close_while_loading ${KSTARS_UI_EKOS_L
 ADD_TEST(NAME TestImagingPlannerCloseWhileLoading COMMAND test_imagingplanner_close_while_loading)
 SET_TESTS_PROPERTIES( TestImagingPlannerCloseWhileLoading PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# The gain and offset of the frames when Capture loads its settings before it knows the camera's ranges.
+# Creates its own KStars instance and uses a camera that no INDI server sends.
+ADD_EXECUTABLE(test_ekos_capture_settings ${KSTARS_UI_TESTS_SRC} test_ekos_capture_settings.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_capture_settings ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestEkosCaptureSettings COMMAND test_ekos_capture_settings)
+SET_TESTS_PROPERTIES( TestEkosCaptureSettings PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # The sky objects the FITS Viewer finds in mono and color plate-solved images
 ADD_EXECUTABLE(test_fits_sky_objects ${KSTARS_UI_EKOS_SRC} test_fits_sky_objects.cpp)
 TARGET_LINK_LIBRARIES(test_fits_sky_objects ${KSTARS_UI_EKOS_LIBS})
@@ -326,6 +333,7 @@ set_tests_properties(
     TestCatalogDownload
     TestKStarsCloseWhileLoading
     TestImagingPlannerCloseWhileLoading
+    TestEkosCaptureSettings
     TestFITSSkyObjects
     TestEkosGuideManualDither
     PROPERTIES RESOURCE_LOCK kstars-ui

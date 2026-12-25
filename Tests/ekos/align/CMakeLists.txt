@@ -36,3 +36,8 @@ ADD_EXECUTABLE( testalignfov testalignfov.cpp )
 TARGET_LINK_LIBRARIES( testalignfov ${TEST_LIBRARIES})
 ADD_TEST( NAME AlignFOVTest COMMAND testalignfov )
 SET_TESTS_PROPERTIES( AlignFOVTest PROPERTIES LABELS "stable")
+
+ADD_EXECUTABLE( testmountmodeltable testmountmodeltable.cpp )
+TARGET_LINK_LIBRARIES( testmountmodeltable ${TEST_LIBRARIES})
+ADD_TEST( NAME MountModelTableTest COMMAND testmountmodeltable )
+SET_TESTS_PROPERTIES( MountModelTableTest PROPERTIES LABELS "stable")

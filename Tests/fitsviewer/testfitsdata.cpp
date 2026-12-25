@@ -1188,6 +1188,15 @@ void TestFitsData::testBatchStackEviction()
     QCOMPARE(cv::norm(data->stackedImageMat(), stacked, cv::NORM_INF), 0.0);
 }
 
+// An image that was never stacked holds only empty matrices. cv::Mat::elemSize() asserts on an empty matrix in
+// builds without NDEBUG, so counting its bytes must not call it: EkosLive counts them for every session.
+void TestFitsData::testResidentStackBytesWithoutStack()
+{
+    FITSData data(FITS_NORMAL);
+    QVERIFY(data.stackedImageMat().empty());
+    QCOMPARE(data.residentStackBytes(), 0.0);
+}
+
 // Exercises MasterBuilder against synthetic calibration
 // subs: a dark-combine that must reject a single extreme outlier pixel via sigma-clipping
 // (needs a realistic N — single-pass mean/stddev sigma-clipping is subject to a

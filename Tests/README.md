@@ -248,6 +248,7 @@ These are set automatically by `Tests/testhelpers.h` via the `KTest::setupTestEn
 | Variable | Purpose |
 |---|---|
 | `KSTARS_TEST_SOURCEDIR` | Path to the repository root; used to locate `kstars/data/` at runtime.  Set by CMake via `add_compile_definitions`. |
+| `KSTARS_TEST_BUILDDIR` | Path to the build tree; used to locate data files generated at build time (`kstars/data/citydb.sqlite`).  Set by CMake via `add_compile_definitions`. |
 | `KSTARS_TEST_DATADIR` | Override the KStars data directory independently of the source tree. |
 | `KSTARS_TEST_DEEPSTARS` | Path to the downloadable Tycho-2 `deepstars.dat`; `test_starcatalogs` then checks it for duplicate and ghost stars (skipped otherwise). |
 | `KSTARS_TEST_NO_NETWORK=1` | Block all outbound network connections (loopback is always allowed).  Useful in sandboxed environments. |
@@ -347,7 +348,7 @@ Header-only helpers shared by all test binaries:
 | Symbol | Purpose |
 |---|---|
 | `KTest::setupTestEnvironment()` | Redirects `HOME`, `XDG_*`, `TMPDIR` to an isolated per-run temp tree; configures optional network blocking |
-| `KTest::installTestData()` | Symlinks or copies `kstars/data/` into the isolated XDG home so `KStarsData` can initialise |
+| `KTest::installTestData()` | Symlinks or copies `kstars/data/`, and the generated `citydb.sqlite` from the build tree, into the isolated XDG home so `KStarsData` can initialise |
 | `KTest::rootDir()` | Returns `/tmp/kstars-tests-<pid>/` |
 | `KTest::copyRecursively()` | Recursive directory copy used by `installTestData()` |
 | `KTEST_BEGIN()` | Macro: set app name, enable test mode, clean XDG dirs, install data |

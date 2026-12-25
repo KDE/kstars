@@ -18,6 +18,7 @@
 
 #include <ekos_capture_debug.h>
 #include <QPointer>
+#include <optional>
 #include <QString>
 
 // Logging macros, accessible by all camera_*.cpp files including this header
@@ -870,5 +871,8 @@ class Camera : public QWidget, public Ui::Camera
         double GainSpinSpecialValue { INVALID_VALUE };
         double OffsetSpinSpecialValue { INVALID_VALUE };
         double TemperatureSpinSpecialValue { INVALID_VALUE };
+        // Saved gain and offset that arrived before the camera's ranges were known, applied by syncCameraInfo()
+        std::optional<double> m_PendingGainSetting;
+        std::optional<double> m_PendingOffsetSetting;
 };
 } // namespace Ekos

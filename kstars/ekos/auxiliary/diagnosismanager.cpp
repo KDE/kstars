@@ -24,8 +24,12 @@ DiagnosisManager::DiagnosisManager(QObject *parent) : QObject(parent)
     m_RunningTimer.setSingleShot(true);
     connect(&m_RunningTimer, &QTimer::timeout, this, [this]()
     {
-        if (m_Running)
-            finishItem(m_Running->diagnosisId, m_Running->itemId, false, i18n("Timed out."));
+        if (!m_Running)
+            return;
+        // finishItem() resets m_Running, so pass copies, not references into it
+        const QString diagnosisId = m_Running->diagnosisId;
+        const QString itemId = m_Running->itemId;
+        finishItem(diagnosisId, itemId, false, i18n("Timed out."));
     });
 }
 

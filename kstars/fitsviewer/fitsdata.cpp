@@ -1785,7 +1785,8 @@ double FITSData::residentStackBytes() const
 {
     auto matBytes = [](const cv::Mat & mat)
     {
-        return static_cast<double>(mat.total()) * mat.elemSize();
+        // elemSize() asserts on an empty matrix in builds without NDEBUG
+        return mat.empty() ? 0.0 : static_cast<double>(mat.total()) * mat.elemSize();
     };
     double bytes = matBytes(m_StackedImageMat) + matBytes(m_UndoStackedImageMat);
     if (m_StackedBuffer)
@@ -4466,7 +4467,9 @@ bool FITSData::saveImage(const QString &newFilename)
     for (int i = 10; i < m_HeaderRecords.count(); i++)
     {
         QString key = m_HeaderRecords[i].key;
-        const char *comment = m_HeaderRecords[i].comment.toLatin1().constBegin();
+        // Keep the Latin-1 bytes alive while fits_write_key() reads the comment
+        const QByteArray commentBytes = m_HeaderRecords[i].comment.toLatin1();
+        const char *comment = commentBytes.constData();
         QVariant value = m_HeaderRecords[i].value;
 
         // Handle common WCS numeric keywords explicitly to ensure they are saved correctly -

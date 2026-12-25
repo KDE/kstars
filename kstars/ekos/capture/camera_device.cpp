@@ -925,9 +925,16 @@ void Camera::syncCameraInfo()
 
         targetCustomGain = getGain();
 
+        // A saved gain that arrived before the range was known
+        if (m_PendingGainSetting.has_value())
+        {
+            captureGainN->setValue(m_PendingGainSetting.value());
+            m_PendingGainSetting.reset();
+            setGain(captureGainN->value() != GainSpinSpecialValue ? captureGainN->value() : -1);
+        }
         // Set the custom gain if we have one
         // otherwise it will not have an effect.
-        if (targetCustomGain > 0) // Note: Original code used > 0, but getGain() can return -1.
+        else if (targetCustomGain > 0) // Note: Original code used > 0, but getGain() can return -1.
             // This logic might need review if -1 is a valid gain to set.
             // For now, matching original logic.
             captureGainN->setValue(targetCustomGain);
@@ -967,9 +974,16 @@ void Camera::syncCameraInfo()
 
         targetCustomOffset = getOffset();
 
+        // A saved offset that arrived before the range was known
+        if (m_PendingOffsetSetting.has_value())
+        {
+            captureOffsetN->setValue(m_PendingOffsetSetting.value());
+            m_PendingOffsetSetting.reset();
+            setOffset(captureOffsetN->value() != OffsetSpinSpecialValue ? captureOffsetN->value() : -1);
+        }
         // Set the custom Offset if we have one
         // otherwise it will not have an effect.
-        if (targetCustomOffset >= 0) // Original code used > 0, but getOffset() can return -1.
+        else if (targetCustomOffset >= 0) // Original code used > 0, but getOffset() can return -1.
             // Assuming >=0 is more robust for "valid offset".
             captureOffsetN->setValue(targetCustomOffset);
         else

@@ -15,6 +15,8 @@ include_directories(
 
 # Provide the source tree to the test helpers so they can locate and install runtime data files.
 add_compile_definitions(KSTARS_TEST_SOURCEDIR="${kstars_SOURCE_DIR}")
+# ... and the build tree, for data files generated at build time (citydb.sqlite)
+add_compile_definitions(KSTARS_TEST_BUILDDIR="${kstars_BINARY_DIR}")
 
 if(StellarSolver_FOUND)
 include_directories(${STELLARSOLVER_INCLUDE_DIR})
@@ -46,11 +48,19 @@ else(NOT BUILD_WITH_QT6)
     )
 endif(NOT BUILD_WITH_QT6)
 
+# Building a single test target must also generate those files. The dependency is on the tests, not on KStarsLib,
+# so builds without tests are unchanged: a dependency added to an INTERFACE library passes to the targets linking it.
+add_library(kstars_test_data INTERFACE)
+if(TARGET generate_citydb)
+    add_dependencies(kstars_test_data generate_citydb)
+endif()
+
 SET( TEST_LIBRARIES
         ${TEST_LIBRARIES}
         htmesh
         ${ZLIB_LIBRARIES}
         KStarsLib
+        kstars_test_data
 )
 
 SET( TEST_KSLITE_LIBRARIES

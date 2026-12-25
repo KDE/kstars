@@ -297,7 +297,9 @@ class FITSStack : public QObject
 
         double linearStackBytes() const
         {
-            return static_cast<double>(m_StackedImage32F.total()) * m_StackedImage32F.elemSize();
+            // elemSize() asserts on an empty matrix in builds without NDEBUG
+            return m_StackedImage32F.empty() ? 0.0 :
+                   static_cast<double>(m_StackedImage32F.total()) * m_StackedImage32F.elemSize();
         }
 
         /**

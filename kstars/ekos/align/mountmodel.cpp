@@ -27,6 +27,8 @@
 
 #include <QVariantMap>
 
+#include <algorithm>
+
 #define AL_FORMAT_VERSION 1.0
 
 #include <QFileDialog>
@@ -72,8 +74,7 @@ MountModel::MountModel(Align *parent) : QDialog(parent)
     alignTable->verticalHeader()->setSectionsMovable(true);
     alignTable->verticalHeader()->setDragEnabled(true);
     alignTable->verticalHeader()->setDragDropMode(QAbstractItemView::InternalMove);
-    connect(alignTable->verticalHeader(), SIGNAL(sectionMoved(int, int, int)), this,
-            SLOT(moveAlignPoint(int, int, int)));
+    connect(alignTable->verticalHeader(), &QHeaderView::sectionMoved, this, &Ekos::MountModel::moveAlignPoint);
 
     loadAlignB->setIcon(
         QIcon::fromTheme("document-open"));
@@ -442,7 +443,10 @@ bool MountModel::saveAlignmentPoints(const QString &path)
 
 void MountModel::swapAlignPoints(int firstPt, int secondPt)
 {
-    for (int i = 0; i < alignTable->columnCount(); i++)
+    // Swap RA, DE and the object name. The status in the last column stays in its row: it shows how far the run
+    // has come, and the run goes through the rows in order.
+    const int statusColumn = 3;
+    for (int i = 0; i < statusColumn; i++)
     {
         QTableWidgetItem *firstPtItem  = alignTable->takeItem(firstPt, i);
         QTableWidgetItem *secondPtItem = alignTable->takeItem(secondPt, i);
@@ -1040,17 +1044,21 @@ void MountModel::moveAlignPoint(int logicalIndex, int oldVisualIndex, int newVis
 {
     Q_UNUSED(logicalIndex)
 
-    for (int i = 0; i < alignTable->columnCount(); i++)
-    {
-        QTableWidgetItem *oldItem = alignTable->takeItem(oldVisualIndex, i);
-        QTableWidgetItem *newItem = alignTable->takeItem(newVisualIndex, i);
-
-        alignTable->setItem(newVisualIndex, i, oldItem);
-        alignTable->setItem(oldVisualIndex, i, newItem);
-    }
+    // The drag only moved the section in the header: put it back, so the rows stay in their logical order
     alignTable->verticalHeader()->blockSignals(true);
     alignTable->verticalHeader()->moveSection(newVisualIndex, oldVisualIndex);
     alignTable->verticalHeader()->blockSignals(false);
+
+    // The points already visited, and the one being solved, keep their places: the run carries on from
+    // currentAlignmentPoint, so a point moved before it would be skipped
+    const int firstMovableRow = m_IsRunning ? currentAlignmentPoint + 1 : currentAlignmentPoint;
+    if (std::min(oldVisualIndex, newVisualIndex) < firstMovableRow)
+    {
+        Q_EMIT newLog(i18n("Alignment points already visited, or being solved, cannot be moved."));
+        return;
+    }
+
+    swapAlignPoints(oldVisualIndex, newVisualIndex);
 
     if (previewShowing)
         updatePreviewAlignPoints();

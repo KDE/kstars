@@ -519,6 +519,21 @@ bool Camera::syncControl(const QVariantMap &settings, const QString &key, QWidge
         const double value = settings[key].toDouble(&ok);
         if (ok)
         {
+            // Until the camera's gain and offset ranges are known, their spin boxes keep the range of the UI
+            // file, which starts at 0. It would turn the saved "--", one step below the camera's minimum, into
+            // a gain or offset of 0 that every frame is then taken with. Keep the saved value for
+            // syncCameraInfo() instead.
+            if (!m_standAlone && pDSB == captureGainN && GainSpinSpecialValue == INVALID_VALUE)
+            {
+                m_PendingGainSetting = value;
+                return true;
+            }
+            if (!m_standAlone && pDSB == captureOffsetN && OffsetSpinSpecialValue == INVALID_VALUE)
+            {
+                m_PendingOffsetSetting = value;
+                return true;
+            }
+
             pDSB->setValue(value);
             // Special case for gain
             if (pDSB == captureGainN)

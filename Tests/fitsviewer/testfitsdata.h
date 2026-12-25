@@ -64,6 +64,7 @@ class TestFitsData : public QObject
         void testStackControllerSolverProfile();
         void testBatchStackSmallFirstBatch();
         void testBatchStackEviction();
+        void testResidentStackBytesWithoutStack();
         void testMasterBuilder();
         void testCropOperation();
         void testAutoStretch();

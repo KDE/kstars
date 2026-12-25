@@ -131,6 +131,18 @@ inline QString kstarsDataDir()
 #endif
 }
 
+/** @brief The build-tree data folder, holding data files generated at build time (e.g. citydb.sqlite).
+ * Empty when the tests were not built with KSTARS_TEST_BUILDDIR.
+ */
+inline QString kstarsGeneratedDataDir()
+{
+#ifdef KSTARS_TEST_BUILDDIR
+    return QDir(QString::fromUtf8(KSTARS_TEST_BUILDDIR)).filePath(QStringLiteral("kstars/data"));
+#else
+    return {};
+#endif
+}
+
 inline void setupTestEnvironment()
 {
     // Only disable networking when a test explicitly requests it.
@@ -218,6 +230,23 @@ inline void installTestData()
             continue;
         if (!QFile::link(entry.filePath(), target))
             copyRecursively(entry.filePath(), target);
+    }
+
+    // Data files the build generates are not in the source tree: without them KStarsData::initialize() fails
+    // on a machine where KStars is not installed.
+    const QString generated = kstarsGeneratedDataDir();
+    if (!generated.isEmpty())
+    {
+        const QStringList generatedFiles { QStringLiteral("citydb.sqlite") };
+        for (const QString &name : generatedFiles)
+        {
+            const QString generatedFile = QDir(generated).filePath(name);
+            const QString target = destDir.filePath(name);
+            if (!QFileInfo::exists(generatedFile) || QFileInfo::exists(target))
+                continue;
+            if (!QFile::link(generatedFile, target))
+                QFile::copy(generatedFile, target);
+        }
     }
 
     const QString vsopSource = QDir(source).filePath(QStringLiteral("vsop87"));

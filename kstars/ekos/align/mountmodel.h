@@ -20,6 +20,7 @@ class QProgressIndicator;
 class SkyObject;
 class StarObject;
 class ArtificialHorizon;
+class TestMountModelTable;
 
 namespace Ekos
 {
@@ -29,6 +30,8 @@ class Align;
 class MountModel : public QDialog, public Ui::mountModel
 {
         Q_OBJECT
+
+        friend class ::TestMountModelTable;
 
     public:
         struct AlignmentPoint
