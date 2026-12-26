@@ -285,6 +285,8 @@ class TestObservatory : public QObject
         void testWeatherStatusShown();
         void testUnknownWeatherSource();
         void testRemoveActiveWeatherSource();
+        void testRemovalKeepsSavedSource_data();
+        void testRemovalKeepsSavedSource();
         void testRemoveWeatherSource_data();
         void testRemoveWeatherSource();
         void testStatusReadBeforeUpdate();
@@ -756,6 +758,42 @@ void TestObservatory::testRemoveActiveWeatherSource()
     QCOMPARE(observatory.weatherSourceCombo->currentText(), QString("Weather B"));
 
     second.report(ISD::Weather::WEATHER_ALERT);
+    QTest::qWait(SETTLE_MS);
+    QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
+    QVERIFY(dome.parkSent());
+}
+
+void TestObservatory::testRemovalKeepsSavedSource_data()
+{
+    QTest::addColumn<bool>("withSecond");
+
+    QTest::newRow("another source takes over") << true;
+    QTest::newRow("no source left") << false;
+}
+
+// A source that goes away, for example when Ekos stops, stays the saved default, and is used again when it comes back
+void TestObservatory::testRemovalKeepsSavedSource()
+{
+    QFETCH(bool, withSecond);
+    Options::setDefaultObservatoryWeatherSource("Weather A");
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather first("Weather A", &m_ClientManager);
+    FakeWeather second("Weather B", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(first.weather.get()));
+    if (withSecond)
+        QVERIFY(observatory.addWeatherSource(second.weather.get()));
+
+    observatory.removeDevice(first.generic);
+    QCOMPARE(observatory.weatherSourceCombo->currentText(), withSecond ? QString("Weather B") : QString());
+    QCOMPARE(Options::defaultObservatoryWeatherSource(), QString("Weather A"));
+
+    QVERIFY(observatory.addWeatherSource(first.weather.get()));
+    QCOMPARE(observatory.weatherSourceCombo->currentText(), QString("Weather A"));
+    QCOMPARE(Options::defaultObservatoryWeatherSource(), QString("Weather A"));
+    first.report(ISD::Weather::WEATHER_ALERT);
     QTest::qWait(SETTLE_MS);
     QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
     QVERIFY(dome.parkSent());

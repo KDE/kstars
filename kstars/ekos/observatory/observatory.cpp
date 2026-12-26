@@ -15,6 +15,7 @@
 #include <QToolTip>
 #include "qtcompat.h"
 #include <QButtonGroup>
+#include <QSignalBlocker>
 
 namespace Ekos
 {
@@ -1206,9 +1207,17 @@ void Observatory::removeDevice(const QSharedPointer<ISD::GenericDevice> &deviceR
         if (m_WeatherSources.at(i)->getDeviceName() == name)
         {
             m_WeatherSources.removeAt(i);
+            // Removing the entry shown must not save the next one as the default: only the user's choice in the
+            // list changes it, and the saved source is used again when it comes back.
+            QSignalBlocker blocker(weatherSourceCombo);
             weatherSourceCombo->removeItem(weatherSourceCombo->findText(name));
         }
     }
+
+    // If the source in use went, the one the list shows now takes over: the next one, or the one before it if it was
+    // the last.
+    if (!m_WeatherSource && !weatherSourceCombo->currentText().isEmpty())
+        setWeatherSource(weatherSourceCombo->currentText());
 }
 
 void Observatory::setWeatherSource(const QString &name)
