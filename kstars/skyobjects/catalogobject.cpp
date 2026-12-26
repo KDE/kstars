@@ -51,8 +51,8 @@ double CatalogObject::labelOffset() const
     double size =
         ((major_axis + minor_axis) / 2.0) * dms::PI * Options::zoomFactor() / 10800.0;
 
-    if (type() == SkyObject::RADIO_SOURCE && size < 4.0)
-        size = 4.0;
+    if (type() == SkyObject::RADIO_SOURCE && size < 8.0)
+        size = 8.0;
 
     return 0.5 * size + 4.;
 }

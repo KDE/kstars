@@ -1037,6 +1037,7 @@ void SkyQPainter::drawDeepSkySymbol(const QPointF &pos, int type, float size, fl
     std::function<void(float, float, float, float)> lambdaDrawEllipse;
     std::function<void(float, float, float, float)> lambdaDrawLine;
     std::function<void(float, float, float, float)> lambdaDrawCross;
+    std::function<void(float, float, float, float, int, int)> lambdaDrawArc;
 
     if (Options::useAntialias())
     {
@@ -1055,6 +1056,11 @@ void SkyQPainter::drawDeepSkySymbol(const QPointF &pos, int type, float size, fl
             drawLine(
                 QLineF(centerX, centerY - sizeY / 2., centerX, centerY + sizeY / 2.));
         };
+        lambdaDrawArc = [this](float x, float y, float width, float height, int startAngle,
+                               int spanAngle)
+        {
+            drawArc(QRectF(x, y, width, height), startAngle, spanAngle);
+        };
     }
     else
     {
@@ -1070,6 +1076,11 @@ void SkyQPainter::drawDeepSkySymbol(const QPointF &pos, int type, float size, fl
         {
             drawLine(QLine(centerX - sizeX / 2., centerY, centerX + sizeX / 2., centerY));
             drawLine(QLine(centerX, centerY - sizeY / 2., centerX, centerY + sizeY / 2.));
+        };
+        lambdaDrawArc = [this](float x, float y, float width, float height, int startAngle,
+                               int spanAngle)
+        {
+            drawArc(QRect(x, y, width, height), startAngle, spanAngle);
         };
     }
 
@@ -1209,27 +1220,59 @@ void SkyQPainter::drawDeepSkySymbol(const QPointF &pos, int type, float size, fl
             restore();
             break;
         }
-        case SkyObject::RADIO_SOURCE: // Radio source - circle with 4 diagonal radiating ticks
+        case SkyObject::RADIO_SOURCE: // Radio source - dash-dot contour + paired curved wave arcs
         {
-            if (size < 4.)
-                size = 4.;
-            const float rx          = 0.5f * size;
-            const float ry          = 0.5f * e * size;
-            constexpr float invSqrt2 = 0.70710678f;
-            const float innerX      = rx * invSqrt2;
-            const float innerY      = ry * invSqrt2;
-            const float maxRadius   = std::max(rx, ry);
-            const float tickScale   = 1.0f + std::min(0.65f, 9.0f / std::max(maxRadius, 1.0f));
-            const float outerX      = tickScale * innerX;
-            const float outerY      = tickScale * innerY;
+            if (size < 8.)
+                size = 8.;
+            const float rx = 0.5f * size;
+            const float ry = 0.5f * e * size;
             save();
             translate(x, y);
             rotate(positionAngle);
-            lambdaDrawEllipse(-rx, -ry, size, e * size);
-            lambdaDrawLine(innerX, innerY, outerX, outerY);
-            lambdaDrawLine(-innerX, innerY, -outerX, outerY);
-            lambdaDrawLine(-innerX, -innerY, -outerX, -outerY);
-            lambdaDrawLine(innerX, -innerY, outerX, -outerY);
+            setBrush(Qt::NoBrush);
+
+            auto drawSideWaves = [&](float wrx, float wry, int halfDeg)
+            {
+                const int spanAngle = 2 * halfDeg * 16;
+                lambdaDrawArc(-wrx, -wry, 2.0f * wrx, 2.0f * wry, -halfDeg * 16, spanAngle);
+                lambdaDrawArc(-wrx, -wry, 2.0f * wrx, 2.0f * wry, (180 - halfDeg) * 16, spanAngle);
+            };
+
+            if (size >= 22.0f)
+            {
+                QPen extentPen = pen();
+                extentPen.setStyle(Qt::CustomDashLine);
+                extentPen.setDashPattern({ 7.0, 4.0, 1.5, 4.0 });
+                extentPen.setWidthF(std::max(1.4, extentPen.widthF()));
+                setPen(extentPen);
+                lambdaDrawEllipse(-rx, -ry, size, e * size);
+
+                QPen wavePen = pen();
+                wavePen.setStyle(Qt::SolidLine);
+                wavePen.setCapStyle(Qt::RoundCap);
+                wavePen.setWidthF(std::max(1.4, extentPen.widthF()));
+                setPen(wavePen);
+                const float waveGap = std::clamp(0.18f * rx, 3.0f, 5.5f);
+                for (int i = 1; i <= 2; ++i)
+                    drawSideWaves(rx + i * waveGap, ry + i * waveGap, 28);
+            }
+            else
+            {
+                QPen wavePen = pen();
+                wavePen.setStyle(Qt::SolidLine);
+                wavePen.setCapStyle(Qt::RoundCap);
+                wavePen.setWidthF(std::max(1.2, wavePen.widthF()));
+                setPen(wavePen);
+                const float coreRx = rx * 0.42f;
+                const float coreRy = ry * 0.42f;
+                lambdaDrawEllipse(-coreRx, -coreRy, 2.0f * coreRx, 2.0f * coreRy);
+                for (int i = 1; i <= 2; ++i)
+                {
+                    const float arcScale = 0.42f + 0.34f * i;
+                    drawSideWaves(rx * arcScale, ry * arcScale, 40);
+                }
+            }
+
             restore();
             break;
         }
