@@ -45,7 +45,7 @@ void Align::setupPushToAssistant()
     PushToAssistant::Instance()->enableSolving(true);
     connect(this, &Align::newStatus, PushToAssistant::Instance(), &PushToAssistant::setAlignState);
     connect(this, &Align::newSolution, PushToAssistant::Instance(), &PushToAssistant::updateSolution);
-    connect(PushToAssistant::Instance(), &PushToAssistant::captureAndSolve, [this](bool initialCall)
+    connect(PushToAssistant::Instance(), &PushToAssistant::captureAndSolve, this, [this](bool initialCall)
     {
         setSolverAction(GOTO_SYNC);
         captureAndSolve(initialCall);

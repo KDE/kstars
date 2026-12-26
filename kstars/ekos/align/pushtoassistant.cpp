@@ -113,6 +113,10 @@ void PushToAssistant::handleEkosStatus(CommunicationStatus status)
             // mount and alignment are not available
             enableMountPosition(false);
             enableSolving(false);
+            // stop repeated solving, otherwise it would resume by itself with the next EKOS start
+            loopSolvingB->setChecked(false);
+            // forget a solving run that was interrupted by stopping EKOS
+            setAlignState(ALIGN_IDLE);
             break;
         default:
             // do nothing

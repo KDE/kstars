@@ -18,6 +18,8 @@
 
 #include "test_ekos.h"
 #include "ksmessagebox.h"
+#include "ekos/align/align.h"
+#include "ekos/align/pushtoassistant.h"
 #include "ekos/capture/camera.h"
 #include "ekos/capture/capture.h"
 #include "indi/driverinfo.h"
@@ -30,6 +32,19 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QSignalSpy>
+
+namespace
+{
+/** Gives access to the protected QObject::receivers() */
+struct ReceiverAccess : public QObject
+{
+    /** @return number of connections that listen to the solve requests of the Push-To Assistant */
+    static int solveRequests(const Ekos::PushToAssistant *assistant)
+    {
+        return (assistant->*(&ReceiverAccess::receivers))(SIGNAL(captureAndSolve(bool)));
+    }
+};
+}
 
 TestEkosSimulator::TestEkosSimulator(QObject *parent) : QObject(parent)
 {
@@ -452,6 +467,65 @@ void TestEkosSimulator::testRapidProfileStartStop()
 
     // ---- Re-start simulators cleanly so cleanup() -> KTRY_EKOS_STOP_SIMULATORS works ----
     KTRY_EKOS_START_SIMULATORS();
+}
+
+void TestEkosSimulator::testPushToStopWhileRepeating()
+{
+    Ekos::Manager * const ekos = Ekos::Manager::Instance();
+    Ekos::PushToAssistant * const assistant = Ekos::PushToAssistant::Instance();
+    QTRY_VERIFY_WITH_TIMEOUT(ekos->alignModule() != nullptr && ekos->alignModule()->isEnabled(), 10000);
+    // Align refuses to solve without a mount position
+    QTRY_VERIFY_WITH_TIMEOUT(ekos->alignModule()->telescopeCoordinates().isValid(), 10000);
+    // the assistant takes its target from the mount position
+    QTRY_VERIFY_WITH_TIMEOUT(assistant->loopSolvingB->isEnabled(), 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(assistant->processEkosB->isEnabled(), 10000);
+    const QString solveText = assistant->toggleSolvingB->text();
+
+    assistant->refreshIntervalSB->setValue(5);
+    assistant->loopSolvingB->click();
+    QVERIFY(assistant->loopSolvingB->isChecked());
+    QTRY_COMPARE_WITH_TIMEOUT(ekos->alignModule()->status(), Ekos::ALIGN_PROGRESS, 3000);
+    QVERIFY(assistant->toggleSolvingB->text() != solveText);
+
+    // Stop Ekos from the assistant while solving. This does not disconnect the devices first, which could abort Align.
+    QPointer<Ekos::Align> align = ekos->alignModule();
+    assistant->processEkosB->click();
+    QTRY_COMPARE_WITH_TIMEOUT(ekos->ekosStatus(), Ekos::Idle, 10000);
+    QVERIFY(align.isNull());
+
+    // Nothing may be left that refers to the deleted Align module
+    QCOMPARE(ReceiverAccess::solveRequests(assistant), 0);
+    // The assistant is idle and does not request another solve
+    QVERIFY(!assistant->loopSolvingB->isChecked());
+    QCOMPARE(assistant->toggleSolvingB->text(), solveText);
+    QSignalSpy solveSpy(assistant, &Ekos::PushToAssistant::captureAndSolve);
+    QVERIFY(!solveSpy.wait(6000));
+}
+
+void TestEkosSimulator::testPushToSolveAfterRestart()
+{
+    Ekos::Manager * const ekos = Ekos::Manager::Instance();
+    Ekos::PushToAssistant * const assistant = Ekos::PushToAssistant::Instance();
+    QTRY_VERIFY_WITH_TIMEOUT(ekos->alignModule() != nullptr, 10000);
+
+    KTRY_EKOS_STOP_SIMULATORS();
+    QCOMPARE(ReceiverAccess::solveRequests(assistant), 0);
+
+    KTRY_EKOS_START_SIMULATORS();
+    QTRY_VERIFY_WITH_TIMEOUT(ekos->alignModule() != nullptr && ekos->alignModule()->isEnabled(), 10000);
+    QCOMPARE(ReceiverAccess::solveRequests(assistant), 1);
+
+    // A single solve, without repeating. The assistant still has its target from before the restart, but Align
+    // refuses to solve until the mount reports its position.
+    QTRY_VERIFY_WITH_TIMEOUT(ekos->alignModule()->telescopeCoordinates().isValid(), 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(assistant->toggleSolvingB->isEnabled(), 10000);
+    QVERIFY(!assistant->loopSolvingB->isChecked());
+    assistant->toggleSolvingB->click();
+    QTRY_COMPARE_WITH_TIMEOUT(ekos->alignModule()->status(), Ekos::ALIGN_PROGRESS, 3000);
+
+    // The same button aborts the running solve
+    assistant->toggleSolvingB->click();
+    QTRY_COMPARE_WITH_TIMEOUT(ekos->alignModule()->status(), Ekos::ALIGN_ABORTED, 5000);
 }
 
 QTEST_KSTARS_MAIN(TestEkosSimulator)
