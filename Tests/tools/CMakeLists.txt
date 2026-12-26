@@ -38,3 +38,12 @@ target_include_directories( testscriptbuilder PRIVATE ${CMAKE_SOURCE_DIR}/kstars
 TARGET_LINK_LIBRARIES( testscriptbuilder ${TEST_LIBRARIES} )
 ADD_TEST( NAME ScriptBuilderTest COMMAND testscriptbuilder )
 SET_TESTS_PROPERTIES( ScriptBuilderTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
+# The Imaging Planner is built only with INDI
+if (INDI_FOUND)
+    ADD_EXECUTABLE( testimagingplanner testimagingplanner.cpp )
+    target_include_directories( testimagingplanner PRIVATE ${CMAKE_SOURCE_DIR}/kstars )
+    TARGET_LINK_LIBRARIES( testimagingplanner ${TEST_LIBRARIES} )
+    ADD_TEST( NAME ImagingPlannerTest COMMAND testimagingplanner )
+    SET_TESTS_PROPERTIES( ImagingPlannerTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+endif ()

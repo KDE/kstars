@@ -17,6 +17,7 @@
 #endif
 
 #include <QDialogButtonBox>
+#include <QTimer>
 #include <QDBusConnection>
 #include <QtConcurrent>
 
@@ -76,10 +77,15 @@ void TestKStarsStartup::createInstanceTest()
     // Options::setRunStartupWizard(false);
     // Remaining in the timer signal waiting for the app to load actually prevents the app from
     // loading, so retrigger the timer until the app is ready
+    // The timer lives as long as this function, so the closer can neither run after the function returns nor use
+    // variables that went out of scope. It is single-shot: the closer re-arms it while the wizard has not appeared.
     volatile bool installWizardDone = false;
+    QTimer closeWizardTimer;
+    closeWizardTimer.setSingleShot(true);
+    closeWizardTimer.setInterval(500);
     if (Options::runStartupWizard() == true)
     {
-        std::function <void()> closeWizard = [&]
+        connect(&closeWizardTimer, &QTimer::timeout, this, [&]
         {
             QTRY_VERIFY_WITH_TIMEOUT(KStars::Instance() != nullptr, 5000);
             KStars * const k = KStars::Instance();
@@ -88,7 +94,7 @@ void TestKStarsStartup::createInstanceTest()
             // Wait for the KStars Wizard to appear, or retrigger the signal
             if(k->findChild <KSWizard * >() == nullptr)
             {
-                QTimer::singleShot(500, KStars::Instance(), closeWizard);
+                closeWizardTimer.start();
                 return;
             }
 
@@ -107,7 +113,7 @@ void TestKStarsStartup::createInstanceTest()
             QVERIFY(nullptr != buttons);
 
             // search the "Done" button
-            QAbstractButton *doneButton;
+            QAbstractButton *doneButton = nullptr;
             for (QAbstractButton *button : buttons->buttons())
             {
                 if (button->text().toStdString() == "Done")
@@ -117,8 +123,8 @@ void TestKStarsStartup::createInstanceTest()
             QTest::mouseClick(doneButton, Qt::LeftButton);
 
             installWizardDone = true;
-        };
-        QTimer::singleShot(500, KStars::Instance(), closeWizard);
+        });
+        closeWizardTimer.start();
     }
     else
     {

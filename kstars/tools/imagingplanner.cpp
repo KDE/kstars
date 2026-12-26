@@ -2748,11 +2748,12 @@ bool ImagingPlanner::eventFilter(QObject * obj, QEvent * event)
         return false;
     }
 
+    // Only valid for mouse events: check the event type before reading any of its fields.
     QMouseEvent *mouseEvent = static_cast<QMouseEvent *>(event);
 
     if ((obj == ui->helpButton) &&
-            (mouseEvent->button() == Qt::LeftButton) &&
             (event->type() == QEvent::MouseButtonRelease) &&
+            (mouseEvent->button() == Qt::LeftButton) &&
             (mouseEvent->modifiers() & Qt::KeyboardModifier::ShiftModifier) &&
             (mouseEvent->modifiers() & Qt::KeyboardModifier::ControlModifier) &&
             (mouseEvent->modifiers() & Qt::KeyboardModifier::AltModifier))
