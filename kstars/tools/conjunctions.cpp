@@ -25,6 +25,8 @@
 #include "ksplanetbase.h"
 
 #include <QFileDialog>
+#include <QMutexLocker>
+#include <QProgressBar>
 #include <QProgressDialog>
 #include <QStandardItemModel>
 #include <QtConcurrent>
@@ -74,13 +76,11 @@ ConjunctionsTool::ConjunctionsTool(QWidget *parentSplit) : QFrame(parentSplit)
             &ConjunctionsTool::setMode);
 
     //connect(ComputeButton, SIGNAL(clicked()), this, SLOT(slotCompute()));
-    connect(ComputeButton, &QPushButton::clicked, [this]()
+    connect(ComputeButton, &QPushButton::clicked, this, &ConjunctionsTool::slotCompute);
+    connect(&m_SearchWatcher, &QFutureWatcherBase::finished, this, [this]()
     {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-        (void)QtConcurrent::run(&ConjunctionsTool::slotCompute, this);
-#else
-        QtConcurrent::run(this, &ConjunctionsTool::slotCompute);
-#endif
+        showConjunctions(m_SearchWatcher.result(), m_Search.object1Name, Object2->name());
+        computeNext();
     });
     connect(FilterTypeComboBox, SIGNAL(currentIndexChanged(int)), SLOT(slotFilterType(int)));
     connect(ClearButton, SIGNAL(clicked()), this, SLOT(slotClear()));
@@ -131,6 +131,19 @@ ConjunctionsTool::ConjunctionsTool(QWidget *parentSplit) : QFrame(parentSplit)
     OutputList->horizontalHeader()->resizeSection(4, 120); //is it bad way to fix default size of columns ?
 
     show();
+}
+
+ConjunctionsTool::~ConjunctionsTool()
+{
+    // A worker still waiting for a thread must not connect to the progress bar.
+    {
+        QMutexLocker lock(&m_SearchGuard->mutex);
+        m_SearchGuard->toolAlive = false;
+    }
+
+    // The single object search changes the cursor until it ends.
+    if (m_Search.running && m_Search.singleObject)
+        QApplication::restoreOverrideCursor();
 }
 
 void ConjunctionsTool::slotGoto()
@@ -239,6 +252,10 @@ void ConjunctionsTool::slotFilterReg(const QString &filter)
 
 void ConjunctionsTool::slotCompute(void)
 {
+    // This runs on the GUI thread: it reads the widgets, and the workers get only copies.
+    if (m_Search.running)
+        return;
+
     KStarsDateTime dtStart(startDate->dateTime()); // Start date
     KStarsDateTime dtStop(stopDate->dateTime());  // Stop date
     long double startJD    = dtStart.djd();         // Start julian day
@@ -248,7 +265,6 @@ void ConjunctionsTool::slotCompute(void)
         opposition = true;
     QStringList objects; // List of sky object used as Object1
     KStarsData *data = KStarsData::Instance();
-    int progress     = 0;
 
     // Check if we have a valid angle in maxSeparationBox
     dms maxSeparation(0.0);
@@ -276,11 +292,6 @@ void ConjunctionsTool::slotCompute(void)
         KSNotification::sorry(i18n("Please select two different objects to check conjunctions with."));
         return;
     }
-
-    // Init KSConjunct object
-    KSConjunct ksc;
-    connect(&ksc, SIGNAL(madeProgress(int)), this, SLOT(showProgress(int)));
-    ksc.setGeoLocation(geoPlace);
 
     switch (FilterTypeComboBox->currentIndex())
     {
@@ -348,48 +359,134 @@ void ConjunctionsTool::slotCompute(void)
         objects.removeAll("Iapetus");
     }
 
-    ksc.setMaxSeparation(maxSeparation);
-    ksc.setObject2(Object2);
-    ksc.setOpposition(opposition);
+    m_Search = Search();
+    m_Search.running = true;
+    m_Search.startJD = startJD;
+    m_Search.stopJD = stopJD;
+    m_Search.maxSeparation = maxSeparation;
+    m_Search.opposition = opposition;
 
     if (FilterTypeComboBox->currentIndex() != 0)
     {
+        m_Search.names = objects;
+
         // Show a progress dialog while processing
-        QProgressDialog progressDlg(i18n("Compute conjunction..."), i18n("Abort"), 0, objects.count(), this);
-        progressDlg.setWindowTitle(i18nc("@title:window", "Conjunction"));
-        progressDlg.setWindowModality(Qt::WindowModal);
-        progressDlg.setValue(0);
-
-        for (auto &object : objects)
+        m_Search.progressDialog = new QProgressDialog(i18n("Compute conjunction..."), i18n("Abort"), 0, objects.count(),
+            this);
+        m_Search.progressDialog->setWindowTitle(i18nc("@title:window", "Conjunction"));
+        m_Search.progressDialog->setWindowModality(Qt::WindowModal);
+        m_Search.progressDialog->setAutoReset(false);
+        m_Search.progressDialog->setValue(0);
+        connect(m_Search.progressDialog, &QProgressDialog::canceled, this, [this]()
         {
-            // If the user click on the 'cancel' button
-            if (progressDlg.wasCanceled())
-                break;
-
-            // Update progress dialog
-            ++progress;
-            progressDlg.setValue(progress);
-            progressDlg.setLabelText(i18n("Compute conjunction between %1 and %2", Object2->name(), object));
-
-            // Compute conjunction
-            Object1 = std::shared_ptr<SkyObject>(data->skyComposite()->findByName(object)->clone());
-            ksc.setObject1(Object1);
-            showConjunctions(ksc.findClosestApproach(startJD, stopJD),
-                             object, Object2->name());
-        }
-
-        progressDlg.setValue(objects.count());
+            m_Search.canceled = true;
+        });
     }
     else
     {
+        m_Search.singleObject = true;
+
         // Change cursor while we search for conjunction
         QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
         ComputeStack->setCurrentIndex(1);
+    }
 
-        ksc.setObject1(Object1);
-        showConjunctions(ksc.findClosestApproach(startJD, stopJD),
-                         Object1->name(), Object2->name());
+    computeNext();
+}
+
+void ConjunctionsTool::computeNext()
+{
+    SkyObject_s object1;
+
+    if (m_Search.singleObject)
+    {
+        // The single object search computes one object.
+        if (m_Search.next > 0)
+        {
+            finishSearch();
+            return;
+        }
+        object1 = Object1;
+    }
+    else
+    {
+        // Look the objects up here, one at a time: the catalogs' database may only be used on the
+        // thread that opened it, and the GUI stays responsive between two objects.
+        while (!object1 && m_Search.next < m_Search.names.count())
+        {
+            // If the user click on the 'cancel' button
+            if (m_Search.canceled)
+                break;
+
+            const QString &name = m_Search.names.at(m_Search.next);
+
+            // Update progress dialog
+            m_Search.progressDialog->setLabelText(i18n("Compute conjunction between %1 and %2", Object2->name(), name));
+            m_Search.progressDialog->setValue(m_Search.next + 1);
+
+            SkyObject *found = KStarsData::Instance()->skyComposite()->findByName(name);
+            if (found)
+                object1 = SkyObject_s(found->clone());
+            else
+                ++m_Search.next;
+        }
+
+        if (!object1)
+        {
+            finishSearch();
+            return;
+        }
+
+        // As before, the tool keeps the last object it compared.
+        Object1 = object1;
+    }
+
+    m_Search.object1Name = m_Search.singleObject ? object1->name() : m_Search.names.at(m_Search.next);
+    ++m_Search.next;
+
+    m_SearchWatcher.setFuture(QtConcurrent::run([guard = m_SearchGuard, progressBar = progress, object1,
+                              object2 = Object2, geo = geoPlace,
+                              maxSeparation = m_Search.maxSeparation,
+                              opposition = m_Search.opposition,
+                              startJD = m_Search.startJD, stopJD = m_Search.stopJD]()
+    {
+        return findApproaches(guard, progressBar, object1, object2, geo, maxSeparation, opposition, startJD, stopJD);
+    }));
+}
+
+QMap<long double, dms> ConjunctionsTool::findApproaches(const std::shared_ptr<SearchGuard> &guard,
+        QProgressBar *progressBar, SkyObject_s object1, KSPlanetBase_s object2, GeoLocation *geo, dms maxSeparation,
+        bool opposition, long double startJD, long double stopJD)
+{
+    // Created on this thread, so that its own progress connection runs here too.
+    KSConjunct ksc;
+
+    {
+        // Once connected, Qt removes the connection when the tool deletes the progress bar.
+        QMutexLocker lock(&guard->mutex);
+        if (!guard->toolAlive)
+            return {};
+        connect(&ksc, &KSConjunct::madeProgress, progressBar, &QProgressBar::setValue, Qt::QueuedConnection);
+    }
+
+    ksc.setGeoLocation(geo);
+    ksc.setMaxSeparation(maxSeparation);
+    ksc.setObject1(object1);
+    ksc.setObject2(object2);
+    ksc.setOpposition(opposition);
+    return ksc.findClosestApproach(startJD, stopJD);
+}
+
+void ConjunctionsTool::finishSearch()
+{
+    if (m_Search.progressDialog)
+    {
+        m_Search.progressDialog->setValue(m_Search.progressDialog->maximum());
+        m_Search.progressDialog->deleteLater();
+    }
+    else
+    {
         ComputeStack->setCurrentIndex(0);
 
         // Restore cursor
@@ -397,6 +494,7 @@ void ConjunctionsTool::slotCompute(void)
     }
 
     Object2.reset();
+    m_Search = Search();
 }
 
 void ConjunctionsTool::showProgress(int n)

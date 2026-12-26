@@ -56,6 +56,11 @@ TARGET_LINK_LIBRARIES( testeclipsetool ${TEST_LIBRARIES} )
 ADD_TEST( NAME EclipseToolTest COMMAND testeclipsetool )
 SET_TESTS_PROPERTIES( EclipseToolTest PROPERTIES LABELS "stable" TIMEOUT 600 )
 
+ADD_EXECUTABLE( testconjunctions testconjunctions.cpp )
+TARGET_LINK_LIBRARIES( testconjunctions ${TEST_LIBRARIES} )
+ADD_TEST( NAME ConjunctionsTest COMMAND testconjunctions )
+SET_TESTS_PROPERTIES( ConjunctionsTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
 ADD_EXECUTABLE( testplanetviewer testplanetviewer.cpp )
 TARGET_LINK_LIBRARIES( testplanetviewer ${TEST_LIBRARIES} )
 ADD_TEST( NAME PlanetViewerTest COMMAND testplanetviewer )
