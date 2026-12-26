@@ -16,6 +16,7 @@
 #include <QtConcurrent>
 #include <QFileDialog>
 #include <QErrorMessage>
+#include <QMutexLocker>
 #include <QMenu>
 
 EclipseTool::EclipseTool(QWidget *parent) :
@@ -42,20 +43,8 @@ EclipseTool::EclipseTool(QWidget *parent) :
 
     // set up slots
     connect(ui->LocationButton, &QPushButton::clicked, this, &EclipseTool::slotLocation);
-    connect(ui->ComputeButton, &QPushButton::clicked, this, [ &, this]()
-    {
-        // switch to progress bar
-        ui->computeStack->setCurrentIndex(1);
-
-        // reset progress
-        ui->progressBar->setValue(0);
-
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-        (void)QtConcurrent::run(&EclipseTool::slotCompute, this);
-#else
-        QtConcurrent::run(this, &EclipseTool::slotCompute);
-#endif
-    });
+    connect(ui->ComputeButton, &QPushButton::clicked, this, &EclipseTool::slotCompute);
+    connect(&m_SearchWatcher, &QFutureWatcher<void>::finished, this, &EclipseTool::slotFinished);
 
     connect(ui->ClearButton, &QPushButton::clicked, &m_model, &EclipseModel::reset);
     connect(ui->ExportButton, &QPushButton::clicked, &m_model, &EclipseModel::exportAsCsv);
@@ -79,6 +68,11 @@ EclipseTool::EclipseTool(QWidget *parent) :
 
 EclipseTool::~EclipseTool()
 {
+    // A search still waiting for a thread must not connect to the model or the progress bar.
+    {
+        QMutexLocker lock(&m_SearchGuard->mutex);
+        m_SearchGuard->toolAlive = false;
+    }
     delete ui;
 }
 
@@ -93,32 +87,51 @@ void EclipseTool::slotLocation()
     delete ld;
 }
 
-// NOTE: This will need redesign some day.
 void EclipseTool::slotCompute()
 {
-    EclipseHandler * handler;
-    KStarsDateTime dtStart(ui->startDate->dateTime()); // start date
-    KStarsDateTime dtStop(ui->stopDate->dateTime());  // stop date
-    long double startJD    = dtStart.djd();         // start julian day
-    long double stopJD     = dtStop.djd();
-
-    if(ui->Obj1ComboBox->currentData().toInt() == KSPlanetBase::EARTH_SHADOW
-            && ui->Obj2ComboBox->currentData().toInt() == KSPlanetBase::MOON)
-    {
-        handler = new LunarEclipseHandler();
-    }
-    else
+    if (m_SearchWatcher.isRunning())
         return;
 
-    connect(handler, &EclipseHandler::signalEventFound, &m_model, &EclipseModel::slotAddEclipse);
-    connect(handler, &EclipseHandler::signalProgress, ui->progressBar, &QProgressBar::setValue);
-    connect(handler, &EclipseHandler::signalComputationFinished, this, &EclipseTool::slotFinished);
+    // Lunar eclipses are the only search there is.
+    if (ui->Obj1ComboBox->currentData().toInt() != KSPlanetBase::EARTH_SHADOW
+            || ui->Obj2ComboBox->currentData().toInt() != KSPlanetBase::MOON)
+        return;
 
-    handler->setGeoLocation(m_geoLocation);
+    // Read the widgets here, on the GUI thread: the worker gets only these values.
+    const long double startJD = KStarsDateTime(ui->startDate->dateTime()).djd();
+    const long double stopJD  = KStarsDateTime(ui->stopDate->dateTime()).djd();
 
-    // let's go
-    EclipseHandler::EclipseVector eclipses = handler->computeEclipses(startJD, stopJD);
-    delete handler;
+    // switch to progress bar
+    ui->computeStack->setCurrentIndex(1);
+    ui->progressBar->setValue(0);
+
+    m_SearchWatcher.setFuture(QtConcurrent::run([guard = m_SearchGuard, model = &m_model,
+                              progressBar = ui->progressBar, startJD, stopJD,
+                              geo = m_geoLocation]()
+    {
+        search(guard, model, progressBar, startJD, stopJD, geo);
+    }));
+}
+
+void EclipseTool::search(const std::shared_ptr<SearchGuard> &guard, EclipseModel *model, QProgressBar *progressBar,
+                         long double startJD, long double stopJD, GeoLocation *geo)
+{
+    // Created on this thread, so that the handler's own connections run here too.
+    LunarEclipseHandler handler;
+
+    {
+        // Once connected, Qt removes the connections when the tool deletes the receivers.
+        QMutexLocker lock(&guard->mutex);
+        if (!guard->toolAlive)
+            return;
+        connect(&handler, &EclipseHandler::signalEventFound, model, &EclipseModel::slotAddEclipse,
+                Qt::QueuedConnection);
+        connect(&handler, &EclipseHandler::signalProgress, progressBar, &QProgressBar::setValue,
+                Qt::QueuedConnection);
+    }
+
+    handler.setGeoLocation(geo);
+    handler.computeEclipses(startJD, stopJD);
 }
 
 void EclipseTool::slotFinished()

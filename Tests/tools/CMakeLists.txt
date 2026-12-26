@@ -51,6 +51,11 @@ TARGET_LINK_LIBRARIES( testnameresolver ${TEST_LIBRARIES} )
 ADD_TEST( NAME NameResolverTest COMMAND testnameresolver )
 SET_TESTS_PROPERTIES( NameResolverTest PROPERTIES LABELS "stable" TIMEOUT 600 )
 
+ADD_EXECUTABLE( testeclipsetool testeclipsetool.cpp )
+TARGET_LINK_LIBRARIES( testeclipsetool ${TEST_LIBRARIES} )
+ADD_TEST( NAME EclipseToolTest COMMAND testeclipsetool )
+SET_TESTS_PROPERTIES( EclipseToolTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
 ADD_EXECUTABLE( testplanetviewer testplanetviewer.cpp )
 TARGET_LINK_LIBRARIES( testplanetviewer ${TEST_LIBRARIES} )
 ADD_TEST( NAME PlanetViewerTest COMMAND testplanetviewer )

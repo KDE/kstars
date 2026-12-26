@@ -6,9 +6,13 @@
 
 #pragma once
 #include <QFrame>
+#include <QFutureWatcher>
 #include <QHash>
 #include <QAbstractTableModel>
+#include <QMutex>
 #include "eclipsetool/lunareclipsehandler.h"
+
+#include <memory>
 
 namespace Ui
 {
@@ -17,6 +21,7 @@ class EclipseTool;
 
 class KSPlanetBase;
 class QComboBox;
+class QProgressBar;
 class GeoLocation;
 
 /**
@@ -132,6 +137,22 @@ class EclipseTool : public QFrame
         void slotView(EclipseEvent_s event);
 
     private:
+        /** Tells a search that has not started yet whether the tool still exists. */
+        struct SearchGuard
+        {
+            QMutex mutex;
+            bool toolAlive { true };
+        };
+
+        /**
+         * @brief Runs one lunar eclipse search on a worker thread.
+         *
+         * It uses no widget: it gets the dates and location as values, and sends the eclipses and
+         * the progress to the model and the progress bar through queued connections.
+         */
+        static void search(const std::shared_ptr<SearchGuard> &guard, EclipseModel *model, QProgressBar *progressBar,
+                           long double startJD, long double stopJD, GeoLocation *geo);
+
         Ui::EclipseTool *ui;
 
         QVector<std::pair<int, QString >> m_object1List;
@@ -139,4 +160,7 @@ class EclipseTool : public QFrame
 
         GeoLocation * m_geoLocation { nullptr };
         EclipseModel m_model;
+
+        std::shared_ptr<SearchGuard> m_SearchGuard { std::make_shared<SearchGuard>() };
+        QFutureWatcher<void> m_SearchWatcher;
 };
