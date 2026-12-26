@@ -1,0 +1,6 @@
+astropy>=6
+click>=8
+lxml
+pandas>=2
+requests
+xlrd>=2.0.1

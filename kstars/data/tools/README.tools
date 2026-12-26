@@ -64,6 +64,11 @@ release-kns-data.py  Prepares a release of the downloadable data (KNewStuff:
                      CDN. Run any version change of a payload as a new file name
                      (e.g. tycho2_mag_12.5-1.2.tar.gz), never replace a published one.
 
+catalogs/kscat.py    Builds the downloadable deep-sky catalogs (.kscat: OpenNGC,
+                     Steinicke, Abell, Sharpless, Hickson, Lynds) from their
+                     sources, and packages them for release-kns-data.py. See
+                     catalogs/README.md.
+
 hipdatatomysql.pl    Reads Hipparcos star catalog text files and puts them into
                      a MySQL database (server on localhost). CAUTION: This script
                      will empty the table that it is writing into.
