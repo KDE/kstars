@@ -3526,6 +3526,8 @@ void CameraProcess::resetAllJobs()
     }
     // clear existing job counts
     m_State->clearCapturedFramesMap();
+    // the clients' copy of the sequence follows
+    state()->resetSequenceStatus();
     // update the entire job table
     Q_EMIT updateJobTable(nullptr);
 }

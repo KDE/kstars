@@ -1541,6 +1541,40 @@ void CameraState::changeSequenceValue(int index, QString key, QString value)
     Q_EMIT sequenceChanged(seqArray);
 }
 
+void CameraState::resetSequenceStatus(int index)
+{
+    QJsonArray seqArray = getSequence();
+    bool changed = false;
+    for (int i = 0; i < seqArray.count(); i++)
+    {
+        QJsonObject oneSequence = seqArray[i].toObject();
+        if ((index >= 0 && i != index) || oneSequence["Status"].toString() == "Idle")
+            continue;
+        oneSequence["Status"] = "Idle";
+        seqArray.replace(i, oneSequence);
+        changed = true;
+    }
+
+    if (!changed)
+        return;
+    setSequence(seqArray);
+    Q_EMIT sequenceChanged(seqArray);
+}
+
+void CameraState::swapSequences(int first, int second)
+{
+    QJsonArray seqArray = getSequence();
+    if (first < 0 || second < 0 || first >= seqArray.count() || second >= seqArray.count())
+        return;
+
+    const QJsonValue one = seqArray.at(first);
+    const QJsonValue two = seqArray.at(second);
+    seqArray.replace(first, two);
+    seqArray.replace(second, one);
+    setSequence(seqArray);
+    Q_EMIT sequenceChanged(seqArray);
+}
+
 void CameraState::addCapturedFrame(const QString &signature)
 {
     CapturedFramesMap::iterator frame_item = m_capturedFramesMap.find(signature);

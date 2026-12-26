@@ -43,6 +43,8 @@ class TestCameraState : public QObject
         void testNoFilterChangeWithoutFilters_data();
         void testNoFilterChangeWithoutFilters();
         void testAdaptiveFocusKeepsFilter();
+        void testResetSequenceStatus();
+        void testSwapSequences();
         void testNoFocusRequired();
         void testFocusFallsBackIfFilterUnchanged();
         void testNewJobClearsFilterRequest();
@@ -597,6 +599,69 @@ void TestCameraState::testFlipNotCompleted()
     updateAt(failedSeconds + 2, ISD::Mount::MOUNT_TRACKING);
     QCOMPARE(flip->getMeridianFlipMountState(), Flip::MOUNT_FLIP_NONE);
     clock->setUTC(start);
+}
+
+// Resetting the jobs also resets the sequence that is sent to the clients, with a single notification
+void TestCameraState::testResetSequenceStatus()
+{
+    Ekos::CameraState camera;
+    auto statuses = [&]()
+    {
+        QStringList list;
+        for (const auto &one : camera.getSequence())
+            list << one.toObject()["Status"].toString();
+        return list;
+    };
+    const QJsonArray finished
+    {
+        QJsonObject{{"Status", "Complete"}, {"Count", "0/5"}},
+        QJsonObject{{"Status", "Aborted"}, {"Count", "0/3"}},
+        QJsonObject{{"Status", "Complete"}, {"Count", "0/2"}}
+    };
+    QSignalSpy spy(&camera, &Ekos::CameraState::sequenceChanged);
+
+    // a single job
+    camera.setSequence(finished);
+    camera.resetSequenceStatus(0);
+    QCOMPARE(statuses(), QStringList({"Idle", "Aborted", "Complete"}));
+    QCOMPARE(spy.count(), 1);
+
+    // all jobs, the other values are kept
+    camera.resetSequenceStatus();
+    QCOMPARE(statuses(), QStringList({"Idle", "Idle", "Idle"}));
+    QCOMPARE(camera.getSequence().at(1).toObject()["Count"].toString(), QString("0/3"));
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy.last().at(0).toJsonArray(), camera.getSequence());
+
+    // nothing to reset, nothing to announce
+    camera.resetSequenceStatus();
+    camera.resetSequenceStatus(7);
+    QCOMPARE(spy.count(), 2);
+}
+
+// A moved job stays moved in the sequence that is sent to the clients: a later status change reaches the right job
+void TestCameraState::testSwapSequences()
+{
+    Ekos::CameraState camera;
+    const QJsonObject first{{"Name", "first"}, {"Status", "Complete"}};
+    const QJsonObject second{{"Name", "second"}, {"Status", "Idle"}};
+    camera.setSequence(QJsonArray{first, second});
+    QSignalSpy spy(&camera, &Ekos::CameraState::sequenceChanged);
+
+    camera.swapSequences(0, 1);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy.last().at(0).toJsonArray(), QJsonArray({second, first}));
+
+    // the second job, now on top, starts
+    camera.changeSequenceValue(0, "Status", "In Progress");
+    const QJsonObject started{{"Name", "second"}, {"Status", "In Progress"}};
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy.last().at(0).toJsonArray(), QJsonArray({started, first}));
+
+    // positions outside of the sequence are ignored
+    camera.swapSequences(1, 2);
+    camera.swapSequences(-1, 0);
+    QCOMPARE(spy.count(), 2);
 }
 
 QTEST_MAIN(TestCameraState)

@@ -183,6 +183,7 @@ void Camera::resetJobs()
         if (!job.isNull())
         {
             job->resetStatus();
+            state()->resetSequenceStatus(queueTable->currentRow());
             updateJobTable(job);
         }
     }
@@ -200,6 +201,7 @@ void Camera::resetJobs()
             job->resetStatus();
             updateJobTable(job);
         }
+        state()->resetSequenceStatus();
     }
 
     // Also reset the storage count for all jobs
@@ -295,11 +297,7 @@ void Camera::moveJob(bool up)
     state()->allJobs().removeOne(job);
     state()->allJobs().insert(destinationRow, job);
 
-    QJsonArray seqArray = state()->getSequence();
-    QJsonObject currentJob = seqArray[currentRow].toObject();
-    seqArray.replace(currentRow, seqArray[destinationRow]);
-    seqArray.replace(destinationRow, currentJob);
-    Q_EMIT sequenceChanged(seqArray);
+    state()->swapSequences(currentRow, destinationRow);
 
     queueTable->selectRow(destinationRow);
 

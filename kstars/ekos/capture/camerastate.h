@@ -537,6 +537,21 @@ class CameraState: public QObject
          */
         void changeSequenceValue(int index, QString key, QString value);
 
+        /**
+         * @brief resetSequenceStatus Set the status in the sequence array back to idle after the jobs have been reset,
+         * and announce the change so that clients do not keep showing the jobs as complete.
+         * @param index position in the array, or -1 for all jobs
+         */
+        void resetSequenceStatus(int index = -1);
+
+        /**
+         * @brief swapSequences Swap two entries of the sequence array after their jobs changed places, and announce
+         * the change.
+         * @param first position in the array
+         * @param second position in the array
+         */
+        void swapSequences(int first, int second);
+
         // ////////////////////////////////////////////////////////////////////
         // Action checks
         // ////////////////////////////////////////////////////////////////////

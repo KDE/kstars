@@ -50,6 +50,8 @@ class TestCameraProcess : public QObject
         void testDuplicateImageIgnored_data();
         void testDuplicateImageIgnored();
 
+        void testRestartResetsSequence();
+
     private:
         QSharedPointer<ISD::GenericDevice> createDevice(const QString &name);
         QSharedPointer<ISD::GenericDevice> createRecordingDevice(const QString &name, IPState state,
@@ -357,6 +359,39 @@ void TestCameraProcess::testDuplicateImageIgnored()
 
     cameraState->setActiveJob(nullptr);
     QVERIFY(process.setCamera(nullptr));
+}
+
+// Starting a sequence with all jobs complete resets them. The clients must see all jobs as idle again, not only the
+// job that starts.
+void TestCameraProcess::testRestartResetsSequence()
+{
+    QSharedPointer<Ekos::CameraState> state(new Ekos::CameraState());
+    QSharedPointer<Ekos::CaptureDeviceAdaptor> devices(new Ekos::CaptureDeviceAdaptor());
+    Ekos::CameraProcess process(state, devices);
+    // do not ask before resetting
+    state->setIgnoreJobProgress(true);
+
+    QJsonArray sequence;
+    for (int i = 0; i < 3; i++)
+    {
+        auto job = createVideoJob(devices, state, 1.0, 5);
+        job->setCompleted(5);
+        job->resetStatus(Ekos::JOB_DONE);
+        state->allJobs().append(job);
+        sequence.append(QJsonObject{{"Status", "Complete"}});
+    }
+    state->setSequence(sequence);
+
+    QSignalSpy spy(state.data(), &Ekos::CameraState::sequenceChanged);
+    QCOMPARE(process.findNextPendingJob(), state->allJobs().first());
+
+    QCOMPARE(spy.count(), 1);
+    const QJsonArray sent = spy.at(0).at(0).toJsonArray();
+    QCOMPARE(sent.count(), 3);
+    for (const auto &one : sent)
+        QCOMPARE(one.toObject()["Status"].toString(), QString("Idle"));
+    for (const auto &job : state->allJobs())
+        QCOMPARE(job->getStatus(), Ekos::JOB_IDLE);
 }
 
 QTEST_MAIN(TestCameraProcess)
