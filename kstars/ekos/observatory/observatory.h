@@ -15,6 +15,8 @@
 #include <QLineEdit>
 #include <KLocalizedString>
 
+class TestObservatory;
+
 namespace Ekos
 {
 
@@ -150,6 +152,9 @@ class Observatory : public QWidget, public Ui::Observatory
         void setAutoScaleValues(bool show);
 
     private:
+        // The unit test reads the countdown texts directly (Tests/ekos/observatory)
+        friend class ::TestObservatory;
+
         // observatory status handling
         //void setObseratoryStatusControl(ObservatoryStatusControl control);
         void statusControlSettingsChanged();

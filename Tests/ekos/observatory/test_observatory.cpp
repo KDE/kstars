@@ -88,6 +88,8 @@ class TestObservatory : public QObject
         void testDelayChangedDuringCountdown();
         void testActionsClearedDuringCountdown_data();
         void testActionsClearedDuringCountdown();
+        void testCountdownLastSecond_data();
+        void testCountdownLastSecond();
 
         void testSecondWeatherSource();
         void testDefaultWeatherSource();
@@ -141,6 +143,7 @@ class TestObservatory : public QObject
         // Sensor readings and their graph
         void testSensorReadings();
         void testFirstSensorShown();
+        void testFirstPointMarked();
         void testSelectSensor();
         void testGraphScaling_data();
         void testGraphScaling();
@@ -348,6 +351,38 @@ void TestObservatory::testDelayChangedDuringCountdown()
 
     weather.report(status);
     QTRY_VERIFY_WITH_TIMEOUT(dome.parkSent(), 2000);
+}
+
+void TestObservatory::testCountdownLastSecond_data()
+{
+    QTest::addColumn<ISD::Weather::Status>("status");
+
+    QTest::newRow("alert") << ISD::Weather::WEATHER_ALERT;
+    QTest::newRow("warning") << ISD::Weather::WEATHER_WARNING;
+}
+
+// In the last second of a countdown the panel shows 0 seconds remaining, not that the actions are inactive
+void TestObservatory::testCountdownLastSecond()
+{
+    QFETCH(ISD::Weather::Status, status);
+    const bool alert = (status == ISD::Weather::WEATHER_ALERT);
+    Options::setWeatherAlertDelay(2);
+    Options::setWeatherWarningDelay(2);
+
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    // Read the text at a moment well inside the last second. The panel itself updates its labels from a timer that
+    // runs once a second, and with the timer's tolerance that update can miss the last second.
+    weather.report(status);
+    const QTimer &countdown = alert ? observatory.alertTimer : observatory.warningTimer;
+    QTRY_VERIFY_WITH_TIMEOUT(countdown.isActive() && countdown.remainingTime() > 100 && countdown.remainingTime() < 900,
+                             2500);
+    QCOMPARE(alert ? observatory.getAlertActionsStatus() : observatory.getWarningActionsStatus(),
+             QString("0 seconds remaining"));
 }
 
 void TestObservatory::testActionsClearedDuringCountdown_data()
@@ -1453,6 +1488,21 @@ void TestObservatory::testSensorReadings()
     QCOMPARE(observatory.sensorData->findChildren<QPushButton *>().size(), 2);
     QCOMPARE(sensorValue(observatory, TEMPERATURE), QString("-1.50"));
     QCOMPARE(sensorValue(observatory, WIND), QString("20.00"));
+}
+
+// A sensor's first reading is drawn as a dot, as a single point makes no line; later readings as a line
+void TestObservatory::testFirstPointMarked()
+{
+    FakeWeather weather("Weather A", &m_ClientManager);
+    weather.addSensors({TEMPERATURE});
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    weather.reportValues({12});
+    QCOMPARE(graphValues(observatory), QList<double>({12}));
+    QCOMPARE(observatory.sensorGraphs->graph()->scatterStyle().shape(), QCPScatterStyle::ssCircle);
+    weather.reportValues({13});
+    QCOMPARE(observatory.sensorGraphs->graph()->scatterStyle().shape(), QCPScatterStyle::ssNone);
 }
 
 // Before any sensor is clicked, the graph shows the first sensor that has a unit
