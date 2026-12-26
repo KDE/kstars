@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 02:30+0000\n"
+"POT-Creation-Date: 2026-12-26 03:19+0000\n"
 "PO-Revision-Date: 2007-02-26 21:35+0100\n"
 "Last-Translator: Bozidar Proevski <bobibobi@freemail.com.mk>\n"
 "Language-Team: Macedonian <mkde-l10n@lists.sourceforge.net>\n"
@@ -437,7 +437,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, AddScope)
 #. i18n: ectx: property (text), widget (QPushButton, AddDSLRLens)
 #. i18n: ectx: property (text), widget (QPushButton, SavePreset)
-#: auxiliary/imageviewer.cpp:135 ekos/align/mountmodel.cpp:392
+#: auxiliary/imageviewer.cpp:135 ekos/align/mountmodel.cpp:393
 #: ekos/auxiliary/buildfilteroffsets.cpp:516 ekos/capture/camera_jobs.cpp:418
 #: ekos/scheduler/scheduler.cpp:2277
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:111
@@ -608,14 +608,14 @@ msgstr "Кан"
 #: ekos/align/opsastrometryindexfiles.cpp:164
 #: ekos/align/opsastrometryindexfiles.cpp:188
 #: ekos/align/opsastrometryindexfiles.cpp:194
-#: ekos/align/opsastrometryindexfiles.cpp:483
-#: ekos/align/opsastrometryindexfiles.cpp:520
-#: ekos/align/opsastrometryindexfiles.cpp:535
-#: ekos/align/opsastrometryindexfiles.cpp:556
-#: ekos/align/opsastrometryindexfiles.cpp:628
-#: ekos/align/opsastrometryindexfiles.cpp:709
-#: ekos/align/opsastrometryindexfiles.cpp:731
-#: ekos/align/opsastrometryindexfiles.cpp:742 ekos/capture/sequencejob.cpp:36
+#: ekos/align/opsastrometryindexfiles.cpp:486
+#: ekos/align/opsastrometryindexfiles.cpp:523
+#: ekos/align/opsastrometryindexfiles.cpp:538
+#: ekos/align/opsastrometryindexfiles.cpp:559
+#: ekos/align/opsastrometryindexfiles.cpp:631
+#: ekos/align/opsastrometryindexfiles.cpp:712
+#: ekos/align/opsastrometryindexfiles.cpp:734
+#: ekos/align/opsastrometryindexfiles.cpp:745 ekos/capture/sequencejob.cpp:36
 #: ekos/manager.cpp:1639 ekos/manager.cpp:1654 ekos/manager.cpp:1670
 #: ekos/scheduler/scheduler.cpp:1796
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:409
@@ -636,7 +636,7 @@ msgid "Error"
 msgstr ""
 
 #: auxiliary/ksmessagebox.h:40 auxiliary/ksnotification.h:46
-#: ekos/align/opsastrometryindexfiles.cpp:637
+#: ekos/align/opsastrometryindexfiles.cpp:640
 #: ekos/scheduler/framingassistantui.cpp:823
 #, kde-format
 msgid "Sorry"
@@ -821,7 +821,7 @@ msgstr ""
 msgid "Internal Astrometry Configuration File Write Error."
 msgstr ""
 
-#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4110
+#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4111
 #, kde-format
 msgid ""
 "Unable to find dcraw and cjpeg. Please install the required tools to convert "
@@ -2762,7 +2762,7 @@ msgstr ""
 "пребарувачот кај машината за пребарување на Google?"
 
 #: dialogs/addlinkdialog.cpp:60 ekos/align/align_solution.cpp:454
-#: ekos/align/mountmodel.cpp:273 ekos/align/mountmodel.cpp:399
+#: ekos/align/mountmodel.cpp:274 ekos/align/mountmodel.cpp:400
 #: ekos/capture/camera_jobs.cpp:341 ekos/capture/camera_jobs.cpp:427
 #: ekos/guide/guidedriftgraph.cpp:503 ekos/scheduler/scheduler.cpp:2177
 #: ekos/scheduler/scheduler.cpp:2287 fitsviewer/fitstab.cpp:1869
@@ -2879,7 +2879,7 @@ msgstr "Не е најден објект со име %1."
 #: dialogs/catalogcoloreditor.cpp:109
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:441
 #: ekos/scheduler/scheduler.ui:552 ekos/scheduler/schedulermodulestate.cpp:63
-#: ekos/scheduler/schedulerprocess.cpp:2127
+#: ekos/scheduler/schedulerprocess.cpp:2129
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:210
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:469
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1197
@@ -3842,7 +3842,7 @@ msgid "Never rises"
 msgstr "Никогаш не изгрева"
 
 #: dialogs/detaildialog.cpp:668 dialogs/detaildialog.cpp:669
-#: ekos/observatory/observatory.cpp:144
+#: ekos/observatory/observatory.cpp:154
 #: kstarslite/dialogs/detaildialoglite.cpp:532
 #: kstarslite/dialogs/detaildialoglite.cpp:533 printing/detailstable.cpp:633
 #: printing/detailstable.cpp:634
@@ -4035,8 +4035,8 @@ msgstr "0.0"
 #: ekos/auxiliary/darklibrary.ui:693 ekos/auxiliary/darklibrary.ui:713
 #: ekos/auxiliary/darklibrary.ui:733 ekos/auxiliary/darklibrary.ui:753
 #: ekos/auxiliary/darklibrary.ui:773 ekos/auxiliary/darklibrary.ui:793
-#: ekos/capture/camera_config.cpp:1295 ekos/capture/camera_device.cpp:813
-#: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:962
+#: ekos/capture/camera_config.cpp:1310 ekos/capture/camera_device.cpp:813
+#: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:969
 #: ekos/capture/capturehistorynavigation.ui:128
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
 #: ekos/capture/sequenceeditor.cpp:141 ekos/capture/sequenceeditor.cpp:144
@@ -6387,8 +6387,8 @@ msgstr ""
 #: ekos/align/align.cpp:277 ekos/analyze/analyze.cpp:5141
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
 #: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2553 ekos/mount/mount.cpp:780
-#: ekos/observatory/observatory.cpp:1048
-#: ekos/scheduler/schedulerprocess.cpp:3946
+#: ekos/observatory/observatory.cpp:1073
+#: ekos/scheduler/schedulerprocess.cpp:3973
 #, kde-format
 msgctxt "log entry; %1 is the date, %2 is the text"
 msgid "%1 %2"
@@ -6442,8 +6442,6 @@ msgstr "Додади каталог"
 #: ekos/focus/focus.ui:173 ekos/guide/aiguidewizard.cpp:340
 #: ekos/guide/aiguidewizard.cpp:500 ekos/guide/aiguidewizard.cpp:519
 #: ekos/guide/aiguidewizard.ui:233 ekos/guide/guide.ui:270 ekos/manager.cpp:286
-#: ekos/observatory/observatorydomemodel.cpp:132
-#: ekos/observatory/observatorydomemodel.cpp:135
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:98
 #: fitsviewer/fitstab.cpp:48 kstarslite/qml/indi/INDIControlPanel.qml:137
 #: kstarslite/qml/indi/modules/MotionControl.qml:146
@@ -7349,7 +7347,7 @@ msgstr "Haines"
 msgid "dDE (arcsec)"
 msgstr "Parsons"
 
-#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:723
+#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:738
 #: ekos/focus/focus.cpp:6130
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
@@ -7402,8 +7400,8 @@ msgctxt "@title:window"
 msgid "Export Solution Points"
 msgstr "Клеар Лејк Сити"
 
-#: ekos/align/align_solution.cpp:453 ekos/align/mountmodel.cpp:272
-#: ekos/align/mountmodel.cpp:398 ekos/capture/camera_jobs.cpp:340
+#: ekos/align/align_solution.cpp:453 ekos/align/mountmodel.cpp:273
+#: ekos/align/mountmodel.cpp:399 ekos/capture/camera_jobs.cpp:340
 #: ekos/capture/camera_jobs.cpp:426 ekos/guide/guidedriftgraph.cpp:502
 #: ekos/scheduler/scheduler.cpp:2176 ekos/scheduler/scheduler.cpp:2286
 #: fitsviewer/fitstab.cpp:1868 tools/scriptbuilder.cpp:833
@@ -7412,21 +7410,21 @@ msgstr "Клеар Лејк Сити"
 msgid "Invalid URL: %1"
 msgstr "Невалидно URL"
 
-#: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:409
+#: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:410
 #: ekos/capture/sequencequeue.cpp:259 ekos/guide/guidedriftgraph.cpp:511
-#: ekos/scheduler/schedulerprocess.cpp:3286
-#: ekos/scheduler/schedulerprocess.cpp:4940
+#: ekos/scheduler/schedulerprocess.cpp:3306
+#: ekos/scheduler/schedulerprocess.cpp:4968
 #, fuzzy, kde-format
 msgid "Unable to write to file %1"
 msgstr "Не можам да ја отворам датотеката"
 
-#: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:292
-#: ekos/align/mountmodel.cpp:410 ekos/capture/camera_jobs.cpp:356
+#: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:293
+#: ekos/align/mountmodel.cpp:411 ekos/capture/camera_jobs.cpp:356
 #: ekos/capture/cameraprocess.cpp:3360 ekos/capture/sequencequeue.cpp:33
-#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3287
-#: ekos/scheduler/schedulerprocess.cpp:3769
-#: ekos/scheduler/schedulerprocess.cpp:4941
-#: ekos/scheduler/schedulerprocess.cpp:4956 indi/drivermanager.cpp:1589
+#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3307
+#: ekos/scheduler/schedulerprocess.cpp:3796
+#: ekos/scheduler/schedulerprocess.cpp:4969
+#: ekos/scheduler/schedulerprocess.cpp:4984 indi/drivermanager.cpp:1589
 #: indi/indidriver.cpp:921 kstarsactions.cpp:1499 oal/execute.cpp:321
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
@@ -9087,108 +9085,113 @@ msgstr "Sargent"
 msgid "Take Another Image"
 msgstr "&Север"
 
-#: ekos/align/mountmodel.cpp:264
+#: ekos/align/mountmodel.cpp:265
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Open Ekos Alignment List"
 msgstr "Кориснички ознаки"
 
-#: ekos/align/mountmodel.cpp:291 ekos/capture/camera_jobs.cpp:355
+#: ekos/align/mountmodel.cpp:292 ekos/capture/camera_jobs.cpp:355
 #: ekos/capture/cameraprocess.cpp:3359 ekos/capture/sequencequeue.cpp:32
-#: ekos/scheduler/schedulerprocess.cpp:3768
-#: ekos/scheduler/schedulerprocess.cpp:4955
+#: ekos/scheduler/schedulerprocess.cpp:3795
+#: ekos/scheduler/schedulerprocess.cpp:4983
 #, fuzzy, kde-format
 msgid "Unable to open file %1"
 msgstr "Не можам да ја отворам датотеката"
 
-#: ekos/align/mountmodel.cpp:313 ekos/capture/sequencequeue.cpp:56
+#: ekos/align/mountmodel.cpp:314 ekos/capture/sequencequeue.cpp:56
 #, kde-format
 msgid ""
 "Deprecated sequence file format version %1. Please construct a new sequence "
 "file."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:375
+#: ekos/align/mountmodel.cpp:376
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Save Ekos Alignment List"
 msgstr "Кориснички ознаки"
 
-#: ekos/align/mountmodel.cpp:392
+#: ekos/align/mountmodel.cpp:393
 #, fuzzy, kde-format
 msgid "Failed to save alignment list"
 msgstr "Дневни Соларни слики"
 
-#: ekos/align/mountmodel.cpp:438
+#: ekos/align/mountmodel.cpp:439
 #, fuzzy, kde-format
 msgid "Alignment List saved to %1"
 msgstr "Време на изгревање: %1"
 
-#: ekos/align/mountmodel.cpp:591 ekos/align/mountmodel.cpp:814
+#: ekos/align/mountmodel.cpp:595 ekos/align/mountmodel.cpp:818
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Elk Point"
 msgid "Sky Point"
 msgstr "Елк Поинт"
 
-#: ekos/align/mountmodel.cpp:620 ekos/align/mountmodel.cpp:628
+#: ekos/align/mountmodel.cpp:624 ekos/align/mountmodel.cpp:632
 #, kde-format
 msgid "DEC is below the altitude limit"
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:671
+#: ekos/align/mountmodel.cpp:675
 #, kde-format
 msgid "Warning: only %1 of %2 requested alignment points could be placed."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:792
+#: ekos/align/mountmodel.cpp:796
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Point calculation error."
 msgstr "Калиенте"
 
-#: ekos/align/mountmodel.cpp:1024
+#: ekos/align/mountmodel.cpp:1028
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to remove the %1 client?"
 msgid "Are you sure you want to clear all the alignment points?"
 msgstr "Дали сте сигурни дека сакате да го отстраните клиентот %1?"
 
-#: ekos/align/mountmodel.cpp:1025
+#: ekos/align/mountmodel.cpp:1029
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Clear Lake City"
 msgid "Clear Align Points"
 msgstr "Клеар Лејк Сити"
 
-#: ekos/align/mountmodel.cpp:1121
+#: ekos/align/mountmodel.cpp:1057
+#, kde-format
+msgid "Alignment points already visited, or being solved, cannot be moved."
+msgstr ""
+
+#: ekos/align/mountmodel.cpp:1129
 #, kde-format
 msgid "The Mount Model Tool is Reset."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1162
+#: ekos/align/mountmodel.cpp:1170
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Mount Ekar"
 msgid "Mount unparked. Starting mount model..."
 msgstr "Mount Ekar"
 
-#: ekos/align/mountmodel.cpp:1170
+#: ekos/align/mountmodel.cpp:1178
 #, kde-format
 msgid "Mount unpark failed. Cannot start mount model."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1182
+#: ekos/align/mountmodel.cpp:1190
 #, kde-format
 msgid "Please Check the Alignment Points."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1190
+#: ekos/align/mountmodel.cpp:1198
 #, fuzzy, kde-format
 msgid "Mount is parked. Unparking before starting mount model..."
 msgstr "Goose Creek"
 
-#: ekos/align/mountmodel.cpp:1201
+#: ekos/align/mountmodel.cpp:1209
 #, kde-format
 msgid ""
 "In the Align Module, \"Nothing\" is Selected for the Solver Action.  This "
@@ -9196,27 +9199,27 @@ msgid ""
 "report the pointing model errors.  Do you wish to continue?"
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1204
+#: ekos/align/mountmodel.cpp:1212
 #, kde-format
 msgid "Pointing Model Report Only?"
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1222
+#: ekos/align/mountmodel.cpp:1230
 #, kde-format
 msgid "The Mount Model Tool is Starting."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1232
+#: ekos/align/mountmodel.cpp:1240
 #, kde-format
 msgid "The Mount Model Tool is Paused."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1300
+#: ekos/align/mountmodel.cpp:1308
 #, kde-format
 msgid "The Mount Model Tool is Finished."
 msgstr ""
 
-#: ekos/align/mountmodel.cpp:1324
+#: ekos/align/mountmodel.cpp:1332
 #, kde-format
 msgid "Mount model: syncing the mount for each alignment point."
 msgstr ""
@@ -10335,13 +10338,13 @@ msgid "No index file directories configured."
 msgstr ""
 
 #: ekos/align/opsastrometryindexfiles.cpp:188
-#: ekos/align/opsastrometryindexfiles.cpp:628
+#: ekos/align/opsastrometryindexfiles.cpp:631
 #, kde-format
 msgid "No writable index file directory found."
 msgstr ""
 
 #: ekos/align/opsastrometryindexfiles.cpp:194
-#: ekos/align/opsastrometryindexfiles.cpp:709
+#: ekos/align/opsastrometryindexfiles.cpp:712
 #, fuzzy, kde-format
 msgid "Could not contact Astrometry Index Server."
 msgstr "Не можам да стартувам INDI сервер : грешка на портата."
@@ -10381,68 +10384,68 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
-#: ekos/align/opsastrometryindexfiles.cpp:482
+#: ekos/align/opsastrometryindexfiles.cpp:485
 #, kde-format
 msgid ""
 "Download Timed out.  Either the network is not fast enough, the file is not "
 "accessible, or you are not connected."
 msgstr ""
 
-#: ekos/align/opsastrometryindexfiles.cpp:500
+#: ekos/align/opsastrometryindexfiles.cpp:503
 #, fuzzy, kde-format
 #| msgid "Edit Link..."
 msgid "%1 download cancelled."
 msgstr "Уреди врска..."
 
-#: ekos/align/opsastrometryindexfiles.cpp:535
+#: ekos/align/opsastrometryindexfiles.cpp:538
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Erding"
 msgid "File Write Error"
 msgstr "Ердинг"
 
-#: ekos/align/opsastrometryindexfiles.cpp:550
+#: ekos/align/opsastrometryindexfiles.cpp:553
 #, fuzzy, kde-format
 msgid "%1 download complete."
 msgstr "Пресметај"
 
-#: ekos/align/opsastrometryindexfiles.cpp:556
-#: ekos/align/opsastrometryindexfiles.cpp:742
+#: ekos/align/opsastrometryindexfiles.cpp:559
+#: ekos/align/opsastrometryindexfiles.cpp:745
 #, kde-format
 msgid "Astrometry Folder Permissions Error"
 msgstr ""
 
-#: ekos/align/opsastrometryindexfiles.cpp:637
+#: ekos/align/opsastrometryindexfiles.cpp:640
 #, kde-format
 msgid ""
 "The selected Index File directory does not exist. Please either create it or "
 "choose another."
 msgstr ""
 
-#: ekos/align/opsastrometryindexfiles.cpp:658
+#: ekos/align/opsastrometryindexfiles.cpp:661
 #, kde-format
 msgid ""
 "The file %1 already exists in another directory.  Are you sure you want to "
 "download it to this directory as well?"
 msgstr ""
 
-#: ekos/align/opsastrometryindexfiles.cpp:660
+#: ekos/align/opsastrometryindexfiles.cpp:663
 #, fuzzy, kde-format
 msgid "Install File(s)"
 msgstr "Влезен избор"
 
-#: ekos/align/opsastrometryindexfiles.cpp:716
+#: ekos/align/opsastrometryindexfiles.cpp:719
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to remove the %1 client?"
 msgid "Are you sure you want to delete these index files? %1"
 msgstr "Дали сте сигурни дека сакате да го отстраните клиентот %1?"
 
-#: ekos/align/opsastrometryindexfiles.cpp:717
+#: ekos/align/opsastrometryindexfiles.cpp:720
 #, fuzzy, kde-format
 msgid "Delete File(s)"
 msgstr "Влезен избор"
 
-#: ekos/align/opsastrometryindexfiles.cpp:731
+#: ekos/align/opsastrometryindexfiles.cpp:734
 #, kde-format
 msgid "File Delete Error"
 msgstr ""
@@ -12157,8 +12160,6 @@ msgstr ""
 #: ekos/align/polaralignmentassistant.ui:813 ekos/auxiliary/darklibrary.ui:575
 #: ekos/guide/aiguidewizard.cpp:224 ekos/guide/aiguidewizard.cpp:519
 #: ekos/manager.cpp:166 ekos/manager.cpp:292 ekos/manager.cpp:1162
-#: ekos/observatory/observatorydomemodel.cpp:132
-#: ekos/observatory/observatorydomemodel.cpp:135
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:93
 #: fitsviewer/fitstab.cpp:47 fitsviewer/livestacking.ui:317
 #: kstarslite/qml/indi/INDIControlPanel.qml:166
@@ -13973,7 +13974,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, exposureOptionsLabel)
 #. i18n: ectx: property (text), widget (QLabel, countLabel)
 #: ekos/auxiliary/darklibrary.ui:339 ekos/capture/camera.ui:1687
-#: ekos/capture/camera_config.cpp:956 indi/collimationOptions.ui:440
+#: ekos/capture/camera_config.cpp:971 indi/collimationOptions.ui:440
 #, fuzzy, kde-format
 msgid "Count:"
 msgstr "Земја:"
@@ -14443,45 +14444,45 @@ msgstr ""
 msgid "The device is not available."
 msgstr "Време на изгревање: %1"
 
-#: ekos/auxiliary/diagnosismanager.cpp:28
+#: ekos/auxiliary/diagnosismanager.cpp:32
 #, fuzzy, kde-format
 msgid "Timed out."
 msgstr "&Време"
 
-#: ekos/auxiliary/diagnosismanager.cpp:225
-#: ekos/auxiliary/diagnosismanager.cpp:230
+#: ekos/auxiliary/diagnosismanager.cpp:229
+#: ekos/auxiliary/diagnosismanager.cpp:234
 #, kde-format
 msgid "Diagnosis: the fix worked."
 msgstr ""
 
-#: ekos/auxiliary/diagnosismanager.cpp:326
+#: ekos/auxiliary/diagnosismanager.cpp:330
 #, kde-format
 msgid "Diagnosis: applying \"%1\"..."
 msgstr ""
 
-#: ekos/auxiliary/diagnosismanager.cpp:373
+#: ekos/auxiliary/diagnosismanager.cpp:377
 #, kde-format
 msgid "Diagnosis: \"%1\" failed. %2"
 msgstr ""
 
-#: ekos/auxiliary/diagnosismanager.cpp:390
+#: ekos/auxiliary/diagnosismanager.cpp:394
 #, fuzzy, kde-format
 msgid "Diagnosis: the fix failed. %1"
 msgstr "Прикажи име"
 
-#: ekos/auxiliary/diagnosismanager.cpp:427
-#: ekos/auxiliary/diagnosismanager.cpp:479
+#: ekos/auxiliary/diagnosismanager.cpp:431
+#: ekos/auxiliary/diagnosismanager.cpp:483
 #, kde-format
 msgid "Diagnosis: retrying..."
 msgstr ""
 
-#: ekos/auxiliary/diagnosismanager.cpp:430
-#: ekos/auxiliary/diagnosismanager.cpp:482
+#: ekos/auxiliary/diagnosismanager.cpp:434
+#: ekos/auxiliary/diagnosismanager.cpp:486
 #, kde-format
 msgid "The retry could not start."
 msgstr ""
 
-#: ekos/auxiliary/diagnosismanager.cpp:444
+#: ekos/auxiliary/diagnosismanager.cpp:448
 #, kde-format
 msgid "Diagnosis: the change was reverted."
 msgstr ""
@@ -14909,11 +14910,11 @@ msgstr "&Предефинирано"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIDomeLogging)
 #. i18n: ectx: property (title), widget (QGroupBox, domeBox)
 #. i18n: ectx: property (text), widget (QCheckBox, useDomeCB)
-#: ekos/auxiliary/opslogs.ui:245 ekos/observatory/observatory.cpp:311
-#: ekos/observatory/observatory.cpp:322 ekos/observatory/observatory.cpp:362
-#: ekos/observatory/observatory.cpp:377 ekos/observatory/observatory.cpp:392
-#: ekos/observatory/observatory.cpp:399 ekos/observatory/observatory.ui:57
-#: ekos/observatory/observatory.ui:722
+#: ekos/auxiliary/opslogs.ui:245 ekos/observatory/observatory.cpp:327
+#: ekos/observatory/observatory.cpp:338 ekos/observatory/observatory.cpp:378
+#: ekos/observatory/observatory.cpp:393 ekos/observatory/observatory.cpp:408
+#: ekos/observatory/observatory.cpp:417 ekos/observatory/observatory.cpp:466
+#: ekos/observatory/observatory.ui:57 ekos/observatory/observatory.ui:722
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:495
 #, fuzzy, kde-format
 msgid "Dome"
@@ -15611,8 +15612,8 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, closeB)
 #. i18n: ectx: property (text), widget (QPushButton, shutterClosed)
 #: ekos/auxiliary/serialportassistant.ui:264
-#: ekos/ekoslive/ekoslivedialog.ui:334 ekos/observatory/observatory.cpp:449
-#: ekos/observatory/observatory.cpp:454 ekos/observatory/observatory.cpp:583
+#: ekos/ekoslive/ekoslivedialog.ui:334 ekos/observatory/observatory.cpp:483
+#: ekos/observatory/observatory.cpp:488 ekos/observatory/observatory.cpp:613
 #: ekos/observatory/observatory.ui:631 indi/guimanager.cpp:76
 #: kstarslite/qml/modules/tutorial/TutorialPopup.qml:61
 #, fuzzy, kde-format, kde-kuit-format
@@ -17561,7 +17562,7 @@ msgstr "Координати"
 msgid "Set Camera to %1 deg..."
 msgstr "Подеси Географска Локација..."
 
-#: ekos/capture/camera_config.cpp:955
+#: ekos/capture/camera_config.cpp:970
 #, kde-format
 msgid "Duration of the video sequence"
 msgstr ""
@@ -17569,47 +17570,47 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_4)
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_5)
 #. i18n: ectx: property (toolTip), widget (QLabel, FilterPosLabel)
-#: ekos/capture/camera_config.cpp:955 ekos/capture/limits.ui:108
+#: ekos/capture/camera_config.cpp:970 ekos/capture/limits.ui:108
 #: ekos/capture/limits.ui:378 ekos/focus/focus.ui:713
 #, kde-format
 msgid "Number of images to capture"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, recordDurationR)
-#: ekos/capture/camera_config.cpp:956 indi/recordingoptions.ui:189
+#: ekos/capture/camera_config.cpp:971 indi/recordingoptions.ui:189
 #, fuzzy, kde-format
 msgid "Duration:"
 msgstr "Траење на денот"
 
-#: ekos/capture/camera_config.cpp:957
+#: ekos/capture/camera_config.cpp:972
 #, fuzzy, kde-format
 #| msgid "Day Duration"
 msgid "Exposure time in seconds of a single video frame"
 msgstr "Траење на денот"
 
-#: ekos/capture/camera_config.cpp:958
+#: ekos/capture/camera_config.cpp:973
 #, fuzzy, kde-format
 #| msgid "Day Duration"
 msgid "Exposure time in seconds for individual images"
 msgstr "Траење на денот"
 
-#: ekos/capture/camera_config.cpp:1020
+#: ekos/capture/camera_config.cpp:1035
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "FITS Save Directory"
 msgstr "Sale"
 
-#: ekos/capture/camera_config.cpp:1076
+#: ekos/capture/camera_config.cpp:1091
 #, kde-format
 msgid "You must set local or remote directory for Remotely & Both modes."
 msgstr ""
 
-#: ekos/capture/camera_config.cpp:1082
+#: ekos/capture/camera_config.cpp:1097
 #, kde-format
 msgid "You must set local directory for Locally & Both modes."
 msgstr ""
 
-#: ekos/capture/camera_config.cpp:1208
+#: ekos/capture/camera_config.cpp:1223
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Dyer Observatory"
@@ -17617,7 +17618,7 @@ msgctxt "@title:window"
 msgid "Select Current Observer"
 msgstr "Поморска опсерваторија на САД"
 
-#: ekos/capture/camera_config.cpp:1210
+#: ekos/capture/camera_config.cpp:1225
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Dyer Observatory"
@@ -17625,7 +17626,7 @@ msgid "Current Observer:"
 msgstr "Поморска опсерваторија на САД"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ObserverAdd)
-#: ekos/capture/camera_config.cpp:1221 oal/execute.cpp:38 oal/observeradd.ui:26
+#: ekos/capture/camera_config.cpp:1236 oal/execute.cpp:38 oal/observeradd.ui:26
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Dyer Observatory"
@@ -18392,139 +18393,139 @@ msgstr "Goose Creek"
 msgid "Dust cap unparked."
 msgstr "Goose Creek"
 
-#: ekos/capture/camerastate.cpp:499
+#: ekos/capture/camerastate.cpp:505
 #, kde-format
 msgid "Meridian flip is successfully completed"
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:641
+#: ekos/capture/camerastate.cpp:647
 #, kde-format
 msgid "Performing post flip re-calibration and guiding..."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:655
+#: ekos/capture/camerastate.cpp:661
 #, kde-format
 msgid "Post meridian flip calibration error. Restarting..."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:686
+#: ekos/capture/camerastate.cpp:692
 #, fuzzy, kde-format
 msgid "Autoguiding stopped. Waiting for autofocus to finish..."
 msgstr "Најди објект"
 
-#: ekos/capture/camerastate.cpp:695
+#: ekos/capture/camerastate.cpp:701
 #, fuzzy, kde-format
 msgid "Autoguiding stopped. Aborting..."
 msgstr "Најди објект"
 
-#: ekos/capture/camerastate.cpp:702
+#: ekos/capture/camerastate.cpp:708
 #, kde-format
 msgid "Post meridian flip calibration error. Aborting..."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:724
+#: ekos/capture/camerastate.cpp:730
 #, fuzzy, kde-format
 msgid "Adaptive focus complete."
 msgstr "Пресметај"
 
-#: ekos/capture/camerastate.cpp:752
+#: ekos/capture/camerastate.cpp:758
 #, kde-format
 msgid "Autofocus failed. Aborting exposure..."
 msgstr ""
 
 #. i18np since guidingRate is DOUBLE value (e.g. 1.36) so we always use plural with that.
-#: ekos/capture/camerastate.cpp:789
+#: ekos/capture/camerastate.cpp:795
 #, fuzzy, kde-format
 msgid "Focus complete. Resuming in %1 seconds..."
 msgstr "Најди објект"
 
-#: ekos/capture/camerastate.cpp:812
+#: ekos/capture/camerastate.cpp:818
 #, kde-format
 msgid "Limit: %1 °C"
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:816
+#: ekos/capture/camerastate.cpp:822
 #, fuzzy, kde-format
 msgid "Limit: %1 mins"
 msgstr "Тековни бои"
 
-#: ekos/capture/camerastate.cpp:946
+#: ekos/capture/camerastate.cpp:952
 #, fuzzy, kde-format
 msgid "Changing filter to %1 before focusing..."
 msgstr "Вчитувам KStars..."
 
-#: ekos/capture/camerastate.cpp:1023
+#: ekos/capture/camerastate.cpp:1029
 #, kde-format
 msgid "Performing post flip re-alignment..."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1044
+#: ekos/capture/camerastate.cpp:1050
 #, fuzzy, kde-format
 msgid "Guide module timed out."
 msgstr "Најди објект"
 
-#: ekos/capture/camerastate.cpp:1074
+#: ekos/capture/camerastate.cpp:1080
 #, kde-format
 msgid "Initial guiding deviation %1 below limit value of %2 arcsecs"
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1083
+#: ekos/capture/camerastate.cpp:1089
 #, kde-format
 msgid "Initial guiding deviation %1 exceeded limit value of %2 arcsecs"
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1105
+#: ekos/capture/camerastate.cpp:1111
 #, kde-format
 msgid "Post meridian flip calibration completed successfully."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1119
+#: ekos/capture/camerastate.cpp:1125
 #, kde-format
 msgid "Guiding deviation at capture startup %1 exceeded limit %2 arcsecs."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1133
+#: ekos/capture/camerastate.cpp:1139
 #, kde-format
 msgid "Guiding deviation at capture startup %1 below limit value of %2 arcsecs"
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1160
+#: ekos/capture/camerastate.cpp:1166
 #, kde-format
 msgid ""
 "Guiding deviation %1 exceeded limit value of %2 arcsecs for %4 consecutive "
 "samples, suspending exposure and waiting for guider up to %3 seconds."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1207
+#: ekos/capture/camerastate.cpp:1213
 #, kde-format
 msgid ""
 "Guiding deviation %1 is now lower than limit value of %2 arcsecs, resuming "
 "exposure."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1211
+#: ekos/capture/camerastate.cpp:1217
 #, kde-format
 msgid ""
 "Guiding deviation %1 is now lower than limit value of %2 arcsecs, resuming "
 "exposure in %3 seconds."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1226
+#: ekos/capture/camerastate.cpp:1232
 #, kde-format
 msgid "Guiding deviation %1 is still higher than limit value of %2 arcsecs."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1606
+#: ekos/capture/camerastate.cpp:1612
 #, kde-format
 msgid "Post flip re-alignment completed successfully."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1625
+#: ekos/capture/camerastate.cpp:1631
 #, kde-format
 msgid "Post-flip alignment failed."
 msgstr ""
 
-#: ekos/capture/camerastate.cpp:1630
+#: ekos/capture/camerastate.cpp:1636
 #, fuzzy, kde-format
 msgid "Post-flip alignment failed. Retrying..."
 msgstr "Влезен избор"
@@ -20819,20 +20820,20 @@ msgstr ""
 msgid "Check to exclude row from calculations"
 msgstr ""
 
-#: ekos/focus/aberrationinspector.cpp:598
-#: ekos/focus/aberrationinspector.cpp:615
+#: ekos/focus/aberrationinspector.cpp:599
 #: ekos/focus/aberrationinspector.cpp:616
 #: ekos/focus/aberrationinspector.cpp:617
+#: ekos/focus/aberrationinspector.cpp:618
 #, fuzzy, kde-format
 msgid "N/A"
 msgstr "N/A"
 
-#: ekos/focus/aberrationinspector.cpp:603
+#: ekos/focus/aberrationinspector.cpp:604
 #, kde-format
 msgid "Move sensor nearer flattener"
 msgstr ""
 
-#: ekos/focus/aberrationinspector.cpp:605
+#: ekos/focus/aberrationinspector.cpp:606
 #, kde-format
 msgid "Move sensor away from flattener"
 msgstr ""
@@ -29970,7 +29971,7 @@ msgid "Meridian flip inactive (flip not requested)"
 msgstr "Ѕвезди"
 
 #: ekos/manager/meridianflipstate.cpp:153
-#: ekos/manager/meridianflipstate.cpp:576
+#: ekos/manager/meridianflipstate.cpp:577
 #, fuzzy, kde-format
 msgid "Meridian flip inactive (parked)"
 msgstr "Вклучи/Исклучи Млечен Пат"
@@ -30020,40 +30021,43 @@ msgstr ""
 msgid "Meridian flip completed OK."
 msgstr "Вклучи/Исклучи Млечен Пат"
 
-#: ekos/manager/meridianflipstate.cpp:394
+#: ekos/manager/meridianflipstate.cpp:355
+#, kde-format
+msgid "Meridian flip cannot start because the mount is no longer tracking."
+msgstr ""
+
+#: ekos/manager/meridianflipstate.cpp:395
 #, kde-format
 msgid "Telescope completed the meridian flip."
 msgstr ""
 
-#: ekos/manager/meridianflipstate.cpp:449 ekos/observatory/observatory.cpp:1124
-#: ekos/observatory/observatory.cpp:1135
-#: ekos/observatory/observatoryweathermodel.cpp:159
-#: ekos/observatory/observatoryweathermodel.cpp:183
+#: ekos/manager/meridianflipstate.cpp:450 ekos/observatory/observatory.cpp:1149
+#: ekos/observatory/observatory.cpp:1160
 #, fuzzy, kde-format
 msgid "Status: inactive"
 msgstr "Ѕвезди"
 
-#: ekos/manager/meridianflipstate.cpp:453
+#: ekos/manager/meridianflipstate.cpp:454
 #, fuzzy, kde-format
 msgid "Meridian flip planned..."
 msgstr "Вклучи/Исклучи Млечен Пат"
 
-#: ekos/manager/meridianflipstate.cpp:457
+#: ekos/manager/meridianflipstate.cpp:458
 #, fuzzy, kde-format
 msgid "Meridian flip waiting..."
 msgstr "Вклучи/Исклучи Млечен Пат"
 
-#: ekos/manager/meridianflipstate.cpp:461
+#: ekos/manager/meridianflipstate.cpp:462
 #, fuzzy, kde-format
 msgid "Meridian flip ready to start..."
 msgstr "Вклучи/Исклучи Млечен Пат"
 
-#: ekos/manager/meridianflipstate.cpp:465
+#: ekos/manager/meridianflipstate.cpp:466
 #, fuzzy, kde-format
 msgid "Meridian flip running..."
 msgstr "Вклучи/Исклучи Млечен Пат"
 
-#: ekos/manager/meridianflipstate.cpp:469
+#: ekos/manager/meridianflipstate.cpp:470
 #, fuzzy, kde-format
 msgid "Meridian flip completed."
 msgstr "Вклучи/Исклучи Млечен Пат"
@@ -30393,9 +30397,10 @@ msgstr "С"
 
 #. i18n: ectx: property (text), widget (QPushButton, parkB)
 #. i18n: ectx: property (text), widget (QPushButton, domePark)
-#: ekos/mount/mount.ui:746 ekos/observatory/observatory.cpp:333
-#: ekos/observatory/observatory.cpp:381 ekos/observatory/observatory.cpp:410
-#: ekos/observatory/observatory.ui:456 kspopupmenu.cpp:653
+#: ekos/mount/mount.ui:746 ekos/observatory/observatory.cpp:349
+#: ekos/observatory/observatory.cpp:397 ekos/observatory/observatory.cpp:428
+#: ekos/observatory/observatory.cpp:455 ekos/observatory/observatory.ui:456
+#: kspopupmenu.cpp:653
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Parkes"
@@ -30553,55 +30558,56 @@ msgstr ""
 msgid "HA/DE"
 msgstr "Дата:"
 
-#: ekos/observatory/observatory.cpp:310
+#: ekos/observatory/observatory.cpp:326
 #, kde-format
 msgid "%1 error. See INDI log for details."
 msgstr ""
 
-#: ekos/observatory/observatory.cpp:311 ekos/observatory/observatory.cpp:322
-#: ekos/observatory/observatory.cpp:362 ekos/observatory/observatory.cpp:377
-#: ekos/observatory/observatory.cpp:392 ekos/observatory/observatory.cpp:399
+#: ekos/observatory/observatory.cpp:327 ekos/observatory/observatory.cpp:338
+#: ekos/observatory/observatory.cpp:378 ekos/observatory/observatory.cpp:393
+#: ekos/observatory/observatory.cpp:408 ekos/observatory/observatory.cpp:417
+#: ekos/observatory/observatory.cpp:466
 #, kde-format
 msgid "Rolloff roof"
 msgstr ""
 
-#: ekos/observatory/observatory.cpp:322
+#: ekos/observatory/observatory.cpp:338
 #, fuzzy, kde-format
 msgid "%1 is idle."
 msgstr "Goose Creek"
 
-#: ekos/observatory/observatory.cpp:332 ekos/observatory/observatory.cpp:385
-#: ekos/observatory/observatory.cpp:454
+#: ekos/observatory/observatory.cpp:348 ekos/observatory/observatory.cpp:401
+#: ekos/observatory/observatory.cpp:488
 #, fuzzy, kde-format
 msgid "Opening"
 msgstr "Sale"
 
-#: ekos/observatory/observatory.cpp:333 ekos/observatory/observatory.cpp:381
+#: ekos/observatory/observatory.cpp:349 ekos/observatory/observatory.cpp:397
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Peking"
 msgid "Unparking"
 msgstr "Peking"
 
-#: ekos/observatory/observatory.cpp:334
+#: ekos/observatory/observatory.cpp:350
 #, fuzzy, kde-format
 #| msgid "Focused on: "
 msgid "Rolloff roof opening..."
 msgstr "Фокусирано на: "
 
-#: ekos/observatory/observatory.cpp:338
+#: ekos/observatory/observatory.cpp:354
 #, fuzzy, kde-format
 #| msgid "Focused on: "
 msgid "Dome is moving clockwise..."
 msgstr "Фокусирано на: "
 
-#: ekos/observatory/observatory.cpp:349 ekos/observatory/observatory.cpp:370
-#: ekos/observatory/observatory.cpp:464
+#: ekos/observatory/observatory.cpp:365 ekos/observatory/observatory.cpp:386
+#: ekos/observatory/observatory.cpp:498
 #, fuzzy, kde-format
 msgid "Closing"
 msgstr "Бои"
 
-#: ekos/observatory/observatory.cpp:350 ekos/observatory/observatory.cpp:366
+#: ekos/observatory/observatory.cpp:366 ekos/observatory/observatory.cpp:382
 #: indi/indidome.cpp:22 indi/indidustcap.cpp:17 indi/indimount.cpp:31
 #: indi/indimount.cpp:1626
 #, fuzzy, kde-format
@@ -30610,60 +30616,60 @@ msgstr "Бои"
 msgid "Parking"
 msgstr "Peking"
 
-#: ekos/observatory/observatory.cpp:350 ekos/observatory/observatory.cpp:366
-#: ekos/observatory/observatory.cpp:424
+#: ekos/observatory/observatory.cpp:366 ekos/observatory/observatory.cpp:382
+#: ekos/observatory/observatory.cpp:442 ekos/observatory/observatory.cpp:456
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Parkes"
 msgid "Unpark"
 msgstr "Parkes"
 
-#: ekos/observatory/observatory.cpp:351
+#: ekos/observatory/observatory.cpp:367
 #, fuzzy, kde-format
 #| msgid "Focused on: "
 msgid "Rolloff roof is closing..."
 msgstr "Фокусирано на: "
 
-#: ekos/observatory/observatory.cpp:355
+#: ekos/observatory/observatory.cpp:371
 #, fuzzy, kde-format
 #| msgid "Focused on: "
 msgid "Dome is moving counter clockwise..."
 msgstr "Фокусирано на: "
 
-#: ekos/observatory/observatory.cpp:362
+#: ekos/observatory/observatory.cpp:378
 #, fuzzy, kde-format
 msgid "%1 is parked."
 msgstr "Goose Creek"
 
-#: ekos/observatory/observatory.cpp:377
+#: ekos/observatory/observatory.cpp:393
 #, fuzzy, kde-format
 msgid "%1 is parking..."
 msgstr "Goose Creek"
 
-#: ekos/observatory/observatory.cpp:392
+#: ekos/observatory/observatory.cpp:408
 #, fuzzy, kde-format
 msgid "%1 is unparking..."
 msgstr "Goose Creek"
 
-#: ekos/observatory/observatory.cpp:399
+#: ekos/observatory/observatory.cpp:417
 #, fuzzy, kde-format
 msgid "%1 is tracking."
 msgstr "Goose Creek"
 
-#: ekos/observatory/observatory.cpp:411
+#: ekos/observatory/observatory.cpp:429
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Parkes"
 msgid "Unparked"
 msgstr "Parkes"
 
-#: ekos/observatory/observatory.cpp:417
+#: ekos/observatory/observatory.cpp:435
 #, fuzzy, kde-format
 msgctxt "Rolloff roof state"
 msgid "Open"
 msgstr "Sale"
 
-#: ekos/observatory/observatory.cpp:423 indi/indidome.cpp:22
+#: ekos/observatory/observatory.cpp:441 indi/indidome.cpp:22
 #: indi/indidustcap.cpp:18 indi/indimount.cpp:31 indi/indimount.cpp:1624
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
@@ -30671,77 +30677,86 @@ msgstr "Sale"
 msgid "Parked"
 msgstr "Parkes"
 
-#: ekos/observatory/observatory.cpp:430 ekos/observatory/observatory.cpp:459
+#: ekos/observatory/observatory.cpp:448 ekos/observatory/observatory.cpp:493
 #, fuzzy, kde-format
 msgid "Closed"
 msgstr "Бои"
 
-#: ekos/observatory/observatory.cpp:448
+#: ekos/observatory/observatory.cpp:462
+#, fuzzy, kde-format
+msgctxt "Rolloff roof state"
+msgid "Unknown"
+msgstr "Непознат Тип"
+
+#: ekos/observatory/observatory.cpp:465
+#, kde-format
+msgid "%1 parking or unparking failed. See INDI log for details."
+msgstr ""
+
+#: ekos/observatory/observatory.cpp:482
 #, fuzzy, kde-format
 msgid "Opened"
 msgstr "Sale"
 
-#: ekos/observatory/observatory.cpp:450
+#: ekos/observatory/observatory.cpp:484
 #, fuzzy, kde-format
 msgid "Shutter is open."
 msgstr "Време на изгревање: %1"
 
-#: ekos/observatory/observatory.cpp:455
+#: ekos/observatory/observatory.cpp:489
 #, kde-format
 msgid "Shutter is opening..."
 msgstr ""
 
-#: ekos/observatory/observatory.cpp:460 ekos/observatory/observatory.cpp:464
+#: ekos/observatory/observatory.cpp:494 ekos/observatory/observatory.cpp:498
 #, fuzzy, kde-format
 msgctxt "Shutter action"
 msgid "Open"
 msgstr "Sale"
 
-#: ekos/observatory/observatory.cpp:461
+#: ekos/observatory/observatory.cpp:495
 #, kde-format
 msgid "Shutter is closed."
 msgstr ""
 
-#: ekos/observatory/observatory.cpp:465
+#: ekos/observatory/observatory.cpp:499
 #, fuzzy, kde-format
 msgid "Shutter is closing..."
 msgstr "Кетеринг"
 
-#: ekos/observatory/observatory.cpp:581
+#: ekos/observatory/observatory.cpp:611
 #, fuzzy, kde-format
 msgctxt "Rolloff roof action"
 msgid "Open"
 msgstr "Sale"
 
-#: ekos/observatory/observatory.cpp:776
+#: ekos/observatory/observatory.cpp:811
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Haines"
 msgid "%1 = %2 @ %3"
 msgstr "Haines"
 
-#: ekos/observatory/observatory.cpp:827
+#: ekos/observatory/observatory.cpp:862
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Chester"
 msgid "Weather is OK"
 msgstr "Честер"
 
-#: ekos/observatory/observatory.cpp:833
+#: ekos/observatory/observatory.cpp:868
 #, fuzzy, kde-format
 msgid "Weather Warning"
 msgstr "Trenton"
 
-#: ekos/observatory/observatory.cpp:839
+#: ekos/observatory/observatory.cpp:874
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Chester"
 msgid "Weather Alert"
 msgstr "Честер"
 
-#: ekos/observatory/observatory.cpp:1121 ekos/observatory/observatory.cpp:1132
-#: ekos/observatory/observatoryweathermodel.cpp:156
-#: ekos/observatory/observatoryweathermodel.cpp:180
+#: ekos/observatory/observatory.cpp:1146 ekos/observatory/observatory.cpp:1157
 #, kde-format
 msgid "%1 second remaining"
 msgid_plural "%1 seconds remaining"
@@ -31027,90 +31042,6 @@ msgid ""
 "<html><head/><body><p>Current data of the weather sensors. Click on the "
 "sensor name to display its data over time.</p></body></html>"
 msgstr "Најди објект"
-
-#: ekos/observatory/observatorydomemodel.cpp:57
-#: ekos/observatory/observatorydomemodel.cpp:67
-#, kde-format
-msgid "rolloff roof"
-msgstr ""
-
-#: ekos/observatory/observatorydomemodel.cpp:57
-#: ekos/observatory/observatorydomemodel.cpp:67
-#, fuzzy, kde-format
-msgid "dome"
-msgstr "Skopie"
-
-#: ekos/observatory/observatorydomemodel.cpp:57
-#, fuzzy, kde-format
-msgid "Parking %1..."
-msgstr "Влезен избор"
-
-#: ekos/observatory/observatorydomemodel.cpp:67
-#, fuzzy, kde-format
-msgid "Unparking %1..."
-msgstr "Влезен избор"
-
-#: ekos/observatory/observatorydomemodel.cpp:94
-#, fuzzy, kde-format
-msgid "Slaving activated."
-msgstr "Прикажи име"
-
-#: ekos/observatory/observatorydomemodel.cpp:94
-#, fuzzy, kde-format
-msgid "Slaving deactivated."
-msgstr "Прикажи име"
-
-#: ekos/observatory/observatorydomemodel.cpp:103 fitsviewer/platesolve.cpp:99
-#: fitsviewer/platesolve.cpp:216 fitsviewer/platesolve.cpp:252
-#, fuzzy, kde-format
-#| msgctxt "City name (optional, probably does not need a translation)"
-#| msgid "Caliente"
-msgid "Aborting..."
-msgstr "Калиенте"
-
-#: ekos/observatory/observatorydomemodel.cpp:112
-#, fuzzy, kde-format
-msgid "Opening shutter..."
-msgstr "Најди објект"
-
-#: ekos/observatory/observatorydomemodel.cpp:121
-#, fuzzy, kde-format
-#| msgid "Focused on: "
-msgid "Closing shutter..."
-msgstr "Фокусирано на: "
-
-#: ekos/observatory/observatorydomemodel.cpp:131
-#, fuzzy, kde-format
-msgctxt "%2 dome or rolloff roof motion %1..."
-msgid "%2 rolloff roof %1..."
-msgstr "Констелации"
-
-#: ekos/observatory/observatorydomemodel.cpp:132
-#, fuzzy, kde-format
-msgid "opening"
-msgstr "Sale"
-
-#: ekos/observatory/observatorydomemodel.cpp:132
-#, fuzzy, kde-format
-msgid "closing"
-msgstr "Бои"
-
-#: ekos/observatory/observatorydomemodel.cpp:134
-#, fuzzy, kde-format
-msgctxt "%2 dome or rolloff roof motion %1..."
-msgid "%2 dome motion %1..."
-msgstr "Констелации"
-
-#: ekos/observatory/observatorydomemodel.cpp:135
-#, kde-format
-msgid "clockwise"
-msgstr ""
-
-#: ekos/observatory/observatorydomemodel.cpp:135
-#, fuzzy, kde-format
-#| msgid "Focused on: "
-msgid "counter clockwise"
-msgstr "Фокусирано на: "
 
 #: ekos/opsekos.cpp:37
 #, kde-format
@@ -33455,7 +33386,7 @@ msgid ""
 msgstr ""
 
 #: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2397
-#: ekos/scheduler/schedulerprocess.cpp:3855
+#: ekos/scheduler/schedulerprocess.cpp:3882
 #, kde-format
 msgid ""
 "Warning: The Classic scheduler algorithm has been retired. Switching you to "
@@ -33605,7 +33536,7 @@ msgstr "Време на изгревање: %1"
 msgid "Resume Scheduler"
 msgstr "Schuyler"
 
-#: ekos/scheduler/scheduler.cpp:2098 ekos/scheduler/schedulerprocess.cpp:2267
+#: ekos/scheduler/scheduler.cpp:2098 ekos/scheduler/schedulerprocess.cpp:2271
 #, kde-format
 msgid "Observatory is in the shutdown process"
 msgstr ""
@@ -34493,274 +34424,274 @@ msgstr ""
 msgid "Scheduler is awake. Jobs shall be started when scheduler is resumed."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:746
+#: ekos/scheduler/schedulerprocess.cpp:747
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Job '%1' has not been processed upon scheduler stop, marking aborted."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:869
+#: ekos/scheduler/schedulerprocess.cpp:871
 #, kde-format
 msgid "Job '%1' cannot start, weather grace period is active."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:888
+#: ekos/scheduler/schedulerprocess.cpp:890
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Observatory scheduled for shutdown "
 "until next job is ready."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:922
+#: ekos/scheduler/schedulerprocess.cpp:924
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Parking the mount until the job is "
 "ready."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:943
+#: ekos/scheduler/schedulerprocess.cpp:945
 #, kde-format
 msgid ""
 "Warning: the park task could not be started, parking the mount directly."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:966
+#: ekos/scheduler/schedulerprocess.cpp:968
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Sleeping until observation job %1 is ready at %2"
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:977
+#: ekos/scheduler/schedulerprocess.cpp:979
 #, kde-format
 msgid ""
 "Warning: Job '%1' is %2 away from now, you may want to enable Preemptive "
 "Shutdown."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1011
+#: ekos/scheduler/schedulerprocess.cpp:1013
 #, kde-format
 msgid "Mount is parked, adding unpark task before slewing."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1018
+#: ekos/scheduler/schedulerprocess.cpp:1020
 #, kde-format
 msgid ""
 "Warning: the unpark task could not be started, unparking the mount directly."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1056
+#: ekos/scheduler/schedulerprocess.cpp:1058
 #, fuzzy, kde-format
 msgid "Job '%1' is slewing to target."
 msgstr "Влезен избор"
 
-#: ekos/scheduler/schedulerprocess.cpp:1137
+#: ekos/scheduler/schedulerprocess.cpp:1139
 #, kde-format
 msgid ""
 "Warning: job '%1' is unable to proceed with autofocus on train '%2', not "
 "supported."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1259
+#: ekos/scheduler/schedulerprocess.cpp:1261
 #, kde-format
 msgid "Job '%1' is focusing."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1286
+#: ekos/scheduler/schedulerprocess.cpp:1288
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' target FITS file does not exist."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:1298
+#: ekos/scheduler/schedulerprocess.cpp:1300
 #, kde-format
 msgid "Warning: job '%1' loadAndSlew request received DBUS error: %2"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1309
+#: ekos/scheduler/schedulerprocess.cpp:1311
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' loadAndSlew request failed."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:1315
+#: ekos/scheduler/schedulerprocess.cpp:1317
 #, fuzzy, kde-format
 msgid "Job '%1' is plate solving %2."
 msgstr "Вчитувам KStars..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1329
+#: ekos/scheduler/schedulerprocess.cpp:1331
 #, kde-format
 msgid "Warning: job '%1' setTargetCoords request received DBUS error: %2"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1345
+#: ekos/scheduler/schedulerprocess.cpp:1347
 #, kde-format
 msgid ""
 "Warning: job '%1' setTargetPositionAngle request received DBUS error: %2"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1358
+#: ekos/scheduler/schedulerprocess.cpp:1360
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' captureAndSolve request received DBUS error: %2"
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:1369
+#: ekos/scheduler/schedulerprocess.cpp:1371
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Warning: job '%1' captureAndSolve request failed."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:1375
+#: ekos/scheduler/schedulerprocess.cpp:1377
 #, fuzzy, kde-format
 msgid "Job '%1' is capturing and plate solving."
 msgstr "Вчитувам KStars..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1391
+#: ekos/scheduler/schedulerprocess.cpp:1393
 #, fuzzy, kde-format
 msgid "Guiding already running for %1, starting next scheduler action..."
 msgstr "Најди објект"
 
-#: ekos/scheduler/schedulerprocess.cpp:1415
+#: ekos/scheduler/schedulerprocess.cpp:1417
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Starting guiding procedure for %1 ..."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:1487
+#: ekos/scheduler/schedulerprocess.cpp:1489
 #, kde-format
 msgid "Ekos job (%1) - Capture started"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1490
+#: ekos/scheduler/schedulerprocess.cpp:1492
 #, kde-format
 msgid "Job '%1' capture is in progress (batch #%2)..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1493
+#: ekos/scheduler/schedulerprocess.cpp:1495
 #, fuzzy, kde-format
 msgid "Job '%1' capture is in progress..."
 msgstr "Влезен избор"
 
-#: ekos/scheduler/schedulerprocess.cpp:1636
+#: ekos/scheduler/schedulerprocess.cpp:1638
 #, fuzzy, kde-format
 msgid "Ekos started."
 msgstr "Најди објект"
 
-#: ekos/scheduler/schedulerprocess.cpp:1645
+#: ekos/scheduler/schedulerprocess.cpp:1647
 #, fuzzy, kde-format
 msgid "Starting Ekos failed. Retrying..."
 msgstr "Не можам да ја отворам датотеката"
 
-#: ekos/scheduler/schedulerprocess.cpp:1650
+#: ekos/scheduler/schedulerprocess.cpp:1652
 #, fuzzy, kde-format
 msgid "Starting Ekos failed."
 msgstr "Прикажи име"
 
-#: ekos/scheduler/schedulerprocess.cpp:1661
+#: ekos/scheduler/schedulerprocess.cpp:1663
 #, fuzzy, kde-format
 msgid "Starting Ekos timed out. Retrying..."
 msgstr "Не можам да ја отворам датотеката"
 
-#: ekos/scheduler/schedulerprocess.cpp:1671
+#: ekos/scheduler/schedulerprocess.cpp:1673
 #, fuzzy, kde-format
 msgid "Starting Ekos timed out."
 msgstr "Најди објект"
 
-#: ekos/scheduler/schedulerprocess.cpp:1682
+#: ekos/scheduler/schedulerprocess.cpp:1684
 #, fuzzy, kde-format
 msgid "Ekos stopped."
 msgstr "Најди објект"
 
-#: ekos/scheduler/schedulerprocess.cpp:1725
+#: ekos/scheduler/schedulerprocess.cpp:1727
 #, fuzzy, kde-format
 #| msgid "Disconnect"
 msgid "INDI devices connected."
 msgstr "Отповрзи се"
 
-#: ekos/scheduler/schedulerprocess.cpp:1732
+#: ekos/scheduler/schedulerprocess.cpp:1734
 #, kde-format
 msgid "One or more INDI devices failed to connect. Retrying..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1737
+#: ekos/scheduler/schedulerprocess.cpp:1739
 #, kde-format
 msgid ""
 "One or more INDI devices failed to connect. Check INDI control panel for "
 "details."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1746
+#: ekos/scheduler/schedulerprocess.cpp:1748
 #, kde-format
 msgid "One or more INDI devices timed out. Retrying..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1752
+#: ekos/scheduler/schedulerprocess.cpp:1754
 #, kde-format
 msgid ""
 "One or more INDI devices timed out. Check INDI control panel for details."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1763
+#: ekos/scheduler/schedulerprocess.cpp:1765
 #, fuzzy, kde-format
 #| msgid "Disconnect"
 msgid "INDI devices disconnected."
 msgstr "Отповрзи се"
 
-#: ekos/scheduler/schedulerprocess.cpp:1813
+#: ekos/scheduler/schedulerprocess.cpp:1815
 #, kde-format
 msgid "INDI devices ready. Proceeding to post-startup phase..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1888
+#: ekos/scheduler/schedulerprocess.cpp:1890
 #, fuzzy, kde-format
 #| msgid "Sunset: %1"
 msgid "Executing post-shutdown tasks from %1..."
 msgstr "Залез: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1896
+#: ekos/scheduler/schedulerprocess.cpp:1898
 #, fuzzy, kde-format
 msgid "Post-shutdown queue is empty, shutdown complete."
 msgstr "Картезијански координати"
 
-#: ekos/scheduler/schedulerprocess.cpp:1902
+#: ekos/scheduler/schedulerprocess.cpp:1904
 #, fuzzy, kde-format
 msgid "Failed to load post-shutdown queue from %1"
 msgstr "Дневни Соларни слики"
 
-#: ekos/scheduler/schedulerprocess.cpp:1920
+#: ekos/scheduler/schedulerprocess.cpp:1922
 #, fuzzy, kde-format
 msgid "Shutdown complete."
 msgstr "Пресметај"
 
-#: ekos/scheduler/schedulerprocess.cpp:1922
+#: ekos/scheduler/schedulerprocess.cpp:1924
 #, kde-format
 msgid "Shutdown procedure failed, aborting..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1928
+#: ekos/scheduler/schedulerprocess.cpp:1930
 #, kde-format
 msgid "Entering weather monitoring mode. Waiting for weather to improve..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1952
+#: ekos/scheduler/schedulerprocess.cpp:1954
 #, fuzzy, kde-format
 #| msgid "No FOV"
 msgid "Shutdown procedure failed: %1"
 msgstr "Без FOV"
 
-#: ekos/scheduler/schedulerprocess.cpp:1992
+#: ekos/scheduler/schedulerprocess.cpp:1994
 #, kde-format
 msgid "The mount no longer reports tracking."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:1998
+#: ekos/scheduler/schedulerprocess.cpp:2000
 #, kde-format
 msgid ""
 "Warning: the mount still reports tracking after %1 second, it may keep "
@@ -34772,101 +34703,107 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2015
+#: ekos/scheduler/schedulerprocess.cpp:2017
 #, kde-format
 msgid ""
 "Warning: the mount is not parked, switching tracking off before "
 "disconnecting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2017
+#: ekos/scheduler/schedulerprocess.cpp:2019
 #, kde-format
 msgid "Warning: the mount is not parked, switching tracking off."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2023
+#: ekos/scheduler/schedulerprocess.cpp:2025
 #, kde-format
 msgid ""
 "Warning: tracking can't be switched off, the mount may keep tracking after "
 "the shutdown."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2122
+#: ekos/scheduler/schedulerprocess.cpp:2124
 #, kde-format
 msgid "Observatory is in the startup process"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2142
+#: ekos/scheduler/schedulerprocess.cpp:2144
 #, fuzzy, kde-format
 #| msgid "Sunset: %1"
 msgid "Executing pre-startup tasks from %1..."
 msgstr "Залез: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2150
+#: ekos/scheduler/schedulerprocess.cpp:2152
 #, fuzzy, kde-format
 msgid "Failed to load pre-startup queue from %1"
 msgstr "Дневни Соларни слики"
 
-#: ekos/scheduler/schedulerprocess.cpp:2156
+#: ekos/scheduler/schedulerprocess.cpp:2158
 #, kde-format
 msgid "No pre-startup tasks, pre-startup phase complete. Starting Ekos..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2180
+#: ekos/scheduler/schedulerprocess.cpp:2182
 #, fuzzy, kde-format
 #| msgid "Sunset: %1"
 msgid "Executing post-startup tasks from %1..."
 msgstr "Залез: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2188
+#: ekos/scheduler/schedulerprocess.cpp:2190
 #, fuzzy, kde-format
 msgid "Failed to load post-startup tasks from %1"
 msgstr "Дневни Соларни слики"
 
-#: ekos/scheduler/schedulerprocess.cpp:2194
+#: ekos/scheduler/schedulerprocess.cpp:2196
 #, kde-format
 msgid "No post-startup tasks, startup complete."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2280
+#: ekos/scheduler/schedulerprocess.cpp:2284
 #, fuzzy, kde-format
 msgid "Observatory was not started, skipping shutdown procedure."
 msgstr "Haute Provence"
 
-#: ekos/scheduler/schedulerprocess.cpp:2293
+#: ekos/scheduler/schedulerprocess.cpp:2297
 #, fuzzy, kde-format
 #| msgid "Sunset: %1"
 msgid "Executing pre-shutdown tasks from %1..."
 msgstr "Залез: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2301
+#: ekos/scheduler/schedulerprocess.cpp:2305
 #, fuzzy, kde-format
 msgid "Failed to load pre-shutdown queue from %1"
 msgstr "Дневни Соларни слики"
 
-#: ekos/scheduler/schedulerprocess.cpp:2321
+#: ekos/scheduler/schedulerprocess.cpp:2325
 #, fuzzy, kde-format
 msgid ""
 "No pre-shutdown tasks during weather grace period; soft shutdown complete."
 msgstr "Картезијански координати"
 
-#: ekos/scheduler/schedulerprocess.cpp:2332
+#: ekos/scheduler/schedulerprocess.cpp:2336
 #, kde-format
 msgid "No pre-shutdown tasks, proceeding to stop Ekos/INDI."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2384
+#: ekos/scheduler/schedulerprocess.cpp:2388
 #, kde-format
 msgid "Waiting for the meridian flip to finish before parking the mount..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2398
+#: ekos/scheduler/schedulerprocess.cpp:2402
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Waiting for the mount to stop slewing before parking..."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:2428
+#: ekos/scheduler/schedulerprocess.cpp:2423
+#, fuzzy, kde-format
+#| msgid "%1 is online."
+msgid "Waiting for the running tasks to finish before the shutdown starts."
+msgstr "%1 е на линија."
+
+#: ekos/scheduler/schedulerprocess.cpp:2448
 #, kde-format
 msgid ""
 "Safety alert: waiting at most %1 minute for the mount, then continuing the "
@@ -34878,7 +34815,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2436
+#: ekos/scheduler/schedulerprocess.cpp:2456
 #, kde-format
 msgid "Warning: the mount is still busy after %1 minute, continuing."
 msgid_plural "Warning: the mount is still busy after %1 minutes, continuing."
@@ -34886,83 +34823,83 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2470
+#: ekos/scheduler/schedulerprocess.cpp:2490
 #, fuzzy, kde-format
 msgid "Park/unpark procedure failed, aborting..."
 msgstr "Влезен избор"
 
-#: ekos/scheduler/schedulerprocess.cpp:2483
+#: ekos/scheduler/schedulerprocess.cpp:2503
 #, fuzzy, kde-format
 msgid "Scheduler paused."
 msgstr "Време на изгревање: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2526
+#: ekos/scheduler/schedulerprocess.cpp:2546
 #, kde-format
 msgid "No jobs left in the scheduler queue after evaluating."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2536
+#: ekos/scheduler/schedulerprocess.cpp:2556
 #, kde-format
 msgid ""
 "Only aborted jobs left in the scheduler queue after evaluating, rescheduling "
 "those."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2550
+#: ekos/scheduler/schedulerprocess.cpp:2570
 #, kde-format
 msgid "No jobs scheduled."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2699
+#: ekos/scheduler/schedulerprocess.cpp:2719
 #, kde-format
 msgid "No jobs left to run while waiting for safety to improve."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2726
+#: ekos/scheduler/schedulerprocess.cpp:2746
 #, kde-format
 msgid "Starting job sequence iteration #%1"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2744
+#: ekos/scheduler/schedulerprocess.cpp:2764
 #, kde-format
 msgid "No executable jobs found. Stopping scheduler."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2812
+#: ekos/scheduler/schedulerprocess.cpp:2832
 #, kde-format
 msgid "Guiding already running, directly start capturing."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2824
+#: ekos/scheduler/schedulerprocess.cpp:2844
 #, kde-format
 msgid ""
 "Job '%1' is proceeding directly to capture stage because only calibration "
 "frames are pending."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3045
-#: ekos/scheduler/schedulerprocess.cpp:4014
+#: ekos/scheduler/schedulerprocess.cpp:3065
+#: ekos/scheduler/schedulerprocess.cpp:4041
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' alignment procedure failed, marking aborted."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:3071
+#: ekos/scheduler/schedulerprocess.cpp:3091
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' capture procedure failed, marking aborted."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:3117
+#: ekos/scheduler/schedulerprocess.cpp:3137
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' focusing procedure failed, marking aborted."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:3133
+#: ekos/scheduler/schedulerprocess.cpp:3153
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
@@ -34971,15 +34908,15 @@ msgid ""
 "marking aborted."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:3154
-#: ekos/scheduler/schedulerprocess.cpp:4087
+#: ekos/scheduler/schedulerprocess.cpp:3174
+#: ekos/scheduler/schedulerprocess.cpp:4114
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:3178
+#: ekos/scheduler/schedulerprocess.cpp:3198
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
@@ -34987,176 +34924,176 @@ msgid ""
 "Warning: job '%1' lost connection to the mount, attempting to reconnect."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:3195
+#: ekos/scheduler/schedulerprocess.cpp:3215
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Warning: job '%1' lost connection to the dome, attempting to reconnect."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:3272
+#: ekos/scheduler/schedulerprocess.cpp:3292
 #, fuzzy, kde-format
 msgid "Ekos job started (%1)"
 msgstr "Најди објект"
 
-#: ekos/scheduler/schedulerprocess.cpp:3465
+#: ekos/scheduler/schedulerprocess.cpp:3485
 #, fuzzy, kde-format
 msgid "Scheduler list saved to %1"
 msgstr "Време на изгревање: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3573
+#: ekos/scheduler/schedulerprocess.cpp:3593
 #, fuzzy, kde-format
 msgid "Solver timed out: %1s %2"
 msgstr "Најди објект"
 
-#: ekos/scheduler/schedulerprocess.cpp:3575
+#: ekos/scheduler/schedulerprocess.cpp:3595
 #, fuzzy, kde-format
 #| msgid "No FOV"
 msgid "Solver failed: %1s %2"
 msgstr "Без FOV"
 
-#: ekos/scheduler/schedulerprocess.cpp:3620
+#: ekos/scheduler/schedulerprocess.cpp:3640
 #, kde-format
 msgid "Captured frame is %1 arcminutes away from target, re-aligning..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3632
+#: ekos/scheduler/schedulerprocess.cpp:3652
 #, fuzzy, kde-format
 msgid "Pre-startup queue completed successfully. Starting Ekos..."
 msgstr "Картезијански координати"
 
-#: ekos/scheduler/schedulerprocess.cpp:3640
+#: ekos/scheduler/schedulerprocess.cpp:3660
 #, fuzzy, kde-format
 msgid "Post-startup queue completed successfully."
 msgstr "Картезијански координати"
 
-#: ekos/scheduler/schedulerprocess.cpp:3647
+#: ekos/scheduler/schedulerprocess.cpp:3674
 #, kde-format
 msgid "Resuming scheduler after safety recovery startup tasks..."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3663
+#: ekos/scheduler/schedulerprocess.cpp:3690
 #, fuzzy, kde-format
 msgid "Pre-shutdown queue completed successfully."
 msgstr "Картезијански координати"
 
-#: ekos/scheduler/schedulerprocess.cpp:3694
+#: ekos/scheduler/schedulerprocess.cpp:3721
 #, fuzzy, kde-format
 msgid "Post-shutdown queue completed successfully."
 msgstr "Картезијански координати"
 
-#: ekos/scheduler/schedulerprocess.cpp:3715
+#: ekos/scheduler/schedulerprocess.cpp:3742
 #, kde-format
 msgctxt "name of the failed task, then its error message"
 msgid "%1: %2"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3723
+#: ekos/scheduler/schedulerprocess.cpp:3750
 #, fuzzy, kde-format
 #| msgid "No FOV"
 msgid "Startup queue failed: %1"
 msgstr "Без FOV"
 
-#: ekos/scheduler/schedulerprocess.cpp:3730
+#: ekos/scheduler/schedulerprocess.cpp:3757
 #, fuzzy, kde-format
 #| msgid "No FOV"
 msgid "Pre-shutdown queue failed: %1"
 msgstr "Без FOV"
 
-#: ekos/scheduler/schedulerprocess.cpp:3739
+#: ekos/scheduler/schedulerprocess.cpp:3766
 #, kde-format
 msgid "Post-shutdown queue failed: %1"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3752
+#: ekos/scheduler/schedulerprocess.cpp:3779
 #, kde-format
 msgid "Warning: task failed during job '%1': %2. Marking job aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3818
+#: ekos/scheduler/schedulerprocess.cpp:3845
 #, kde-format
 msgid "Warning: train name is empty, selecting \"%1\"."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3819
+#: ekos/scheduler/schedulerprocess.cpp:3846
 #, kde-format
 msgid "Warning: train name %2 does not exist, selecting \"%1\"."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3821
-#: ekos/scheduler/schedulerprocess.cpp:3833
+#: ekos/scheduler/schedulerprocess.cpp:3848
+#: ekos/scheduler/schedulerprocess.cpp:3860
 #, fuzzy, kde-format
 msgid "Select optical train"
 msgstr "Varsovia"
 
-#: ekos/scheduler/schedulerprocess.cpp:3830
+#: ekos/scheduler/schedulerprocess.cpp:3857
 #, kde-format
 msgid ""
 "Warning: no available train name for scheduler job, select the optical train "
 "name manually."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:3980
+#: ekos/scheduler/schedulerprocess.cpp:4007
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Job '%1' alignment is complete."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:3999
+#: ekos/scheduler/schedulerprocess.cpp:4026
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Warning: job '%1' alignment failed."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:4005
+#: ekos/scheduler/schedulerprocess.cpp:4032
 #, kde-format
 msgid ""
 "Warning: job '%1' forcing mount model reset after failing alignment #%2."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4009
-#: ekos/scheduler/schedulerprocess.cpp:4075
+#: ekos/scheduler/schedulerprocess.cpp:4036
+#: ekos/scheduler/schedulerprocess.cpp:4102
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Restarting %1 alignment procedure..."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:4045
+#: ekos/scheduler/schedulerprocess.cpp:4072
 #, fuzzy, kde-format
 msgid "Job '%1' guiding is in progress."
 msgstr "Влезен избор"
 
-#: ekos/scheduler/schedulerprocess.cpp:4059
+#: ekos/scheduler/schedulerprocess.cpp:4086
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Warning: job '%1' guiding failed."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4061
+#: ekos/scheduler/schedulerprocess.cpp:4088
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Warning: job '%1' calibration failed."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:4080
+#: ekos/scheduler/schedulerprocess.cpp:4107
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Job '%1' is guiding, guiding procedure will be restarted in %2 seconds."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:4143
+#: ekos/scheduler/schedulerprocess.cpp:4170
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "[%2] Warning: job '%1' failed to capture target."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:4161
+#: ekos/scheduler/schedulerprocess.cpp:4188
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
@@ -35165,55 +35102,55 @@ msgid ""
 "of %4)."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:4172
+#: ekos/scheduler/schedulerprocess.cpp:4199
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Warning: job '%1' failed its capture procedure, restarting capture."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:4178
+#: ekos/scheduler/schedulerprocess.cpp:4205
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "[%2] Warning: job '%1' failed its capture procedure, marking aborted."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:4191
+#: ekos/scheduler/schedulerprocess.cpp:4218
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted, is restarting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4197
+#: ekos/scheduler/schedulerprocess.cpp:4224
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4205
+#: ekos/scheduler/schedulerprocess.cpp:4232
 #, kde-format
 msgid "[%2] Job (%1) - Capture finished"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4281
+#: ekos/scheduler/schedulerprocess.cpp:4308
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Job '%1' focusing train '%2' is complete."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4293
+#: ekos/scheduler/schedulerprocess.cpp:4320
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Warning: job '%1' focusing failed."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4297
+#: ekos/scheduler/schedulerprocess.cpp:4324
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
 msgid "Job '%1' for train '%2' is restarting its focusing procedure."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:4302
+#: ekos/scheduler/schedulerprocess.cpp:4329
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
@@ -35221,18 +35158,18 @@ msgid ""
 "Warning: job '%1' on train '%2' focusing procedure failed, marking aborted."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:4335
+#: ekos/scheduler/schedulerprocess.cpp:4362
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Job '%1' slew is complete."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4342
+#: ekos/scheduler/schedulerprocess.cpp:4369
 #, kde-format
 msgid "Warning: job '%1' slew failed, marking terminated due to errors."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4353
+#: ekos/scheduler/schedulerprocess.cpp:4380
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Farmington"
@@ -35241,84 +35178,84 @@ msgid ""
 "terminated due to errors."
 msgstr "Farmington"
 
-#: ekos/scheduler/schedulerprocess.cpp:4359
+#: ekos/scheduler/schedulerprocess.cpp:4386
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Warning: job '%1' found not slewing, restarting."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4372
+#: ekos/scheduler/schedulerprocess.cpp:4399
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Job '%1' repositioning is complete."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4378
+#: ekos/scheduler/schedulerprocess.cpp:4405
 #, kde-format
 msgid ""
 "Warning: job '%1' repositioning failed, marking terminated due to errors."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4384
+#: ekos/scheduler/schedulerprocess.cpp:4411
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Warning: job '%1' found not repositioning, restarting."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4398
-#: ekos/scheduler/schedulerprocess.cpp:4409
+#: ekos/scheduler/schedulerprocess.cpp:4425
+#: ekos/scheduler/schedulerprocess.cpp:4436
 #, kde-format
 msgid ""
 "Warning: Mount is parked while scheduler for job '%1' is active. Aborting."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4475
+#: ekos/scheduler/schedulerprocess.cpp:4502
 #, fuzzy, kde-format
 msgid "Safety has improved. Resuming operations."
 msgstr "Не можам да ја отворам датотеката"
 
-#: ekos/scheduler/schedulerprocess.cpp:4490
+#: ekos/scheduler/schedulerprocess.cpp:4518
 #, kde-format
 msgid "Safety alert detected. Starting soft shutdown procedure in %1 seconds."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4521
+#: ekos/scheduler/schedulerprocess.cpp:4549
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown. Monitoring weather indefinitely "
 "until safety improves."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4523
+#: ekos/scheduler/schedulerprocess.cpp:4551
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown until safety improves or until %1."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4551
+#: ekos/scheduler/schedulerprocess.cpp:4579
 #, fuzzy, kde-format
 msgid "Manual shutdown procedure completed successfully."
 msgstr "Картезијански координати"
 
-#: ekos/scheduler/schedulerprocess.cpp:4557
+#: ekos/scheduler/schedulerprocess.cpp:4585
 #, kde-format
 msgid "Manual shutdown procedure terminated due to errors."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4606
+#: ekos/scheduler/schedulerprocess.cpp:4634
 #, fuzzy, kde-format
 #| msgid "%1 is online."
 msgid "Warning: job '%1': the mount didn't start tracking."
 msgstr "%1 е на линија."
 
-#: ekos/scheduler/schedulerprocess.cpp:4623
+#: ekos/scheduler/schedulerprocess.cpp:4651
 #, kde-format
 msgid ""
 "Job '%1': the mount reached the target without tracking, switching tracking "
 "on."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:4757
+#: ekos/scheduler/schedulerprocess.cpp:4785
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
@@ -35327,30 +35264,30 @@ msgid ""
 "ready..."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:5059
+#: ekos/scheduler/schedulerprocess.cpp:5087
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Caliente"
 msgid "Warning: job '%1' has inaccessible sequence '%2', marking invalid."
 msgstr "Калиенте"
 
-#: ekos/scheduler/schedulerprocess.cpp:5149
+#: ekos/scheduler/schedulerprocess.cpp:5177
 #, kde-format
 msgid "Safety monitor initialized with connection string: %1"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:5187
+#: ekos/scheduler/schedulerprocess.cpp:5215
 #, kde-format
 msgid "Unknown error occurred during startup queue execution."
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:5190
+#: ekos/scheduler/schedulerprocess.cpp:5218
 #, fuzzy, kde-format
 #| msgid "No FOV"
 msgid "Startup Queue Failed"
 msgstr "Без FOV"
 
-#: ekos/scheduler/schedulerprocess.cpp:5191
+#: ekos/scheduler/schedulerprocess.cpp:5219
 #, kde-format
 msgid ""
 "The scheduler startup queue has failed:\n"
@@ -36602,219 +36539,219 @@ msgstr "Тип на објект:"
 msgid "Object Type Comments"
 msgstr "Тип на објект:"
 
-#: fitsviewer/fitsdata.cpp:3003
+#: fitsviewer/fitsdata.cpp:3004
 #, fuzzy, kde-format
 msgid "Error reading fits buffer: %1."
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:3012
+#: fitsviewer/fitsdata.cpp:3013
 #, kde-format
 msgid "Failed to unpack compressed fits"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:3042
+#: fitsviewer/fitsdata.cpp:3043
 #, fuzzy, kde-format
 msgid "Error opening fits file %1 : %2"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:3057
+#: fitsviewer/fitsdata.cpp:3058
 #, fuzzy, kde-format
 msgid "Error reading fits buffer: %1"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:3071
+#: fitsviewer/fitsdata.cpp:3072
 #, fuzzy, kde-format
 msgid "Could not locate image HDU: %1"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:3081
+#: fitsviewer/fitsdata.cpp:3082
 #, fuzzy, kde-format
 msgid "FITS file open error (fits_get_img_param): %1"
 msgstr "Неможам да ја отворам даподаточната датотека по избор: "
 
-#: fitsviewer/fitsdata.cpp:3095
+#: fitsviewer/fitsdata.cpp:3096
 #, kde-format
 msgid "1D FITS images are not supported in KStars."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:3143 fitsviewer/fitsdata.cpp:3939
+#: fitsviewer/fitsdata.cpp:3144 fitsviewer/fitsdata.cpp:3940
 #, kde-format
 msgid "Bit depth %1 is not supported."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:3153
+#: fitsviewer/fitsdata.cpp:3154
 #, kde-format
 msgid "Image has invalid dimensions %1x%2"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:3215
+#: fitsviewer/fitsdata.cpp:3216
 #, fuzzy, kde-format
 msgid "Error reading image: %1"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:3654 fitsviewer/fitsdata.cpp:3899
+#: fitsviewer/fitsdata.cpp:3655 fitsviewer/fitsdata.cpp:3900
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Erding"
 msgid "XISF file open error: "
 msgstr "Ердинг"
 
-#: fitsviewer/fitsdata.cpp:3802
+#: fitsviewer/fitsdata.cpp:3803
 #, fuzzy, kde-format
 msgid "File contain no images"
 msgstr "Дневни Соларни слики"
 
-#: fitsviewer/fitsdata.cpp:3831
+#: fitsviewer/fitsdata.cpp:3832
 #, fuzzy, kde-format
 msgid "Sample format %1 is not supported."
 msgstr "Пресметај"
 
-#: fitsviewer/fitsdata.cpp:3977
+#: fitsviewer/fitsdata.cpp:3978
 #, fuzzy, kde-format
 msgid "Error saving XISF image"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:4069 fitsviewer/fitsdata.cpp:4185
+#: fitsviewer/fitsdata.cpp:4070 fitsviewer/fitsdata.cpp:4186
 #, kde-format
 msgid ""
 "FITSData: Not enough memory for image_buffer channel. Requested: %1 bytes "
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4124
+#: fitsviewer/fitsdata.cpp:4125
 #, fuzzy, kde-format
 msgid "Cannot open file %1: %2"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:4137
+#: fitsviewer/fitsdata.cpp:4138
 #, fuzzy, kde-format
 msgid "Cannot open buffer: %1"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:4148
+#: fitsviewer/fitsdata.cpp:4149
 #, kde-format
 msgid "Cannot unpack_thumb: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4155
+#: fitsviewer/fitsdata.cpp:4156
 #, kde-format
 msgid "Cannot dcraw_process: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4163
+#: fitsviewer/fitsdata.cpp:4164
 #, kde-format
 msgid "Cannot load to memory: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:4310
+#: fitsviewer/fitsdata.cpp:4311
 #, fuzzy, kde-format
 msgid "Saving compressed files is not supported."
 msgstr "Пресметај"
 
-#: fitsviewer/fitsdata.cpp:4374
+#: fitsviewer/fitsdata.cpp:4375
 #, fuzzy, kde-format
 msgid "Failed to create file: %1"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:4396
+#: fitsviewer/fitsdata.cpp:4397
 #, fuzzy, kde-format
 msgid "Failed to create image: %1"
 msgstr "Дневни Соларни слики"
 
-#: fitsviewer/fitsdata.cpp:4405 fitsviewer/fitsdata.cpp:4412
+#: fitsviewer/fitsdata.cpp:4406 fitsviewer/fitsdata.cpp:4413
 #, fuzzy, kde-format
 msgid "Failed to update key: %1"
 msgstr "Дневни Соларни слики"
 
-#: fitsviewer/fitsdata.cpp:4545
+#: fitsviewer/fitsdata.cpp:4548
 #, fuzzy, kde-format
 msgid "Failed to update date: %1"
 msgstr "Дневни Соларни слики"
 
-#: fitsviewer/fitsdata.cpp:4554
+#: fitsviewer/fitsdata.cpp:4557
 #, fuzzy, kde-format
 msgid "Failed to update history: %1"
 msgstr "Дневни Соларни слики"
 
-#: fitsviewer/fitsdata.cpp:4576
+#: fitsviewer/fitsdata.cpp:4579
 #, fuzzy, kde-format
 msgid "Failed to write image: %1"
 msgstr "Дневни Соларни слики"
 
-#: fitsviewer/fitsdata.cpp:6438 fitsviewer/fitsdata.cpp:6464
-#: fitsviewer/fitsdata.cpp:6490 fitsviewer/fitsdata.cpp:6526
-#: fitsviewer/fitsdata.cpp:6660
+#: fitsviewer/fitsdata.cpp:6441 fitsviewer/fitsdata.cpp:6467
+#: fitsviewer/fitsdata.cpp:6493 fitsviewer/fitsdata.cpp:6529
+#: fitsviewer/fitsdata.cpp:6663
 #, fuzzy, kde-format
 msgid "No world coordinate systems found."
 msgstr "Хоризонтални координати"
 
-#: fitsviewer/fitsdata.cpp:6914 fitsviewer/fitsdata.cpp:7051
+#: fitsviewer/fitsdata.cpp:6917 fitsviewer/fitsdata.cpp:7054
 #, fuzzy, kde-format
 msgid "Error querying Simbad"
 msgstr "Не можам да ја отворам датотеката"
 
-#: fitsviewer/fitsdata.cpp:6947
+#: fitsviewer/fitsdata.cpp:6950
 #, fuzzy, kde-format
 msgid "Simbad query timed out"
 msgstr "Најди објект"
 
-#: fitsviewer/fitsdata.cpp:7940 fitsviewer/fitsdata.cpp:8053
+#: fitsviewer/fitsdata.cpp:7943 fitsviewer/fitsdata.cpp:8056
 #, kde-format
 msgid "Only 8 and 16 bits bayered images supported."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:7948 fitsviewer/fitsdata.cpp:8059
+#: fitsviewer/fitsdata.cpp:7951 fitsviewer/fitsdata.cpp:8062
 #, fuzzy, kde-format
 msgid "Unknown bayer pattern %1"
 msgstr "Непознат Тип"
 
-#: fitsviewer/fitsdata.cpp:7972 fitsviewer/fitsdata.cpp:7998
+#: fitsviewer/fitsdata.cpp:7975 fitsviewer/fitsdata.cpp:8001
 #, kde-format
 msgid "Unsupported bayer pattern %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8006
+#: fitsviewer/fitsdata.cpp:8009
 #, kde-format
 msgid "Unsupported bayer offsets %1 %2."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8017 fitsviewer/fitsdata.cpp:8070
+#: fitsviewer/fitsdata.cpp:8020 fitsviewer/fitsdata.cpp:8073
 #, fuzzy, kde-format
 msgid "Invalid dc1394 debayer parameters."
 msgstr "Координати"
 
-#: fitsviewer/fitsdata.cpp:8028 fitsviewer/fitsdata.cpp:8081
+#: fitsviewer/fitsdata.cpp:8031 fitsviewer/fitsdata.cpp:8084
 #, fuzzy, kde-format
 msgid "Invalid OpenCV debayer parameters."
 msgstr "Координати"
 
-#: fitsviewer/fitsdata.cpp:8037 fitsviewer/fitsdata.cpp:8090
+#: fitsviewer/fitsdata.cpp:8040 fitsviewer/fitsdata.cpp:8093
 #, fuzzy, kde-format
 #| msgid "Invalid Filename"
 msgid "Invalid debayer engine"
 msgstr "Погрешно име на датотека"
 
-#: fitsviewer/fitsdata.cpp:8412
+#: fitsviewer/fitsdata.cpp:8415
 #, kde-format
 msgid "debayer_8bit called with invalid debayer parameters"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8428 fitsviewer/fitsdata.cpp:8474
-#: fitsviewer/fitsdata.cpp:8532 fitsviewer/fitsdata.cpp:8578
+#: fitsviewer/fitsdata.cpp:8431 fitsviewer/fitsdata.cpp:8477
+#: fitsviewer/fitsdata.cpp:8535 fitsviewer/fitsdata.cpp:8581
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer: %1"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8438 fitsviewer/fitsdata.cpp:8542
+#: fitsviewer/fitsdata.cpp:8441 fitsviewer/fitsdata.cpp:8545
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer."
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8457 fitsviewer/fitsdata.cpp:8561
+#: fitsviewer/fitsdata.cpp:8460 fitsviewer/fitsdata.cpp:8564
 #, kde-format
 msgid "Debayer failed (%1)"
 msgstr ""
 
-#: fitsviewer/fitsdata.cpp:8517
+#: fitsviewer/fitsdata.cpp:8520
 #, kde-format
 msgid "debayer_16bit called with invalid debayer parameters"
 msgstr ""
@@ -39906,6 +39843,14 @@ msgstr "Тековни бои"
 #, fuzzy, kde-format
 msgid "FITS Viewer Solver Profiles Editor"
 msgstr "Влезен избор"
+
+#: fitsviewer/platesolve.cpp:99 fitsviewer/platesolve.cpp:216
+#: fitsviewer/platesolve.cpp:252
+#, fuzzy, kde-format
+#| msgctxt "City name (optional, probably does not need a translation)"
+#| msgid "Caliente"
+msgid "Aborting..."
+msgstr "Калиенте"
 
 #: fitsviewer/platesolve.cpp:226
 #, fuzzy, kde-format
@@ -107766,6 +107711,58 @@ msgstr "Ѕвезден графикон"
 #, fuzzy, kde-format
 msgid "Set the color for the background."
 msgstr "Скриј ги објектите додека се движат"
+
+#, fuzzy
+#~ msgid "dome"
+#~ msgstr "Skopie"
+
+#, fuzzy
+#~ msgid "Parking %1..."
+#~ msgstr "Влезен избор"
+
+#, fuzzy
+#~ msgid "Unparking %1..."
+#~ msgstr "Влезен избор"
+
+#, fuzzy
+#~ msgid "Slaving activated."
+#~ msgstr "Прикажи име"
+
+#, fuzzy
+#~ msgid "Slaving deactivated."
+#~ msgstr "Прикажи име"
+
+#, fuzzy
+#~ msgid "Opening shutter..."
+#~ msgstr "Најди објект"
+
+#, fuzzy
+#~| msgid "Focused on: "
+#~ msgid "Closing shutter..."
+#~ msgstr "Фокусирано на: "
+
+#, fuzzy
+#~ msgctxt "%2 dome or rolloff roof motion %1..."
+#~ msgid "%2 rolloff roof %1..."
+#~ msgstr "Констелации"
+
+#, fuzzy
+#~ msgid "opening"
+#~ msgstr "Sale"
+
+#, fuzzy
+#~ msgid "closing"
+#~ msgstr "Бои"
+
+#, fuzzy
+#~ msgctxt "%2 dome or rolloff roof motion %1..."
+#~ msgid "%2 dome motion %1..."
+#~ msgstr "Констелации"
+
+#, fuzzy
+#~| msgid "Focused on: "
+#~ msgid "counter clockwise"
+#~ msgstr "Фокусирано на: "
 
 #, fuzzy
 #~ msgid "Are you sure you want to stop Build Filter Offsets?"

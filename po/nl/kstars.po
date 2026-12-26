@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 02:30+0000\n"
+"POT-Creation-Date: 2026-12-26 03:19+0000\n"
 "PO-Revision-Date: 2026-12-18 16:37+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -426,7 +426,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, AddScope)
 #. i18n: ectx: property (text), widget (QPushButton, AddDSLRLens)
 #. i18n: ectx: property (text), widget (QPushButton, SavePreset)
-#: auxiliary/imageviewer.cpp:135 ekos/align/mountmodel.cpp:392
+#: auxiliary/imageviewer.cpp:135 ekos/align/mountmodel.cpp:393
 #: ekos/auxiliary/buildfilteroffsets.cpp:516 ekos/capture/camera_jobs.cpp:418
 #: ekos/scheduler/scheduler.cpp:2277
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:111
@@ -592,14 +592,14 @@ msgstr "Annuleren"
 #: ekos/align/opsastrometryindexfiles.cpp:164
 #: ekos/align/opsastrometryindexfiles.cpp:188
 #: ekos/align/opsastrometryindexfiles.cpp:194
-#: ekos/align/opsastrometryindexfiles.cpp:483
-#: ekos/align/opsastrometryindexfiles.cpp:520
-#: ekos/align/opsastrometryindexfiles.cpp:535
-#: ekos/align/opsastrometryindexfiles.cpp:556
-#: ekos/align/opsastrometryindexfiles.cpp:628
-#: ekos/align/opsastrometryindexfiles.cpp:709
-#: ekos/align/opsastrometryindexfiles.cpp:731
-#: ekos/align/opsastrometryindexfiles.cpp:742 ekos/capture/sequencejob.cpp:36
+#: ekos/align/opsastrometryindexfiles.cpp:486
+#: ekos/align/opsastrometryindexfiles.cpp:523
+#: ekos/align/opsastrometryindexfiles.cpp:538
+#: ekos/align/opsastrometryindexfiles.cpp:559
+#: ekos/align/opsastrometryindexfiles.cpp:631
+#: ekos/align/opsastrometryindexfiles.cpp:712
+#: ekos/align/opsastrometryindexfiles.cpp:734
+#: ekos/align/opsastrometryindexfiles.cpp:745 ekos/capture/sequencejob.cpp:36
 #: ekos/manager.cpp:1639 ekos/manager.cpp:1654 ekos/manager.cpp:1670
 #: ekos/scheduler/scheduler.cpp:1796
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:409
@@ -620,7 +620,7 @@ msgid "Error"
 msgstr "Fout"
 
 #: auxiliary/ksmessagebox.h:40 auxiliary/ksnotification.h:46
-#: ekos/align/opsastrometryindexfiles.cpp:637
+#: ekos/align/opsastrometryindexfiles.cpp:640
 #: ekos/scheduler/framingassistantui.cpp:823
 #, kde-format
 msgid "Sorry"
@@ -778,7 +778,7 @@ msgstr "Leesfout instellingenbestand Astrometry."
 msgid "Internal Astrometry Configuration File Write Error."
 msgstr "Schrijffout intern instellingenbestand voor Astrometry."
 
-#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4110
+#: auxiliary/ksutils.cpp:1984 fitsviewer/fitsdata.cpp:4111
 #, kde-format
 msgid ""
 "Unable to find dcraw and cjpeg. Please install the required tools to convert "
@@ -2713,7 +2713,7 @@ msgstr ""
 "bladerprogramma voor de zoekmachine Google?"
 
 #: dialogs/addlinkdialog.cpp:60 ekos/align/align_solution.cpp:454
-#: ekos/align/mountmodel.cpp:273 ekos/align/mountmodel.cpp:399
+#: ekos/align/mountmodel.cpp:274 ekos/align/mountmodel.cpp:400
 #: ekos/capture/camera_jobs.cpp:341 ekos/capture/camera_jobs.cpp:427
 #: ekos/guide/guidedriftgraph.cpp:503 ekos/scheduler/scheduler.cpp:2177
 #: ekos/scheduler/scheduler.cpp:2287 fitsviewer/fitstab.cpp:1869
@@ -2832,7 +2832,7 @@ msgstr "Catalogus met id %1 niet gevonden."
 #: dialogs/catalogcoloreditor.cpp:109
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:441
 #: ekos/scheduler/scheduler.ui:552 ekos/scheduler/schedulermodulestate.cpp:63
-#: ekos/scheduler/schedulerprocess.cpp:2127
+#: ekos/scheduler/schedulerprocess.cpp:2129
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:210
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:469
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1197
@@ -3739,7 +3739,7 @@ msgid "Never rises"
 msgstr "Komt nooit op"
 
 #: dialogs/detaildialog.cpp:668 dialogs/detaildialog.cpp:669
-#: ekos/observatory/observatory.cpp:144
+#: ekos/observatory/observatory.cpp:154
 #: kstarslite/dialogs/detaildialoglite.cpp:532
 #: kstarslite/dialogs/detaildialoglite.cpp:533 printing/detailstable.cpp:633
 #: printing/detailstable.cpp:634
@@ -3928,8 +3928,8 @@ msgstr "0,0 pc"
 #: ekos/auxiliary/darklibrary.ui:693 ekos/auxiliary/darklibrary.ui:713
 #: ekos/auxiliary/darklibrary.ui:733 ekos/auxiliary/darklibrary.ui:753
 #: ekos/auxiliary/darklibrary.ui:773 ekos/auxiliary/darklibrary.ui:793
-#: ekos/capture/camera_config.cpp:1295 ekos/capture/camera_device.cpp:813
-#: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:962
+#: ekos/capture/camera_config.cpp:1310 ekos/capture/camera_device.cpp:813
+#: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:969
 #: ekos/capture/capturehistorynavigation.ui:128
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
 #: ekos/capture/sequenceeditor.cpp:141 ekos/capture/sequenceeditor.cpp:144
@@ -6322,8 +6322,8 @@ msgstr ""
 #: ekos/align/align.cpp:277 ekos/analyze/analyze.cpp:5141
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
 #: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2553 ekos/mount/mount.cpp:780
-#: ekos/observatory/observatory.cpp:1048
-#: ekos/scheduler/schedulerprocess.cpp:3946
+#: ekos/observatory/observatory.cpp:1073
+#: ekos/scheduler/schedulerprocess.cpp:3973
 #, kde-format
 msgctxt "log entry; %1 is the date, %2 is the text"
 msgid "%1 %2"
@@ -6376,8 +6376,6 @@ msgstr "Inlezen && Verplaatsen..."
 #: ekos/focus/focus.ui:173 ekos/guide/aiguidewizard.cpp:340
 #: ekos/guide/aiguidewizard.cpp:500 ekos/guide/aiguidewizard.cpp:519
 #: ekos/guide/aiguidewizard.ui:233 ekos/guide/guide.ui:270 ekos/manager.cpp:286
-#: ekos/observatory/observatorydomemodel.cpp:132
-#: ekos/observatory/observatorydomemodel.cpp:135
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:98
 #: fitsviewer/fitstab.cpp:48 kstarslite/qml/indi/INDIControlPanel.qml:137
 #: kstarslite/qml/indi/modules/MotionControl.qml:146
@@ -7288,7 +7286,7 @@ msgstr "dRK (arcsec)"
 msgid "dDE (arcsec)"
 msgstr "dDe (arcsec)"
 
-#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:723
+#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:738
 #: ekos/focus/focus.cpp:6130
 #, kde-format
 msgid "Filter operation failed."
@@ -7337,8 +7335,8 @@ msgctxt "@title:window"
 msgid "Export Solution Points"
 msgstr "Oplospunten exporteren"
 
-#: ekos/align/align_solution.cpp:453 ekos/align/mountmodel.cpp:272
-#: ekos/align/mountmodel.cpp:398 ekos/capture/camera_jobs.cpp:340
+#: ekos/align/align_solution.cpp:453 ekos/align/mountmodel.cpp:273
+#: ekos/align/mountmodel.cpp:399 ekos/capture/camera_jobs.cpp:340
 #: ekos/capture/camera_jobs.cpp:426 ekos/guide/guidedriftgraph.cpp:502
 #: ekos/scheduler/scheduler.cpp:2176 ekos/scheduler/scheduler.cpp:2286
 #: fitsviewer/fitstab.cpp:1868 tools/scriptbuilder.cpp:833
@@ -7347,21 +7345,21 @@ msgstr "Oplospunten exporteren"
 msgid "Invalid URL: %1"
 msgstr "Ongeldige URL: %1"
 
-#: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:409
+#: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:410
 #: ekos/capture/sequencequeue.cpp:259 ekos/guide/guidedriftgraph.cpp:511
-#: ekos/scheduler/schedulerprocess.cpp:3286
-#: ekos/scheduler/schedulerprocess.cpp:4940
+#: ekos/scheduler/schedulerprocess.cpp:3306
+#: ekos/scheduler/schedulerprocess.cpp:4968
 #, kde-format
 msgid "Unable to write to file %1"
 msgstr "Kon niet schrijven naar bestand %1"
 
-#: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:292
-#: ekos/align/mountmodel.cpp:410 ekos/capture/camera_jobs.cpp:356
+#: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:293
+#: ekos/align/mountmodel.cpp:411 ekos/capture/camera_jobs.cpp:356
 #: ekos/capture/cameraprocess.cpp:3360 ekos/capture/sequencequeue.cpp:33
-#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3287
-#: ekos/scheduler/schedulerprocess.cpp:3769
-#: ekos/scheduler/schedulerprocess.cpp:4941
-#: ekos/scheduler/schedulerprocess.cpp:4956 indi/drivermanager.cpp:1589
+#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3307
+#: ekos/scheduler/schedulerprocess.cpp:3796
+#: ekos/scheduler/schedulerprocess.cpp:4969
+#: ekos/scheduler/schedulerprocess.cpp:4984 indi/drivermanager.cpp:1589
 #: indi/indidriver.cpp:921 kstarsactions.cpp:1499 oal/execute.cpp:321
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
@@ -9138,105 +9136,110 @@ msgstr "Doel-Ph"
 msgid "Take Another Image"
 msgstr "Maak nog een opname"
 
-#: ekos/align/mountmodel.cpp:264
+#: ekos/align/mountmodel.cpp:265
 #, kde-format
 msgctxt "@title:window"
 msgid "Open Ekos Alignment List"
 msgstr "Uitlijnlijst Ekos openen"
 
-#: ekos/align/mountmodel.cpp:291 ekos/capture/camera_jobs.cpp:355
+#: ekos/align/mountmodel.cpp:292 ekos/capture/camera_jobs.cpp:355
 #: ekos/capture/cameraprocess.cpp:3359 ekos/capture/sequencequeue.cpp:32
-#: ekos/scheduler/schedulerprocess.cpp:3768
-#: ekos/scheduler/schedulerprocess.cpp:4955
+#: ekos/scheduler/schedulerprocess.cpp:3795
+#: ekos/scheduler/schedulerprocess.cpp:4983
 #, kde-format
 msgid "Unable to open file %1"
 msgstr "Bestand %1 kon niet worden geopend."
 
-#: ekos/align/mountmodel.cpp:313 ekos/capture/sequencequeue.cpp:56
+#: ekos/align/mountmodel.cpp:314 ekos/capture/sequencequeue.cpp:56
 #, kde-format
 msgid ""
 "Deprecated sequence file format version %1. Please construct a new sequence "
 "file."
 msgstr "Verouderd rijbestandsformaatversie %1. Maak een nieuwe rijbestand aan."
 
-#: ekos/align/mountmodel.cpp:375
+#: ekos/align/mountmodel.cpp:376
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Ekos Alignment List"
 msgstr "Uitlijnlijst Ekos opslaan"
 
-#: ekos/align/mountmodel.cpp:392
+#: ekos/align/mountmodel.cpp:393
 #, kde-format
 msgid "Failed to save alignment list"
 msgstr "Opslaan uitlijnlijst is mislukt"
 
-#: ekos/align/mountmodel.cpp:438
+#: ekos/align/mountmodel.cpp:439
 #, kde-format
 msgid "Alignment List saved to %1"
 msgstr "Uitlijnlijst opgeslagen in %1"
 
-#: ekos/align/mountmodel.cpp:591 ekos/align/mountmodel.cpp:814
+#: ekos/align/mountmodel.cpp:595 ekos/align/mountmodel.cpp:818
 #, kde-format
 msgid "Sky Point"
 msgstr "Punt aan de hemel"
 
-#: ekos/align/mountmodel.cpp:620 ekos/align/mountmodel.cpp:628
+#: ekos/align/mountmodel.cpp:624 ekos/align/mountmodel.cpp:632
 #, kde-format
 msgid "DEC is below the altitude limit"
 msgstr " DEC is onder de hoogtegrens"
 
-#: ekos/align/mountmodel.cpp:671
+#: ekos/align/mountmodel.cpp:675
 #, kde-format
 msgid "Warning: only %1 of %2 requested alignment points could be placed."
 msgstr ""
 "Waarschuwing: slechts %1 van de %2 gevraagde uitlijningspunten konden worden "
 "geplaatst."
 
-#: ekos/align/mountmodel.cpp:792
+#: ekos/align/mountmodel.cpp:796
 #, kde-format
 msgid "Point calculation error."
 msgstr "Fout in berekening punt."
 
-#: ekos/align/mountmodel.cpp:1024
+#: ekos/align/mountmodel.cpp:1028
 #, kde-format
 msgid "Are you sure you want to clear all the alignment points?"
 msgstr "Wilt u alle uitlijnpunten wissen?"
 
-#: ekos/align/mountmodel.cpp:1025
+#: ekos/align/mountmodel.cpp:1029
 #, kde-format
 msgid "Clear Align Points"
 msgstr "Uitlinpunten wissen"
 
-#: ekos/align/mountmodel.cpp:1121
+#: ekos/align/mountmodel.cpp:1057
+#, kde-format
+msgid "Alignment points already visited, or being solved, cannot be moved."
+msgstr ""
+
+#: ekos/align/mountmodel.cpp:1129
 #, kde-format
 msgid "The Mount Model Tool is Reset."
 msgstr "Het hulpmiddel Opstellingsmodel is teruggezet."
 
-#: ekos/align/mountmodel.cpp:1162
+#: ekos/align/mountmodel.cpp:1170
 #, kde-format
 msgid "Mount unparked. Starting mount model..."
 msgstr "Opstelling uit parkeerstand gehaald. Opstellingsmodel wordt gestart..."
 
-#: ekos/align/mountmodel.cpp:1170
+#: ekos/align/mountmodel.cpp:1178
 #, kde-format
 msgid "Mount unpark failed. Cannot start mount model."
 msgstr ""
 "Opstelling uit parkeerstand halen is mislukt. Kan opstellingsmodel niet "
 "starten."
 
-#: ekos/align/mountmodel.cpp:1182
+#: ekos/align/mountmodel.cpp:1190
 #, kde-format
 msgid "Please Check the Alignment Points."
 msgstr "Controleer uitlijningspunten."
 
-#: ekos/align/mountmodel.cpp:1190
+#: ekos/align/mountmodel.cpp:1198
 #, kde-format
 msgid "Mount is parked. Unparking before starting mount model..."
 msgstr ""
 "Opstelling is geparkeerd. Uit parkeerstand halen alvorens opstellingsmodel "
 "te starten..."
 
-#: ekos/align/mountmodel.cpp:1201
+#: ekos/align/mountmodel.cpp:1209
 #, kde-format
 msgid ""
 "In the Align Module, \"Nothing\" is Selected for the Solver Action.  This "
@@ -9247,27 +9250,27 @@ msgstr ""
 "betekent dat het opstellingsmodel uw opstelling niet zal syncen/uitlijnen, "
 "maar alleen de richtmodelfouten zal rapporteren. Wilt u verdergaan?"
 
-#: ekos/align/mountmodel.cpp:1204
+#: ekos/align/mountmodel.cpp:1212
 #, kde-format
 msgid "Pointing Model Report Only?"
 msgstr "Alleen richtmodel rapporteren?"
 
-#: ekos/align/mountmodel.cpp:1222
+#: ekos/align/mountmodel.cpp:1230
 #, kde-format
 msgid "The Mount Model Tool is Starting."
 msgstr "Hulpmiddel Opstellingsmodel wordt gestart."
 
-#: ekos/align/mountmodel.cpp:1232
+#: ekos/align/mountmodel.cpp:1240
 #, kde-format
 msgid "The Mount Model Tool is Paused."
 msgstr "Hulpmiddel Opstellingsmodel wordt onderbroken."
 
-#: ekos/align/mountmodel.cpp:1300
+#: ekos/align/mountmodel.cpp:1308
 #, kde-format
 msgid "The Mount Model Tool is Finished."
 msgstr "Hulpmiddel Opstellingsmodel is klaar."
 
-#: ekos/align/mountmodel.cpp:1324
+#: ekos/align/mountmodel.cpp:1332
 #, kde-format
 msgid "Mount model: syncing the mount for each alignment point."
 msgstr "Opstellingsmodel: de opstelling synchroniseren voor elk uitlijnpunt."
@@ -10547,13 +10550,13 @@ msgid "No index file directories configured."
 msgstr "Geen mappen voor indexbestanden geconfigureerd."
 
 #: ekos/align/opsastrometryindexfiles.cpp:188
-#: ekos/align/opsastrometryindexfiles.cpp:628
+#: ekos/align/opsastrometryindexfiles.cpp:631
 #, kde-format
 msgid "No writable index file directory found."
 msgstr "Geen beschrijfbare map voor indexbestand gevonden."
 
 #: ekos/align/opsastrometryindexfiles.cpp:194
-#: ekos/align/opsastrometryindexfiles.cpp:709
+#: ekos/align/opsastrometryindexfiles.cpp:712
 #, kde-format
 msgid "Could not contact Astrometry Index Server."
 msgstr "Geen verbinding met de indexserver van Astrometry."
@@ -10595,7 +10598,7 @@ msgstr "Vereist"
 msgid "Recommended"
 msgstr "Aanbevolen"
 
-#: ekos/align/opsastrometryindexfiles.cpp:482
+#: ekos/align/opsastrometryindexfiles.cpp:485
 #, kde-format
 msgid ""
 "Download Timed out.  Either the network is not fast enough, the file is not "
@@ -10604,28 +10607,28 @@ msgstr ""
 "Download duurt te lang. Of het netwerk is niet snel genoeg, of het bestand "
 "is ontoegankelijk, of er is geen verbinding."
 
-#: ekos/align/opsastrometryindexfiles.cpp:500
+#: ekos/align/opsastrometryindexfiles.cpp:503
 #, kde-format
 msgid "%1 download cancelled."
 msgstr "%1 download geannuleerd."
 
-#: ekos/align/opsastrometryindexfiles.cpp:535
+#: ekos/align/opsastrometryindexfiles.cpp:538
 #, kde-format
 msgid "File Write Error"
 msgstr "Schrijffout bestand"
 
-#: ekos/align/opsastrometryindexfiles.cpp:550
+#: ekos/align/opsastrometryindexfiles.cpp:553
 #, kde-format
 msgid "%1 download complete."
 msgstr "%1 download voltooid."
 
-#: ekos/align/opsastrometryindexfiles.cpp:556
-#: ekos/align/opsastrometryindexfiles.cpp:742
+#: ekos/align/opsastrometryindexfiles.cpp:559
+#: ekos/align/opsastrometryindexfiles.cpp:745
 #, kde-format
 msgid "Astrometry Folder Permissions Error"
 msgstr "Fout met permissies map Astrometry"
 
-#: ekos/align/opsastrometryindexfiles.cpp:637
+#: ekos/align/opsastrometryindexfiles.cpp:640
 #, kde-format
 msgid ""
 "The selected Index File directory does not exist. Please either create it or "
@@ -10634,7 +10637,7 @@ msgstr ""
 "De geselecteerde map voor het indexbestand bestaat niet. Maak het aan of "
 "kies een andere map."
 
-#: ekos/align/opsastrometryindexfiles.cpp:658
+#: ekos/align/opsastrometryindexfiles.cpp:661
 #, kde-format
 msgid ""
 "The file %1 already exists in another directory.  Are you sure you want to "
@@ -10643,22 +10646,22 @@ msgstr ""
 "Het bestand %1 is reeds aanwezig in een andere map. Wilt u het echt ook naar "
 "deze map downloaden?"
 
-#: ekos/align/opsastrometryindexfiles.cpp:660
+#: ekos/align/opsastrometryindexfiles.cpp:663
 #, kde-format
 msgid "Install File(s)"
 msgstr "Bestand(en) installeren"
 
-#: ekos/align/opsastrometryindexfiles.cpp:716
+#: ekos/align/opsastrometryindexfiles.cpp:719
 #, kde-format
 msgid "Are you sure you want to delete these index files? %1"
 msgstr "Wilt u deze indexbestanden werkelijk wissen? %1"
 
-#: ekos/align/opsastrometryindexfiles.cpp:717
+#: ekos/align/opsastrometryindexfiles.cpp:720
 #, kde-format
 msgid "Delete File(s)"
 msgstr "Bestand(en) wissen"
 
-#: ekos/align/opsastrometryindexfiles.cpp:731
+#: ekos/align/opsastrometryindexfiles.cpp:734
 #, kde-format
 msgid "File Delete Error"
 msgstr "Fout wissen bestand"
@@ -12450,8 +12453,6 @@ msgstr "Hoogtefout in polaire uitlijning geschat na recente aanpassingen."
 #: ekos/align/polaralignmentassistant.ui:813 ekos/auxiliary/darklibrary.ui:575
 #: ekos/guide/aiguidewizard.cpp:224 ekos/guide/aiguidewizard.cpp:519
 #: ekos/manager.cpp:166 ekos/manager.cpp:292 ekos/manager.cpp:1162
-#: ekos/observatory/observatorydomemodel.cpp:132
-#: ekos/observatory/observatorydomemodel.cpp:135
 #: ekos/scheduler/taskqueue/ui/queueviewerwidget.cpp:93
 #: fitsviewer/fitstab.cpp:47 fitsviewer/livestacking.ui:317
 #: kstarslite/qml/indi/INDIControlPanel.qml:166
@@ -14426,7 +14427,7 @@ msgstr "4x4"
 #. i18n: ectx: property (text), widget (QLabel, exposureOptionsLabel)
 #. i18n: ectx: property (text), widget (QLabel, countLabel)
 #: ekos/auxiliary/darklibrary.ui:339 ekos/capture/camera.ui:1687
-#: ekos/capture/camera_config.cpp:956 indi/collimationOptions.ui:440
+#: ekos/capture/camera_config.cpp:971 indi/collimationOptions.ui:440
 #, kde-format
 msgid "Count:"
 msgstr "Aantal:"
@@ -14901,45 +14902,45 @@ msgstr "stopt een andere activiteit"
 msgid "The device is not available."
 msgstr "Het apparaat is niet beschikbaar."
 
-#: ekos/auxiliary/diagnosismanager.cpp:28
+#: ekos/auxiliary/diagnosismanager.cpp:32
 #, kde-format
 msgid "Timed out."
 msgstr "Tijdslimiet overschreden."
 
-#: ekos/auxiliary/diagnosismanager.cpp:225
-#: ekos/auxiliary/diagnosismanager.cpp:230
+#: ekos/auxiliary/diagnosismanager.cpp:229
+#: ekos/auxiliary/diagnosismanager.cpp:234
 #, kde-format
 msgid "Diagnosis: the fix worked."
 msgstr "Diagnose: de reparatie werkte."
 
-#: ekos/auxiliary/diagnosismanager.cpp:326
+#: ekos/auxiliary/diagnosismanager.cpp:330
 #, kde-format
 msgid "Diagnosis: applying \"%1\"..."
 msgstr "Diagnose: \"%1\" wordt toegepast..."
 
-#: ekos/auxiliary/diagnosismanager.cpp:373
+#: ekos/auxiliary/diagnosismanager.cpp:377
 #, kde-format
 msgid "Diagnosis: \"%1\" failed. %2"
 msgstr "Diagnose: \"%1\" is mislukt. %2"
 
-#: ekos/auxiliary/diagnosismanager.cpp:390
+#: ekos/auxiliary/diagnosismanager.cpp:394
 #, kde-format
 msgid "Diagnosis: the fix failed. %1"
 msgstr "Diagnose: de reparatie is mislukt. %1"
 
-#: ekos/auxiliary/diagnosismanager.cpp:427
-#: ekos/auxiliary/diagnosismanager.cpp:479
+#: ekos/auxiliary/diagnosismanager.cpp:431
+#: ekos/auxiliary/diagnosismanager.cpp:483
 #, kde-format
 msgid "Diagnosis: retrying..."
 msgstr "Diagnose: opnieuw proberen..."
 
-#: ekos/auxiliary/diagnosismanager.cpp:430
-#: ekos/auxiliary/diagnosismanager.cpp:482
+#: ekos/auxiliary/diagnosismanager.cpp:434
+#: ekos/auxiliary/diagnosismanager.cpp:486
 #, kde-format
 msgid "The retry could not start."
 msgstr "Het opnieuw doen kon niet beginnen."
 
-#: ekos/auxiliary/diagnosismanager.cpp:444
+#: ekos/auxiliary/diagnosismanager.cpp:448
 #, kde-format
 msgid "Diagnosis: the change was reverted."
 msgstr "Diagnose: de wijziging was teruggedraaid."
@@ -15368,11 +15369,11 @@ msgstr "&Standaard"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_INDIDomeLogging)
 #. i18n: ectx: property (title), widget (QGroupBox, domeBox)
 #. i18n: ectx: property (text), widget (QCheckBox, useDomeCB)
-#: ekos/auxiliary/opslogs.ui:245 ekos/observatory/observatory.cpp:311
-#: ekos/observatory/observatory.cpp:322 ekos/observatory/observatory.cpp:362
-#: ekos/observatory/observatory.cpp:377 ekos/observatory/observatory.cpp:392
-#: ekos/observatory/observatory.cpp:399 ekos/observatory/observatory.ui:57
-#: ekos/observatory/observatory.ui:722
+#: ekos/auxiliary/opslogs.ui:245 ekos/observatory/observatory.cpp:327
+#: ekos/observatory/observatory.cpp:338 ekos/observatory/observatory.cpp:378
+#: ekos/observatory/observatory.cpp:393 ekos/observatory/observatory.cpp:408
+#: ekos/observatory/observatory.cpp:417 ekos/observatory/observatory.cpp:466
+#: ekos/observatory/observatory.ui:57 ekos/observatory/observatory.ui:722
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:495
 #, kde-format
 msgid "Dome"
@@ -16092,8 +16093,8 @@ msgstr "U kunt nu uw apparatuur verbinden."
 #. i18n: ectx: property (text), widget (QPushButton, closeB)
 #. i18n: ectx: property (text), widget (QPushButton, shutterClosed)
 #: ekos/auxiliary/serialportassistant.ui:264
-#: ekos/ekoslive/ekoslivedialog.ui:334 ekos/observatory/observatory.cpp:449
-#: ekos/observatory/observatory.cpp:454 ekos/observatory/observatory.cpp:583
+#: ekos/ekoslive/ekoslivedialog.ui:334 ekos/observatory/observatory.cpp:483
+#: ekos/observatory/observatory.cpp:488 ekos/observatory/observatory.cpp:613
 #: ekos/observatory/observatory.ui:631 indi/guimanager.cpp:76
 #: kstarslite/qml/modules/tutorial/TutorialPopup.qml:61
 #, kde-format, kde-kuit-format
@@ -18165,7 +18166,7 @@ msgstr "Camera instellen op %1 graden O van N..."
 msgid "Set Camera to %1 deg..."
 msgstr "Camera instellen op %1 graden ..."
 
-#: ekos/capture/camera_config.cpp:955
+#: ekos/capture/camera_config.cpp:970
 #, kde-format
 msgid "Duration of the video sequence"
 msgstr "Duur van de videoreeks"
@@ -18173,58 +18174,58 @@ msgstr "Duur van de videoreeks"
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_4)
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_5)
 #. i18n: ectx: property (toolTip), widget (QLabel, FilterPosLabel)
-#: ekos/capture/camera_config.cpp:955 ekos/capture/limits.ui:108
+#: ekos/capture/camera_config.cpp:970 ekos/capture/limits.ui:108
 #: ekos/capture/limits.ui:378 ekos/focus/focus.ui:713
 #, kde-format
 msgid "Number of images to capture"
 msgstr "Aantal te maken afbeeldingen"
 
 #. i18n: ectx: property (text), widget (QRadioButton, recordDurationR)
-#: ekos/capture/camera_config.cpp:956 indi/recordingoptions.ui:189
+#: ekos/capture/camera_config.cpp:971 indi/recordingoptions.ui:189
 #, kde-format
 msgid "Duration:"
 msgstr "Tijdsduur:"
 
-#: ekos/capture/camera_config.cpp:957
+#: ekos/capture/camera_config.cpp:972
 #, kde-format
 msgid "Exposure time in seconds of a single video frame"
 msgstr "Belichtingstijd in seconden van een enkel videoframe"
 
-#: ekos/capture/camera_config.cpp:958
+#: ekos/capture/camera_config.cpp:973
 #, kde-format
 msgid "Exposure time in seconds for individual images"
 msgstr "Belichtingstijd in seconden in voor individuele afbeeldingen"
 
-#: ekos/capture/camera_config.cpp:1020
+#: ekos/capture/camera_config.cpp:1035
 #, kde-format
 msgctxt "@title:window"
 msgid "FITS Save Directory"
 msgstr "Map voor opslaan FITS"
 
-#: ekos/capture/camera_config.cpp:1076
+#: ekos/capture/camera_config.cpp:1091
 #, kde-format
 msgid "You must set local or remote directory for Remotely & Both modes."
 msgstr ""
 "U moet een lokale map of op afstand instellen voor modi Lokaal & Beide."
 
-#: ekos/capture/camera_config.cpp:1082
+#: ekos/capture/camera_config.cpp:1097
 #, kde-format
 msgid "You must set local directory for Locally & Both modes."
 msgstr "U moet een lokale map instellen voor modi Lokaal & Beide."
 
-#: ekos/capture/camera_config.cpp:1208
+#: ekos/capture/camera_config.cpp:1223
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Current Observer"
 msgstr "Selecteer huidige waarnemer"
 
-#: ekos/capture/camera_config.cpp:1210
+#: ekos/capture/camera_config.cpp:1225
 #, kde-format
 msgid "Current Observer:"
 msgstr "Huidige waarnemer:"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ObserverAdd)
-#: ekos/capture/camera_config.cpp:1221 oal/execute.cpp:38 oal/observeradd.ui:26
+#: ekos/capture/camera_config.cpp:1236 oal/execute.cpp:38 oal/observeradd.ui:26
 #, kde-format
 msgid "Manage Observers"
 msgstr "Waarnemers beheren"
@@ -19064,107 +19065,107 @@ msgstr "Stofkap in parkeerstand."
 msgid "Dust cap unparked."
 msgstr "Stofkap uit parkeerstand"
 
-#: ekos/capture/camerastate.cpp:499
+#: ekos/capture/camerastate.cpp:505
 #, kde-format
 msgid "Meridian flip is successfully completed"
 msgstr "Meridiaanflip is met succes voltooid"
 
-#: ekos/capture/camerastate.cpp:641
+#: ekos/capture/camerastate.cpp:647
 #, kde-format
 msgid "Performing post flip re-calibration and guiding..."
 msgstr "Opnieuw uitlijnen en volgen na meridiaanflip telescoop..."
 
-#: ekos/capture/camerastate.cpp:655
+#: ekos/capture/camerastate.cpp:661
 #, kde-format
 msgid "Post meridian flip calibration error. Restarting..."
 msgstr "Calibratie na meridiaanflip mislukt. Wordt herstart..."
 
-#: ekos/capture/camerastate.cpp:686
+#: ekos/capture/camerastate.cpp:692
 #, kde-format
 msgid "Autoguiding stopped. Waiting for autofocus to finish..."
 msgstr "Autovolgen gestopt. Wacht op eindigen van autofocus..."
 
-#: ekos/capture/camerastate.cpp:695
+#: ekos/capture/camerastate.cpp:701
 #, kde-format
 msgid "Autoguiding stopped. Aborting..."
 msgstr "Autovolgen gestopt. Wordt afgebroken..."
 
-#: ekos/capture/camerastate.cpp:702
+#: ekos/capture/camerastate.cpp:708
 #, kde-format
 msgid "Post meridian flip calibration error. Aborting..."
 msgstr "Calibratie na meridiaanflip mislukt. Wordt afgebroken..."
 
-#: ekos/capture/camerastate.cpp:724
+#: ekos/capture/camerastate.cpp:730
 #, kde-format
 msgid "Adaptive focus complete."
 msgstr "Aanpassend focusseren voltooid."
 
-#: ekos/capture/camerastate.cpp:752
+#: ekos/capture/camerastate.cpp:758
 #, kde-format
 msgid "Autofocus failed. Aborting exposure..."
 msgstr "Autofocus is mislukt. Belichten afgebroken..."
 
 #. i18np since guidingRate is DOUBLE value (e.g. 1.36) so we always use plural with that.
-#: ekos/capture/camerastate.cpp:789
+#: ekos/capture/camerastate.cpp:795
 #, kde-format
 msgid "Focus complete. Resuming in %1 seconds..."
 msgstr "Focusseren voltooid. Wordt hervat binnen %1 seconden...."
 
-#: ekos/capture/camerastate.cpp:812
+#: ekos/capture/camerastate.cpp:818
 #, kde-format
 msgid "Limit: %1 °C"
 msgstr "Limiet: %1 °C"
 
-#: ekos/capture/camerastate.cpp:816
+#: ekos/capture/camerastate.cpp:822
 #, kde-format
 msgid "Limit: %1 mins"
 msgstr "Limiet: %1 minuten"
 
-#: ekos/capture/camerastate.cpp:946
+#: ekos/capture/camerastate.cpp:952
 #, kde-format
 msgid "Changing filter to %1 before focusing..."
 msgstr "Filter wijzigen naar %1 alvorens te focusseren... "
 
-#: ekos/capture/camerastate.cpp:1023
+#: ekos/capture/camerastate.cpp:1029
 #, kde-format
 msgid "Performing post flip re-alignment..."
 msgstr "Opnieuw uitlijnen telescoop na meridiaanflip..."
 
-#: ekos/capture/camerastate.cpp:1044
+#: ekos/capture/camerastate.cpp:1050
 #, kde-format
 msgid "Guide module timed out."
 msgstr "Volgtijd is verlopen."
 
-#: ekos/capture/camerastate.cpp:1074
+#: ekos/capture/camerastate.cpp:1080
 #, kde-format
 msgid "Initial guiding deviation %1 below limit value of %2 arcsecs"
 msgstr "Initiële volgafwijking %1 is onder de grenswaarde van %2 boogseconden."
 
-#: ekos/capture/camerastate.cpp:1083
+#: ekos/capture/camerastate.cpp:1089
 #, kde-format
 msgid "Initial guiding deviation %1 exceeded limit value of %2 arcsecs"
 msgstr "Initiële volgafwijking %1 is boven de grenswaarde van %2 boogseconden."
 
-#: ekos/capture/camerastate.cpp:1105
+#: ekos/capture/camerastate.cpp:1111
 #, kde-format
 msgid "Post meridian flip calibration completed successfully."
 msgstr "Calibratie na meridiaanflip met succes voltooid."
 
-#: ekos/capture/camerastate.cpp:1119
+#: ekos/capture/camerastate.cpp:1125
 #, kde-format
 msgid "Guiding deviation at capture startup %1 exceeded limit %2 arcsecs."
 msgstr ""
 "Volgafwijking bij begin van opname %1 is boven de grenswaarde van %2 "
 "boogseconden."
 
-#: ekos/capture/camerastate.cpp:1133
+#: ekos/capture/camerastate.cpp:1139
 #, kde-format
 msgid "Guiding deviation at capture startup %1 below limit value of %2 arcsecs"
 msgstr ""
 "Volgafwijking bij begin van opname %1 is onder de grenswaarde van %2 "
 "boogseconden."
 
-#: ekos/capture/camerastate.cpp:1160
+#: ekos/capture/camerastate.cpp:1166
 #, kde-format
 msgid ""
 "Guiding deviation %1 exceeded limit value of %2 arcsecs for %4 consecutive "
@@ -19173,7 +19174,7 @@ msgstr ""
 "Volgafwijking %1 meer dan toegestane %2 boogseconden voor %4 opeenvolgende "
 "samples, belichting gestopt. Tot %3 seconden wachten op opstarten van volger."
 
-#: ekos/capture/camerastate.cpp:1207
+#: ekos/capture/camerastate.cpp:1213
 #, kde-format
 msgid ""
 "Guiding deviation %1 is now lower than limit value of %2 arcsecs, resuming "
@@ -19181,7 +19182,7 @@ msgid ""
 msgstr ""
 "Volgafwijking %1 is nu &lt; toegestane %2 boogseconden, belichting hervat."
 
-#: ekos/capture/camerastate.cpp:1211
+#: ekos/capture/camerastate.cpp:1217
 #, kde-format
 msgid ""
 "Guiding deviation %1 is now lower than limit value of %2 arcsecs, resuming "
@@ -19190,22 +19191,22 @@ msgstr ""
 "Volgafwijking %1 is nu lager dan de toegestane %2 boogseconden, belichting "
 "wordt binnen %3 seconden hervat."
 
-#: ekos/capture/camerastate.cpp:1226
+#: ekos/capture/camerastate.cpp:1232
 #, kde-format
 msgid "Guiding deviation %1 is still higher than limit value of %2 arcsecs."
 msgstr "Volgafwijking %1 is nog groter dan de toegestane %2 boogseconden."
 
-#: ekos/capture/camerastate.cpp:1606
+#: ekos/capture/camerastate.cpp:1612
 #, kde-format
 msgid "Post flip re-alignment completed successfully."
 msgstr "Opnieuw uitlijnen na meridiaanflip met succes voltooid."
 
-#: ekos/capture/camerastate.cpp:1625
+#: ekos/capture/camerastate.cpp:1631
 #, kde-format
 msgid "Post-flip alignment failed."
 msgstr "Uitlijnen na flip is mislukt!"
 
-#: ekos/capture/camerastate.cpp:1630
+#: ekos/capture/camerastate.cpp:1636
 #, kde-format
 msgid "Post-flip alignment failed. Retrying..."
 msgstr "Uitlijnen na flip is mislukt! Wordt opnieuw geprobeerd..."
@@ -21551,20 +21552,20 @@ msgstr "Min / max aantal sterren gedetecteerd bij het focusseren"
 msgid "Check to exclude row from calculations"
 msgstr "Activeren om rij uit te sluiten van berekeningen"
 
-#: ekos/focus/aberrationinspector.cpp:598
-#: ekos/focus/aberrationinspector.cpp:615
+#: ekos/focus/aberrationinspector.cpp:599
 #: ekos/focus/aberrationinspector.cpp:616
 #: ekos/focus/aberrationinspector.cpp:617
+#: ekos/focus/aberrationinspector.cpp:618
 #, kde-format
 msgid "N/A"
 msgstr "n.v.t."
 
-#: ekos/focus/aberrationinspector.cpp:603
+#: ekos/focus/aberrationinspector.cpp:604
 #, kde-format
 msgid "Move sensor nearer flattener"
 msgstr "Sensor dichter bij flattener plaatsen"
 
-#: ekos/focus/aberrationinspector.cpp:605
+#: ekos/focus/aberrationinspector.cpp:606
 #, kde-format
 msgid "Move sensor away from flattener"
 msgstr "Sensor verder van flattener plaatsen"
@@ -31604,7 +31605,7 @@ msgid "Meridian flip inactive (flip not requested)"
 msgstr "Meridiaanflip inactief (flip niet gevraagd)"
 
 #: ekos/manager/meridianflipstate.cpp:153
-#: ekos/manager/meridianflipstate.cpp:576
+#: ekos/manager/meridianflipstate.cpp:577
 #, kde-format
 msgid "Meridian flip inactive (parked)"
 msgstr "Meridiaanflip inactief (geparkeerd)"
@@ -31655,40 +31656,43 @@ msgstr "Geen succesvolle meridiaanflip gedaan, onderbreking duurt te lang"
 msgid "Meridian flip completed OK."
 msgstr "Meridiaanflip is voltooid."
 
-#: ekos/manager/meridianflipstate.cpp:394
+#: ekos/manager/meridianflipstate.cpp:355
+#, kde-format
+msgid "Meridian flip cannot start because the mount is no longer tracking."
+msgstr ""
+
+#: ekos/manager/meridianflipstate.cpp:395
 #, kde-format
 msgid "Telescope completed the meridian flip."
 msgstr "Meridiaanflip telescoop voltooid."
 
-#: ekos/manager/meridianflipstate.cpp:449 ekos/observatory/observatory.cpp:1124
-#: ekos/observatory/observatory.cpp:1135
-#: ekos/observatory/observatoryweathermodel.cpp:159
-#: ekos/observatory/observatoryweathermodel.cpp:183
+#: ekos/manager/meridianflipstate.cpp:450 ekos/observatory/observatory.cpp:1149
+#: ekos/observatory/observatory.cpp:1160
 #, kde-format
 msgid "Status: inactive"
 msgstr "Status: inactief"
 
-#: ekos/manager/meridianflipstate.cpp:453
+#: ekos/manager/meridianflipstate.cpp:454
 #, kde-format
 msgid "Meridian flip planned..."
 msgstr "Meridiaanflip is gepland..."
 
-#: ekos/manager/meridianflipstate.cpp:457
+#: ekos/manager/meridianflipstate.cpp:458
 #, kde-format
 msgid "Meridian flip waiting..."
 msgstr "Meridiaanflip wacht..."
 
-#: ekos/manager/meridianflipstate.cpp:461
+#: ekos/manager/meridianflipstate.cpp:462
 #, kde-format
 msgid "Meridian flip ready to start..."
 msgstr "Meridiaanflip is gereed om te starten..."
 
-#: ekos/manager/meridianflipstate.cpp:465
+#: ekos/manager/meridianflipstate.cpp:466
 #, kde-format
 msgid "Meridian flip running..."
 msgstr "Meridiaanflip is actief..."
 
-#: ekos/manager/meridianflipstate.cpp:469
+#: ekos/manager/meridianflipstate.cpp:470
 #, kde-format
 msgid "Meridian flip completed."
 msgstr "Meridiaanflip is voltooid."
@@ -32039,9 +32043,10 @@ msgstr "AAN"
 
 #. i18n: ectx: property (text), widget (QPushButton, parkB)
 #. i18n: ectx: property (text), widget (QPushButton, domePark)
-#: ekos/mount/mount.ui:746 ekos/observatory/observatory.cpp:333
-#: ekos/observatory/observatory.cpp:381 ekos/observatory/observatory.cpp:410
-#: ekos/observatory/observatory.ui:456 kspopupmenu.cpp:653
+#: ekos/mount/mount.ui:746 ekos/observatory/observatory.cpp:349
+#: ekos/observatory/observatory.cpp:397 ekos/observatory/observatory.cpp:428
+#: ekos/observatory/observatory.cpp:455 ekos/observatory/observatory.ui:456
+#: kspopupmenu.cpp:653
 #, kde-format
 msgid "Park"
 msgstr "Parkeren"
@@ -32177,175 +32182,187 @@ msgstr "Alt/AZ"
 msgid "HA/DE"
 msgstr "Uh/Dec"
 
-#: ekos/observatory/observatory.cpp:310
+#: ekos/observatory/observatory.cpp:326
 #, kde-format
 msgid "%1 error. See INDI log for details."
 msgstr "%1 fout. Zie INDI-log voor details."
 
-#: ekos/observatory/observatory.cpp:311 ekos/observatory/observatory.cpp:322
-#: ekos/observatory/observatory.cpp:362 ekos/observatory/observatory.cpp:377
-#: ekos/observatory/observatory.cpp:392 ekos/observatory/observatory.cpp:399
+#: ekos/observatory/observatory.cpp:327 ekos/observatory/observatory.cpp:338
+#: ekos/observatory/observatory.cpp:378 ekos/observatory/observatory.cpp:393
+#: ekos/observatory/observatory.cpp:408 ekos/observatory/observatory.cpp:417
+#: ekos/observatory/observatory.cpp:466
 #, kde-format
 msgid "Rolloff roof"
 msgstr "Afroldak"
 
-#: ekos/observatory/observatory.cpp:322
+#: ekos/observatory/observatory.cpp:338
 #, kde-format
 msgid "%1 is idle."
 msgstr "%1 doet niets."
 
-#: ekos/observatory/observatory.cpp:332 ekos/observatory/observatory.cpp:385
-#: ekos/observatory/observatory.cpp:454
+#: ekos/observatory/observatory.cpp:348 ekos/observatory/observatory.cpp:401
+#: ekos/observatory/observatory.cpp:488
 #, kde-format
 msgid "Opening"
 msgstr "Wordt geopend"
 
-#: ekos/observatory/observatory.cpp:333 ekos/observatory/observatory.cpp:381
+#: ekos/observatory/observatory.cpp:349 ekos/observatory/observatory.cpp:397
 #, kde-format
 msgid "Unparking"
 msgstr "Uit parkeerstand halen"
 
-#: ekos/observatory/observatory.cpp:334
+#: ekos/observatory/observatory.cpp:350
 #, kde-format
 msgid "Rolloff roof opening..."
 msgstr "Afrol open dak..."
 
-#: ekos/observatory/observatory.cpp:338
+#: ekos/observatory/observatory.cpp:354
 #, kde-format
 msgid "Dome is moving clockwise..."
 msgstr "Koepel draait rechtsom..."
 
-#: ekos/observatory/observatory.cpp:349 ekos/observatory/observatory.cpp:370
-#: ekos/observatory/observatory.cpp:464
+#: ekos/observatory/observatory.cpp:365 ekos/observatory/observatory.cpp:386
+#: ekos/observatory/observatory.cpp:498
 #, kde-format
 msgid "Closing"
 msgstr "Wordt gesloten"
 
-#: ekos/observatory/observatory.cpp:350 ekos/observatory/observatory.cpp:366
+#: ekos/observatory/observatory.cpp:366 ekos/observatory/observatory.cpp:382
 #: indi/indidome.cpp:22 indi/indidustcap.cpp:17 indi/indimount.cpp:31
 #: indi/indimount.cpp:1626
 #, kde-format
 msgid "Parking"
 msgstr "Parkeren"
 
-#: ekos/observatory/observatory.cpp:350 ekos/observatory/observatory.cpp:366
-#: ekos/observatory/observatory.cpp:424
+#: ekos/observatory/observatory.cpp:366 ekos/observatory/observatory.cpp:382
+#: ekos/observatory/observatory.cpp:442 ekos/observatory/observatory.cpp:456
 #, kde-format
 msgid "Unpark"
 msgstr "Uit parkeerstand halen"
 
-#: ekos/observatory/observatory.cpp:351
+#: ekos/observatory/observatory.cpp:367
 #, kde-format
 msgid "Rolloff roof is closing..."
 msgstr "Afrol opendak wordt gesloten..."
 
-#: ekos/observatory/observatory.cpp:355
+#: ekos/observatory/observatory.cpp:371
 #, kde-format
 msgid "Dome is moving counter clockwise..."
 msgstr "Koepel draait linksom..."
 
-#: ekos/observatory/observatory.cpp:362
+#: ekos/observatory/observatory.cpp:378
 #, kde-format
 msgid "%1 is parked."
 msgstr "%1 is geparkeerd."
 
-#: ekos/observatory/observatory.cpp:377
+#: ekos/observatory/observatory.cpp:393
 #, kde-format
 msgid "%1 is parking..."
 msgstr "%1 wordt geparkeerd..."
 
-#: ekos/observatory/observatory.cpp:392
+#: ekos/observatory/observatory.cpp:408
 #, kde-format
 msgid "%1 is unparking..."
 msgstr "%1 wordt uitgeparkeerd..."
 
-#: ekos/observatory/observatory.cpp:399
+#: ekos/observatory/observatory.cpp:417
 #, kde-format
 msgid "%1 is tracking."
 msgstr "%1 volgt."
 
-#: ekos/observatory/observatory.cpp:411
+#: ekos/observatory/observatory.cpp:429
 #, kde-format
 msgid "Unparked"
 msgstr "Uit parkeerstand gehaald"
 
-#: ekos/observatory/observatory.cpp:417
+#: ekos/observatory/observatory.cpp:435
 #, kde-format
 msgctxt "Rolloff roof state"
 msgid "Open"
 msgstr "Openen"
 
-#: ekos/observatory/observatory.cpp:423 indi/indidome.cpp:22
+#: ekos/observatory/observatory.cpp:441 indi/indidome.cpp:22
 #: indi/indidustcap.cpp:18 indi/indimount.cpp:31 indi/indimount.cpp:1624
 #, kde-format
 msgid "Parked"
 msgstr "Geparkeerd"
 
-#: ekos/observatory/observatory.cpp:430 ekos/observatory/observatory.cpp:459
+#: ekos/observatory/observatory.cpp:448 ekos/observatory/observatory.cpp:493
 #, kde-format
 msgid "Closed"
 msgstr "Gesloten"
 
-#: ekos/observatory/observatory.cpp:448
+#: ekos/observatory/observatory.cpp:462
+#, fuzzy, kde-format
+#| msgid "Unknown"
+msgctxt "Rolloff roof state"
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: ekos/observatory/observatory.cpp:465
+#, fuzzy, kde-format
+#| msgid "%1 error. See INDI log for details."
+msgid "%1 parking or unparking failed. See INDI log for details."
+msgstr "%1 fout. Zie INDI-log voor details."
+
+#: ekos/observatory/observatory.cpp:482
 #, kde-format
 msgid "Opened"
 msgstr "Geopend"
 
-#: ekos/observatory/observatory.cpp:450
+#: ekos/observatory/observatory.cpp:484
 #, kde-format
 msgid "Shutter is open."
 msgstr "Sluiter is open."
 
-#: ekos/observatory/observatory.cpp:455
+#: ekos/observatory/observatory.cpp:489
 #, kde-format
 msgid "Shutter is opening..."
 msgstr "Sluiter wordt geopend..."
 
-#: ekos/observatory/observatory.cpp:460 ekos/observatory/observatory.cpp:464
+#: ekos/observatory/observatory.cpp:494 ekos/observatory/observatory.cpp:498
 #, kde-format
 msgctxt "Shutter action"
 msgid "Open"
 msgstr "Openen"
 
-#: ekos/observatory/observatory.cpp:461
+#: ekos/observatory/observatory.cpp:495
 #, kde-format
 msgid "Shutter is closed."
 msgstr "Sluiters is dicht."
 
-#: ekos/observatory/observatory.cpp:465
+#: ekos/observatory/observatory.cpp:499
 #, kde-format
 msgid "Shutter is closing..."
 msgstr "Sluiter wordt gesloten..."
 
-#: ekos/observatory/observatory.cpp:581
+#: ekos/observatory/observatory.cpp:611
 #, kde-format
 msgctxt "Rolloff roof action"
 msgid "Open"
 msgstr "Openen"
 
-#: ekos/observatory/observatory.cpp:776
+#: ekos/observatory/observatory.cpp:811
 #, kde-format
 msgid "%1 = %2 @ %3"
 msgstr "%1 = %2 @ %3"
 
-#: ekos/observatory/observatory.cpp:827
+#: ekos/observatory/observatory.cpp:862
 #, kde-format
 msgid "Weather is OK"
 msgstr "Weer is OK"
 
-#: ekos/observatory/observatory.cpp:833
+#: ekos/observatory/observatory.cpp:868
 #, kde-format
 msgid "Weather Warning"
 msgstr "Weerwaarschuwing"
 
-#: ekos/observatory/observatory.cpp:839
+#: ekos/observatory/observatory.cpp:874
 #, kde-format
 msgid "Weather Alert"
 msgstr "Weer alert"
 
-#: ekos/observatory/observatory.cpp:1121 ekos/observatory/observatory.cpp:1132
-#: ekos/observatory/observatoryweathermodel.cpp:156
-#: ekos/observatory/observatoryweathermodel.cpp:180
+#: ekos/observatory/observatory.cpp:1146 ekos/observatory/observatory.cpp:1157
 #, kde-format
 msgid "%1 second remaining"
 msgid_plural "%1 seconds remaining"
@@ -32656,86 +32673,6 @@ msgid ""
 msgstr ""
 "<html><head/><body><p>Huidige gegevens van de weersensoren. Klikken op "
 "desensornaam  toont u deze gegevens.</p></body></html>"
-
-#: ekos/observatory/observatorydomemodel.cpp:57
-#: ekos/observatory/observatorydomemodel.cpp:67
-#, kde-format
-msgid "rolloff roof"
-msgstr "afroldak"
-
-#: ekos/observatory/observatorydomemodel.cpp:57
-#: ekos/observatory/observatorydomemodel.cpp:67
-#, kde-format
-msgid "dome"
-msgstr "koepel"
-
-#: ekos/observatory/observatorydomemodel.cpp:57
-#, kde-format
-msgid "Parking %1..."
-msgstr "%1 Parkeren..."
-
-#: ekos/observatory/observatorydomemodel.cpp:67
-#, kde-format
-msgid "Unparking %1..."
-msgstr "%1 Uitparkeren..."
-
-#: ekos/observatory/observatorydomemodel.cpp:94
-#, kde-format
-msgid "Slaving activated."
-msgstr "Slaving is aan."
-
-#: ekos/observatory/observatorydomemodel.cpp:94
-#, kde-format
-msgid "Slaving deactivated."
-msgstr "Slaving uitgezet."
-
-#: ekos/observatory/observatorydomemodel.cpp:103 fitsviewer/platesolve.cpp:99
-#: fitsviewer/platesolve.cpp:216 fitsviewer/platesolve.cpp:252
-#, kde-format
-msgid "Aborting..."
-msgstr "Afbreken..."
-
-#: ekos/observatory/observatorydomemodel.cpp:112
-#, kde-format
-msgid "Opening shutter..."
-msgstr "Sluiter openen..."
-
-#: ekos/observatory/observatorydomemodel.cpp:121
-#, kde-format
-msgid "Closing shutter..."
-msgstr "Sluiter sluiten..."
-
-#: ekos/observatory/observatorydomemodel.cpp:131
-#, kde-format
-msgctxt "%2 dome or rolloff roof motion %1..."
-msgid "%2 rolloff roof %1..."
-msgstr "%2 afroldak %1..."
-
-#: ekos/observatory/observatorydomemodel.cpp:132
-#, kde-format
-msgid "opening"
-msgstr "Wordt geopend"
-
-#: ekos/observatory/observatorydomemodel.cpp:132
-#, kde-format
-msgid "closing"
-msgstr "Wordt gesloten"
-
-#: ekos/observatory/observatorydomemodel.cpp:134
-#, kde-format
-msgctxt "%2 dome or rolloff roof motion %1..."
-msgid "%2 dome motion %1..."
-msgstr "%2 beweging koepel %1..."
-
-#: ekos/observatory/observatorydomemodel.cpp:135
-#, kde-format
-msgid "clockwise"
-msgstr "Met de klok mee"
-
-#: ekos/observatory/observatorydomemodel.cpp:135
-#, kde-format
-msgid "counter clockwise"
-msgstr "Tegen de klok in"
 
 #: ekos/opsekos.cpp:37
 #, kde-format
@@ -35316,7 +35253,7 @@ msgstr ""
 "tijdstip, waarna de taken worden ingedeeld."
 
 #: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2397
-#: ekos/scheduler/schedulerprocess.cpp:3855
+#: ekos/scheduler/schedulerprocess.cpp:3882
 #, kde-format
 msgid ""
 "Warning: The Classic scheduler algorithm has been retired. Switching you to "
@@ -35467,7 +35404,7 @@ msgstr "Taakplanner pauze gepland..."
 msgid "Resume Scheduler"
 msgstr "Planprogramma hervatten"
 
-#: ekos/scheduler/scheduler.cpp:2098 ekos/scheduler/schedulerprocess.cpp:2267
+#: ekos/scheduler/scheduler.cpp:2098 ekos/scheduler/schedulerprocess.cpp:2271
 #, kde-format
 msgid "Observatory is in the shutdown process"
 msgstr "Waarneemstation wordt afgesloten"
@@ -36427,17 +36364,17 @@ msgid "Scheduler is awake. Jobs shall be started when scheduler is resumed."
 msgstr ""
 "Planprogramma is actief. Taken worden gestart indien planprogramma is hervat."
 
-#: ekos/scheduler/schedulerprocess.cpp:746
+#: ekos/scheduler/schedulerprocess.cpp:747
 #, kde-format
 msgid "Job '%1' has not been processed upon scheduler stop, marking aborted."
 msgstr "Taak '%1' is niet verwerkt na einde taakplanner. Wordt afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:869
+#: ekos/scheduler/schedulerprocess.cpp:871
 #, kde-format
 msgid "Job '%1' cannot start, weather grace period is active."
 msgstr "Job '%1' kan niet starten omdat de respijtperiode actief is."
 
-#: ekos/scheduler/schedulerprocess.cpp:888
+#: ekos/scheduler/schedulerprocess.cpp:890
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Observatory scheduled for shutdown "
@@ -36446,7 +36383,7 @@ msgstr ""
 "Taak '%1' wordt uitgevoerd om %2. Het waarneemstation wordt pas gesloten "
 "nadat  de volgende taak klaar is."
 
-#: ekos/scheduler/schedulerprocess.cpp:922
+#: ekos/scheduler/schedulerprocess.cpp:924
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Parking the mount until the job is "
@@ -36455,7 +36392,7 @@ msgstr ""
 "Taak '%1' wordt uitgevoerd om %2. De opstelling wordt geparkeerd totdat de "
 "taak klaar is."
 
-#: ekos/scheduler/schedulerprocess.cpp:943
+#: ekos/scheduler/schedulerprocess.cpp:945
 #, kde-format
 msgid ""
 "Warning: the park task could not be started, parking the mount directly."
@@ -36463,12 +36400,12 @@ msgstr ""
 "Waarschuwing: de parkeertaak kon niet worden gestart; de opstelling wordt "
 "direct geparkeerd."
 
-#: ekos/scheduler/schedulerprocess.cpp:966
+#: ekos/scheduler/schedulerprocess.cpp:968
 #, kde-format
 msgid "Sleeping until observation job %1 is ready at %2"
 msgstr "Slaapt totdat waarneemtaak %1 klaar is om %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:977
+#: ekos/scheduler/schedulerprocess.cpp:979
 #, kde-format
 msgid ""
 "Warning: Job '%1' is %2 away from now, you may want to enable Preemptive "
@@ -36477,14 +36414,14 @@ msgstr ""
 "Waarschuwing: Taak '%1' is nog  %2 vanaf nu, mogelijk wilt u Afsluiten uit "
 "voorzorg aanzetten."
 
-#: ekos/scheduler/schedulerprocess.cpp:1011
+#: ekos/scheduler/schedulerprocess.cpp:1013
 #, kde-format
 msgid "Mount is parked, adding unpark task before slewing."
 msgstr ""
 "Opstelling is geparkeerd, taak uit parkeerstand halen toegevoegd vóór "
 "verdraaien."
 
-#: ekos/scheduler/schedulerprocess.cpp:1018
+#: ekos/scheduler/schedulerprocess.cpp:1020
 #, kde-format
 msgid ""
 "Warning: the unpark task could not be started, unparking the mount directly."
@@ -36492,12 +36429,12 @@ msgstr ""
 "Waarschuwing: de taak voor het uit de parkeerstand halen kon niet worden "
 "gestart; de opstelling wordt nu direct uit de parkeerstand gehaald."
 
-#: ekos/scheduler/schedulerprocess.cpp:1056
+#: ekos/scheduler/schedulerprocess.cpp:1058
 #, kde-format
 msgid "Job '%1' is slewing to target."
 msgstr "Taak '%1' draait nu naar het doel."
 
-#: ekos/scheduler/schedulerprocess.cpp:1137
+#: ekos/scheduler/schedulerprocess.cpp:1139
 #, kde-format
 msgid ""
 "Warning: job '%1' is unable to proceed with autofocus on train '%2', not "
@@ -36506,126 +36443,126 @@ msgstr ""
 "Waarschuwing: taak '%1' kan autofocus niet voortzetten op de keten '%2', "
 "niet ondersteund."
 
-#: ekos/scheduler/schedulerprocess.cpp:1259
+#: ekos/scheduler/schedulerprocess.cpp:1261
 #, kde-format
 msgid "Job '%1' is focusing."
 msgstr "Taak '%1' is bezig met focusseren."
 
-#: ekos/scheduler/schedulerprocess.cpp:1286
+#: ekos/scheduler/schedulerprocess.cpp:1288
 #, kde-format
 msgid "Warning: job '%1' target FITS file does not exist."
 msgstr "Waarschuwing: taak '%1' doel-FITS-bestand bestaat niet."
 
-#: ekos/scheduler/schedulerprocess.cpp:1298
+#: ekos/scheduler/schedulerprocess.cpp:1300
 #, kde-format
 msgid "Warning: job '%1' loadAndSlew request received DBUS error: %2"
 msgstr "Waarschuwing! Taak '%1' verzoek loadAndSlew ontving DBUS-fout: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1309
+#: ekos/scheduler/schedulerprocess.cpp:1311
 #, kde-format
 msgid "Warning: job '%1' loadAndSlew request failed."
 msgstr "Waarschuwing! Taak '%1' verzoek loadAndSlew is mislukt."
 
-#: ekos/scheduler/schedulerprocess.cpp:1315
+#: ekos/scheduler/schedulerprocess.cpp:1317
 #, kde-format
 msgid "Job '%1' is plate solving %2."
 msgstr "Taak '%1' is bezig met oplossen van platen %2."
 
-#: ekos/scheduler/schedulerprocess.cpp:1329
+#: ekos/scheduler/schedulerprocess.cpp:1331
 #, kde-format
 msgid "Warning: job '%1' setTargetCoords request received DBUS error: %2"
 msgstr "Waarschuwing: taak '%1' verzoek setTargetCoords ontving DBUS-fout: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1345
+#: ekos/scheduler/schedulerprocess.cpp:1347
 #, kde-format
 msgid ""
 "Warning: job '%1' setTargetPositionAngle request received DBUS error: %2"
 msgstr ""
 "Waarschuwing: taak '%1' verzoek setTargetPositionAngle ontving DBUS-fout: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1358
+#: ekos/scheduler/schedulerprocess.cpp:1360
 #, kde-format
 msgid "Warning: job '%1' captureAndSolve request received DBUS error: %2"
 msgstr "Waarschuwing: taak '%1' verzoek captureAndSolve ontving DBUS-fout: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1369
+#: ekos/scheduler/schedulerprocess.cpp:1371
 #, kde-format
 msgid "Warning: job '%1' captureAndSolve request failed."
 msgstr "Waarschuwing: taak '%1' verzoek captureAndSolve is mislukt"
 
-#: ekos/scheduler/schedulerprocess.cpp:1375
+#: ekos/scheduler/schedulerprocess.cpp:1377
 #, kde-format
 msgid "Job '%1' is capturing and plate solving."
 msgstr "Taak '%1' is bezig met opnemen en oplossen van platen."
 
-#: ekos/scheduler/schedulerprocess.cpp:1391
+#: ekos/scheduler/schedulerprocess.cpp:1393
 #, kde-format
 msgid "Guiding already running for %1, starting next scheduler action..."
 msgstr ""
 "Er wordt al gevolgd voor %1, volgende actie in planning wordt gestart..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1415
+#: ekos/scheduler/schedulerprocess.cpp:1417
 #, kde-format
 msgid "Starting guiding procedure for %1 ..."
 msgstr "Volgprocedure voor %1 wordt gestart ..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1487
+#: ekos/scheduler/schedulerprocess.cpp:1489
 #, kde-format
 msgid "Ekos job (%1) - Capture started"
 msgstr "Ekostaak (%1) - Opnemen gestart"
 
-#: ekos/scheduler/schedulerprocess.cpp:1490
+#: ekos/scheduler/schedulerprocess.cpp:1492
 #, kde-format
 msgid "Job '%1' capture is in progress (batch #%2)..."
 msgstr "Opname taak '%1' wordt uitgevoerd (batch #%2)..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1493
+#: ekos/scheduler/schedulerprocess.cpp:1495
 #, kde-format
 msgid "Job '%1' capture is in progress..."
 msgstr "Opname taak '%1' wordt uitgevoerd..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1636
+#: ekos/scheduler/schedulerprocess.cpp:1638
 #, kde-format
 msgid "Ekos started."
 msgstr "Ekos gestart."
 
-#: ekos/scheduler/schedulerprocess.cpp:1645
+#: ekos/scheduler/schedulerprocess.cpp:1647
 #, kde-format
 msgid "Starting Ekos failed. Retrying..."
 msgstr "Starten Ekos is mislukt. Opnieuw proberen..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1650
+#: ekos/scheduler/schedulerprocess.cpp:1652
 #, kde-format
 msgid "Starting Ekos failed."
 msgstr "Starten Ekos is mislukt."
 
-#: ekos/scheduler/schedulerprocess.cpp:1661
+#: ekos/scheduler/schedulerprocess.cpp:1663
 #, kde-format
 msgid "Starting Ekos timed out. Retrying..."
 msgstr "Starten Ekos duurt te lang. Opnieuw proberen..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1671
+#: ekos/scheduler/schedulerprocess.cpp:1673
 #, kde-format
 msgid "Starting Ekos timed out."
 msgstr "Starten Ekos duurt te lang."
 
-#: ekos/scheduler/schedulerprocess.cpp:1682
+#: ekos/scheduler/schedulerprocess.cpp:1684
 #, kde-format
 msgid "Ekos stopped."
 msgstr "Ekos gestopt."
 
-#: ekos/scheduler/schedulerprocess.cpp:1725
+#: ekos/scheduler/schedulerprocess.cpp:1727
 #, kde-format
 msgid "INDI devices connected."
 msgstr "INDI-diensten verbonden."
 
-#: ekos/scheduler/schedulerprocess.cpp:1732
+#: ekos/scheduler/schedulerprocess.cpp:1734
 #, kde-format
 msgid "One or more INDI devices failed to connect. Retrying..."
 msgstr ""
 "Verbinden met een of meer INDI-apparaten is mislukt. Opnieuw proberen..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1737
+#: ekos/scheduler/schedulerprocess.cpp:1739
 #, kde-format
 msgid ""
 "One or more INDI devices failed to connect. Check INDI control panel for "
@@ -36634,13 +36571,13 @@ msgstr ""
 "Een of meer INDI-apparaten kunnen geen verbinding maken. Kijk op "
 "besturingspaneel van INDI voor details."
 
-#: ekos/scheduler/schedulerprocess.cpp:1746
+#: ekos/scheduler/schedulerprocess.cpp:1748
 #, kde-format
 msgid "One or more INDI devices timed out. Retrying..."
 msgstr ""
 "Verbinden met een of meer INDI-apparaten duurt te lang. Opnieuw proberen..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1752
+#: ekos/scheduler/schedulerprocess.cpp:1754
 #, kde-format
 msgid ""
 "One or more INDI devices timed out. Check INDI control panel for details."
@@ -36648,58 +36585,58 @@ msgstr ""
 "Verbinden met een of meer INDI-apparaten duurt te lang. Kijk op "
 "besturingspaneel van INDI voor details."
 
-#: ekos/scheduler/schedulerprocess.cpp:1763
+#: ekos/scheduler/schedulerprocess.cpp:1765
 #, kde-format
 msgid "INDI devices disconnected."
 msgstr "INDI-diensten ontkoppeld.."
 
-#: ekos/scheduler/schedulerprocess.cpp:1813
+#: ekos/scheduler/schedulerprocess.cpp:1815
 #, kde-format
 msgid "INDI devices ready. Proceeding to post-startup phase..."
 msgstr "INDI- apparaten gereed. Doorgaan naar fase ná opstarten..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1888
+#: ekos/scheduler/schedulerprocess.cpp:1890
 #, kde-format
 msgid "Executing post-shutdown tasks from %1..."
 msgstr "Taken ná afsluiten uit %1 worden uitgevoerd..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1896
+#: ekos/scheduler/schedulerprocess.cpp:1898
 #, kde-format
 msgid "Post-shutdown queue is empty, shutdown complete."
 msgstr "Wachtrij ná afsluiten is leeg, afsluiten voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:1902
+#: ekos/scheduler/schedulerprocess.cpp:1904
 #, kde-format
 msgid "Failed to load post-shutdown queue from %1"
 msgstr "Laden van wachtrij ná afsluiten uit %1 is mislukt"
 
-#: ekos/scheduler/schedulerprocess.cpp:1920
+#: ekos/scheduler/schedulerprocess.cpp:1922
 #, kde-format
 msgid "Shutdown complete."
 msgstr "Afsluiten voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:1922
+#: ekos/scheduler/schedulerprocess.cpp:1924
 #, kde-format
 msgid "Shutdown procedure failed, aborting..."
 msgstr "Procedure voor afsluiten mislukt, wordt afgebroken..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1928
+#: ekos/scheduler/schedulerprocess.cpp:1930
 #, kde-format
 msgid "Entering weather monitoring mode. Waiting for weather to improve..."
 msgstr ""
 "De modus weer monitoren wordt geactiveerd. Wachten tot het weer verbetert..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1952
+#: ekos/scheduler/schedulerprocess.cpp:1954
 #, kde-format
 msgid "Shutdown procedure failed: %1"
 msgstr "Afsluitprocedure is mislukt: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1992
+#: ekos/scheduler/schedulerprocess.cpp:1994
 #, kde-format
 msgid "The mount no longer reports tracking."
 msgstr "De opstelling rapporteert niet langer het volgen.."
 
-#: ekos/scheduler/schedulerprocess.cpp:1998
+#: ekos/scheduler/schedulerprocess.cpp:2000
 #, kde-format
 msgid ""
 "Warning: the mount still reports tracking after %1 second, it may keep "
@@ -36714,7 +36651,7 @@ msgstr[1] ""
 "Waarschuwing: de opstelling meldt na %1 seconden nog steeds dat deze volgt; "
 "het is mogelijk dat het volgen na het uitschakelen doorgaat."
 
-#: ekos/scheduler/schedulerprocess.cpp:2015
+#: ekos/scheduler/schedulerprocess.cpp:2017
 #, kde-format
 msgid ""
 "Warning: the mount is not parked, switching tracking off before "
@@ -36723,14 +36660,14 @@ msgstr ""
 "Waarschuwing: de opstelling staat niet in de parkeerstand; schakel het "
 "volgen uit voordat u de verbinding verbreekt."
 
-#: ekos/scheduler/schedulerprocess.cpp:2017
+#: ekos/scheduler/schedulerprocess.cpp:2019
 #, kde-format
 msgid "Warning: the mount is not parked, switching tracking off."
 msgstr ""
 "Waarschuwing: de opstelling staat niet in de parkeerstand; het volgen wordt "
 "uitgeschakeld."
 
-#: ekos/scheduler/schedulerprocess.cpp:2023
+#: ekos/scheduler/schedulerprocess.cpp:2025
 #, kde-format
 msgid ""
 "Warning: tracking can't be switched off, the mount may keep tracking after "
@@ -36739,85 +36676,93 @@ msgstr ""
 "Waarschuwing: het volgen kan niet worden uitgeschakeld; de opstelling kan na "
 "het uitschakelen blijven volgen."
 
-#: ekos/scheduler/schedulerprocess.cpp:2122
+#: ekos/scheduler/schedulerprocess.cpp:2124
 #, kde-format
 msgid "Observatory is in the startup process"
 msgstr "Waarneemstation wordt gestart"
 
-#: ekos/scheduler/schedulerprocess.cpp:2142
+#: ekos/scheduler/schedulerprocess.cpp:2144
 #, kde-format
 msgid "Executing pre-startup tasks from %1..."
 msgstr "Taken vóór opstarten uit %1 worden uitgevoerd..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2150
+#: ekos/scheduler/schedulerprocess.cpp:2152
 #, kde-format
 msgid "Failed to load pre-startup queue from %1"
 msgstr "Laden van wachtrij vóór opstarten uit %1 is mislukt"
 
-#: ekos/scheduler/schedulerprocess.cpp:2156
+#: ekos/scheduler/schedulerprocess.cpp:2158
 #, kde-format
 msgid "No pre-startup tasks, pre-startup phase complete. Starting Ekos..."
 msgstr ""
 "Geen taken meer vóór opstarten, fase vóór opstarten voltooid. Ekos wordt "
 "gestart..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2180
+#: ekos/scheduler/schedulerprocess.cpp:2182
 #, kde-format
 msgid "Executing post-startup tasks from %1..."
 msgstr "Taken ná opstarten uit %1 worden uitgevoerd..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2188
+#: ekos/scheduler/schedulerprocess.cpp:2190
 #, kde-format
 msgid "Failed to load post-startup tasks from %1"
 msgstr "Laden van taken ná opstarten uit %1 is mislukt"
 
-#: ekos/scheduler/schedulerprocess.cpp:2194
+#: ekos/scheduler/schedulerprocess.cpp:2196
 #, kde-format
 msgid "No post-startup tasks, startup complete."
 msgstr "Geen taken meer ná opstarten, opstarten voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:2280
+#: ekos/scheduler/schedulerprocess.cpp:2284
 #, kde-format
 msgid "Observatory was not started, skipping shutdown procedure."
 msgstr "Waarneemstation is niet gestart, afsluitprocedure overgeslagen."
 
-#: ekos/scheduler/schedulerprocess.cpp:2293
+#: ekos/scheduler/schedulerprocess.cpp:2297
 #, kde-format
 msgid "Executing pre-shutdown tasks from %1..."
 msgstr "Taken vóór afsluiten uit %1 worden uitgevoerd..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2301
+#: ekos/scheduler/schedulerprocess.cpp:2305
 #, kde-format
 msgid "Failed to load pre-shutdown queue from %1"
 msgstr "Laden van wachtrij voor afsluiten uit %1 is mislukt"
 
-#: ekos/scheduler/schedulerprocess.cpp:2321
+#: ekos/scheduler/schedulerprocess.cpp:2325
 #, kde-format
 msgid ""
 "No pre-shutdown tasks during weather grace period; soft shutdown complete."
 msgstr ""
 "Geen taken na afsluiten tijdens weerrespijtperiode; zacht afsluiten voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:2332
+#: ekos/scheduler/schedulerprocess.cpp:2336
 #, kde-format
 msgid "No pre-shutdown tasks, proceeding to stop Ekos/INDI."
 msgstr "Geen taken meer vóór afsluiten, doorgaan naar stoppen van Ekos/INDI."
 
-#: ekos/scheduler/schedulerprocess.cpp:2384
+#: ekos/scheduler/schedulerprocess.cpp:2388
 #, kde-format
 msgid "Waiting for the meridian flip to finish before parking the mount..."
 msgstr ""
 "Wachten tot de meridiaan-flip is voltooid, alvorens de opstelling in de "
 "parkeerstand te zetten..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2398
+#: ekos/scheduler/schedulerprocess.cpp:2402
 #, kde-format
 msgid "Waiting for the mount to stop slewing before parking..."
 msgstr ""
 "Wachten tot de opstelling stopt met draaien, alvorens deze in de "
 "parkeerstand te zetten..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2428
+#: ekos/scheduler/schedulerprocess.cpp:2423
+#, fuzzy, kde-format
+#| msgid "Waiting for the meridian flip to finish before parking the mount..."
+msgid "Waiting for the running tasks to finish before the shutdown starts."
+msgstr ""
+"Wachten tot de meridiaan-flip is voltooid, alvorens de opstelling in de "
+"parkeerstand te zetten..."
+
+#: ekos/scheduler/schedulerprocess.cpp:2448
 #, kde-format
 msgid ""
 "Safety alert: waiting at most %1 minute for the mount, then continuing the "
@@ -36832,7 +36777,7 @@ msgstr[1] ""
 "Veiligheidswaarschuwing: er wordt maximaal %1 minuten gewacht op de "
 "opstelling, waarna de afsluitprocedure wordt voortgezet."
 
-#: ekos/scheduler/schedulerprocess.cpp:2436
+#: ekos/scheduler/schedulerprocess.cpp:2456
 #, kde-format
 msgid "Warning: the mount is still busy after %1 minute, continuing."
 msgid_plural "Warning: the mount is still busy after %1 minutes, continuing."
@@ -36843,22 +36788,22 @@ msgstr[1] ""
 "Waarschuwing: de opstelling is na %1 minuten nog steeds in gebruik; er wordt "
 "doorgegaan."
 
-#: ekos/scheduler/schedulerprocess.cpp:2470
+#: ekos/scheduler/schedulerprocess.cpp:2490
 #, kde-format
 msgid "Park/unpark procedure failed, aborting..."
 msgstr "Parkeren/uit parkeerstand halen is mislukt, er wordt afgebroken..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2483
+#: ekos/scheduler/schedulerprocess.cpp:2503
 #, kde-format
 msgid "Scheduler paused."
 msgstr "Planprogramma tijdelijk gestopt."
 
-#: ekos/scheduler/schedulerprocess.cpp:2526
+#: ekos/scheduler/schedulerprocess.cpp:2546
 #, kde-format
 msgid "No jobs left in the scheduler queue after evaluating."
 msgstr "Geen taken meer in de wachtrij na evaluatie."
 
-#: ekos/scheduler/schedulerprocess.cpp:2536
+#: ekos/scheduler/schedulerprocess.cpp:2556
 #, kde-format
 msgid ""
 "Only aborted jobs left in the scheduler queue after evaluating, rescheduling "
@@ -36867,34 +36812,34 @@ msgstr ""
 "Alleen nog afgebroken taken in de wachtrij na evaluatie, deze worden opnieuw "
 "ingepland."
 
-#: ekos/scheduler/schedulerprocess.cpp:2550
+#: ekos/scheduler/schedulerprocess.cpp:2570
 #, kde-format
 msgid "No jobs scheduled."
 msgstr "Geen jobs gepland."
 
-#: ekos/scheduler/schedulerprocess.cpp:2699
+#: ekos/scheduler/schedulerprocess.cpp:2719
 #, kde-format
 msgid "No jobs left to run while waiting for safety to improve."
 msgstr ""
 "Er zijn geen taken meer om uit te voeren in afwachting van verbeterde "
 "veiligheid."
 
-#: ekos/scheduler/schedulerprocess.cpp:2726
+#: ekos/scheduler/schedulerprocess.cpp:2746
 #, kde-format
 msgid "Starting job sequence iteration #%1"
 msgstr "Takenreeks voor iteratie #%1 wordt gestart"
 
-#: ekos/scheduler/schedulerprocess.cpp:2744
+#: ekos/scheduler/schedulerprocess.cpp:2764
 #, kde-format
 msgid "No executable jobs found. Stopping scheduler."
 msgstr "Geen uitvoerbare programma's gevonden. Planner wordt gestopt."
 
-#: ekos/scheduler/schedulerprocess.cpp:2812
+#: ekos/scheduler/schedulerprocess.cpp:2832
 #, kde-format
 msgid "Guiding already running, directly start capturing."
 msgstr "Er wordt al gevolgd, start direct opname."
 
-#: ekos/scheduler/schedulerprocess.cpp:2824
+#: ekos/scheduler/schedulerprocess.cpp:2844
 #, kde-format
 msgid ""
 "Job '%1' is proceeding directly to capture stage because only calibration "
@@ -36903,29 +36848,29 @@ msgstr ""
 "Taak '%1' gaat direct over naar opnemen, omdat er alleen nog "
 "kalibratieframes over zijn."
 
-#: ekos/scheduler/schedulerprocess.cpp:3045
-#: ekos/scheduler/schedulerprocess.cpp:4014
+#: ekos/scheduler/schedulerprocess.cpp:3065
+#: ekos/scheduler/schedulerprocess.cpp:4041
 #, kde-format
 msgid "Warning: job '%1' alignment procedure failed, marking aborted."
 msgstr ""
 "Waarschuwing: uitlijnproceduretaak '%1' is mislukt, wordt gemarkeerd als "
 "afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:3071
+#: ekos/scheduler/schedulerprocess.cpp:3091
 #, kde-format
 msgid "Warning: job '%1' capture procedure failed, marking aborted."
 msgstr ""
 "Waarschuwing: Opnameproceduretaak '%1' is mislukt, wordt gemarkeerd als "
 "afgebroken,"
 
-#: ekos/scheduler/schedulerprocess.cpp:3117
+#: ekos/scheduler/schedulerprocess.cpp:3137
 #, kde-format
 msgid "Warning: job '%1' focusing procedure failed, marking aborted."
 msgstr ""
 "Waarschuwing: Focusproceduretaak '%1' is mislukt, wordt gemarkeerd als "
 "afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:3133
+#: ekos/scheduler/schedulerprocess.cpp:3153
 #, kde-format
 msgid ""
 "Warning: job '%1' guiding stage exceeded operations timeout (%2 seconds), "
@@ -36935,15 +36880,15 @@ msgstr ""
 "bewerkingen (%2 seconden) overschreden; de taak wordt gemarkeerd als "
 "afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:3154
-#: ekos/scheduler/schedulerprocess.cpp:4087
+#: ekos/scheduler/schedulerprocess.cpp:3174
+#: ekos/scheduler/schedulerprocess.cpp:4114
 #, kde-format
 msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgstr ""
 "Waarschuwing: Volgenproceduretaak '%1' is mislukt, wordt gemarkeerd als "
 "afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:3178
+#: ekos/scheduler/schedulerprocess.cpp:3198
 #, kde-format
 msgid ""
 "Warning: job '%1' lost connection to the mount, attempting to reconnect."
@@ -36951,108 +36896,108 @@ msgstr ""
 "Waarschuwing: Taak '%1' is tijdens draaien verbinding kwijt geraakt. "
 "Geprobeerd wordt opnieuw te verbinden."
 
-#: ekos/scheduler/schedulerprocess.cpp:3195
+#: ekos/scheduler/schedulerprocess.cpp:3215
 #, kde-format
 msgid "Warning: job '%1' lost connection to the dome, attempting to reconnect."
 msgstr ""
 "Waarschuwing: Taak '%1' is verbinding kwijt geraakt met de koepel. "
 "Geprobeerd wordt opnieuw te verbinden."
 
-#: ekos/scheduler/schedulerprocess.cpp:3272
+#: ekos/scheduler/schedulerprocess.cpp:3292
 #, kde-format
 msgid "Ekos job started (%1)"
 msgstr "Ekostaak  gestart (%1)"
 
-#: ekos/scheduler/schedulerprocess.cpp:3465
+#: ekos/scheduler/schedulerprocess.cpp:3485
 #, kde-format
 msgid "Scheduler list saved to %1"
 msgstr "Planlijst opgeslagen in %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3573
+#: ekos/scheduler/schedulerprocess.cpp:3593
 #, kde-format
 msgid "Solver timed out: %1s %2"
 msgstr "Tijd voor oplossen is verlopen: %1s %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3575
+#: ekos/scheduler/schedulerprocess.cpp:3595
 #, kde-format
 msgid "Solver failed: %1s %2"
 msgstr "Oplossen is mislukt: %1s %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3620
+#: ekos/scheduler/schedulerprocess.cpp:3640
 #, kde-format
 msgid "Captured frame is %1 arcminutes away from target, re-aligning..."
 msgstr "opgenomen frame is %1 boogminuten van doel, opnieuw uitlijnen..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3632
+#: ekos/scheduler/schedulerprocess.cpp:3652
 #, kde-format
 msgid "Pre-startup queue completed successfully. Starting Ekos..."
 msgstr "Wachtrij vóór opstarten met succes voltooid. Ekos wordt gestart..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3640
+#: ekos/scheduler/schedulerprocess.cpp:3660
 #, kde-format
 msgid "Post-startup queue completed successfully."
 msgstr "Wachtrij ná opstarten met succes voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:3647
+#: ekos/scheduler/schedulerprocess.cpp:3674
 #, kde-format
 msgid "Resuming scheduler after safety recovery startup tasks..."
 msgstr "Planner hervatten opstarttaken na beveiliging herstellen..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3663
+#: ekos/scheduler/schedulerprocess.cpp:3690
 #, kde-format
 msgid "Pre-shutdown queue completed successfully."
 msgstr "Wachtrij vóór opstarten met succes voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:3694
+#: ekos/scheduler/schedulerprocess.cpp:3721
 #, kde-format
 msgid "Post-shutdown queue completed successfully."
 msgstr "Wachtrij ná afsluiten met succes voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:3715
+#: ekos/scheduler/schedulerprocess.cpp:3742
 #, kde-format
 msgctxt "name of the failed task, then its error message"
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3723
+#: ekos/scheduler/schedulerprocess.cpp:3750
 #, kde-format
 msgid "Startup queue failed: %1"
 msgstr "Wachtrij van opstarten is mislukt: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3730
+#: ekos/scheduler/schedulerprocess.cpp:3757
 #, kde-format
 msgid "Pre-shutdown queue failed: %1"
 msgstr "Wachtrij vóór afsluiten is mislukt: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3739
+#: ekos/scheduler/schedulerprocess.cpp:3766
 #, kde-format
 msgid "Post-shutdown queue failed: %1"
 msgstr "Wachtrij ná afsluiten is mislukt: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3752
+#: ekos/scheduler/schedulerprocess.cpp:3779
 #, kde-format
 msgid "Warning: task failed during job '%1': %2. Marking job aborted."
 msgstr ""
 "Waarschuwing: taak mislukt tijdens job '%1': %2. Taak wordt als afgebroken "
 "gemarkeerd."
 
-#: ekos/scheduler/schedulerprocess.cpp:3818
+#: ekos/scheduler/schedulerprocess.cpp:3845
 #, kde-format
 msgid "Warning: train name is empty, selecting \"%1\"."
 msgstr "Waarschuwing: ketennaam is leeg, \"%1\" wordt geselecteerd."
 
-#: ekos/scheduler/schedulerprocess.cpp:3819
+#: ekos/scheduler/schedulerprocess.cpp:3846
 #, kde-format
 msgid "Warning: train name %2 does not exist, selecting \"%1\"."
 msgstr "Waarschuwing: ketennaam %2 bestaat niet, \"%1\" wordt geselecteerd."
 
-#: ekos/scheduler/schedulerprocess.cpp:3821
-#: ekos/scheduler/schedulerprocess.cpp:3833
+#: ekos/scheduler/schedulerprocess.cpp:3848
+#: ekos/scheduler/schedulerprocess.cpp:3860
 #, kde-format
 msgid "Select optical train"
 msgstr "Optische keten selecteren"
 
-#: ekos/scheduler/schedulerprocess.cpp:3830
+#: ekos/scheduler/schedulerprocess.cpp:3857
 #, kde-format
 msgid ""
 "Warning: no available train name for scheduler job, select the optical train "
@@ -37061,17 +37006,17 @@ msgstr ""
 "Waarschuwing: geen beschikbare ketennaam voor planningtaak, handmatig de "
 "optische ketennaam selecteren."
 
-#: ekos/scheduler/schedulerprocess.cpp:3980
+#: ekos/scheduler/schedulerprocess.cpp:4007
 #, kde-format
 msgid "Job '%1' alignment is complete."
 msgstr "Uitlijnen taak '%1' is voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:3999
+#: ekos/scheduler/schedulerprocess.cpp:4026
 #, kde-format
 msgid "Warning: job '%1' alignment failed."
 msgstr "Waarschuwing: Uitlijnen taak '%1' is mislukt."
 
-#: ekos/scheduler/schedulerprocess.cpp:4005
+#: ekos/scheduler/schedulerprocess.cpp:4032
 #, kde-format
 msgid ""
 "Warning: job '%1' forcing mount model reset after failing alignment #%2."
@@ -37079,38 +37024,38 @@ msgstr ""
 "Waarschuwing: Opstellingsmodel taak '%1'  wordt gereset, na mislukte "
 "uitlijning #%2."
 
-#: ekos/scheduler/schedulerprocess.cpp:4009
-#: ekos/scheduler/schedulerprocess.cpp:4075
+#: ekos/scheduler/schedulerprocess.cpp:4036
+#: ekos/scheduler/schedulerprocess.cpp:4102
 #, kde-format
 msgid "Restarting %1 alignment procedure..."
 msgstr "Uitlijnprocedure '%1' wordt herstart..."
 
-#: ekos/scheduler/schedulerprocess.cpp:4045
+#: ekos/scheduler/schedulerprocess.cpp:4072
 #, kde-format
 msgid "Job '%1' guiding is in progress."
 msgstr "Taak '%1' wordt gevolgd."
 
-#: ekos/scheduler/schedulerprocess.cpp:4059
+#: ekos/scheduler/schedulerprocess.cpp:4086
 #, kde-format
 msgid "Warning: job '%1' guiding failed."
 msgstr "Waarschuwing: Volgen taak '%1' is mislukt."
 
-#: ekos/scheduler/schedulerprocess.cpp:4061
+#: ekos/scheduler/schedulerprocess.cpp:4088
 #, kde-format
 msgid "Warning: job '%1' calibration failed."
 msgstr "Waarschuwing:  Kalibratie taak '%1' is mislukt."
 
-#: ekos/scheduler/schedulerprocess.cpp:4080
+#: ekos/scheduler/schedulerprocess.cpp:4107
 #, kde-format
 msgid "Job '%1' is guiding, guiding procedure will be restarted in %2 seconds."
 msgstr "Taak '%1' wordt gevolgd, het volgen word in %2 seconden hervat."
 
-#: ekos/scheduler/schedulerprocess.cpp:4143
+#: ekos/scheduler/schedulerprocess.cpp:4170
 #, kde-format
 msgid "[%2] Warning: job '%1' failed to capture target."
 msgstr "[%2] Waarschuwing: Opnamedoel door taak '%1'is mislukt."
 
-#: ekos/scheduler/schedulerprocess.cpp:4161
+#: ekos/scheduler/schedulerprocess.cpp:4188
 #, kde-format
 msgid ""
 "[%2] Job '%1' is capturing, is restarting its guiding procedure (attempt #%3 "
@@ -37119,49 +37064,49 @@ msgstr ""
 "[%2] Taak '%1' is aan het opnemen en herstart de volgprocedure (poging #%3 "
 "van %4)."
 
-#: ekos/scheduler/schedulerprocess.cpp:4172
+#: ekos/scheduler/schedulerprocess.cpp:4199
 #, kde-format
 msgid "Warning: job '%1' failed its capture procedure, restarting capture."
 msgstr ""
 "Waarschuwing: Opnameprocedure taak '%1' is mislukt, opnemen wordt herstart."
 
-#: ekos/scheduler/schedulerprocess.cpp:4178
+#: ekos/scheduler/schedulerprocess.cpp:4205
 #, kde-format
 msgid "[%2] Warning: job '%1' failed its capture procedure, marking aborted."
 msgstr ""
 "[%2] Waarschuwing: Opnameprocedure taak '%1'is mislukt, wordt afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:4191
+#: ekos/scheduler/schedulerprocess.cpp:4218
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted, is restarting."
 msgstr "[%2] Volgertaak '%1' is afgebroken, wordt opnieuw gestart."
 
-#: ekos/scheduler/schedulerprocess.cpp:4197
+#: ekos/scheduler/schedulerprocess.cpp:4224
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted."
 msgstr "[%2] Volgertaak '%1' is afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:4205
+#: ekos/scheduler/schedulerprocess.cpp:4232
 #, kde-format
 msgid "[%2] Job (%1) - Capture finished"
 msgstr "[%2] Taak (%1) - Opnemen klaar"
 
-#: ekos/scheduler/schedulerprocess.cpp:4281
+#: ekos/scheduler/schedulerprocess.cpp:4308
 #, kde-format
 msgid "Job '%1' focusing train '%2' is complete."
 msgstr "Taak '%1' focusseren van keten '%2' is voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:4293
+#: ekos/scheduler/schedulerprocess.cpp:4320
 #, kde-format
 msgid "Warning: job '%1' focusing failed."
 msgstr "Waarschuwing: Focusseren van taak '%1' is mislukt."
 
-#: ekos/scheduler/schedulerprocess.cpp:4297
+#: ekos/scheduler/schedulerprocess.cpp:4324
 #, kde-format
 msgid "Job '%1' for train '%2' is restarting its focusing procedure."
 msgstr "Taak '%1' voor keten '%2' start de focusprocedure opnieuw."
 
-#: ekos/scheduler/schedulerprocess.cpp:4302
+#: ekos/scheduler/schedulerprocess.cpp:4329
 #, kde-format
 msgid ""
 "Warning: job '%1' on train '%2' focusing procedure failed, marking aborted."
@@ -37169,19 +37114,19 @@ msgstr ""
 "Waarschuwing: taak '%1' focusprocedure op keten '%2' is mislukt, wordt "
 "gemarkeerd als afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:4335
+#: ekos/scheduler/schedulerprocess.cpp:4362
 #, kde-format
 msgid "Job '%1' slew is complete."
 msgstr "Draaien taak '%1' is voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:4342
+#: ekos/scheduler/schedulerprocess.cpp:4369
 #, kde-format
 msgid "Warning: job '%1' slew failed, marking terminated due to errors."
 msgstr ""
 "Waarschuwing: Draaien taak '%1' is mislukt, wordt afgebroken als gevolg van "
 "fouten."
 
-#: ekos/scheduler/schedulerprocess.cpp:4353
+#: ekos/scheduler/schedulerprocess.cpp:4380
 #, kde-format
 msgid ""
 "Warning: job '%1' is still not slewing after several restarts, marking "
@@ -37190,17 +37135,17 @@ msgstr ""
 "Waarschuwing: taak '%1' is is nog steeds niet aan het zwenken na "
 "verschillende restarts, markeren afgebroken vanwege fouten."
 
-#: ekos/scheduler/schedulerprocess.cpp:4359
+#: ekos/scheduler/schedulerprocess.cpp:4386
 #, kde-format
 msgid "Warning: job '%1' found not slewing, restarting."
 msgstr "Waarschuwing: Taak '%1' blijkt niet te draaien, wordt herstart."
 
-#: ekos/scheduler/schedulerprocess.cpp:4372
+#: ekos/scheduler/schedulerprocess.cpp:4399
 #, kde-format
 msgid "Job '%1' repositioning is complete."
 msgstr "Herpositioneren taak '%1' is voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:4378
+#: ekos/scheduler/schedulerprocess.cpp:4405
 #, kde-format
 msgid ""
 "Warning: job '%1' repositioning failed, marking terminated due to errors."
@@ -37208,13 +37153,13 @@ msgstr ""
 "Waarschuwing: Herpositionering taak '%1' is mislukt, beëindigd als gevolg "
 "van fouten."
 
-#: ekos/scheduler/schedulerprocess.cpp:4384
+#: ekos/scheduler/schedulerprocess.cpp:4411
 #, kde-format
 msgid "Warning: job '%1' found not repositioning, restarting."
 msgstr "Waarschuwing: Herpositioneren taak '%1' is mislukt, wordt herstart."
 
-#: ekos/scheduler/schedulerprocess.cpp:4398
-#: ekos/scheduler/schedulerprocess.cpp:4409
+#: ekos/scheduler/schedulerprocess.cpp:4425
+#: ekos/scheduler/schedulerprocess.cpp:4436
 #, kde-format
 msgid ""
 "Warning: Mount is parked while scheduler for job '%1' is active. Aborting."
@@ -37222,19 +37167,19 @@ msgstr ""
 "Waarschuwing: Opstelling is geparkeerd terwijl de planner voor taak '%1' "
 "actief is. Wordt afgebroken."
 
-#: ekos/scheduler/schedulerprocess.cpp:4475
+#: ekos/scheduler/schedulerprocess.cpp:4502
 #, kde-format
 msgid "Safety has improved. Resuming operations."
 msgstr "Veiligheid is verbeterd. Werking wordt hervat."
 
-#: ekos/scheduler/schedulerprocess.cpp:4490
+#: ekos/scheduler/schedulerprocess.cpp:4518
 #, kde-format
 msgid "Safety alert detected. Starting soft shutdown procedure in %1 seconds."
 msgstr ""
 "Veiligheidswaarschuwing gedetecteerd. Procedure van zacht afsluiten wordt "
 "gestart na %1 seconden."
 
-#: ekos/scheduler/schedulerprocess.cpp:4521
+#: ekos/scheduler/schedulerprocess.cpp:4549
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown. Monitoring weather indefinitely "
@@ -37243,7 +37188,7 @@ msgstr ""
 "Observatorium is gepland om zacht af te sluiten. Weer wordt oneindig lang "
 "gemonitord totdat de veiligheid verbetert."
 
-#: ekos/scheduler/schedulerprocess.cpp:4523
+#: ekos/scheduler/schedulerprocess.cpp:4551
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown until safety improves or until %1."
@@ -37251,22 +37196,22 @@ msgstr ""
 "Waarneemstation is gepland om zacht af te sluiten totdat de veiligheid "
 "verbetert of tot %1."
 
-#: ekos/scheduler/schedulerprocess.cpp:4551
+#: ekos/scheduler/schedulerprocess.cpp:4579
 #, kde-format
 msgid "Manual shutdown procedure completed successfully."
 msgstr "Handmatige afsluitprocedure met succes voltooid."
 
-#: ekos/scheduler/schedulerprocess.cpp:4557
+#: ekos/scheduler/schedulerprocess.cpp:4585
 #, kde-format
 msgid "Manual shutdown procedure terminated due to errors."
 msgstr "Handmatige afsluitprocedure afgebroken wegens fouten."
 
-#: ekos/scheduler/schedulerprocess.cpp:4606
+#: ekos/scheduler/schedulerprocess.cpp:4634
 #, kde-format
 msgid "Warning: job '%1': the mount didn't start tracking."
 msgstr "Waarschuwing: taak '%1': de opstelling begon niet met volgen."
 
-#: ekos/scheduler/schedulerprocess.cpp:4623
+#: ekos/scheduler/schedulerprocess.cpp:4651
 #, kde-format
 msgid ""
 "Job '%1': the mount reached the target without tracking, switching tracking "
@@ -37275,7 +37220,7 @@ msgstr ""
 "Taak '%1': de opstelling heeft het doel bereikt zonder volgen, volgen wordt "
 "ingeschakeld."
 
-#: ekos/scheduler/schedulerprocess.cpp:4757
+#: ekos/scheduler/schedulerprocess.cpp:4785
 #, kde-format
 msgid ""
 "Sleeping for %1 on simulation clock update until next observation job is "
@@ -37284,27 +37229,27 @@ msgstr ""
 "Slaapstand gedurende %1 tot simulatieklokherstel totdat de volgende "
 "waarneemtaak gereed is... "
 
-#: ekos/scheduler/schedulerprocess.cpp:5059
+#: ekos/scheduler/schedulerprocess.cpp:5087
 #, kde-format
 msgid "Warning: job '%1' has inaccessible sequence '%2', marking invalid."
 msgstr "Waarschuwing: Taak '%1' bevat ontoegankelijke rij '%2', is ongeldig."
 
-#: ekos/scheduler/schedulerprocess.cpp:5149
+#: ekos/scheduler/schedulerprocess.cpp:5177
 #, kde-format
 msgid "Safety monitor initialized with connection string: %1"
 msgstr "Beveiligingsmonitor geïnitialiseerd met verbindingstekenreeks: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:5187
+#: ekos/scheduler/schedulerprocess.cpp:5215
 #, kde-format
 msgid "Unknown error occurred during startup queue execution."
 msgstr "Onbekende fout opgetreden tijdens uitvoeren van opstartwachtrij."
 
-#: ekos/scheduler/schedulerprocess.cpp:5190
+#: ekos/scheduler/schedulerprocess.cpp:5218
 #, kde-format
 msgid "Startup Queue Failed"
 msgstr "Opstartwachtrij is mislukt"
 
-#: ekos/scheduler/schedulerprocess.cpp:5191
+#: ekos/scheduler/schedulerprocess.cpp:5219
 #, kde-format
 msgid ""
 "The scheduler startup queue has failed:\n"
@@ -38558,217 +38503,217 @@ msgstr "Beschrijving van objecttype"
 msgid "Object Type Comments"
 msgstr "Commentaar bij objecttype"
 
-#: fitsviewer/fitsdata.cpp:3003
+#: fitsviewer/fitsdata.cpp:3004
 #, kde-format
 msgid "Error reading fits buffer: %1."
 msgstr "Fout bij lezen fits-buffer: %1."
 
-#: fitsviewer/fitsdata.cpp:3012
+#: fitsviewer/fitsdata.cpp:3013
 #, kde-format
 msgid "Failed to unpack compressed fits"
 msgstr "Uitpakken ingepakte aanpassingen is mislukt"
 
-#: fitsviewer/fitsdata.cpp:3042
+#: fitsviewer/fitsdata.cpp:3043
 #, kde-format
 msgid "Error opening fits file %1 : %2"
 msgstr "Fout bij openen fits-bestand %1 : %2"
 
-#: fitsviewer/fitsdata.cpp:3057
+#: fitsviewer/fitsdata.cpp:3058
 #, kde-format
 msgid "Error reading fits buffer: %1"
 msgstr "Fout bij lezen fits-buffer: %1"
 
-#: fitsviewer/fitsdata.cpp:3071
+#: fitsviewer/fitsdata.cpp:3072
 #, kde-format
 msgid "Could not locate image HDU: %1"
 msgstr "Kon afbeelding HDU niet vinden: %1"
 
-#: fitsviewer/fitsdata.cpp:3081
+#: fitsviewer/fitsdata.cpp:3082
 #, kde-format
 msgid "FITS file open error (fits_get_img_param): %1"
 msgstr "Fout bij openen FITS-bestand (fits_get_img_param): %1"
 
-#: fitsviewer/fitsdata.cpp:3095
+#: fitsviewer/fitsdata.cpp:3096
 #, kde-format
 msgid "1D FITS images are not supported in KStars."
 msgstr "1D FITS-afbeeldingen worden in KStars niet ondersteund."
 
-#: fitsviewer/fitsdata.cpp:3143 fitsviewer/fitsdata.cpp:3939
+#: fitsviewer/fitsdata.cpp:3144 fitsviewer/fitsdata.cpp:3940
 #, kde-format
 msgid "Bit depth %1 is not supported."
 msgstr "Bitdiepte %1 wordt niet ondersteund."
 
-#: fitsviewer/fitsdata.cpp:3153
+#: fitsviewer/fitsdata.cpp:3154
 #, kde-format
 msgid "Image has invalid dimensions %1x%2"
 msgstr "Afbeelding heeft onjuiste afmetingen %1x%2"
 
-#: fitsviewer/fitsdata.cpp:3215
+#: fitsviewer/fitsdata.cpp:3216
 #, kde-format
 msgid "Error reading image: %1"
 msgstr "Fout bij inlezen afbeelding: %1"
 
-#: fitsviewer/fitsdata.cpp:3654 fitsviewer/fitsdata.cpp:3899
+#: fitsviewer/fitsdata.cpp:3655 fitsviewer/fitsdata.cpp:3900
 #, kde-format
 msgid "XISF file open error: "
 msgstr "Fout bij openen van XISF-bestand: "
 
-#: fitsviewer/fitsdata.cpp:3802
+#: fitsviewer/fitsdata.cpp:3803
 #, kde-format
 msgid "File contain no images"
 msgstr "Bestand bevat geen afbeeldingen"
 
-#: fitsviewer/fitsdata.cpp:3831
+#: fitsviewer/fitsdata.cpp:3832
 #, kde-format
 msgid "Sample format %1 is not supported."
 msgstr "Sampleformaat %1 wordt niet ondersteund."
 
-#: fitsviewer/fitsdata.cpp:3977
+#: fitsviewer/fitsdata.cpp:3978
 #, kde-format
 msgid "Error saving XISF image"
 msgstr "Fout bij opslaan van XISF-afbeelding."
 
-#: fitsviewer/fitsdata.cpp:4069 fitsviewer/fitsdata.cpp:4185
+#: fitsviewer/fitsdata.cpp:4070 fitsviewer/fitsdata.cpp:4186
 #, kde-format
 msgid ""
 "FITSData: Not enough memory for image_buffer channel. Requested: %1 bytes "
 msgstr ""
 "FITSData: niet genoeg geheugen voor image_buffer-kanaal. Gevraagd: %1 bytes "
 
-#: fitsviewer/fitsdata.cpp:4124
+#: fitsviewer/fitsdata.cpp:4125
 #, kde-format
 msgid "Cannot open file %1: %2"
 msgstr "Kan bestand %1 niet openen: %2"
 
-#: fitsviewer/fitsdata.cpp:4137
+#: fitsviewer/fitsdata.cpp:4138
 #, kde-format
 msgid "Cannot open buffer: %1"
 msgstr "Kan buffer %1 niet openen:"
 
-#: fitsviewer/fitsdata.cpp:4148
+#: fitsviewer/fitsdata.cpp:4149
 #, kde-format
 msgid "Cannot unpack_thumb: %1"
 msgstr "Kan niet unpack_ thumb %1"
 
-#: fitsviewer/fitsdata.cpp:4155
+#: fitsviewer/fitsdata.cpp:4156
 #, kde-format
 msgid "Cannot dcraw_process: %1"
 msgstr "Kan niet dc_rawproces: %1"
 
-#: fitsviewer/fitsdata.cpp:4163
+#: fitsviewer/fitsdata.cpp:4164
 #, kde-format
 msgid "Cannot load to memory: %1"
 msgstr "Kan niet in geheugen inlezen: %1"
 
-#: fitsviewer/fitsdata.cpp:4310
+#: fitsviewer/fitsdata.cpp:4311
 #, kde-format
 msgid "Saving compressed files is not supported."
 msgstr "Opslaan gecomprimeerde bestanden wordt niet ondersteund."
 
-#: fitsviewer/fitsdata.cpp:4374
+#: fitsviewer/fitsdata.cpp:4375
 #, kde-format
 msgid "Failed to create file: %1"
 msgstr "Bestand aanmaken is mislukt: %1"
 
-#: fitsviewer/fitsdata.cpp:4396
+#: fitsviewer/fitsdata.cpp:4397
 #, kde-format
 msgid "Failed to create image: %1"
 msgstr "Afbeelding maken is mislukt: %1"
 
-#: fitsviewer/fitsdata.cpp:4405 fitsviewer/fitsdata.cpp:4412
+#: fitsviewer/fitsdata.cpp:4406 fitsviewer/fitsdata.cpp:4413
 #, kde-format
 msgid "Failed to update key: %1"
 msgstr "Sleutel bijwerken is mislukt: %1"
 
-#: fitsviewer/fitsdata.cpp:4545
+#: fitsviewer/fitsdata.cpp:4548
 #, kde-format
 msgid "Failed to update date: %1"
 msgstr "Datum bijwerken is mislukt: %1"
 
-#: fitsviewer/fitsdata.cpp:4554
+#: fitsviewer/fitsdata.cpp:4557
 #, kde-format
 msgid "Failed to update history: %1"
 msgstr "Geschiedenis bijwerken is mislukt: %1"
 
-#: fitsviewer/fitsdata.cpp:4576
+#: fitsviewer/fitsdata.cpp:4579
 #, kde-format
 msgid "Failed to write image: %1"
 msgstr "Afbeelding schrijven is mislukt: %1"
 
-#: fitsviewer/fitsdata.cpp:6438 fitsviewer/fitsdata.cpp:6464
-#: fitsviewer/fitsdata.cpp:6490 fitsviewer/fitsdata.cpp:6526
-#: fitsviewer/fitsdata.cpp:6660
+#: fitsviewer/fitsdata.cpp:6441 fitsviewer/fitsdata.cpp:6467
+#: fitsviewer/fitsdata.cpp:6493 fitsviewer/fitsdata.cpp:6529
+#: fitsviewer/fitsdata.cpp:6663
 #, kde-format
 msgid "No world coordinate systems found."
 msgstr "Geen wereld coördinatensystemen gevonden."
 
-#: fitsviewer/fitsdata.cpp:6914 fitsviewer/fitsdata.cpp:7051
+#: fitsviewer/fitsdata.cpp:6917 fitsviewer/fitsdata.cpp:7054
 #, kde-format
 msgid "Error querying Simbad"
 msgstr "Fout bij afvragen van Simbad"
 
-#: fitsviewer/fitsdata.cpp:6947
+#: fitsviewer/fitsdata.cpp:6950
 #, kde-format
 msgid "Simbad query timed out"
 msgstr "Tijdslimiet van opvragen bij Simbad"
 
-#: fitsviewer/fitsdata.cpp:7940 fitsviewer/fitsdata.cpp:8053
+#: fitsviewer/fitsdata.cpp:7943 fitsviewer/fitsdata.cpp:8056
 #, kde-format
 msgid "Only 8 and 16 bits bayered images supported."
 msgstr "Alleen 8 en 16 bits bayer-afbeeldingen worden ondersteund."
 
-#: fitsviewer/fitsdata.cpp:7948 fitsviewer/fitsdata.cpp:8059
+#: fitsviewer/fitsdata.cpp:7951 fitsviewer/fitsdata.cpp:8062
 #, kde-format
 msgid "Unknown bayer pattern %1"
 msgstr "Onbekend bayer-patroon %1"
 
-#: fitsviewer/fitsdata.cpp:7972 fitsviewer/fitsdata.cpp:7998
+#: fitsviewer/fitsdata.cpp:7975 fitsviewer/fitsdata.cpp:8001
 #, kde-format
 msgid "Unsupported bayer pattern %1"
 msgstr "Niet ondersteund bayer-patroon %1"
 
-#: fitsviewer/fitsdata.cpp:8006
+#: fitsviewer/fitsdata.cpp:8009
 #, kde-format
 msgid "Unsupported bayer offsets %1 %2."
 msgstr "Niet ondersteunde bayer offsets %1 %2."
 
-#: fitsviewer/fitsdata.cpp:8017 fitsviewer/fitsdata.cpp:8070
+#: fitsviewer/fitsdata.cpp:8020 fitsviewer/fitsdata.cpp:8073
 #, kde-format
 msgid "Invalid dc1394 debayer parameters."
 msgstr "Ongeldige dc1394 debayer-parameters"
 
-#: fitsviewer/fitsdata.cpp:8028 fitsviewer/fitsdata.cpp:8081
+#: fitsviewer/fitsdata.cpp:8031 fitsviewer/fitsdata.cpp:8084
 #, kde-format
 msgid "Invalid OpenCV debayer parameters."
 msgstr "Ongeldige OpenCV debayer-parameters"
 
-#: fitsviewer/fitsdata.cpp:8037 fitsviewer/fitsdata.cpp:8090
+#: fitsviewer/fitsdata.cpp:8040 fitsviewer/fitsdata.cpp:8093
 #, kde-format
 msgid "Invalid debayer engine"
 msgstr "Ongeldige debayer-engine"
 
-#: fitsviewer/fitsdata.cpp:8412
+#: fitsviewer/fitsdata.cpp:8415
 #, kde-format
 msgid "debayer_8bit called with invalid debayer parameters"
 msgstr "debayer_8bit aangeroepen met ongeldige debayer-parameters"
 
-#: fitsviewer/fitsdata.cpp:8428 fitsviewer/fitsdata.cpp:8474
-#: fitsviewer/fitsdata.cpp:8532 fitsviewer/fitsdata.cpp:8578
+#: fitsviewer/fitsdata.cpp:8431 fitsviewer/fitsdata.cpp:8477
+#: fitsviewer/fitsdata.cpp:8535 fitsviewer/fitsdata.cpp:8581
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer: %1"
 msgstr "Kan geen tijdelijk buffergeheugen toewijzen voor bayer: %1"
 
-#: fitsviewer/fitsdata.cpp:8438 fitsviewer/fitsdata.cpp:8542
+#: fitsviewer/fitsdata.cpp:8441 fitsviewer/fitsdata.cpp:8545
 #, kde-format
 msgid "Unable to allocate memory for temporary bayer buffer."
 msgstr "Kan geen tijdelijk buffergeheugen toewijzen voor bayer."
 
-#: fitsviewer/fitsdata.cpp:8457 fitsviewer/fitsdata.cpp:8561
+#: fitsviewer/fitsdata.cpp:8460 fitsviewer/fitsdata.cpp:8564
 #, kde-format
 msgid "Debayer failed (%1)"
 msgstr "Ontbayeren mislukt (%1)"
 
-#: fitsviewer/fitsdata.cpp:8517
+#: fitsviewer/fitsdata.cpp:8520
 #, kde-format
 msgid "debayer_16bit called with invalid debayer parameters"
 msgstr "debayer_16bit aangeroepen met ongeldige debayer-parameters"
@@ -41991,6 +41936,12 @@ msgstr "Opdelingen met StellarSolver"
 #, kde-format
 msgid "FITS Viewer Solver Profiles Editor"
 msgstr "FITS-viewer-oplosser voor bewerken profiel"
+
+#: fitsviewer/platesolve.cpp:99 fitsviewer/platesolve.cpp:216
+#: fitsviewer/platesolve.cpp:252
+#, kde-format
+msgid "Aborting..."
+msgstr "Afbreken..."
 
 #: fitsviewer/platesolve.cpp:226
 #, kde-format
@@ -104815,6 +104766,50 @@ msgstr "Achtergrondkleur:"
 #, kde-format
 msgid "Set the color for the background."
 msgstr "Instellen van de kleur van de achtergrond."
+
+#~ msgid "rolloff roof"
+#~ msgstr "afroldak"
+
+#~ msgid "dome"
+#~ msgstr "koepel"
+
+#~ msgid "Parking %1..."
+#~ msgstr "%1 Parkeren..."
+
+#~ msgid "Unparking %1..."
+#~ msgstr "%1 Uitparkeren..."
+
+#~ msgid "Slaving activated."
+#~ msgstr "Slaving is aan."
+
+#~ msgid "Slaving deactivated."
+#~ msgstr "Slaving uitgezet."
+
+#~ msgid "Opening shutter..."
+#~ msgstr "Sluiter openen..."
+
+#~ msgid "Closing shutter..."
+#~ msgstr "Sluiter sluiten..."
+
+#~ msgctxt "%2 dome or rolloff roof motion %1..."
+#~ msgid "%2 rolloff roof %1..."
+#~ msgstr "%2 afroldak %1..."
+
+#~ msgid "opening"
+#~ msgstr "Wordt geopend"
+
+#~ msgid "closing"
+#~ msgstr "Wordt gesloten"
+
+#~ msgctxt "%2 dome or rolloff roof motion %1..."
+#~ msgid "%2 dome motion %1..."
+#~ msgstr "%2 beweging koepel %1..."
+
+#~ msgid "clockwise"
+#~ msgstr "Met de klok mee"
+
+#~ msgid "counter clockwise"
+#~ msgstr "Tegen de klok in"
 
 #~ msgid "Are you sure you want to stop Build Filter Offsets?"
 #~ msgstr "Bent u er zeker van het bouwen van filteroffsets te stoppen?"
