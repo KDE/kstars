@@ -19,6 +19,7 @@
 class QSqlTableModel;
 class QSortFilterProxyModel;
 class FITSHistogramView;
+class TestEkosDarkLibrarySettings;
 
 namespace Ekos
 {
@@ -146,6 +147,9 @@ class DarkLibrary : public QDialog, public Ui::DarkLibrary
 
 
     private:
+        // The test creates its own Dark Library, without the Ekos Manager as its parent
+        friend class ::TestEkosDarkLibrarySettings;
+
         explicit DarkLibrary(QWidget *parent);
         ~DarkLibrary() override;
 

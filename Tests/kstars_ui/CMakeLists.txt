@@ -331,6 +331,13 @@ TARGET_LINK_LIBRARIES(test_ekos_align_timers ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosAlignTimers COMMAND test_ekos_align_timers)
 SET_TESTS_PROPERTIES( TestEkosAlignTimers PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# The gain and temperatures the Dark Library takes its frames with, after Capture has checked the camera again.
+# Creates its own KStars instance and uses a camera that no INDI server sends.
+ADD_EXECUTABLE(test_ekos_darklibrary_settings ${KSTARS_UI_TESTS_SRC} test_ekos_darklibrary_settings.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_darklibrary_settings ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestEkosDarkLibrarySettings COMMAND test_ekos_darklibrary_settings)
+SET_TESTS_PROPERTIES( TestEkosDarkLibrarySettings PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # The sky objects the FITS Viewer finds in mono and color plate-solved images
 ADD_EXECUTABLE(test_fits_sky_objects ${KSTARS_UI_EKOS_SRC} test_fits_sky_objects.cpp)
 TARGET_LINK_LIBRARIES(test_fits_sky_objects ${KSTARS_UI_EKOS_LIBS})
@@ -358,6 +365,7 @@ set_tests_properties(
     TestImagingPlannerCloseWhileLoading
     TestEkosCaptureSettings
     TestEkosAlignTimers
+    TestEkosDarkLibrarySettings
     TestFITSSkyObjects
     TestEkosGuideManualDither
     PROPERTIES RESOURCE_LOCK kstars-ui

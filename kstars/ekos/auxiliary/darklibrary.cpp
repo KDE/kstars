@@ -1253,7 +1253,7 @@ void DarkLibrary::checkCamera()
         // regulating (or that reports 0°C because it has no TEC) must not be ordered to cool to 0°C,
         // and a cooled camera that is left alone already captures at its current temperature. "--"
         // means "no target temperature"; a range chosen earlier for this optical train is restored
-        // right after this call by setAllSettings().
+        // at the end of this function, and by setAllSettings().
         minTemperatureSpin->setValue(TemperatureSpinSpecialValue);
         maxTemperatureSpin->setValue(TemperatureSpinSpecialValue);
 
@@ -1316,6 +1316,15 @@ void DarkLibrary::checkCamera()
     }
     else
         captureGainN->setEnabled(false);
+
+    // Capture calls this again once the settings of the optical train are loaded. Put back the saved values that
+    // the code above replaced with the camera's own, so that the dark frames are taken with them.
+    const QList<QDoubleSpinBox *> savedSpinBoxes = {captureGainN, minTemperatureSpin, maxTemperatureSpin};
+    for (auto spinBox : savedSpinBoxes)
+    {
+        if (m_Settings.contains(spinBox->objectName()))
+            syncControl(m_Settings, spinBox->objectName(), spinBox);
+    }
 
     countDarkTotalTime();
 
