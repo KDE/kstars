@@ -10,6 +10,11 @@ TARGET_LINK_LIBRARIES( testavtplotwidget ${TEST_LIBRARIES})
 ADD_TEST( NAME AVTPlotWidgetTest COMMAND testavtplotwidget )
 SET_TESTS_PROPERTIES( AVTPlotWidgetTest PROPERTIES LABELS "stable" TIMEOUT 600)
 
+ADD_EXECUTABLE( testconjunctionswindow testconjunctionswindow.cpp )
+TARGET_LINK_LIBRARIES( testconjunctionswindow ${TEST_LIBRARIES} )
+ADD_TEST( NAME ConjunctionsWindowTest COMMAND testconjunctionswindow )
+SET_TESTS_PROPERTIES( ConjunctionsWindowTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
 ADD_EXECUTABLE( testgreatcircle testgreatcircle.cpp )
 TARGET_LINK_LIBRARIES( testgreatcircle ${TEST_LIBRARIES})
 ADD_TEST( NAME GreatCircleTest COMMAND testgreatcircle )
