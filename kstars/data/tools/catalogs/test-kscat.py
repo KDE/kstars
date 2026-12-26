@@ -133,6 +133,27 @@ class BuildTest(unittest.TestCase):
         with tarfile.open(package) as tar:
             self.assertEqual(tar.getnames(), ["901_TestGalaxies_1.kscat"])
 
+    def test_published_versions_are_not_packaged_again(self):
+        release = os.path.join(self.folder, "release")
+        os.makedirs(release)
+        cdn = "https://cdn.kde.org/edu/kstars/"
+        with open(os.path.join(release, "dso.xml"), "w") as f:
+            f.write("<knewstuff>"
+                    "<stuff><name>Published</name><checksum>abc</checksum><id>901</id>"
+                    f"<payload>{cdn}901_TestGalaxies_1.kscat.tar.gz</payload></stuff>"
+                    "<stuff><name>Old copies</name><id>902</id>"
+                    f"<payload>{cdn}902_TestCopies_2.kscat.tar.gz</payload></stuff></knewstuff>")
+        with self.assertLogs("builder", logging.WARNING) as logs:
+            self.build(release)
+
+        self.assertEqual(len(logs.output), 1)
+        self.assertIn("901_TestGalaxies_1.kscat.tar.gz", logs.output[0])
+        self.assertEqual(sorted(os.listdir(release)), ["902_TestCopies_3.kscat.tar.gz", "dso.xml"])
+        published, copies = etree.parse(os.path.join(release, "dso.xml")).getroot().findall("stuff")
+        self.assertEqual(published.findtext("name"), "Published")
+        self.assertEqual(published.findtext("checksum"), "abc")
+        self.assertEqual(copies.findtext("payload"), f"{cdn}902_TestCopies_3.kscat.tar.gz")
+
 
 class CatalogListTest(unittest.TestCase):
     def test_ids_are_unique(self):

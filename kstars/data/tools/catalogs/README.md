@@ -56,6 +56,9 @@ $kscat build --release-dir /var/tmp/kns      # adds the packages and updates the
 release-kns-data.py prepare /var/tmp/kns
 ```
 
+Catalogs whose version is already listed in `dso.xml` are skipped, since a published file must never be replaced. To
+publish a change, raise `version` in the `meta` of the catalog.
+
 The preview images are not stored here. `image` names a file in <https://cdn.kde.org/edu/kstars/previews/>; put the
 image of a new catalog in the `previews` folder of the release folder.
 

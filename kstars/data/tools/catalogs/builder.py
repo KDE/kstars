@@ -244,7 +244,10 @@ def package_catalogs(
     """Pack the built catalogs into `release_dir` and list them in its dso.xml.
 
     Entries of an existing dso.xml (see `release-kns-data.py fetch`) are kept,
-    unless they have the id of one of the `catalogs`."""
+    unless they have the id of one of the `catalogs`.
+
+    Catalogs whose version is already listed there are skipped, because a
+    published file must never be replaced."""
 
     Path(release_dir).mkdir(parents=True, exist_ok=True)
     xmlpath = os.path.join(release_dir, "dso.xml")
@@ -257,6 +260,16 @@ def package_catalogs(
 
     for catalog in catalogs:
         payload = catalog.filename + ".tar.gz"
+        old = [
+            e for e in stuff.findall("stuff") if e.findtext("id") == str(catalog.meta.id)
+        ]
+        if any(e.findtext("payload") == CDN + payload for e in old):
+            logger.warning(
+                f"Skipping {payload}: dso.xml already lists it. "
+                "Raise the version of the catalog to publish a change."
+            )
+            continue
+
         tarpath = os.path.join(release_dir, payload)
         with tarfile.open(tarpath, "w:gz") as tar:
             tar.add(os.path.join(out_dir, catalog.filename), arcname=catalog.filename)
@@ -287,7 +300,6 @@ def package_catalogs(
             etree.SubElement(entry, "preview").text = f"{CDN}previews/{meta.image}"
         etree.SubElement(entry, "payload", lang="en").text = CDN + payload
 
-        old = [e for e in stuff.findall("stuff") if e.findtext("id") == str(meta.id)]
         if old:
             stuff.replace(old[0], entry)
         else:
