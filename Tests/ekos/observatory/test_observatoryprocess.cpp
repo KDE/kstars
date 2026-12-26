@@ -41,11 +41,16 @@ class TestObservatoryProcess : public QObject
         void testWeatherActions_data();
         void testWeatherActions();
         void testCountdown();
+        void testCountdownLength_data();
+        void testCountdownLength();
+        void testCountdownCancelled_data();
+        void testCountdownCancelled();
         void testActionsSwitchedOff();
         void testActionsChangedDuringCountdown_data();
         void testActionsChangedDuringCountdown();
         void testActionsChangedWithoutSource();
         void testActionsSwitchedOnWithoutSource();
+        void testSavedActionsRead();
 
         // Weather sources
         void testWeatherSources();
@@ -67,6 +72,7 @@ class TestObservatoryProcess : public QObject
         void testDomeReconnects();
         void testDomeForgotten_data();
         void testDomeForgotten();
+        void testOtherDeviceRemoved();
 
         // Sensor readings
         void testSensorHistory();
@@ -209,6 +215,70 @@ void TestObservatoryProcess::testCountdown()
     QCOMPARE(process.alertCountdown(), -1);
 }
 
+void TestObservatoryProcess::testCountdownLength_data()
+{
+    QTest::addColumn<bool>("alert");
+
+    QTest::newRow("warning") << false;
+    QTest::newRow("alert") << true;
+}
+
+// The countdown starts at the delay in seconds
+void TestObservatoryProcess::testCountdownLength()
+{
+    QFETCH(bool, alert);
+
+    Options::setWeatherWarningDelay(10);
+    Options::setWeatherAlertDelay(10);
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::ObservatoryProcess process;
+    QVERIFY(process.setDome(dome.dome.get()));
+    QVERIFY(process.addWeatherSource(weather.weather.get()));
+
+    weather.report(alert ? ISD::Weather::WEATHER_ALERT : ISD::Weather::WEATHER_WARNING);
+    const int countdown = alert ? process.alertCountdown() : process.warningCountdown();
+    QVERIFY2(countdown >= 9 && countdown <= 10, qPrintable(QString::number(countdown)));
+    QCOMPARE(alert ? process.warningCountdown() : process.alertCountdown(), -1);
+}
+
+void TestObservatoryProcess::testCountdownCancelled_data()
+{
+    QTest::addColumn<ISD::Weather::Status>("first");
+    QTest::addColumn<ISD::Weather::Status>("then");
+
+    QTest::newRow("warning, then OK") << ISD::Weather::WEATHER_WARNING << ISD::Weather::WEATHER_OK;
+    QTest::newRow("alert, then OK") << ISD::Weather::WEATHER_ALERT << ISD::Weather::WEATHER_OK;
+    QTest::newRow("alert, then warning") << ISD::Weather::WEATHER_ALERT << ISD::Weather::WEATHER_WARNING;
+}
+
+// Better weather stops the countdown of worse weather, and nothing is done when its delay would have ended
+void TestObservatoryProcess::testCountdownCancelled()
+{
+    QFETCH(ISD::Weather::Status, first);
+    QFETCH(ISD::Weather::Status, then);
+
+    Options::setWeatherWarningDelay(1);
+    Options::setWeatherAlertDelay(1);
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::ObservatoryProcess process;
+    QVERIFY(process.setDome(dome.dome.get()));
+    QVERIFY(process.addWeatherSource(weather.weather.get()));
+    // A warning after an alert starts its own countdown: switch the warning actions off, so that only the alert's counts
+    if (then == ISD::Weather::WEATHER_WARNING)
+        process.setWarningActionsActive(false);
+
+    weather.report(first);
+    QVERIFY((first == ISD::Weather::WEATHER_ALERT ? process.alertCountdown() : process.warningCountdown()) >= 0);
+    weather.report(then);
+    QCOMPARE(process.warningCountdown(), -1);
+    QCOMPARE(process.alertCountdown(), -1);
+    QTest::qWait(1500);
+    QVERIFY(!dome.parkSent());
+    QVERIFY(!dome.closeShutterSent());
+}
+
 // Switching the actions off stops their countdown and is saved; switching them on during a warning starts it
 void TestObservatoryProcess::testActionsSwitchedOff()
 {
@@ -253,7 +323,7 @@ void TestObservatoryProcess::testActionsChangedDuringCountdown_data()
     QTest::newRow("alert") << true;
 }
 
-// During a countdown, new actions keep it running, and clearing all actions stops it
+// During a countdown, new actions keep it running from where it was, and clearing all actions stops it
 void TestObservatoryProcess::testActionsChangedDuringCountdown()
 {
     QFETCH(bool, alert);
@@ -279,8 +349,11 @@ void TestObservatoryProcess::testActionsChangedDuringCountdown()
     };
     QVERIFY(countdown() >= 0);
 
+    // The countdown goes on from where it was, and does not start again. A timer this long may end up to 5% late, so
+    // after 2.1 s it has at most 3.15 s left, and one started again at least 4.75 s.
+    QTest::qWait(2100);
     setActions({false, true, false, 5});
-    QVERIFY(countdown() >= 0);
+    QVERIFY2(countdown() >= 0 && countdown() <= 3, qPrintable(QString::number(countdown())));
 
     setActions({false, false, false, 5});
     QCOMPARE(countdown(), -1);
@@ -311,6 +384,17 @@ void TestObservatoryProcess::testActionsChangedWithoutSource()
     QCOMPARE(process.warningActions().delay, 30u);
     QCOMPARE(Options::weatherWarningCloseDome(), false);
     QCOMPARE(Options::weatherWarningDelay(), 30u);
+    process.setWarningActions({true, false, false, 30});
+    QCOMPARE(Options::weatherWarningCloseDome(), true);
+    QCOMPARE(Options::weatherWarningCloseShutter(), false);
+
+    process.setAlertActions({false, false, false, 20});
+    QCOMPARE(process.alertActions().parkDome, false);
+    QCOMPARE(process.alertActions().closeShutter, false);
+    QCOMPARE(process.alertActions().delay, 20u);
+    QCOMPARE(Options::weatherAlertCloseDome(), false);
+    QCOMPARE(Options::weatherAlertCloseShutter(), false);
+    QCOMPARE(Options::weatherAlertDelay(), 20u);
 }
 
 // The actions can be switched on and off before any weather source is known
@@ -323,6 +407,42 @@ void TestObservatoryProcess::testActionsSwitchedOnWithoutSource()
     QVERIFY(process.warningActionsActive());
     QVERIFY(process.alertActionsActive());
     QCOMPARE(process.warningCountdown(), -1);
+}
+
+// A new process starts from the saved actions; stopping the scheduler is not implemented and starts off
+void TestObservatoryProcess::testSavedActionsRead()
+{
+    Options::setWarningActionsActive(false);
+    Options::setWeatherWarningCloseDome(false);
+    Options::setWeatherWarningCloseShutter(false);
+    Options::setWeatherWarningDelay(7);
+    Options::setAlertActionsActive(false);
+    Options::setWeatherAlertCloseDome(false);
+    Options::setWeatherAlertCloseShutter(false);
+    Options::setWeatherAlertDelay(9);
+    Ekos::ObservatoryProcess process;
+
+    QVERIFY(!process.warningActionsActive());
+    QVERIFY(!process.warningActions().parkDome);
+    QVERIFY(!process.warningActions().closeShutter);
+    QVERIFY(!process.warningActions().stopScheduler);
+    QCOMPARE(process.warningActions().delay, 7u);
+    QVERIFY(!process.alertActionsActive());
+    QVERIFY(!process.alertActions().parkDome);
+    QVERIFY(!process.alertActions().closeShutter);
+    QVERIFY(!process.alertActions().stopScheduler);
+    QCOMPARE(process.alertActions().delay, 9u);
+
+    // With the actions on but none chosen, bad weather starts no countdown
+    Options::setWarningActionsActive(true);
+    Options::setAlertActionsActive(true);
+    Ekos::ObservatoryProcess activeProcess;
+    FakeWeather weather("Weather A", &m_ClientManager);
+    QVERIFY(activeProcess.addWeatherSource(weather.weather.get()));
+    weather.report(ISD::Weather::WEATHER_WARNING);
+    QCOMPARE(activeProcess.warningCountdown(), -1);
+    weather.report(ISD::Weather::WEATHER_ALERT);
+    QCOMPARE(activeProcess.alertCountdown(), -1);
 }
 
 // The first source is used, a source is added once only, and an unknown name changes nothing
@@ -627,7 +747,7 @@ void TestObservatoryProcess::testShutterStatusLog()
         QCOMPARE(logSpy.first().first().toString(), log);
 }
 
-// A dome that disconnects is ready again once its properties are known, and only then
+// A dome that disconnects is ready again once its properties are known, and only then, and logs its state again
 void TestObservatoryProcess::testDomeReconnects()
 {
     FakeDome dome(&m_ClientManager, true);
@@ -645,10 +765,17 @@ void TestObservatoryProcess::testDomeReconnects()
     QCOMPARE(disconnectedSpy.count(), 1);
     Q_EMIT dome.dome->Connected();
     QCOMPARE(readySpy.count(), 0);
+
+    // Once ready again, the dome's state is logged as when it was set
+    dome.setSwitch("DOME_SHUTTER", "SHUTTER_OPEN", IPS_OK);
+    QSignalSpy logSpy(&process, &Ekos::ObservatoryProcess::newLog);
     Q_EMIT dome.dome->ready();
     QCOMPARE(readySpy.count(), 1);
+    QCOMPARE(logSpy.count(), 1);
+    QCOMPARE(logSpy.first().first().toString(), QString("Shutter is open."));
     Q_EMIT dome.dome->ready();
     QCOMPARE(readySpy.count(), 1);
+    QCOMPARE(logSpy.count(), 1);
 }
 
 void TestObservatoryProcess::testDomeForgotten_data()
@@ -688,7 +815,23 @@ void TestObservatoryProcess::testDomeForgotten()
     QVERIFY(weather.weather.get() == process.weatherSource());
 }
 
-// The readings of each sensor are kept, oldest first, and are in the history when they are passed on
+// Removing another device leaves the dome in use
+void TestObservatoryProcess::testOtherDeviceRemoved()
+{
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::ObservatoryProcess process;
+    QVERIFY(process.setDome(dome.dome.get()));
+    QVERIFY(process.addWeatherSource(weather.weather.get()));
+    QSignalSpy disconnectedSpy(&process, &Ekos::ObservatoryProcess::domeDisconnected);
+
+    process.removeDevice(weather.generic);
+    QCOMPARE(process.dome(), dome.dome.get());
+    QCOMPARE(disconnectedSpy.count(), 0);
+}
+
+// The readings of each sensor are kept, oldest first, with the KStars time they came, and are in the history when
+// they are passed on
 void TestObservatoryProcess::testSensorHistory()
 {
     FakeWeather weather("Weather A", &m_ClientManager);
@@ -713,6 +856,8 @@ void TestObservatoryProcess::testSensorHistory()
     QCOMPARE(history.at(0).value, 12.0);
     QCOMPARE(history.at(1).value, 13.0);
     QVERIFY(history.at(0).time <= history.at(1).time);
+    const qint64 now = KStarsData::Instance()->lt().toSecsSinceEpoch();
+    QVERIFY2(qAbs(now - history.at(1).time) <= 2, qPrintable(QString("%1 %2").arg(now).arg(history.at(1).time)));
     QCOMPARE(process.sensorHistory(WIND).last().value, 4.0);
 
     // Each status report adds the current readings again
@@ -793,6 +938,8 @@ void TestObservatoryProcess::testNewSourceForgetsReadings()
 
     process.setWeatherSource("Weather B");
     QVERIFY(!process.hasSensorHistory(WIND));
+    // Nor the range of a sensor the new source does not have
+    QCOMPARE(process.sensorRange(WIND), Ekos::SensorRange::BothSides);
     // The new source's readings, taken in when it is chosen
     QCOMPARE(process.sensorHistory(TEMPERATURE).size(), 1);
     QCOMPARE(process.sensorHistory(TEMPERATURE).first().value, 7.0);
@@ -839,6 +986,12 @@ void TestObservatoryProcess::testStatusControl()
     QVERIFY(Options::observatoryStatusUseDome());
     QVERIFY(!Options::observatoryStatusUseShutter());
     QVERIFY(Options::observatoryStatusUseWeather());
+
+    process.setStatusControl({false, true, false});
+    QVERIFY(process.statusControl().useShutter);
+    QVERIFY(!Options::observatoryStatusUseDome());
+    QVERIFY(Options::observatoryStatusUseShutter());
+    QVERIFY(!Options::observatoryStatusUseWeather());
 }
 
 // As QTEST_MAIN, but with a QGuiApplication, so that a widget cannot be created
