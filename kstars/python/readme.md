@@ -5,13 +5,15 @@ indexation from python scripts. The bindings are created with
 [pybind11](https://github.com/pybind/pybind11).
 
 ## Building/Installing
-Make sure you can build `kstars` and have `pybind11` installed.
+Make sure you can build `kstars` and have `pybind11` installed. The bindings are used by the deep-sky catalog
+tool in [`kstars/data/tools/catalogs`](../data/tools/catalogs/README.md).
 
 ### Distutils
 Run `python3 setup.py install`.
 
 ### CMake
-Use the flag `-DBUILD_PYKSTARS=ON` when configuring kstars with cmake
+Use the flag `-DBUILD_PYKSTARS=ON` when configuring kstars with cmake (in a
+separate build folder, since it recompiles KStars as position-independent code)
 and then build the `pykstars` target. The python module
 `kstars/python/pykstars.cpython-*.so` will be built and can then be
 imported.

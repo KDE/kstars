@@ -1,5 +1,6 @@
-find_package(pybind11)
-set(PYBIND11_CPP_STANDARD -std=c++11)
+# pybind11 needs the Development.Module component, which other folders do not look for
+find_package(Python3 REQUIRED COMPONENTS Interpreter Development.Module)
+find_package(pybind11 REQUIRED)
 
 # Include KStars Headers
 include_directories(
@@ -11,13 +12,12 @@ include_directories(
     ${kstars_SOURCE_DIR}/kstars/catalogsdb
     )
 
-find_package(Qt5 REQUIRED COMPONENTS Core Sql)
 # Set libraries to link against
 SET(PY_LIBRARIES
   htmesh
   KStarsLib
-  Qt5::Sql
-  Qt5::Core
+  Qt::Sql
+  Qt::Core
   )
 
 # remove --no-undefined because that does not make sense here
@@ -26,9 +26,13 @@ string(REPLACE "-Wl,--no-undefined" "-Wl,--gc-sections" CMAKE_MODULE_LINKER_FLAG
 string(REPLACE "-fPIE " "" CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
 
 pybind11_add_module(pykstars MODULE src/pykstars.cpp)
-set_target_properties(pykstars PROPERTIES POSITION_INDEPENDENT_CODE OFF)
 TARGET_LINK_LIBRARIES(pykstars PRIVATE ${PY_LIBRARIES})
-add_custom_command(TARGET pykstars
-                   POST_BUILD
-                   COMMAND stubgen -o stubs -p pykstars
-                   COMMAND find -name "*.pyi" | xargs -I {} bash -c 'echo QString = str >> {}')
+
+# Python type stubs, only useful to IDEs and type checkers
+find_program(STUBGEN_EXECUTABLE stubgen)
+if (STUBGEN_EXECUTABLE)
+    add_custom_command(TARGET pykstars
+                       POST_BUILD
+                       COMMAND ${STUBGEN_EXECUTABLE} -o stubs -p pykstars
+                       COMMAND find -name "*.pyi" | xargs -I {} bash -c 'echo QString = str >> {}')
+endif ()

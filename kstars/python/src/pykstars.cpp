@@ -12,6 +12,7 @@
 #include "sqlstatements.cpp"
 #include "catalogobject.h"
 #include "catalogsdb.h"
+#include <QCoreApplication>
 #include <iostream>
 
 using namespace pybind11::literals;
@@ -119,6 +120,20 @@ struct Indexer
 
 const CatalogObject DEFAULT_CATALOG_OBJECT{};
 
+/**
+ * Qt 6 only loads SQL drivers when there is an application object. It is never
+ * deleted, because Python gives no safe point to do so.
+ */
+void ensure_application()
+{
+    static int argc     = 1;
+    static char name[]  = "pykstars";
+    static char *argv[] = { name, nullptr };
+
+    if (QCoreApplication::instance() == nullptr)
+        new QCoreApplication(argc, argv);
+}
+
 template <typename T>
 T cast_default(const py::object &value, const T &default_value)
 {
@@ -134,6 +149,8 @@ T cast_default(const py::object &value, const T &default_value)
 
 PYBIND11_MODULE(pykstars, m)
 {
+    ensure_application();
+
     m.doc() = "Thin bindings for KStars to facilitate trixel indexation from python.";
 
     py::class_<Indexer>(m, "Indexer")
