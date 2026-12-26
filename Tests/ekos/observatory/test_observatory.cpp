@@ -299,6 +299,7 @@ class TestObservatory : public QObject
         void testDomeButtons();
         void testDomeWithoutPark();
         void testDomeReplaced();
+        void testDomeCleared();
         void testDomeInitialState();
         void testDomeDisconnects_data();
         void testDomeDisconnects();
@@ -1008,6 +1009,32 @@ void TestObservatory::testDomeReplaced()
     observatory.domePark->click();
     QVERIFY(second.parkSent());
     QVERIFY(!first.parkSent());
+}
+
+// Setting no dome forgets the dome, as removing it does: its controls are off, and the weather no longer parks it
+void TestObservatory::testDomeCleared()
+{
+    FakeDome dome(&m_ClientManager, true);
+    FakeWeather weather("Weather A", &m_ClientManager);
+    Ekos::Observatory observatory;
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.addWeatherSource(weather.weather.get()));
+
+    QVERIFY(observatory.setDome(nullptr));
+    QVERIFY(!observatory.setDome(nullptr));
+    QVERIFY(!observatory.domeBox->isEnabled());
+    QVERIFY(!observatory.domePark->isEnabled());
+    QVERIFY(!observatory.shutterBox->isVisible());
+
+    weather.report(ISD::Weather::WEATHER_ALERT);
+    QTest::qWait(SETTLE_MS);
+    QCOMPARE(observatory.status(), ISD::Weather::WEATHER_ALERT);
+    QVERIFY(!dome.parkSent());
+
+    // The dome can be set again
+    QVERIFY(observatory.setDome(dome.dome.get()));
+    QVERIFY(observatory.domeBox->isEnabled());
+    QVERIFY(observatory.domePark->isEnabled());
 }
 
 // A dome that already has a position, slaving, an open shutter and a failed park when it is set shows all of them

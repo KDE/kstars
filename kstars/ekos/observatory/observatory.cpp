@@ -124,6 +124,13 @@ bool Observatory::setDome(ISD::Dome *device)
     m_Dome = device;
     m_DomeDisconnected = false;
 
+    // No dome: forget it, as when it is removed
+    if (!m_Dome)
+    {
+        shutdownDome();
+        return true;
+    }
+
     // Connect signals
     connectDomeSignals();
 
