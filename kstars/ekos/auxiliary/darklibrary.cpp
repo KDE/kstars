@@ -1227,16 +1227,15 @@ void DarkLibrary::checkCamera()
             m_Camera->getMinMaxStep("CCD_TEMPERATURE", "CCD_TEMPERATURE_VALUE", &minTemperature, &maxTemperature,
                                     &stepTemperature))
     {
-        // Use the temperature range reported by the camera.
+        // Use the temperature range reported by the camera, with room for "--" below its minimum.
         TemperatureSpinSpecialValue = minTemperature - stepTemperature;
     }
-    else
-    {
-        minTemperature = qMin(TemperatureSpinSpecialValue, minTemperature);
-    }
 
+    minTemperature = qMin(TemperatureSpinSpecialValue, minTemperature);
     minTemperatureSpin->setRange(minTemperature, maxTemperature);
     maxTemperatureSpin->setRange(minTemperature, maxTemperature);
+    // The boxes round their range to the decimals they show, and "--" has to compare equal to their value.
+    TemperatureSpinSpecialValue = minTemperatureSpin->minimum();
     minTemperatureSpin->setSpecialValueText(i18n("--"));
     maxTemperatureSpin->setSpecialValueText(i18n("--"));
 

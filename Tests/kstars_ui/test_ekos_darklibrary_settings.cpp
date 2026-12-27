@@ -37,9 +37,11 @@ class TestEkosDarkLibrarySettings : public QObject
         void testSavedSettingsAfterCameraCheck_data();
         void testSavedSettingsAfterCameraCheck();
         void testNoTemperatureWithoutCooler();
+        void testNoTargetTemperature_data();
+        void testNoTargetTemperature();
 
     private:
-        QSharedPointer<ISD::GenericDevice> createCamera(const QString &name, bool cooler);
+        QSharedPointer<ISD::GenericDevice> createCamera(const QString &name, bool cooler, double temperatureStep = 0);
         QDoubleSpinBox *spinBox(Ekos::DarkLibrary &library, const QString &key);
 
         ClientManager m_ClientManager;
@@ -68,8 +70,9 @@ void TestEkosDarkLibrarySettings::cleanupTestCase()
 }
 
 // Create an INDI camera, not connected to any server, with a gain of 90 between 0 and 300 and, if asked, a cooler
-// that regulates between -15 and 25°C, as the CCD Simulator has them
-QSharedPointer<ISD::GenericDevice> TestEkosDarkLibrarySettings::createCamera(const QString &name, bool cooler)
+// that regulates between -15 and 25°C, as the CCD Simulator has them. The simulator reports a temperature step of 0.
+QSharedPointer<ISD::GenericDevice> TestEkosDarkLibrarySettings::createCamera(const QString &name, bool cooler,
+        double temperatureStep)
 {
     const auto deviceName = name.toLatin1();
     QSharedPointer<INDI::ParentDevice> baseDevice(new INDI::ParentDevice(INDI::ParentDevice::Valid));
@@ -88,7 +91,7 @@ QSharedPointer<ISD::GenericDevice> TestEkosDarkLibrarySettings::createCamera(con
     if (cooler)
     {
         INDI::PropertyNumber temperature(1);
-        temperature[0].fill("CCD_TEMPERATURE_VALUE", "Temperature (C)", "%5.2f", -15, 25, 0, 0);
+        temperature[0].fill("CCD_TEMPERATURE_VALUE", "Temperature (C)", "%5.2f", -15, 25, temperatureStep, 0);
         temperature.fill(deviceName.constData(), "CCD_TEMPERATURE", "Temperature", "Main Control", IP_RW, 60, IPS_IDLE);
         baseDevice->registerProperty(temperature);
 
@@ -174,6 +177,58 @@ void TestEkosDarkLibrarySettings::testNoTemperatureWithoutCooler()
     const double none = spinBox(library, "minTemperatureSpin")->minimum();
     QCOMPARE(spinBox(library, "minTemperatureSpin")->value(), none);
     QCOMPARE(spinBox(library, "maxTemperatureSpin")->value(), none);
+}
+
+void TestEkosDarkLibrarySettings::testNoTargetTemperature_data()
+{
+    QTest::addColumn<double>("step");
+    // The boxes hold two decimals: with a smaller step, "--" is the camera's minimum
+    QTest::addColumn<bool>("minimumSelectable");
+
+    QTest::newRow("step 0") << 0.0 << false;
+    QTest::newRow("step 0.001") << 0.001 << false;
+    QTest::newRow("step 0.1") << 0.1 << true;
+    QTest::newRow("step 0.5") << 0.5 << true;
+    QTest::newRow("step 1") << 1.0 << true;
+}
+
+// Without saved temperatures a cooled camera has no target temperature, whatever temperature step it reports. The
+// wizard compares the boxes with TemperatureSpinSpecialValue, and cools the camera to their values if they differ.
+void TestEkosDarkLibrarySettings::testNoTargetTemperature()
+{
+    QFETCH(double, step);
+    QFETCH(bool, minimumSelectable);
+
+    Ekos::DarkLibrary library(nullptr);
+    // Leave out what the other tests have saved
+    library.m_Settings.clear();
+    auto device = createCamera("Stepped Camera", true, step);
+    ISD::Camera camera(device.get());
+    for (const auto &name :
+            {"CCD_EXPOSURE", "CCD_GAIN", "CCD_TEMPERATURE", "CCD_COOLER"
+            })
+        if (auto property = m_BaseDevices.last()->getProperty(name))
+            camera.registerProperty(property);
+    QVERIFY(camera.hasCoolerControl());
+    QVERIFY(library.setCamera(&camera));
+
+    for (const auto &key :
+            {"minTemperatureSpin", "maxTemperatureSpin"
+            })
+    {
+        auto box = spinBox(library, key);
+        QCOMPARE(box->text(), QString("--"));
+        QVERIFY2(box->value() == library.TemperatureSpinSpecialValue,
+                 qPrintable(QString("%1 shows \"--\" but holds the target temperature %2").arg(key).arg(box->value())));
+
+        if (minimumSelectable)
+        {
+            box->setValue(-15);
+            QCOMPARE(box->value(), -15.0);
+            QVERIFY(box->text() != "--");
+            QVERIFY(box->value() != library.TemperatureSpinSpecialValue);
+        }
+    }
 }
 
 QTEST_MAIN(TestEkosDarkLibrarySettings)
