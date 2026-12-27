@@ -360,7 +360,7 @@ const QString dso_by_name_exact = QString(_dso_by_name_exact).arg(object_fields)
 
 const QString _dso_by_name_and_type =
     "SELECT %1 FROM master "
-    "WHERE type = :type AND (name LIKE \"%\" || :name || \"%\" OR "
+    "WHERE +type = :type AND (name LIKE \"%\" || :name || \"%\" OR "
     "long_name LIKE \"%\" || :name || \"%\") "
     "ORDER BY name, long_name, %2 LIMIT :limit";
 
