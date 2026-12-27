@@ -4399,6 +4399,7 @@ void Guide::refreshOpticalTrain()
         // Load train settings
         OpticalTrainSettings::Instance()->setOpticalTrainID(id);
         auto settings = OpticalTrainSettings::Instance()->getOneSetting(OpticalTrainSettings::Guide);
+        bool reported = false;
         if (settings.isValid())
         {
             auto map = settings.toJsonObject().toVariantMap();
@@ -4406,10 +4407,15 @@ void Guide::refreshOpticalTrain()
             {
                 m_Settings.clear();
                 setAllSettings(map);
+                reported = true;
             }
         }
         else
             m_Settings = m_GlobalSettings;
+
+        // setAllSettings() reports the settings. Without it, report them here: the train itself has changed.
+        if (!reported)
+            Q_EMIT settingsUpdated(getAllSettings());
 
         // Restore the periodic-error period length used by Predictive Guiding (GPG) that was
         // learned and stored for this optical train. Storing it per train lets a worm-gear

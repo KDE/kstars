@@ -341,6 +341,7 @@ void Align::refreshOpticalTrain()
         // Load train settings
         OpticalTrainSettings::Instance()->setOpticalTrainID(id);
         auto settings = OpticalTrainSettings::Instance()->getOneSetting(OpticalTrainSettings::Align);
+        bool reported = false;
         if (settings.isValid())
         {
             auto map = settings.toJsonObject().toVariantMap();
@@ -348,10 +349,15 @@ void Align::refreshOpticalTrain()
             {
                 m_Settings.clear();
                 setAllSettings(map);
+                reported = true;
             }
         }
         else
             m_Settings = m_GlobalSettings;
+
+        // setAllSettings() reports the settings. Without it, report them here: the train itself has changed.
+        if (!reported)
+            Q_EMIT settingsUpdated(getAllSettings());
 
         // Need to save information used for Mosaic planner
         Options::setTelescopeFocalLength(m_FocalLength);

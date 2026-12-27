@@ -40,6 +40,8 @@ class TestEkosGuideGPGPeriod : public QObject
 
         void testPeriodOnTrainLoad_data();
         void testPeriodOnTrainLoad();
+        void testSettingsReportedOnTrainChange_data();
+        void testSettingsReportedOnTrainChange();
         void testPeriodOnEkosRestart();
 };
 

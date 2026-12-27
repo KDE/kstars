@@ -8287,6 +8287,7 @@ void Focus::initOpticalTrain()
 void Focus::refreshOpticalTrain(const int id)
 {
     bool validSettings = false;
+    bool reported = false;
     auto name = OpticalTrainManager::Instance()->name(id);
 
     opticalTrainCombo->setCurrentText(name);
@@ -8317,8 +8318,13 @@ void Focus::refreshOpticalTrain(const int id)
         {
             m_Settings.clear();
             setAllSettings(map);
+            reported = true;
         }
     }
+
+    // setAllSettings() reports the settings. Without it, report them here: the train itself has changed.
+    if (!reported)
+        Q_EMIT settingsUpdated(getAllSettings());
 
     auto camera = OpticalTrainManager::Instance()->getCamera(name);
     if (camera)

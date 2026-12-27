@@ -13,9 +13,15 @@
 #include "test_ekos.h"
 #include "Options.h"
 #include "indi/guimanager.h"
+#include "ekos/align/align.h"
+#include "ekos/capture/camera.h"
+#include "ekos/capture/capture.h"
+#include "ekos/focus/focusmodule.h"
 #include "ekos/guide/guide.h"
 #include "ekos/auxiliary/opticaltrainmanager.h"
 #include "ekos/auxiliary/opticaltrainsettings.h"
+
+#include <QSignalSpy>
 
 namespace
 {
@@ -109,6 +115,77 @@ void TestEkosGuideGPGPeriod::testPeriodOnTrainLoad()
     QVERIFY(selectGuideTrain(homeTrain));
     QCOMPARE(guideExposure->value(), 1.5);
     QCOMPARE(Options::gPGPeriod(), expectedPeriod);
+}
+
+// Regression test: the settings of a module were reported only when the selected train had stored settings that
+// differ from the current ones, so whoever follows them kept the name of the previous train.
+void TestEkosGuideGPGPeriod::testSettingsReportedOnTrainChange_data()
+{
+    QTest::addColumn<QString>("moduleName");
+    QTest::addColumn<bool>("stored");
+
+    for (const QString &name : {QStringLiteral("Guide"), QStringLiteral("Align"), QStringLiteral("Focus"), QStringLiteral("Capture")})
+    {
+        QTest::newRow(qPrintable(name + "_NoStoredSettings")) << name << false;
+        QTest::newRow(qPrintable(name + "_EqualStoredSettings")) << name << true;
+    }
+}
+
+void TestEkosGuideGPGPeriod::testSettingsReportedOnTrainChange()
+{
+    QFETCH(QString, moduleName);
+    QFETCH(bool, stored);
+
+    auto manager = Ekos::Manager::Instance();
+    QObject *module = nullptr;
+    auto section = Ekos::OpticalTrainSettings::Guide;
+    if (moduleName == "Guide")
+        module = manager->guideModule();
+    else if (moduleName == "Align")
+    {
+        module = manager->alignModule();
+        section = Ekos::OpticalTrainSettings::Align;
+    }
+    else if (moduleName == "Focus")
+    {
+        module = manager->focusModule()->mainFocuser().get();
+        section = Ekos::OpticalTrainSettings::Focus;
+    }
+    else
+    {
+        module = manager->captureModule()->mainCamera().get();
+        section = Ekos::OpticalTrainSettings::Capture;
+    }
+    QVERIFY(module != nullptr);
+    auto combo = module->findChild<QComboBox *>("opticalTrainCombo");
+    QVERIFY(combo != nullptr);
+
+    auto trains = Ekos::OpticalTrainManager::Instance();
+    const QString homeTrain = combo->currentText();
+    const QString otherTrain = homeTrain == m_Helper->m_primaryTrain ? m_Helper->m_guidingTrain : m_Helper->m_primaryTrain;
+
+    // The settings of the current train for both, or none for either
+    auto trainSettings = Ekos::OpticalTrainSettings::Instance();
+    trainSettings->setOpticalTrainID(trains->id(homeTrain));
+    const QVariant current = trainSettings->getOneSetting(section);
+    for (const auto &train : {homeTrain, otherTrain})
+    {
+        trainSettings->setOpticalTrainID(trains->id(train));
+        trainSettings->setSettings(QVariantMap());
+        if (stored)
+            trainSettings->setOneSetting(section, current.isValid() ? current : QVariantMap{{"testKey", 1}});
+    }
+
+    QSignalSpy spy(module, SIGNAL(settingsUpdated(QVariantMap)));
+    QVERIFY(spy.isValid());
+    for (const auto &train : {otherTrain, homeTrain})
+    {
+        spy.clear();
+        combo->setCurrentText(train);
+        // At once: a setting the train's devices change may report them later, but only sometimes
+        QVERIFY(!spy.isEmpty());
+        QCOMPARE(spy.last().first().toMap().value("opticalTrainCombo").toString(), train);
+    }
 }
 
 // Same with a new start of Ekos, which loads the stored settings of the guide train

@@ -663,6 +663,7 @@ void Camera::refreshOpticalTrain(const int id)
     // setup of settings in OpticalTrainSettings
     OpticalTrainSettings::Instance()->setOpticalTrainID(id);
     auto settings = OpticalTrainSettings::Instance()->getOneSetting(OpticalTrainSettings::Capture);
+    bool reported = false;
     if (settings.isValid())
     {
         auto map = settings.toJsonObject().toVariantMap();
@@ -671,12 +672,17 @@ void Camera::refreshOpticalTrain(const int id)
             QVariantMap standAloneSettings = copyStandAloneSettings(m_settings);
             m_settings.clear();
             setAllSettings(map, &standAloneSettings);
+            reported = true;
         }
     }
     else
     {
         setSettings(m_GlobalSettings);
     }
+
+    // setAllSettings() reports the settings. Without it, report them here: the train itself has changed.
+    if (!reported)
+        Q_EMIT settingsUpdated(getAllSettings());
 }
 
 void Camera::selectOpticalTrain(QString name)
