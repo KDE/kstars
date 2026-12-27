@@ -16,6 +16,7 @@
 #include <QDebug>
 #include <QLineEdit>
 #include <QTextStream>
+#include <QTimeZone>
 
 // Qt version calming
 #include <qtskipemptyparts.h>
@@ -44,6 +45,13 @@ bool parseDayNumber(const QString &text, double &value)
 modCalcJD::modCalcJD(QWidget *parentSplit) : QFrame(parentSplit)
 {
     setupUi(this);
+
+    // The Julian Day is defined in UT, so the date and time box works in UT too
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    DateTimeBox->setTimeZone(QTimeZone::utc());
+#else
+    DateTimeBox->setTimeSpec(Qt::UTC);
+#endif
 
     // signals and slots connections
     connect(NowButton, SIGNAL(clicked()), this, SLOT(showCurrentTime()));
@@ -108,7 +116,7 @@ void modCalcJD::slotUpdateJD()
 
 void modCalcJD::showCurrentTime(void)
 {
-    DateTimeBox->setDateTime(KStarsDateTime::currentDateTime());
+    DateTimeBox->setDateTime(KStarsDateTime::currentDateTimeUtc());
 }
 
 void modCalcJD::showJd(long double julianDay)
