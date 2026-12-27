@@ -8,6 +8,7 @@
 
 #include "Options.h"
 #include "kstars.h"
+#include "ksutils.h"
 #include "schedulerjob.h"
 #include "schedulerprocess.h"
 #include "schedulermodulestate.h"
@@ -361,10 +362,48 @@ void Scheduler::setAllSettings(const QVariantMap &settings)
         }
     }
 
-    m_Settings = settings;
+    // Keep what the widgets took and not what was asked for: a value can be out of range or unknown.
+    const QVariantMap current = getAllSettings();
+    QVariantMap applied;
+    for (auto &name : settings.keys())
+    {
+        if (current.contains(name))
+            applied[name] = current[name];
+
+        // Selecting a radio button deselects the others of its group
+        auto radioButton = findChild<QRadioButton*>(name);
+        if (radioButton && radioButton->group())
+        {
+            for (auto &button : radioButton->group()->buttons())
+                applied[button->objectName()] = button->isChecked();
+
+            // The scheduler reads the strategy from the options, where the buttons only store it when clicked
+            if (radioButton->group() == errorHandlingButtonGroup)
+            {
+                const ErrorHandlingStrategy strategy = getErrorHandlingStrategy();
+                Options::setErrorHandlingStrategy(strategy);
+                errorHandlingStrategyDelay->setEnabled(strategy != ERROR_DONT_RESTART);
+            }
+        }
+    }
+
+    for (auto it = applied.constBegin(); it != applied.constEnd(); ++it)
+    {
+        m_GlobalSettings[it.key()] = it.value();
+        // As in syncSettings(), only the selected radio button of a group is kept in the local settings
+        if (it.value().toBool() == false && findChild<QRadioButton*>(it.key()))
+            m_Settings.remove(it.key());
+        else
+            m_Settings[it.key()] = it.value();
+    }
+
+    // Save to options
+    KSUtils::setGlobalSettings(applied);
 
     // Restablish connections
     connectSettings();
+
+    Q_EMIT settingsUpdated(getAllSettings());
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -495,11 +534,11 @@ void Scheduler::disconnectSettings()
 
     // All QLineEdits
     for (auto &oneWidget : findChildren<QLineEdit * >())
-        disconnect(oneWidget, &QLineEdit::editingFinished, this, &Ekos::Scheduler::syncSettings);
+        disconnect(oneWidget, &QLineEdit::textChanged, this, &Ekos::Scheduler::syncSettings);
 
     // All QDateTimeEdit
     for (auto &oneWidget : findChildren<QDateTimeEdit * >())
-        disconnect(oneWidget, &QDateTimeEdit::editingFinished, this, &Ekos::Scheduler::syncSettings);
+        disconnect(oneWidget, &QDateTimeEdit::dateTimeChanged, this, &Ekos::Scheduler::syncSettings);
 }
 
 }

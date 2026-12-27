@@ -1066,6 +1066,60 @@ void TestEkosSchedulerOps::testMosaicDefaultCompletion()
             assistant->completionConditionArg()).isEmpty());
 }
 
+void TestEkosSchedulerOps::testSetAllSettingsReported()
+{
+    const auto oldSettings = scheduler->getAllSettings();
+    const auto oldStrategy = Options::errorHandlingStrategy();
+    auto restore = qScopeGuard([&]()
+    {
+        scheduler->setAllSettings(oldSettings);
+        Options::setErrorHandlingStrategy(oldStrategy);
+    });
+
+    scheduler->schedulerCompleteSequences->setChecked(true);
+    scheduler->errorHandlingDontRestartButton->setChecked(true);
+    Options::setErrorHandlingStrategy(Ekos::ERROR_DONT_RESTART);
+    // Let the report of the changes above pass
+    QTest::qWait(700);
+
+    const double maxSeparation = scheduler->schedulerMoonSeparationValue->maximum();
+    QSignalSpy spy(scheduler.get(), &Scheduler::settingsUpdated);
+    scheduler->setAllSettings(
+    {
+        {"schedulerMoonSeparationValue", maxSeparation + 100},
+        {"schedulerTwilight", !scheduler->schedulerTwilight->isChecked()},
+        {"schedulerPostShutdownScript", "/test/post-shutdown.sh"},
+        {"schedulerUntilTerminated", true},
+        {"errorHandlingRestartImmediatelyButton", true},
+        {"errorHandlingStrategyDelay", 77}
+    });
+
+    // One report, with the values in use and not the requested ones
+    QTest::qWait(700);
+    QCOMPARE(spy.count(), 1);
+    const auto reported = spy.takeFirst().at(0).toMap();
+    QCOMPARE(reported, scheduler->getAllSettings());
+    QCOMPARE(reported["schedulerMoonSeparationValue"].toDouble(), maxSeparation);
+    QCOMPARE(reported["schedulerPostShutdownScript"].toString(), QString("/test/post-shutdown.sh"));
+    QCOMPARE(reported["schedulerUntilTerminated"].toBool(), true);
+    QCOMPARE(reported["schedulerCompleteSequences"].toBool(), false);
+    QCOMPARE(reported["errorHandlingStrategyDelay"].toInt(), 77);
+
+    // The options hold the same, including the deselected radio button
+    QCOMPARE(Options::schedulerMoonSeparationValue(), maxSeparation);
+    QCOMPARE(Options::schedulerTwilight(), scheduler->schedulerTwilight->isChecked());
+    QCOMPARE(Options::schedulerPostShutdownScript(), QString("/test/post-shutdown.sh"));
+    QCOMPARE(Options::schedulerUntilTerminated(), true);
+    QCOMPARE(Options::schedulerCompleteSequences(), false);
+    QCOMPARE(static_cast<int>(Options::errorHandlingStrategy()), static_cast<int>(Ekos::ERROR_RESTART_IMMEDIATELY));
+    QCOMPARE(static_cast<int>(Options::errorHandlingStrategyDelay()), 77);
+
+    // Changes in the window are still followed
+    scheduler->schedulerPostShutdownScript->setText("/test/other.sh");
+    QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 2000);
+    QCOMPARE(spy.takeFirst().at(0).toMap()["schedulerPostShutdownScript"].toString(), QString("/test/other.sh"));
+}
+
 void TestEkosSchedulerOps::testSimpleJob()
 {
     GeoLocation geo(dms(-122, 10), dms(37, 26, 30), "Silicon Valley", "CA", "USA", -8);

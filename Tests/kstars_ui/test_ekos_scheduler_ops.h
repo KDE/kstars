@@ -71,6 +71,8 @@ class TestEkosSchedulerOps : public QObject
         // The planner's completion condition matches its selected option when no condition was stored yet.
         void testMosaicDefaultCompletion_data();
         void testMosaicDefaultCompletion();
+        // Settings changed by a client are stored and reported back with the values the scheduler took.
+        void testSetAllSettingsReported();
         void testSimpleJob();
         void testTimeZone();
         void testDawnShutdown();
