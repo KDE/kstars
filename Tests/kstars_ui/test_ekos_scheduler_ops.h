@@ -63,6 +63,9 @@ class TestEkosSchedulerOps : public QObject
         void testSaveAfterJobChange();
         // Removing all jobs reports the empty list, so that clients such as EkosLive don't keep the removed jobs.
         void testRemoveAllJobsReported();
+        // A job removed while it is edited ends the edit: the next [+] adds a job and does not access the removed one.
+        void testRemoveJobUnderEdit_data();
+        void testRemoveJobUnderEdit();
         // A job on another optical train can stop guiding after the jobs of an earlier run were removed.
         void testStopGuidingAfterRemovingFinishedJobs();
         // Jobs created by the mosaic planner get the completion condition chosen in the planner (bug 528292).

@@ -1983,14 +1983,11 @@ void Scheduler::updateCellStyle(SchedulerJob *job, QTableWidgetItem *cell)
 
 void Scheduler::resetJobEdit()
 {
-    if (jobUnderEdit < 0 || moduleState()->jobs().empty())
+    if (jobUnderEdit < 0)
         return;
 
-    SchedulerJob * const job = moduleState()->jobs().at(jobUnderEdit);
-    Q_ASSERT_X(job != nullptr, __FUNCTION__, "Edited job must be valid");
-
-    qCDebug(KSTARS_EKOS_SCHEDULER) << QString("Job '%1' at row #%2 is not longer edited.").arg(job->getName()).arg(
-                                       jobUnderEdit + 1);
+    // Do not access the edited job here: it is no longer in the list when it was removed while being edited
+    qCDebug(KSTARS_EKOS_SCHEDULER) << QString("The job at row #%1 is no longer edited.").arg(jobUnderEdit + 1);
     jobUnderEdit = -1;
 
     watchJobChanges(false);
@@ -2002,8 +1999,9 @@ void Scheduler::resetJobEdit()
     setJobManipulation(true, true, leadFollowerSelectionCB->currentIndex() == INDEX_LEAD);
 
     /* Restore scheduler operation buttons */
-    evaluateOnlyB->setEnabled(true);
-    startB->setEnabled(true);
+    const bool hasJobs = !moduleState()->jobs().empty();
+    evaluateOnlyB->setEnabled(hasJobs);
+    startB->setEnabled(hasJobs);
 
     watchJobChanges(true);
     Q_ASSERT_X(jobUnderEdit == -1, __FUNCTION__, "No more edited/selected job after exiting edit mode");

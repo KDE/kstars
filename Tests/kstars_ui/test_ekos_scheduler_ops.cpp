@@ -918,6 +918,46 @@ void TestEkosSchedulerOps::testRemoveAllJobsReported()
     QVERIFY(spy.first().first().toJsonArray().isEmpty());
 }
 
+void TestEkosSchedulerOps::testRemoveJobUnderEdit_data()
+{
+    QTest::addColumn<int>("jobs");
+    QTest::addColumn<int>("edited");
+
+    QTest::newRow("the only job") << 1 << 0;
+    QTest::newRow("the last of two") << 2 << 1;
+    QTest::newRow("the first of two") << 2 << 0;
+}
+
+void TestEkosSchedulerOps::testRemoveJobUnderEdit()
+{
+    QFETCH(int, jobs);
+    QFETCH(int, edited);
+
+    const QStringList targets {"Altair", "Vega"};
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    TestEkosSchedulerHelper::StartupCondition startup {Ekos::START_ASAP, 0, QDateTime()};
+    TestEkosSchedulerHelper::CompletionCondition completion {Ekos::FINISH_SEQUENCE, 1, QDateTime()};
+    QVector<TestEkosSchedulerHelper::CaptureJob> captureJob {{1, 1, "Red", "."}};
+    for (int i = 0; i < jobs; i++)
+        loadGreedySchedule(i == 0, targets[i], startup, completion, dir, captureJob);
+    QCOMPARE(scheduler->moduleState()->jobs().size(), jobs);
+
+    QVERIFY(scheduler->modifyJob(edited));
+    QVERIFY(!scheduler->startB->isEnabled());
+    scheduler->removeOneJob(edited);
+    QCOMPARE(scheduler->moduleState()->jobs().size(), jobs - 1);
+    // Nothing to start when no job is left
+    QCOMPARE(scheduler->startB->isEnabled(), jobs > 1);
+
+    // The fields still hold the removed job: this adds it again, and leaves the other job as it is
+    scheduler->addJob();
+    QStringList names;
+    for (const auto job : scheduler->moduleState()->jobs())
+        names.append(job->getName());
+    names.sort();
+    QCOMPARE(names, targets.mid(0, jobs));
+}
+
 // The scheduler keeps the last job of each optical train. When the finished jobs were removed and the next job ran on
 // another train, stopping its guiding accessed the deleted job and crashed.
 void TestEkosSchedulerOps::testStopGuidingAfterRemovingFinishedJobs()
