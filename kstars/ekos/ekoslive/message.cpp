@@ -666,7 +666,10 @@ void Message::processCaptureCommands(const QString &command, const QJsonObject &
     else if (command == commands[CAPTURE_START])
         capture->start();
     else if (command == commands[CAPTURE_STOP])
+    {
+        sendStopRequested(NEW_CAPTURE_STATE);
         capture->stop();
+    }
     else if (command == commands[CAPTURE_LOOP])
     {
         capture->mainCamera()->startFraming();
@@ -884,7 +887,10 @@ void Message::processGuideCommands(const QString &command, const QJsonObject &pa
     else if (command == commands[GUIDE_LOOP])
         guide->loop();
     else if (command == commands[GUIDE_STOP])
+    {
+        sendStopRequested(NEW_GUIDE_STATE);
         guide->abort();
+    }
     else if (command == commands[GUIDE_CLEAR])
         guide->clearCalibration();
     else if (command == commands[GUIDE_SET_ALL_SETTINGS])
@@ -932,7 +938,10 @@ void Message::processFocusCommands(const QString &command, const QJsonObject &pa
         focus->capture();
     }
     else if (command == commands[FOCUS_STOP])
+    {
+        sendStopRequested(NEW_FOCUS_STATE);
         focus->abort();
+    }
     else if (command == commands[FOCUS_RESET])
         focus->resetFrame();
     else if (command == commands[FOCUS_IN])
@@ -1113,7 +1122,10 @@ void Message::processAlignCommands(const QString &command, const QJsonObject &pa
         Options::setAstrometryUsePosition(payload["position"].toBool());
     }
     else if (command == commands[ALIGN_STOP])
+    {
+        sendStopRequested(NEW_ALIGN_STATE);
         align->abort();
+    }
     else if (command == commands[ALIGN_LOAD_AND_SLEW])
     {
         // Check if we have filename payload first
@@ -1332,6 +1344,8 @@ void Message::processSchedulerCommands(const QString &command, const QJsonObject
     }
     else if(command == commands[SCHEDULER_START_JOB])
     {
+        if (scheduler->moduleState()->schedulerState() == Ekos::SCHEDULER_RUNNING)
+            sendStopRequested(NEW_SCHEDULER_STATE);
         scheduler->toggleScheduler();
     }
     else if(command == commands[SCHEDULER_IMPORT_MOSAIC])
@@ -1360,6 +1374,7 @@ void Message::processPolarCommands(const QString &command, const QJsonObject &pa
     }
     if (command == commands[PAH_STOP])
     {
+        sendStopRequested(NEW_POLAR_STATE);
         paa->stopPAHProcess();
     }
     else if (command == commands[PAH_REFRESH])
@@ -2852,6 +2867,16 @@ void Message::updateMountStatus(const QJsonObject &status, bool throttle)
     }
 
     sendResponse(commands[NEW_MOUNT_STATE], status);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+/// A module stopped on request ends as "Aborted", as one that gave up by itself does. The
+/// time of the request, sent to every client before the stop, tells the two apart.
+///////////////////////////////////////////////////////////////////////////////////////////
+void Message::sendStopRequested(int stateCommand)
+{
+    sendResponse(commands[static_cast<COMMANDS>(stateCommand)],
+                 QJsonObject{{"stopRequested", QDateTime::currentMSecsSinceEpoch()}});
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////

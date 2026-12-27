@@ -416,6 +416,8 @@ class Message : public QObject
         void sendResponse(const QString &command, const QString &payload);
         void sendResponse(const QString &command, bool payload);
         void sendEvent(const QString &command, const QJsonObject &payload);
+        // Tell every client that a module is about to be stopped on request. stateCommand is its NEW_*_STATE command.
+        void sendStopRequested(int stateCommand);
 
         void sendPendingProperties();
 
