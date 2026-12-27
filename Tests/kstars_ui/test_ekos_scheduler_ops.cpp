@@ -15,6 +15,8 @@
 #include <chrono>
 #include <ctime>
 #include <iterator>
+#include <memory>
+#include <vector>
 
 #include "../testhelpers.h"
 #include "test_ekos_scheduler_ops.h"
@@ -896,6 +898,82 @@ void TestEkosSchedulerOps::testSaveAfterJobChange()
     QVERIFY2(savedJobs == 3, QString("The saved file has %1 jobs, the list has 3").arg(savedJobs).toLocal8Bit());
     QCOMPARE(schedulerLogCount("Scheduler list saved to"), savedBefore + 1);
     QVERIFY(!scheduler->moduleState()->dirty());
+}
+
+void TestEkosSchedulerOps::testRemoveAllJobsReported()
+{
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    TestEkosSchedulerHelper::StartupCondition startup {Ekos::START_ASAP, 0, QDateTime()};
+    TestEkosSchedulerHelper::CompletionCondition completion {Ekos::FINISH_SEQUENCE, 1, QDateTime()};
+    QVector<TestEkosSchedulerHelper::CaptureJob> captureJob {{1, 1, "Red", "."}};
+    loadGreedySchedule(true, "Altair", startup, completion, dir, captureJob);
+    loadGreedySchedule(false, "Vega", startup, completion, dir, captureJob);
+    QCOMPARE(scheduler->moduleState()->jobs().size(), 2);
+
+    // This is the signal that the EkosLive client forwards
+    QSignalSpy spy(scheduler.data(), &Ekos::Scheduler::jobsUpdated);
+    scheduler->process()->removeAllJobs();
+    QCOMPARE(scheduler->moduleState()->jobs().size(), 0);
+    QCOMPARE(spy.count(), 1);
+    QVERIFY(spy.first().first().toJsonArray().isEmpty());
+}
+
+// The scheduler keeps the last job of each optical train. When the finished jobs were removed and the next job ran on
+// another train, stopping its guiding accessed the deleted job and crashed.
+void TestEkosSchedulerOps::testStopGuidingAfterRemovingFinishedJobs()
+{
+    GeoLocation geo(dms(-122, 10), dms(37, 26, 30), "Silicon Valley", "CA", "USA", -8);
+    SkyObject *altair = KStars::Instance()->data()->skyComposite()->findByName("Altair");
+    QVERIFY(altair != nullptr);
+    // 00:30 local time: Altair is well above the 30 degree minimum altitude, so the job starts right away.
+    const QDateTime startUTime(QDate(2021, 6, 14), QTime(7, 30, 0), QTimeZone::utc());
+
+    // Takes over the memory of the deleted job, as other objects do in a long session: an access to it fails every time
+    std::vector<std::unique_ptr<char[]>> reused;
+
+    // The mock focuser reports for the train "MockCamera" only. The first job is stopped while it focuses.
+    for (const QString &train : {QString("OtherCamera"), QString("MockCamera")})
+    {
+        capture->setOpticalTrain(train);
+        KStarsDateTime currentUTime;
+        int sleepMs = 0;
+        QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+        startupJob(geo, startUTime, &dir, TestEkosSchedulerHelper::getSchedulerFile(altair, m_startupCondition,
+                   m_completionCondition, {true, true, true, true}, false, true),
+                   TestEkosSchedulerHelper::getDefaultEsqContent(), QDateTime(), currentUTime, sleepMs);
+        if (train == "OtherCamera")
+        {
+            WithInterval interval(1000, scheduler);
+            QVERIFY(iterateScheduler("Wait for Focusing", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+            {
+                if (mount->status() == ISD::Mount::MOUNT_SLEWING)
+                    mount->setStatus(ISD::Mount::MOUNT_TRACKING);
+                return (focuser->status() == Ekos::FOCUS_PROGRESS);
+            }));
+        }
+        else
+            startModules(currentUTime, sleepMs, true);
+        QVERIFY(scheduler->activeJob() != nullptr);
+        QCOMPARE(scheduler->activeJob()->getOpticalTrain(), train);
+
+        if (train == "MockCamera")
+        {
+            scheduler->process()->stopGuiding();
+            QCOMPARE(guider->status(), Ekos::GUIDE_ABORTED);
+        }
+
+        scheduler->process()->stop();
+        QCOMPARE(scheduler->moduleState()->schedulerState(), Ekos::SCHEDULER_IDLE);
+        QVERIFY(scheduler->activeJob() == nullptr);
+        scheduler->process()->removeAllJobs();
+        for (int i = 0; i < 100; i++)
+            reused.push_back(std::make_unique<char[]>(sizeof(Ekos::SchedulerJob)));
+
+        mount->setStatus(ISD::Mount::MOUNT_IDLE);
+        focuser->setStatus(Ekos::FOCUS_IDLE);
+        align->setStatus(Ekos::ALIGN_IDLE);
+        guider->setStatus(Ekos::GUIDE_IDLE);
+    }
 }
 
 void TestEkosSchedulerOps::testMosaicJobCompletion_data()

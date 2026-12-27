@@ -61,6 +61,10 @@ class TestEkosSchedulerOps : public QObject
         // "Save Schedule" writes the file after a job was added with [+].
         void testSaveAfterJobChange_data();
         void testSaveAfterJobChange();
+        // Removing all jobs reports the empty list, so that clients such as EkosLive don't keep the removed jobs.
+        void testRemoveAllJobsReported();
+        // A job on another optical train can stop guiding after the jobs of an earlier run were removed.
+        void testStopGuidingAfterRemovingFinishedJobs();
         // Jobs created by the mosaic planner get the completion condition chosen in the planner (bug 528292).
         void testMosaicJobCompletion_data();
         void testMosaicJobCompletion();

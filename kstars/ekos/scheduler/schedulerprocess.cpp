@@ -813,10 +813,17 @@ void SchedulerProcess::removeAllJobs()
 {
     Q_EMIT clearJobTable();
 
+    // Forget the jobs before they are deleted. The mapping keeps the last job of each optical train even after it
+    // has finished, and stopCapturing() would access it during the next run on another train.
+    m_activeJobs.clear();
+    moduleState()->setActiveJob(nullptr);
+
     qDeleteAll(moduleState()->jobs());
     moduleState()->mutlableJobs().clear();
     moduleState()->setCurrentPosition(-1);
 
+    // Clients (e.g. EkosLive) keep the jobs last sent to them, so tell them that the queue is empty now
+    Q_EMIT jobsUpdated(moduleState()->getJSONJobs());
 }
 
 bool SchedulerProcess::loadScheduler(const QString &fileURL)
