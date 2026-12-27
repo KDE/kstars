@@ -9,13 +9,17 @@
 #include "catalogsdb.h"
 #include "finddialog.h"
 #include "kstarsdata.h"
+#include "skyobjectsearchadapter.h"
 #include "skyobjects/skyobject.h"
 
 #include <QAbstractItemModel>
+#include <QAction>
 #include <QComboBox>
+#include <QCompleter>
 #include <QCoreApplication>
 #include <QLineEdit>
 #include <QListView>
+#include <QMenu>
 #include <QSet>
 #include <QTest>
 #include <QVector>
@@ -33,6 +37,7 @@ class TestFindDialog : public QObject
 
         void testFilterCategoriesPresent();
         void testBrowseAndSearchRadioSources();
+        void testSearchAdapterSharesCategoriesAndFindsRadioSources();
 
     private:
         static QStringList visibleObjectNames(const FindDialog &dialog);
@@ -176,6 +181,77 @@ void TestFindDialog::testBrowseAndSearchRadioSources()
             const auto matches = db.find_objects_by_name(CatalogsDB::user_catalog_id, name, 1);
             QCOMPARE(matches.size(), 1);
             QVERIFY(db.remove_object(CatalogsDB::user_catalog_id, matches.front().getId()).first);
+        }
+    }
+}
+
+void TestFindDialog::testSearchAdapterSharesCategoriesAndFindsRadioSources()
+{
+    QLineEdit lineEdit;
+    SkyObjectSearchAdapter adapter(&lineEdit);
+    QVERIFY(adapter.m_filterMenu != nullptr);
+
+    const auto expectedCategories = FindDialog::filterCategories();
+    const QList<QAction *> actions = adapter.m_filterMenu->actions();
+    QCOMPARE(actions.size(), expectedCategories.size());
+    for (int i = 0; i < expectedCategories.size(); ++i)
+    {
+        QCOMPARE(actions.at(i)->text(), expectedCategories.at(i).label);
+        QCOMPARE(actions.at(i)->data().toInt(), static_cast<int>(expectedCategories.at(i).category));
+    }
+
+    QStringList insertedNames;
+    {
+        CatalogsDB::DBManager db(CatalogsDB::dso_db_path());
+        for (int i = 1; i <= 12; ++i)
+        {
+            const QString fillerName = QStringLiteral("MountSearch385327 G%1").arg(i, 2, 10, QLatin1Char('0'));
+            const auto fillerGalaxy  = db.add_object(
+                                           CatalogsDB::user_catalog_id, SkyObject::GALAXY, dms{ 14.0 + i * 0.1 }, dms{ 22.0 },
+                                           fillerName, 10.0f, QString(), QString(), 1.0f, 1.0f, 0.0, 0.0f);
+            QVERIFY(fillerGalaxy.first);
+            insertedNames.append(fillerName);
+        }
+
+        const QString radioName = QStringLiteral("MountSearch385327 Pulsar");
+        const auto radioObj     = db.add_object(
+                                      CatalogsDB::user_catalog_id, SkyObject::RADIO_SOURCE, dms{ 19.25 }, dms{ 21.88 },
+                                      radioName, qQNaN(), QStringLiteral("Mount Search Pulsar"),
+                                      QStringLiteral("PSR"), 0.0f, 0.0f, 0.0, 14.5f);
+        QVERIFY(radioObj.first);
+        insertedNames.append(radioName);
+    }
+
+    QAction *radioAction = nullptr;
+    for (QAction *action : actions)
+    {
+        if (action->data().toInt() == static_cast<int>(FindDialog::FilterRadioSources))
+        {
+            radioAction = action;
+            break;
+        }
+    }
+    QVERIFY(radioAction != nullptr);
+
+    lineEdit.setText(QStringLiteral("MountSearch385327"));
+    radioAction->trigger();
+
+    QAbstractItemModel *completionModel = adapter.m_completer->completionModel();
+    QVERIFY(completionModel != nullptr);
+    QStringList matches;
+    for (int row = 0; row < completionModel->rowCount(); ++row)
+        matches.append(completionModel->index(row, 0).data(Qt::DisplayRole).toString());
+
+    QVERIFY(matches.contains(QStringLiteral("MountSearch385327 Pulsar")));
+    QVERIFY(!matches.contains(QStringLiteral("MountSearch385327 G01")));
+
+    {
+        CatalogsDB::DBManager db(CatalogsDB::dso_db_path());
+        for (const QString &name : insertedNames)
+        {
+            const auto matchesToRemove = db.find_objects_by_name(CatalogsDB::user_catalog_id, name, 1);
+            QCOMPARE(matchesToRemove.size(), 1);
+            QVERIFY(db.remove_object(CatalogsDB::user_catalog_id, matchesToRemove.front().getId()).first);
         }
     }
 }

@@ -7,18 +7,17 @@
 #pragma once
 
 #include "catalogsdb.h"
+#include "finddialog.h"
 
 #include <QObject>
 #include <QModelIndex>
-#include <QVector>
-#include <QPair>
-#include <QString>
 
 class QLineEdit;
 class QTimer;
 class QCompleter;
 class QSortFilterProxyModel;
 class QAction;
+class QMenu;
 class SkyObjectListModel;
 class SkyObject;
 
@@ -29,21 +28,14 @@ class SkyObject;
  * debounced search across all currently known sky objects (stars, solar
  * system bodies, DSOs, etc.), augmented by CatalogsDB for DSOs not yet
  * loaded into memory. Selecting an entry emits objectSelected(). A trailing
- * chevron icon opens a menu to restrict the search to a SearchCategory.
+ * chevron icon opens a menu to restrict the search to a FindDialog::FilterCategory.
  *
- * Backend search logic is ported from FindDialog (dialogs/finddialog.cpp).
+ * Backend search logic and category definitions are shared with FindDialog.
  */
 class SkyObjectSearchAdapter : public QObject
 {
         Q_OBJECT
     public:
-        // mirrors FindDialog::FindDialogUI's FilterType category list
-        enum class SearchCategory
-        {
-            Any, Stars, SolarSystem, OpenClusters, GlobularClusters, GaseousNebulae,
-            PlanetaryNebulae, Galaxies, Comets, Asteroids, Constellations, Supernovae, Satellites
-        };
-
         explicit SkyObjectSearchAdapter(QLineEdit *lineEdit, QObject *parent = nullptr);
 
     Q_SIGNALS:
@@ -56,15 +48,17 @@ class SkyObjectSearchAdapter : public QObject
 
     private:
         void buildFilterMenu(QAction *filterAction);
-        QVector<QPair<QString, const SkyObject *>> objectsForCategory() const;
 
         QLineEdit *m_lineEdit { nullptr };
         SkyObjectListModel *m_model { nullptr };
         QSortFilterProxyModel *m_sortModel { nullptr };
         QCompleter *m_completer { nullptr };
         QTimer *m_timer { nullptr };
-        SearchCategory m_category { SearchCategory::Any };
+        QMenu *m_filterMenu { nullptr };
+        FindDialog::FilterCategory m_category { FindDialog::FilterAny };
 
         // DSO database, mirrors FindDialog owning its own connection
         CatalogsDB::DBManager m_dbManager;
+
+        friend class TestFindDialog;
 };
