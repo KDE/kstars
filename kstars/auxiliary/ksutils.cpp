@@ -45,6 +45,7 @@
 #include <QMetaType>
 #include <QPointer>
 #include <QProcessEnvironment>
+#include <QTemporaryFile>
 #include <QLoggingCategory>
 #include <QMutex>
 #include <QMutexLocker>
@@ -2172,6 +2173,22 @@ MPCParser::MPCParser(const QString &path)
     }
     else
         qCritical(KSTARS) << "Failed to read MPC comets data file" << path;
+}
+
+bool MPCParser::isValid(const QByteArray &data)
+{
+    QTemporaryFile file;
+    if (!file.open() || file.write(data) != data.size() || !file.flush())
+        return false;
+
+    try
+    {
+        return !MPCParser(file.fileName()).isEmpty();
+    }
+    catch (const std::runtime_error &)
+    {
+        return false;
+    }
 }
 
 void setGlobalSettings(const QVariantMap &settings)

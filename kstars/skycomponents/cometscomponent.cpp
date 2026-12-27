@@ -87,7 +87,18 @@ void CometsComponent::loadData()
     objectNames(SkyObject::COMET).clear();
     objectLists(SkyObject::COMET).clear();
 
-    QString file_name = KSPaths::locate(QStandardPaths::AppLocalDataLocation, QString("cometels.json.gz"));
+    // The updated file comes before the installed one. Skip it if there are no comets in it.
+    QString file_name;
+    for (const auto &path : KSPaths::locateAll(QStandardPaths::AppLocalDataLocation, QString("cometels.json.gz")))
+    {
+        QFile file(path);
+        if (file.open(QIODevice::ReadOnly) && KSUtils::MPCParser::isValid(file.readAll()))
+        {
+            file_name = path;
+            break;
+        }
+        qCWarning(KSTARS) << "No comets found in" << path;
+    }
 
     try
     {
@@ -313,6 +324,15 @@ void CometsComponent::updateDataFile(bool isAutoUpdate)
         downloadJob->setProgressDialogEnabled(true, i18n("Comets Update"),
                                               i18n("Downloading comets updates..."));
 
+    // The server can deliver a file without any comet in it, which must not replace the present one
+    downloadJob->registerDataVerification([](const QByteArray & data)
+    {
+        const bool valid = KSUtils::MPCParser::isValid(data);
+        if (!valid)
+            qCWarning(KSTARS) << "Ignoring the comets update: no comets found in the" << data.size() << "bytes downloaded";
+        return valid;
+    });
+
     connect(downloadJob, SIGNAL(downloaded()), this, SLOT(downloadReady()));
 
     // For auto-update, we ignore errors
@@ -430,7 +450,7 @@ void CometsComponent::downloadReady()
 
 void CometsComponent::downloadError(const QString &errorString)
 {
-    KSNotification::error(i18n("Error downloading asteroids data: %1", errorString));
+    KSNotification::error(i18n("Error downloading comets data: %1", errorString));
     qCCritical(KSTARS) << errorString;
     downloadJob->deleteLater();
 }
