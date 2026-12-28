@@ -551,6 +551,9 @@ void HorizonManager::slotRemovePoint()
     int row = ui->pointsList->currentIndex().row();
     if (row == -1)
         row = regionItem->rowCount() - 1;
+    // A region without points has nothing to remove, and the live preview has no point -1
+    if (row < 0)
+        return;
     regionItem->removeRow(row);
 
     setupValidation(regionID);

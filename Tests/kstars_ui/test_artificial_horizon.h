@@ -75,6 +75,9 @@ class TestArtificialHorizon : public QObject
          * applied yet removes the stored region.
          */
         void testRenameRegion();
+        /** @brief Removing a point from a region that has no points does nothing and doesn't crash.
+         */
+        void testRemovePointFromEmptyRegion();
 
         /** @brief Closing the main window deletes the sky map. The horizon manager, still open,
          * is closed afterwards when the application quits, and an open star-hop dialog is

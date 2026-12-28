@@ -617,6 +617,51 @@ void TestArtificialHorizon::testRenameRegion()
     manager->close();
 }
 
+void TestArtificialHorizon::testRemovePointFromEmptyRegion()
+{
+    KStars::Instance()->slotHorizonManager();
+    SkyMap *skymap = KStars::Instance()->map();
+    HorizonManager *manager = KStars::Instance()->m_HorizonManager;
+    ArtificialHorizonComponent *horizonComponent = KStarsData::Instance()->skyComposite()->artificialHorizon();
+
+    KTRY_AH_GADGET(QPushButton, addRegionB);
+    KTRY_AH_GADGET(QPushButton, removeRegionB);
+    KTRY_AH_GADGET(QPushButton, removePointB);
+    KTRY_AH_GADGET(QPushButton, selectPointsB);
+    KTRY_AH_GADGET(QTableView, pointsList);
+    KTRY_AH_GADGET(QListView, regionsList);
+    m_Model = static_cast<QStandardItemModel*>(regionsList->model());
+
+    // A new region has no points and no current point, but an (empty) live preview.
+    const int region = m_Model->rowCount();
+    KTRY_AH_CLICK(addRegionB);
+    QCOMPARE(regionsList->currentIndex().row(), region);
+    QCOMPARE(getRegion(region)->rowCount(), 0);
+    QVERIFY(!pointsList->currentIndex().isValid());
+    QVERIFY(horizonComponent->livePreview.get());
+
+    // Removing a point does nothing.
+    KTRY_AH_CLICK(removePointB);
+    QCOMPARE(getRegion(region)->rowCount(), 0);
+    QCOMPARE(regionsList->currentIndex().row(), region);
+
+    // Add a point, remove it, then remove once more.
+    KTRY_AH_CLICK(selectPointsB);
+    QVERIFY(selectPointsB->isChecked());
+    skyClick(skymap, 300, 300);
+    QCOMPARE(getRegion(region)->rowCount(), 1);
+    KTRY_AH_CLICK(removePointB);
+    QCOMPARE(getRegion(region)->rowCount(), 0);
+    KTRY_AH_CLICK(removePointB);
+    QCOMPARE(getRegion(region)->rowCount(), 0);
+
+    // Leave the regions of the previous test functions.
+    KTRY_AH_CLICK(removeRegionB);
+    QCOMPARE(m_Model->rowCount(), region);
+    manager->slotSaveChanges();
+    manager->close();
+}
+
 void TestArtificialHorizon::testCloseAfterSkyMapDeleted()
 {
     KStars * const ks = KStars::Instance();
