@@ -2876,7 +2876,7 @@ void Message::updateMountStatus(const QJsonObject &status, bool throttle)
 void Message::sendStopRequested(int stateCommand)
 {
     sendResponse(commands[static_cast<COMMANDS>(stateCommand)],
-                 QJsonObject{{"stopRequested", QDateTime::currentMSecsSinceEpoch()}});
+    QJsonObject{{"stopRequested", QDateTime::currentMSecsSinceEpoch()}});
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////

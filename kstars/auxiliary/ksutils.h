@@ -371,7 +371,7 @@ class MPCParser
          * @param data Content of a gzip-compressed MPC file.
          * @return True if there is at least one object in it.
          */
-        static bool isValid(const QByteArray &data);
+        static bool isValid(const QByteArray & data);
 
         /** @return True if no object could be read from the file. */
         bool isEmpty() const

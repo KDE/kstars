@@ -972,7 +972,10 @@ void TestEkosSchedulerOps::testStopGuidingAfterRemovingFinishedJobs()
     std::vector<std::unique_ptr<char[]>> reused;
 
     // The mock focuser reports for the train "MockCamera" only. The first job is stopped while it focuses.
-    for (const QString &train : {QString("OtherCamera"), QString("MockCamera")})
+    for (const QString &train :
+            {
+                QString("OtherCamera"), QString("MockCamera")
+            })
     {
         capture->setOpticalTrain(train);
         KStarsDateTime currentUTime;

@@ -391,7 +391,7 @@ void Scheduler::setAllSettings(const QVariantMap &settings)
     {
         m_GlobalSettings[it.key()] = it.value();
         // As in syncSettings(), only the selected radio button of a group is kept in the local settings
-        if (it.value().toBool() == false && findChild<QRadioButton*>(it.key()))
+        if (it.value().toBool() == false && findChild<QRadioButton * >(it.key()))
             m_Settings.remove(it.key());
         else
             m_Settings[it.key()] = it.value();

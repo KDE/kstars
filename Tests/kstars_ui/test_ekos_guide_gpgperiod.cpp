@@ -124,7 +124,10 @@ void TestEkosGuideGPGPeriod::testSettingsReportedOnTrainChange_data()
     QTest::addColumn<QString>("moduleName");
     QTest::addColumn<bool>("stored");
 
-    for (const QString &name : {QStringLiteral("Guide"), QStringLiteral("Align"), QStringLiteral("Focus"), QStringLiteral("Capture")})
+    for (const QString &name :
+            {
+                QStringLiteral("Guide"), QStringLiteral("Align"), QStringLiteral("Focus"), QStringLiteral("Capture")
+            })
     {
         QTest::newRow(qPrintable(name + "_NoStoredSettings")) << name << false;
         QTest::newRow(qPrintable(name + "_EqualStoredSettings")) << name << true;
@@ -168,7 +171,10 @@ void TestEkosGuideGPGPeriod::testSettingsReportedOnTrainChange()
     auto trainSettings = Ekos::OpticalTrainSettings::Instance();
     trainSettings->setOpticalTrainID(trains->id(homeTrain));
     const QVariant current = trainSettings->getOneSetting(section);
-    for (const auto &train : {homeTrain, otherTrain})
+    for (const auto &train :
+            {
+                homeTrain, otherTrain
+            })
     {
         trainSettings->setOpticalTrainID(trains->id(train));
         trainSettings->setSettings(QVariantMap());
@@ -178,7 +184,10 @@ void TestEkosGuideGPGPeriod::testSettingsReportedOnTrainChange()
 
     QSignalSpy spy(module, SIGNAL(settingsUpdated(QVariantMap)));
     QVERIFY(spy.isValid());
-    for (const auto &train : {otherTrain, homeTrain})
+    for (const auto &train :
+            {
+                otherTrain, homeTrain
+            })
     {
         spy.clear();
         combo->setCurrentText(train);
