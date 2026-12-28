@@ -8,7 +8,7 @@ running KStars window.
 
 ## Prerequisites
 
-- No INDI, no CFITSIO, no display required. `testavtplotwidget` and `testplanetviewer` create widgets: run them with `QT_QPA_PLATFORM=offscreen` when there is no display.
+- No INDI, no CFITSIO, no display required. `testavtplotwidget`, `testplanetviewer` and `testmodcalcjd` create widgets: run them with `QT_QPA_PLATFORM=offscreen` when there is no display.
 - CTest timeout is 600 s per test (set in CMakeLists).
 
 ---
@@ -21,6 +21,7 @@ running KStars window.
 ./build/Tests/tools/testdeltara -v2
 QT_QPA_PLATFORM=offscreen ./build/Tests/tools/testavtplotwidget -v2
 QT_QPA_PLATFORM=offscreen ./build/Tests/tools/testplanetviewer -v2
+QT_QPA_PLATFORM=offscreen ./build/Tests/tools/testmodcalcjd -v2
 
 # Run a single function:
 ./build/Tests/tools/testartificialhorizon testFindBlocking -v2
@@ -118,6 +119,24 @@ Key scenarios:
   middle buttons — no crash, no planet centred.
 - **Double-click on a planet** (Jupiter to Neptune) — that planet becomes the
   centre planet.
+
+This test creates widgets, so set `QT_QPA_PLATFORM=offscreen` when running it
+without a display.
+
+---
+
+### `testmodcalcjd.cpp` — Julian Day calculator number formats
+
+Enters numbers in the Julian Day calculator (`modCalcJD`) with different default
+locales. The calculator shows its numbers in the locale's format, e.g.
+`2,461,400.75`, and used to read them back as 0.
+
+Key scenarios:
+
+- **Enter on the number shown** — the date must not change, in any locale.
+- **Typed numbers** — with and without group separators, and with a plain
+  decimal point in a locale that uses a decimal comma.
+- **Invalid input** — is ignored, and the numbers of the current date return.
 
 This test creates widgets, so set `QT_QPA_PLATFORM=offscreen` when running it
 without a display.

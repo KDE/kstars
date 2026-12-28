@@ -22,6 +22,12 @@ TARGET_LINK_LIBRARIES( testdeltara ${TEST_LIBRARIES})
 ADD_TEST( NAME DeltaRATest COMMAND testdeltara )
 SET_TESTS_PROPERTIES( DeltaRATest PROPERTIES LABELS "stable" TIMEOUT 600)
 
+ADD_EXECUTABLE( testmodcalcjd testmodcalcjd.cpp )
+target_include_directories( testmodcalcjd PRIVATE ${CMAKE_SOURCE_DIR}/kstars )
+TARGET_LINK_LIBRARIES( testmodcalcjd ${TEST_LIBRARIES} )
+ADD_TEST( NAME ModCalcJDTest COMMAND testmodcalcjd )
+SET_TESTS_PROPERTIES( ModCalcJDTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
 ADD_EXECUTABLE( testnameresolver testnameresolver.cpp )
 target_include_directories( testnameresolver PRIVATE ${CMAKE_SOURCE_DIR}/kstars )
 TARGET_LINK_LIBRARIES( testnameresolver ${TEST_LIBRARIES} )
