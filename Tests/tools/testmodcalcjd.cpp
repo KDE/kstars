@@ -11,9 +11,13 @@
 #include <QLocale>
 #include <QTest>
 
+#include <cmath>
+
 /**
  * The Julian Day calculator shows its numbers in the format of the user's locale, e.g. 2,461,400.75 or 2.461.400,75.
  * It has to understand that format when it reads them back.
+ *
+ * The Julian Day is defined in UT, so the date and time are in UT too, whatever the time zone of the computer is (bug 530783).
  */
 class TestModCalcJD : public QObject
 {
@@ -28,6 +32,10 @@ class TestModCalcJD : public QObject
         void testTypedValue();
         void testInvalidInputIsIgnored_data();
         void testInvalidInputIsIgnored();
+        void testNowIsUT_data();
+        void testNowIsUT();
+        void testDateIsUT_data();
+        void testDateIsUT();
 
     private:
         static void setDateTime(modCalcJD &calculator);
@@ -41,13 +49,14 @@ class TestModCalcJD : public QObject
 
 void TestModCalcJD::initTestCase()
 {
-    // These tests are about number formats, keep the time zone out of them
-    qputenv("TZ", "UTC");
+    cleanup();
 }
 
 void TestModCalcJD::cleanup()
 {
     QLocale::setDefault(m_DefaultLocale);
+    // Most tests are about number formats, keep the time zone out of them
+    qputenv("TZ", "UTC");
 }
 
 void TestModCalcJD::setDateTime(modCalcJD &calculator)
@@ -163,6 +172,94 @@ void TestModCalcJD::testInvalidInputIsIgnored()
     {
         enter(box, text);
         QCOMPARE(calculator.DateTimeBox->date(), m_Date);
+        QCOMPARE(calculator.DateTimeBox->time(), m_Time);
+        QCOMPARE(calculator.JDBox->text(), jd);
+        QCOMPARE(calculator.ModJDBox->text(), mjd);
+    }
+}
+
+void TestModCalcJD::testNowIsUT_data()
+{
+    QTest::addColumn<QByteArray>("timeZone");
+
+    for (const char *name :
+            { "UTC", "Europe/Amsterdam", "Asia/Kolkata", "America/New_York"
+            })
+        QTest::newRow(name) << QByteArray(name);
+}
+
+void TestModCalcJD::testNowIsUT()
+{
+    QFETCH(QByteArray, timeZone);
+    qputenv("TZ", timeZone);
+    QLocale::setDefault(QLocale::c());
+
+    const auto currentJD = []()
+    {
+        return 2440587.5 + QDateTime::currentMSecsSinceEpoch() / 86400000.0;
+    };
+    // The numbers are shown with a limited number of decimals
+    const double second = 1.0 / 86400;
+
+    modCalcJD calculator(nullptr);
+    enter(calculator.JDBox, "2451545.25");
+
+    const double before = currentJD();
+    QTest::mouseClick(calculator.NowButton, Qt::LeftButton);
+    const double after = currentJD();
+
+    const double jd = calculator.JDBox->text().toDouble(), mjd = calculator.ModJDBox->text().toDouble();
+    QVERIFY2(jd > before - second && jd < after + second,
+             qPrintable(QString("JD is off by %1 hours").arg((jd - before) * 24)));
+    QVERIFY2(std::abs(jd - 2400000.5 - mjd) < second, qPrintable(QString("JD %1, MJD %2").arg(jd, 0, 'f').arg(mjd, 0, 'f')));
+}
+
+void TestModCalcJD::testDateIsUT_data()
+{
+    QTest::addColumn<QByteArray>("timeZone");
+    QTest::addColumn<QDate>("date");
+    QTest::addColumn<QString>("jd");
+    QTest::addColumn<QString>("mjd");
+
+    // One date in winter and one in summer, because of daylight saving time
+    for (const char *name :
+            { "UTC", "Europe/Amsterdam", "Asia/Kolkata", "America/New_York"
+            })
+    {
+        QTest::addRow("%s winter", name) << QByteArray(name) << QDate(2026, 12, 26) << "2461400.750000" << "61400.250000";
+        QTest::addRow("%s summer", name) << QByteArray(name) << QDate(2026, 7, 14) << "2461235.750000" << "61235.250000";
+    }
+}
+
+// The date and the two numbers must match, whichever of them is entered
+void TestModCalcJD::testDateIsUT()
+{
+    QFETCH(QByteArray, timeZone);
+    QFETCH(QDate, date);
+    QFETCH(QString, jd);
+    QFETCH(QString, mjd);
+    qputenv("TZ", timeZone);
+    QLocale::setDefault(QLocale::c());
+
+    {
+        modCalcJD calculator(nullptr);
+        calculator.DateTimeBox->setDate(date);
+        calculator.DateTimeBox->setTime(m_Time);
+        QCOMPARE(calculator.JDBox->text(), jd);
+        QCOMPARE(calculator.ModJDBox->text(), mjd);
+    }
+    {
+        modCalcJD calculator(nullptr);
+        enter(calculator.JDBox, jd);
+        QCOMPARE(calculator.DateTimeBox->date(), date);
+        QCOMPARE(calculator.DateTimeBox->time(), m_Time);
+        QCOMPARE(calculator.JDBox->text(), jd);
+        QCOMPARE(calculator.ModJDBox->text(), mjd);
+    }
+    {
+        modCalcJD calculator(nullptr);
+        enter(calculator.ModJDBox, mjd);
+        QCOMPARE(calculator.DateTimeBox->date(), date);
         QCOMPARE(calculator.DateTimeBox->time(), m_Time);
         QCOMPARE(calculator.JDBox->text(), jd);
         QCOMPARE(calculator.ModJDBox->text(), mjd);

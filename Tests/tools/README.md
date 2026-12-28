@@ -125,7 +125,7 @@ without a display.
 
 ---
 
-### `testmodcalcjd.cpp` — Julian Day calculator number formats
+### `testmodcalcjd.cpp` — Julian Day calculator number formats and UT
 
 Enters numbers in the Julian Day calculator (`modCalcJD`) with different default
 locales. The calculator shows its numbers in the locale's format, e.g.
@@ -137,6 +137,9 @@ Key scenarios:
 - **Typed numbers** — with and without group separators, and with a plain
   decimal point in a locale that uses a decimal comma.
 - **Invalid input** — is ignored, and the numbers of the current date return.
+- **Time zones** — *Now* gives the current Julian Day, and the date matches the
+  JD and MJD in UT, in summer and winter, whatever the local time zone is
+  (regression test for bug 530783).
 
 This test creates widgets, so set `QT_QPA_PLATFORM=offscreen` when running it
 without a display.
