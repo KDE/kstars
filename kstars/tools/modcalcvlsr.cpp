@@ -13,6 +13,7 @@
 #include "ksnotification.h"
 #include "kstarsdata.h"
 #include "kstarsdatetime.h"
+#include "qtcompat.h"
 #include "dialogs/locationdialog.h"
 #include "dialogs/finddialog.h"
 #include "skyobjects/skypoint.h"
@@ -28,7 +29,8 @@ modCalcVlsr::modCalcVlsr(QWidget *parentSplit) : QFrame(parentSplit), velocityFl
     setupUi(this);
     RA->setUnits(dmsBox::HOURS);
 
-    Date->setDateTime(KStarsDateTime::currentDateTime());
+    QtCompat::setUtc(Date);
+    Date->setDateTime(KStarsDateTime::currentDateTimeUtc());
     initGeo();
 
     VLSR->setValidator(new QDoubleValidator(VLSR));
@@ -61,7 +63,7 @@ void modCalcVlsr::initGeo(void)
 
 void modCalcVlsr::slotNow()
 {
-    Date->setDateTime(KStarsDateTime::currentDateTime());
+    Date->setDateTime(KStarsDateTime::currentDateTimeUtc());
     slotCompute();
 }
 

@@ -10,6 +10,7 @@
 #include "ksnumbers.h"
 #include "kstars.h"
 #include "kstarsdata.h"
+#include "qtcompat.h"
 #include "dialogs/finddialog.h"
 #include "skyobjects/skypoint.h"
 #include "widgets/dmsbox.h"
@@ -27,7 +28,8 @@ modCalcEclCoords::modCalcEclCoords(QWidget *parentSplit) : QFrame(parentSplit)
     RA->setUnits(dmsBox::HOURS);
 
     //Initialize Date/Time and Location data
-    DateTime->setDateTime(KStarsData::Instance()->lt());
+    QtCompat::setUtc(DateTime);
+    DateTime->setDateTime(KStarsData::Instance()->ut());
     kdt = KStarsDateTime(DateTime->dateTime());
 
     connect(NowButton, SIGNAL(clicked()), this, SLOT(slotNow()));
@@ -44,7 +46,7 @@ modCalcEclCoords::modCalcEclCoords(QWidget *parentSplit) : QFrame(parentSplit)
 
 void modCalcEclCoords::slotNow()
 {
-    DateTime->setDateTime(KStarsDateTime::currentDateTime());
+    DateTime->setDateTime(KStarsDateTime::currentDateTimeUtc());
     slotCompute();
 }
 

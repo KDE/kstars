@@ -9,6 +9,7 @@
 #include "geolocation.h"
 #include "kstarsdata.h"
 #include "ksnotification.h"
+#include "qtcompat.h"
 #include "dialogs/locationdialog.h"
 #include "skyobjects/ksmoon.h"
 #include "skyobjects/kssun.h"
@@ -17,8 +18,9 @@ modCalcPlanets::modCalcPlanets(QWidget *parentSplit) : QFrame(parentSplit)
 {
     setupUi(this);
 
-    KStarsDateTime dt(KStarsDateTime::currentDateTime());
+    KStarsDateTime dt(KStarsDateTime::currentDateTimeUtc());
 
+    QtCompat::setUtc(DateTimeBox);
     DateTimeBox->setDateTime(dt);
     DateBoxBatch->setDate(dt.date());
     UTBoxBatch->setTime(dt.time());

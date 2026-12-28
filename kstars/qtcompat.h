@@ -6,6 +6,8 @@
 #include <QDropEvent>
 #include <QCheckBox>
 #include <QImage>
+#include <QDateTimeEdit>
+#include <QTimeZone>
 
 namespace QtCompat
 {
@@ -92,6 +94,16 @@ inline QImage mirrored(const QImage &img, bool horizontal = false, bool vertical
     return img.mirrored(horizontal, vertical);
 }
 #endif
+
+// QDateTimeEdit that shows and returns UT
+inline void setUtc(QDateTimeEdit *edit)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    edit->setTimeZone(QTimeZone::utc());
+#else
+    edit->setTimeSpec(Qt::UTC);
+#endif
+}
 }
 
 #endif // QTCOMPAT_H

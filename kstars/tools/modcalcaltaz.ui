@@ -120,7 +120,7 @@
          <item row="0" column="0">
           <widget class="QLabel" name="DateLabel">
            <property name="text">
-            <string>Date and time:</string>
+            <string>Date and time (UT):</string>
            </property>
           </widget>
          </item>

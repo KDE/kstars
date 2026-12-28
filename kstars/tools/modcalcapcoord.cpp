@@ -44,7 +44,7 @@ modCalcApCoord::modCalcApCoord(QWidget *parentSplit) : QFrame(parentSplit)
 
 void modCalcApCoord::showCurrentTime(void)
 {
-    KStarsDateTime dt(KStarsDateTime::currentDateTime());
+    KStarsDateTime dt(KStarsDateTime::currentDateTimeUtc());
     Date->setDate(dt.date());
     UT->setTime(dt.time());
     EpochTarget->setText(QString::number(dt.epoch(), 'f', 3));

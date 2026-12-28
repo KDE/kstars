@@ -8,6 +8,7 @@
 
 #include "kstarsdatetime.h"
 #include "ksnotification.h"
+#include "qtcompat.h"
 
 #include <KLocalizedString>
 #include <KMessageBox>
@@ -16,7 +17,6 @@
 #include <QDebug>
 #include <QLineEdit>
 #include <QTextStream>
-#include <QTimeZone>
 
 // Qt version calming
 #include <qtskipemptyparts.h>
@@ -47,11 +47,7 @@ modCalcJD::modCalcJD(QWidget *parentSplit) : QFrame(parentSplit)
     setupUi(this);
 
     // The Julian Day is defined in UT, so the date and time box works in UT too
-#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
-    DateTimeBox->setTimeZone(QTimeZone::utc());
-#else
-    DateTimeBox->setTimeSpec(Qt::UTC);
-#endif
+    QtCompat::setUtc(DateTimeBox);
 
     // signals and slots connections
     connect(NowButton, SIGNAL(clicked()), this, SLOT(showCurrentTime()));

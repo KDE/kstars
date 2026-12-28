@@ -10,6 +10,7 @@
 #include "kstars.h"
 #include "kstarsdata.h"
 #include "kstarsdatetime.h"
+#include "qtcompat.h"
 #include "dialogs/finddialog.h"
 #include "dialogs/locationdialog.h"
 #include "skyobjects/skypoint.h"
@@ -32,9 +33,12 @@ modCalcAltAz::modCalcAltAz(QWidget *parentSplit) : QFrame(parentSplit)
     geoPlace = data->geo();
     LocationButton->setText(geoPlace->fullName());
 
+    // The date and time box works in UT, because the computer and the location can be in different time zones
+    QtCompat::setUtc(DateTime);
+
     //Make sure slotDateTime() gets called, so that LST will be set
     connect(DateTime, SIGNAL(dateTimeChanged(QDateTime)), this, SLOT(slotDateTimeChanged(QDateTime)));
-    DateTime->setDateTime(data->lt());
+    DateTime->setDateTime(data->ut());
 
     connect(NowButton, SIGNAL(clicked()), this, SLOT(slotNow()));
     connect(LocationButton, SIGNAL(clicked()), this, SLOT(slotLocation()));
@@ -50,7 +54,7 @@ modCalcAltAz::modCalcAltAz(QWidget *parentSplit) : QFrame(parentSplit)
 
 void modCalcAltAz::slotNow()
 {
-    DateTime->setDateTime(KStarsDateTime::currentDateTime());
+    DateTime->setDateTime(KStarsDateTime::currentDateTimeUtc());
     slotCompute();
 }
 
@@ -64,6 +68,8 @@ void modCalcAltAz::slotLocation()
         {
             geoPlace = newGeo;
             LocationButton->setText(geoPlace->fullName());
+            // The LST depends on the location
+            slotDateTimeChanged(DateTime->dateTime());
             slotCompute();
         }
     }
@@ -83,8 +89,7 @@ void modCalcAltAz::slotObject()
 
 void modCalcAltAz::slotDateTimeChanged(const QDateTime &dt)
 {
-    KStarsDateTime ut = geoPlace->LTtoUT(KStarsDateTime(dt));
-    LST               = geoPlace->GSTtoLST(ut.gst());
+    LST = geoPlace->GSTtoLST(KStarsDateTime(dt).gst());
 }
 
 void modCalcAltAz::slotCompute()

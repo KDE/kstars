@@ -41,7 +41,7 @@
          <item>
           <widget class="QLabel" name="label_5">
            <property name="text">
-            <string>Date and time:</string>
+            <string>Date and time (UT):</string>
            </property>
           </widget>
          </item>

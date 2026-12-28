@@ -8,7 +8,7 @@ running KStars window.
 
 ## Prerequisites
 
-- No INDI, no CFITSIO, no display required. `testavtplotwidget`, `testplanetviewer` and `testmodcalcjd` create widgets: run them with `QT_QPA_PLATFORM=offscreen` when there is no display.
+- No INDI, no CFITSIO, no display required. `testavtplotwidget`, `testplanetviewer`, `testmodcalcjd` and `testmodcalcut` create widgets: run them with `QT_QPA_PLATFORM=offscreen` when there is no display.
 - CTest timeout is 600 s per test (set in CMakeLists).
 
 ---
@@ -22,6 +22,7 @@ running KStars window.
 QT_QPA_PLATFORM=offscreen ./build/Tests/tools/testavtplotwidget -v2
 QT_QPA_PLATFORM=offscreen ./build/Tests/tools/testplanetviewer -v2
 QT_QPA_PLATFORM=offscreen ./build/Tests/tools/testmodcalcjd -v2
+QT_QPA_PLATFORM=offscreen ./build/Tests/tools/testmodcalcut -v2
 
 # Run a single function:
 ./build/Tests/tools/testartificialhorizon testFindBlocking -v2
@@ -140,6 +141,26 @@ Key scenarios:
 - **Time zones** — *Now* gives the current Julian Day, and the date matches the
   JD and MJD in UT, in summer and winter, whatever the local time zone is
   (regression test for bug 530783).
+
+This test creates widgets, so set `QT_QPA_PLATFORM=offscreen` when running it
+without a display.
+
+---
+
+### `testmodcalcut.cpp` — Calculators that work in UT
+
+Runs the Planets, LSR Velocity, Apparent, Ecliptic and Horizontal Coordinates
+calculators with the computer in several time zones, and a KStars location in
+yet another one. They used to mix up local time and UT, like the Julian Day
+calculator did (bug 530783).
+
+Key scenarios:
+
+- **Now** and the initial date and time are in UT.
+- **Results for a given date** are the same in every time zone, and match
+  reference values.
+- **Another location** in Horizontal Coordinates — updates the sidereal time.
+  The test selects the city in the real location dialog.
 
 This test creates widgets, so set `QT_QPA_PLATFORM=offscreen` when running it
 without a display.

@@ -28,6 +28,12 @@ TARGET_LINK_LIBRARIES( testmodcalcjd ${TEST_LIBRARIES} )
 ADD_TEST( NAME ModCalcJDTest COMMAND testmodcalcjd )
 SET_TESTS_PROPERTIES( ModCalcJDTest PROPERTIES LABELS "stable" TIMEOUT 600 )
 
+ADD_EXECUTABLE( testmodcalcut testmodcalcut.cpp )
+target_include_directories( testmodcalcut PRIVATE ${CMAKE_SOURCE_DIR}/kstars )
+TARGET_LINK_LIBRARIES( testmodcalcut ${TEST_LIBRARIES} )
+ADD_TEST( NAME ModCalcUTTest COMMAND testmodcalcut )
+SET_TESTS_PROPERTIES( ModCalcUTTest PROPERTIES LABELS "stable" TIMEOUT 600 )
+
 ADD_EXECUTABLE( testnameresolver testnameresolver.cpp )
 target_include_directories( testnameresolver PRIVATE ${CMAKE_SOURCE_DIR}/kstars )
 TARGET_LINK_LIBRARIES( testnameresolver ${TEST_LIBRARIES} )
