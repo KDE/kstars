@@ -14,6 +14,8 @@
 #include "artificialhorizoncomponent.h"
 #include "kstars_ui_tests.h"
 #include "horizonmanager.h"
+#include "kstarsdata.h"
+#include "ksuserdb.h"
 #include "linelist.h"
 #include "Options.h"
 #include "skycomponents/skymapcomposite.h"
@@ -128,6 +130,58 @@ bool clickSelectPoint(QAbstractItemView *view, int region, int point)
     const QModelIndex index = pointIndex(model, region, point);
     // Clicks near the middle of he box (left offset of 50).
     return clickView(view, index, 50);
+}
+
+// Returns how many regions of the artificial horizon have the given name.
+int countRegions(const ArtificialHorizon &horizon, const QString &name)
+{
+    int count = 0;
+    for (const auto *entity : *horizon.horizonList())
+        if (entity->region() == name)
+            count++;
+    return count;
+}
+
+// Returns the region of the artificial horizon with the given name, or nullptr.
+const ArtificialHorizonEntity *regionByName(const ArtificialHorizon &horizon, const QString &name)
+{
+    for (const auto *entity : *horizon.horizonList())
+        if (entity->region() == name)
+            return entity;
+    return nullptr;
+}
+
+// Returns the sorted names of the regions of the artificial horizon.
+QStringList regionNames(const ArtificialHorizon &horizon)
+{
+    QStringList names;
+    for (const auto *entity : *horizon.horizonList())
+        names.append(entity->region());
+    names.sort();
+    return names;
+}
+
+// Returns the sorted names of the regions stored in the user database.
+QStringList storedRegionNames()
+{
+    QList<ArtificialHorizonEntity *> list;
+    KStarsData::Instance()->userdb()->GetAllHorizons(list);
+    QStringList names;
+    for (const auto *entity : list)
+        names.append(entity->region());
+    qDeleteAll(list);
+    names.sort();
+    return names;
+}
+
+// Returns the sorted names of the regions listed in the horizon manager.
+QStringList modelRegionNames(QStandardItemModel *model)
+{
+    QStringList names;
+    for (int i = 0; i < model->rowCount(); ++i)
+        names.append(model->item(i, 0)->data(Qt::DisplayRole).toString());
+    names.sort();
+    return names;
 }
 
 #if 0
@@ -476,6 +530,91 @@ void TestArtificialHorizon::testArtificialHorizon()
     KStars::Instance()->m_HorizonManager->close();
     QVERIFY(horizonComponent->getHorizon().isVisible(az, alt + 5));
     QVERIFY(!horizonComponent->getHorizon().isVisible(az, alt - 5));
+}
+
+void TestArtificialHorizon::testRenameRegion()
+{
+    KStars::Instance()->slotHorizonManager();
+    SkyMap *skymap = KStars::Instance()->map();
+    HorizonManager *manager = KStars::Instance()->m_HorizonManager;
+    const ArtificialHorizon &horizon = KStarsData::Instance()->skyComposite()->artificialHorizon()->getHorizon();
+
+    KTRY_AH_GADGET(QPushButton, addRegionB);
+    KTRY_AH_GADGET(QPushButton, removeRegionB);
+    KTRY_AH_GADGET(QPushButton, clearPointsB);
+    KTRY_AH_GADGET(QPushButton, selectPointsB);
+    KTRY_AH_GADGET(QListView, regionsList);
+    m_Model = static_cast<QStandardItemModel*>(regionsList->model());
+
+    // Regions left by the previous test function stay in the list, add two of our own after them.
+    const int first = m_Model->rowCount();
+    const int second = first + 1;
+    for (int r = 0; r < 2; ++r)
+    {
+        KTRY_AH_CLICK(addRegionB);
+        KTRY_AH_CLICK(selectPointsB);
+        QVERIFY(selectPointsB->isChecked());
+        skyClick(skymap, 150 + 100 * r, 300);
+        skyClick(skymap, 200 + 100 * r, 250);
+        skyClick(skymap, 250 + 100 * r, 300);
+        QCOMPARE(getRegion(first + r)->rowCount(), 3);
+    }
+    getRegion(first)->setText("Trees");
+    getRegion(second)->setText("House");
+    manager->slotSaveChanges();
+    QCOMPARE(regionNames(horizon), modelRegionNames(m_Model));
+    QCOMPARE(storedRegionNames(), modelRegionNames(m_Model));
+    const QList<SkyPoint> treesPoints = getRegionPoints(first);
+
+    // Rename a region and apply: the stored region gets the new name, no copy remains under the old one.
+    getRegion(first)->setText("Trees 2");
+    manager->slotSaveChanges();
+    QCOMPARE(countRegions(horizon, "Trees"), 0);
+    QCOMPARE(countRegions(horizon, "Trees 2"), 1);
+    QCOMPARE(regionNames(horizon), modelRegionNames(m_Model));
+    QCOMPARE(storedRegionNames(), modelRegionNames(m_Model));
+    QCOMPARE(regionByName(horizon, "Trees 2")->list()->points()->size(), treesPoints.size());
+
+    // Applying again changes nothing.
+    manager->slotSaveChanges();
+    QCOMPARE(regionNames(horizon), modelRegionNames(m_Model));
+    QCOMPARE(storedRegionNames(), modelRegionNames(m_Model));
+
+    // Swap the names of the two regions: each name stays once and moves with its points.
+    getRegion(first)->setText("House");
+    getRegion(second)->setText("Trees 2");
+    manager->slotSaveChanges();
+    QCOMPARE(countRegions(horizon, "House"), 1);
+    QCOMPARE(countRegions(horizon, "Trees 2"), 1);
+    QCOMPARE(regionNames(horizon), modelRegionNames(m_Model));
+    QCOMPARE(storedRegionNames(), modelRegionNames(m_Model));
+    const SkyList *housePoints = regionByName(horizon, "House")->list()->points();
+    QCOMPARE(housePoints->size(), treesPoints.size());
+    QCOMPARE(housePoints->first()->az().Degrees(), treesPoints.first().az().Degrees());
+    QCOMPARE(housePoints->first()->alt().Degrees(), treesPoints.first().alt().Degrees());
+
+    // Rename a region without applying, then remove it: the stored region is removed.
+    getRegion(first)->setText("Shed");
+    QVERIFY(clickSelectRegion(regionsList, first));
+    QCOMPARE(regionsList->currentIndex().row(), first);
+    KTRY_AH_CLICK(removeRegionB);
+    QCOMPARE(countRegions(horizon, "House"), 0);
+    QCOMPARE(countRegions(horizon, "Shed"), 0);
+    manager->slotSaveChanges();
+    QCOMPARE(regionNames(horizon), modelRegionNames(m_Model));
+    QCOMPARE(storedRegionNames(), modelRegionNames(m_Model));
+
+    // Remove the other region too, leaving the regions of the previous test function.
+    QCOMPARE(getRegion(first)->data(Qt::DisplayRole).toString(), QString("Trees 2"));
+    QVERIFY(clickSelectRegion(regionsList, first));
+    QCOMPARE(regionsList->currentIndex().row(), first);
+    KTRY_AH_CLICK(removeRegionB);
+    QCOMPARE(countRegions(horizon, "Trees 2"), 0);
+    manager->slotSaveChanges();
+    QCOMPARE(m_Model->rowCount(), first);
+    QCOMPARE(regionNames(horizon), modelRegionNames(m_Model));
+    QCOMPARE(storedRegionNames(), modelRegionNames(m_Model));
+    manager->close();
 }
 
 void TestArtificialHorizon::testCloseAfterSkyMapDeleted()

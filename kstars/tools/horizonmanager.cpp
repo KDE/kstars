@@ -26,6 +26,24 @@
 #define HORIZON_KEYWORD "Horizon"
 #define CEILING_KEYWORD "Ceiling"
 
+namespace
+{
+
+// The region item keeps the ceiling flag in Qt::UserRole, and in this role the name under which
+// the region is stored in the ArtificialHorizonComponent. The two differ after the user renamed
+// the region in the list and has not applied the change yet.
+constexpr int SavedNameRole = Qt::UserRole + 1;
+
+// Returns the name the region is stored under in the ArtificialHorizonComponent. A region that
+// was added in the dialog and never applied has no stored name yet, so its shown name is used.
+QString savedRegionName(const QStandardItem *regionItem)
+{
+    const QString savedName = regionItem->data(SavedNameRole).toString();
+    return savedName.isEmpty() ? regionItem->data(Qt::DisplayRole).toString() : savedName;
+}
+
+}  // namespace
+
 HorizonManagerUI::HorizonManagerUI(QWidget *p) : QFrame(p)
 {
     setupUi(this);
@@ -102,6 +120,7 @@ HorizonManager::HorizonManager(QWidget *w) : QDialog(w)
         else
             regionItem->setData(QIcon(), Qt::DecorationRole);
         regionItem->setData(horizon->ceiling(), Qt::UserRole);
+        regionItem->setData(horizon->region(), SavedNameRole);
 
         m_RegionsModel->appendRow(regionItem);
 
@@ -361,7 +380,7 @@ void HorizonManager::deleteRegion(int regionID)
 
     if (regionID < m_RegionsModel->rowCount())
     {
-        horizonComponent->removeRegion(m_RegionsModel->item(regionID, 0)->data(Qt::DisplayRole).toString());
+        horizonComponent->removeRegion(savedRegionName(m_RegionsModel->item(regionID, 0)));
         m_RegionsModel->removeRow(regionID);
         SkyMap::Instance()->forceUpdate();
     }
@@ -392,12 +411,16 @@ void HorizonManager::slotSaveChanges()
         }
     }
 
+    // Remove the stored version of every region first, under the name it is stored with, which
+    // differs from the shown name after a rename. Removing in a separate pass keeps regions whose
+    // names were swapped from removing each other's new version.
+    for (int i = 0; i < m_RegionsModel->rowCount(); i++)
+        horizonComponent->removeRegion(savedRegionName(m_RegionsModel->item(i, 0)));
+
     for (int i = 0; i < m_RegionsModel->rowCount(); i++)
     {
         QStandardItem *regionItem = m_RegionsModel->item(i, 0);
         QString regionName        = regionItem->data(Qt::DisplayRole).toString();
-
-        horizonComponent->removeRegion(regionName);
 
         std::shared_ptr<LineList> list(new LineList());
         dms az, alt;
@@ -419,6 +442,7 @@ void HorizonManager::slotSaveChanges()
 
         const bool ceiling = regionItem->data(Qt::UserRole).toBool();
         horizonComponent->addRegion(regionName, regionItem->checkState() == Qt::Checked ? true : false, list, ceiling);
+        regionItem->setData(regionName, SavedNameRole);
     }
 
     horizonComponent->save();

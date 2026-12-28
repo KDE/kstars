@@ -70,6 +70,11 @@ class TestArtificialHorizon : public QObject
 
         void testArtificialHorizon_data();
         void testArtificialHorizon();
+        /** @brief Renaming a region, then applying, replaces the stored region instead of adding a
+         * second copy next to the one with the old name. Removing a renamed region that wasn't
+         * applied yet removes the stored region.
+         */
+        void testRenameRegion();
 
         /** @brief Closing the main window deletes the sky map. The horizon manager, still open,
          * is closed afterwards when the application quits, and an open star-hop dialog is
