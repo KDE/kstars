@@ -2689,8 +2689,22 @@ void SchedulerProcess::evaluateJobs(bool evaluateOnly)
                                            job->getState()) << "Stage:" << SchedulerJob::jobStageString(job->getStage());
     }
 
+    // An evaluation without selecting a new job only updates the plan, so the jobs that are running stay busy.
+    // scheduleJobs() resets the state of every job it evaluates.
+    QList<SchedulerJob *> busyJobs;
+    if (evaluateOnly && (moduleState()->schedulerState() == SCHEDULER_RUNNING
+                         || moduleState()->schedulerState() == SCHEDULER_PAUSED))
+        for (auto job : moduleState()->jobs())
+            if (job->getState() == SCHEDJOB_BUSY)
+                busyJobs.append(job);
+
     getGreedyScheduler()->scheduleJobs(moduleState()->jobs(), SchedulerModuleState::getLocalTime(),
                                        moduleState()->capturedFramesCount(), this);
+
+    // Leave the jobs alone that turned out to be complete or invalid
+    for (auto job : busyJobs)
+        if (job->getState() == SCHEDJOB_EVALUATION || job->getState() == SCHEDJOB_SCHEDULED)
+            job->setState(SCHEDJOB_BUSY);
 
     qCDebug(KSTARS_EKOS_SCHEDULER) << "evaluateJobs: After scheduling jobs with GreedyScheduler.";
     for (const auto &job : moduleState()->jobs())
