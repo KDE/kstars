@@ -72,15 +72,14 @@ void Node::connectServer()
 
     if (m_Name == "message" || m_Name == "Message")   // Log more details for message node
     {
-        qCDebug(KSTARS_EKOS) << "Node(" << m_Name << "): About to open websocket. Request URL:" << requestURL.toDisplayString() <<
-                                "Is valid:" << requestURL.isValid();
-        qCDebug(KSTARS_EKOS) << "Node(" << m_Name << "): Auth Token used:" << m_AuthResponse["token"].toString().left(
-                                 10) << "..."; // Log part of token
+        qCDebug(KSTARS_EKOS) << "Node(" << m_Name << "): About to open websocket. Is valid:" << requestURL.isValid();
     }
 
     m_WebSocket.open(requestURL);
 
-    qCInfo(KSTARS_EKOS) << "Connecting to " << m_Name << "Websocket server at" << requestURL.toDisplayString();
+    // Never log the query: it has the user's email and login token, and logs get shared.
+    qCInfo(KSTARS_EKOS) << "Connecting to " << m_Name << "Websocket server at" <<
+                        requestURL.toDisplayString(QUrl::RemoveQuery);
 }
 
 void Node::disconnectServer()
@@ -101,7 +100,6 @@ void Node::onConnected()
     //qCInfo(KSTARS_EKOS) << "Connected to" << m_Name << "Websocket server at" << m_URL.toDisplayString();
 
     m_isConnected = true;
-    m_ReconnectTries = 0;
     m_isConnectingOrDisconnecting = false; // Reset flag on successful connection
 
     connect(&m_WebSocket, &QWebSocket::textMessageReceived,  this, &Node::onTextReceived, Qt::UniqueConnection);

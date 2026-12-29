@@ -27,6 +27,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
+#if QT_VERSION >= QT_VERSION_CHECK(6, 4, 0)
+#include <QNetworkInformation>
+#endif
 #include <QNetworkReply>
 #include <QFormLayout>
 #include <QFile>
@@ -81,19 +84,21 @@ Client::Client(Ekos::Manager *manager) : QDialog(manager), m_Manager(manager)
     m_NodeManagers.append(std::move(onlineManager));
     m_NodeManagers.append(std::move(offlineManager));
     syncURLs();
+    watchNetwork();
 
     connect(selectServersB, &QPushButton::clicked, this, &Client::showSelectServersDialog);
     connect(connectB, &QPushButton::clicked, this, [this]()
     {
         if (m_isConnected) // If fully connected, then this button is "Disconnect"
         {
-            m_userRequestedDisconnect = true; // User is clicking "Disconnect"
             for (auto &oneManager : m_NodeManagers)
+            {
+                oneManager->cancelReconnect(); // The user doesn't want it back
                 oneManager->disconnectNodes();
+            }
         }
         else // Button is "Connect"
         {
-            m_userRequestedDisconnect = false; // User is clicking "Connect"
             // pi->startAnimation() will be handled by checkAndTriggerAuth if auth is attempted
             checkAndTriggerAuth(true); // Force re-authentication
         }
@@ -300,7 +305,54 @@ void Client::checkAndTriggerAuth(bool force)
 Client::~Client()
 {
     for (auto &oneManager : m_NodeManagers)
+    {
+        oneManager->cancelReconnect();
         oneManager->disconnectNodes();
+    }
+}
+
+void Client::watchNetwork()
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 4, 0)
+    // In a Flatpak this is the GLib backend, which asks the desktop portal.
+    if (!QNetworkInformation::loadBackendByFeatures(QNetworkInformation::Feature::Reachability))
+    {
+        qCInfo(KSTARS_EKOS) << "The system can't tell when the network is back. EkosLive connects again by time only.";
+        return;
+    }
+
+    auto *network = QNetworkInformation::instance();
+    // Right after loading, it may say disconnected until it hears from the system. Nothing but
+    // the pause after a failure depends on it, so that does no harm.
+    onReachabilityChanged(static_cast<int>(network->reachability()));
+    connect(network, &QNetworkInformation::reachabilityChanged, this, [this](QNetworkInformation::Reachability reachability)
+    {
+        onReachabilityChanged(static_cast<int>(reachability));
+    });
+#endif
+}
+
+void Client::onReachabilityChanged(int reachability)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 4, 0)
+    const int before = m_Reachability;
+    m_Reachability = reachability;
+    if (before == reachability)
+        return;
+
+    qCInfo(KSTARS_EKOS) << "Network is now" << static_cast<QNetworkInformation::Reachability>(reachability);
+    const bool down = reachability == static_cast<int>(QNetworkInformation::Reachability::Disconnected);
+    for (auto &oneManager : m_NodeManagers)
+    {
+        oneManager->setNetworkDown(down);
+        // Any improvement counts, not only online: the offline server may be on the local network,
+        // and a device with its own hotspot never says it is disconnected when it loses the internet.
+        if (!down && reachability > before)
+            oneManager->networkAvailable();
+    }
+#else
+    Q_UNUSED(reachability)
+#endif
 }
 
 void Client::processGlobalLogoutTrigger(const QUrl &url)
@@ -529,26 +581,8 @@ void Client::onDisconnected()
         selectServersB->setEnabled(true);
         Q_EMIT disconnected(); // Emit client disconnected signal
 
-        bool wasUserDisconnect = m_userRequestedDisconnect;
-
-        if (!wasUserDisconnect)
-        {
-            qCInfo(KSTARS_EKOS) <<
-            "Client::onDisconnected: Overall connection lost (unexpected). Attempting to re-authenticate all managers.";
-            checkAndTriggerAuth(); // Proactively attempt to re-establish the session
-        }
-        else
-        {
-            qCInfo(KSTARS_EKOS) << "Client::onDisconnected: User-initiated disconnect processed. Auto-reconnect skipped.";
-            m_userRequestedDisconnect = false; // Reset flag after processing user disconnect
-            // Ensure progress indicator is stopped if it was running due to a previous attempt
-            if (pi && pi->isAnimated())
-                pi->stopAnimation();
-        }
-
         // If we are transitioning to a fully disconnected state (no manager is connected or trying to connect), ensure PI is stopped.
-        // Note: checkAndTriggerAuth() will start PI if it initiates authentication.
-        // This check remains useful if checkAndTriggerAuth decides no auth is needed but we are still disconnected.
+        // Each manager connects again by itself, unless the user disconnected it.
         bool anyManagerStillActive = false;
         for (const auto &manager : m_NodeManagers)
         {
@@ -589,7 +623,15 @@ void Client::setConnected(bool enabled)
 {
     // Return if there is no change.
     if (enabled == m_isConnected)
+    {
+        // One server may still be trying to connect.
+        if (!enabled)
+        {
+            for (auto &oneManager : m_NodeManagers)
+                oneManager->cancelReconnect();
+        }
         return;
+    }
 
     connectB->click();
 }

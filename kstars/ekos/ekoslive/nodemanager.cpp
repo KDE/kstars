@@ -12,6 +12,8 @@
 #include "../../auxiliary/ksutils.h"
 #include "ekos_debug.h"
 
+#include <QHostAddress>
+#include <QRandomGenerator>
 #include <QWebSocket>
 #include <QDateTime>
 #include <QUrlQuery>
@@ -37,6 +39,15 @@ NodeManager::NodeManager(uint32_t mask)
 {
     m_NetworkManager = new QNetworkAccessManager(this);
     connect(m_NetworkManager, &QNetworkAccessManager::finished, this, &NodeManager::onResult);
+
+    m_RetryTimer.setSingleShot(true);
+    connect(&m_RetryTimer, &QTimer::timeout, this, &NodeManager::startAttempt);
+    m_AttemptTimer.setSingleShot(true);
+    connect(&m_AttemptTimer, &QTimer::timeout, this, [this]()
+    {
+        attemptFailed(QStringLiteral("no answer in time"));
+        Q_EMIT authenticationError(i18n("EkosLive server did not answer in time."));
+    });
 
     // Configure nodes
     if (mask & Message)
@@ -103,6 +114,9 @@ void NodeManager::setConnected()
                                    "successfully re-authenticated and connected all nodes.";
             setIsReauthenticating(false);
         }
+        m_RetryTimer.stop();
+        m_AttemptTimer.stop();
+        m_ConnectedSince.start();
         Q_EMIT connected();
     }
 }
@@ -119,7 +133,15 @@ void NodeManager::setDisconnected()
     // Only emit once all nodes are disconnected.
     if (isConnected() == false)
     {
+        if (m_ConnectedSince.isValid() && m_ConnectedSince.elapsed() >= m_Pauses.stable)
+            m_FailedTries = 0;
+        m_ConnectedSince.invalidate();
+
         Q_EMIT disconnected();
+
+        // While signing in, it is an old connection that closes: the new ones come after.
+        if (m_AuthReply.isNull())
+            attemptFailed(QStringLiteral("connection closed"));
     }
 }
 
@@ -156,7 +178,21 @@ void NodeManager::authenticate()
         return;
     }
 
+    m_KeepConnected = true;
+    m_FailedTries = 0;
+    startAttempt();
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+void NodeManager::startAttempt()
+{
+    m_RetryTimer.stop();
+    dropAuthReply();
     m_isReauthenticating = true; // Set the flag at the start of a new authentication attempt.
+    // Covers the login and the connections after it.
+    m_AttemptTimer.start(m_Pauses.attempt);
 
     QNetworkRequest request;
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
@@ -175,7 +211,7 @@ void NodeManager::authenticate()
 
     auto postData = QJsonDocument(json).toJson(QJsonDocument::Compact);
 
-    m_NetworkManager->post(request, postData);
+    m_AuthReply = m_NetworkManager->post(request, postData);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -223,51 +259,47 @@ void NodeManager::onResult(QNetworkReply *reply)
     if (reply->url().path() != QLatin1String("/api/authenticate"))
         return;
 
+    reply->deleteLater();
+    // Left over from an attempt that was dropped.
+    if (reply != m_AuthReply)
+        return;
+    m_AuthReply = nullptr;
+
     qCDebug(KSTARS_EKOS) << "NodeManager(" << m_ServiceURL.toDisplayString() << "): Entering onResult(). Reply error:" <<
                          reply->error() << "String:" << reply->errorString();
-    if (reply->error() != QNetworkReply::NoError)
+    const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    const bool rejected = httpStatus == 401 || httpStatus == 403;
+    if (reply->error() != QNetworkReply::NoError && !rejected)
     {
-        // If connection refused or server error, retry up to 3 times
-        if ((reply->error() == QNetworkReply::ConnectionRefusedError || reply->error() == QNetworkReply::UnknownServerError)
-                && m_ReconnectTries++ < RECONNECT_MAX_TRIES)
-        {
-            qCInfo(KSTARS_EKOS) << "NodeManager for" << m_ServiceURL.toDisplayString() << "failed to connect. Retrying in" <<
-                                RECONNECT_INTERVAL << "ms. Attempt" << m_ReconnectTries;
-            reply->deleteLater();
-            QTimer::singleShot(RECONNECT_INTERVAL, this, &NodeManager::retryAuthentication);
-            return;
-        }
-
-        m_ReconnectTries = 0;
-        // Reset flag on authentication error
-        setIsReauthenticating(false);
+        attemptFailed(reply->errorString());
         Q_EMIT authenticationError(i18n("Error authenticating with EkosLive server: %1", reply->errorString()));
-        reply->deleteLater();
         return;
     }
 
-    m_ReconnectTries = 0;
     QJsonParseError error;
     auto response = QJsonDocument::fromJson(reply->readAll(), &error);
 
-    if (error.error != QJsonParseError::NoError)
+    if (error.error != QJsonParseError::NoError && !rejected)
     {
-        // Reset flag on authentication error (parse error)
-        setIsReauthenticating(false);
+        // Not our server, such as the sign-in page of a public Wi-Fi.
+        attemptFailed(error.errorString());
         Q_EMIT authenticationError(i18n("Error parsing server response: %1", error.errorString()));
-        reply->deleteLater();
         return;
     }
 
     m_AuthResponse = response.object();
 
-    if (m_AuthResponse["success"].toBool() == false)
+    if (rejected || m_AuthResponse["success"].toBool() == false)
     {
-        // Reset flag on authentication error (server denied)
+        // The server denied the login. The same credentials would only be denied again, so wait
+        // for the user, or the App, to give new ones.
+        const QString message = m_AuthResponse["message"].toString();
+        qCWarning(KSTARS_EKOS) << "EkosLive server" << m_ServiceURL.toDisplayString() << "rejected the login:" << message
+                               << "Not trying again until the credentials change or the user connects.";
+        cancelReconnect();
         m_tokenExpiryTimestamp = 0; // Clear any old expiry on auth failure
-        setIsReauthenticating(false);
-        Q_EMIT authenticationError(m_AuthResponse["message"].toString());
-        reply->deleteLater();
+        Q_EMIT authenticationError(message.isEmpty() ? i18n("Error authenticating with EkosLive server: %1",
+                                   reply->errorString()) : message);
         return;
     }
 
@@ -299,19 +331,92 @@ void NodeManager::onResult(QNetworkReply *reply)
         node->setAuthResponse(m_AuthResponse);
         node->connectServer();
     }
-
-    reply->deleteLater();
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///
 ///////////////////////////////////////////////////////////////////////////////////////////
-void NodeManager::retryAuthentication()
+void NodeManager::cancelReconnect()
 {
-    // This is called by a timer after a failed connection attempt.
-    // Reset the re-authenticating flag to allow the new attempt to proceed.
+    m_KeepConnected = false;
+    m_FailedTries = 0;
+    m_RetryTimer.stop();
+    m_AttemptTimer.stop();
+    dropAuthReply();
     setIsReauthenticating(false);
-    authenticate();
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+void NodeManager::networkAvailable()
+{
+    m_NetworkDown = false;
+    // An attempt may be on its way right now. Should it fail, the next one comes soon.
+    m_FailedTries = 0;
+    if (m_RetryTimer.isActive())
+        m_RetryTimer.start(QRandomGenerator::global()->bounded(m_Pauses.networkBackMin, m_Pauses.networkBackMax + 1));
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+void NodeManager::attemptFailed(const QString &reason)
+{
+    m_AttemptTimer.stop();
+    dropAuthReply();
+    setIsReauthenticating(false);
+    scheduleReconnect(reason);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+void NodeManager::scheduleReconnect(const QString &reason)
+{
+    // Every node reports its own failure, but they share one retry.
+    if (!m_KeepConnected || m_RetryTimer.isActive())
+        return;
+
+    // Still tried now and then without a network, in case the system is wrong about that.
+    qint64 pause = m_Pauses.longest;
+    if (!m_NetworkDown || isLocalServer())
+        pause = qMin<qint64>(pause, static_cast<qint64>(m_Pauses.first) << qMin(m_FailedTries, 20));
+    // Between 80% and 120%, so that observatories don't all come at once after the server was down.
+    pause = pause * QRandomGenerator::global()->bounded(80, 121) / 100;
+
+    // One line when it starts, not one for each attempt.
+    if (m_FailedTries++ == 0)
+        qCInfo(KSTARS_EKOS) << "No connection to EkosLive server" << m_ServiceURL.toDisplayString() << ":" << reason
+                            << "Trying again with growing pauses, up to" << m_Pauses.longest / 60000 << "minutes.";
+    else
+        qCDebug(KSTARS_EKOS) << "No connection to EkosLive server" << m_ServiceURL.toDisplayString() << ":" << reason
+                             << "Failures:" << m_FailedTries << "Next attempt in ms:" << pause;
+
+    m_RetryTimer.start(static_cast<int>(pause));
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+void NodeManager::dropAuthReply()
+{
+    if (m_AuthReply.isNull())
+        return;
+
+    // Forget it first: abort() calls onResult() at once.
+    QNetworkReply *reply = m_AuthReply;
+    m_AuthReply = nullptr;
+    reply->abort();
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+bool NodeManager::isLocalServer() const
+{
+    const QString host = m_ServiceURL.host();
+    return host == QLatin1String("localhost") || QHostAddress(host).isLoopback();
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////

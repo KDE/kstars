@@ -107,13 +107,17 @@ class Client : public QDialog, public Ui::EkosLiveDialog
     private:
         // Reads device_secret / enrollment_token from disk into the respective NodeManagers.
         void loadTokensFromDisk();
+        // Asks the system to tell us when the network goes and comes back.
+        void watchNetwork();
+        void onReachabilityChanged(int reachability);
         // Emits onlineStatusChanged/offlineStatusChanged only when the cached values change.
         void emitStatusChanges();
 
         Ekos::Manager *m_Manager { nullptr };
         bool m_isConnected {false};
         bool m_isProcessingGlobalLogout {false};
-        bool m_userRequestedDisconnect {false};
+        // Last QNetworkInformation::Reachability the system told us, 0 if it can't tell.
+        int m_Reachability {0};
         // Last emitted per-server status, used to avoid duplicate status signals.
         bool m_lastOnlineConnected {false};
         bool m_lastOfflineConnected {false};

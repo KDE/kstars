@@ -76,7 +76,6 @@ class Node : public QObject
     private:
         QWebSocket m_WebSocket;
         QJsonObject m_AuthResponse;
-        uint16_t m_ReconnectTries {0};
         QUrl m_URL;
         QString m_Name;
         QString m_Path;
@@ -88,11 +87,5 @@ class Node : public QObject
 
         QMap<int, bool> m_Options;
 
-        // Retry every 5 seconds in case remote server is down
-        static const uint16_t RECONNECT_INTERVAL = 5000;
-        // Retry for 1 hour before giving up
-        static const uint16_t RECONNECT_MAX_TRIES = 720;
-        // Throttle interval
-        static const uint16_t THROTTLE_INTERVAL = 1000;
 };
 }
