@@ -86,12 +86,14 @@ class NodeManager : public QObject
 
         /**
          * @brief How long to wait before connecting again, in milliseconds. The pause starts at
-         * first and doubles with each failure, up to longest.
+         * first and doubles with each failure, up to longest or longestLocal.
          */
         struct ReconnectPauses
         {
             int first { 5 * 1000 };
             int longest { 15 * 60 * 1000 };
+            // The longest for a server on this machine: trying costs nothing there, and it is soon back.
+            int longestLocal { 30 * 1000 };
             // The network just came back: a pause between these two, so that not every
             // observatory behind one router signs in at the same moment.
             int networkBackMin { 2 * 1000 };

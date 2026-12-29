@@ -378,9 +378,11 @@ void NodeManager::scheduleReconnect(const QString &reason)
     if (!m_KeepConnected || m_RetryTimer.isActive())
         return;
 
+    const bool local = isLocalServer();
+    const int longest = local ? m_Pauses.longestLocal : m_Pauses.longest;
     // Still tried now and then without a network, in case the system is wrong about that.
-    qint64 pause = m_Pauses.longest;
-    if (!m_NetworkDown || isLocalServer())
+    qint64 pause = longest;
+    if (!m_NetworkDown || local)
         pause = qMin<qint64>(pause, static_cast<qint64>(m_Pauses.first) << qMin(m_FailedTries, 20));
     // Between 80% and 120%, so that observatories don't all come at once after the server was down.
     pause = pause * QRandomGenerator::global()->bounded(80, 121) / 100;
@@ -388,7 +390,7 @@ void NodeManager::scheduleReconnect(const QString &reason)
     // One line when it starts, not one for each attempt.
     if (m_FailedTries++ == 0)
         qCInfo(KSTARS_EKOS) << "No connection to EkosLive server" << m_ServiceURL.toDisplayString() << ":" << reason
-                            << "Trying again with growing pauses, up to" << m_Pauses.longest / 60000 << "minutes.";
+                            << "Trying again with growing pauses, up to" << longest / 1000 << "seconds.";
     else
         qCDebug(KSTARS_EKOS) << "No connection to EkosLive server" << m_ServiceURL.toDisplayString() << ":" << reason
                              << "Failures:" << m_FailedTries << "Next attempt in ms:" << pause;

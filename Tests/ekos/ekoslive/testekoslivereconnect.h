@@ -33,5 +33,6 @@ class TestEkosLiveReconnect : public QObject
         void testNetworkBackStartsNothingUnwanted();
         void testRareWithoutNetwork();
         void testLocalServerIgnoresNetwork();
+        void testLocalServerTriedOften();
         void testNoTokenInLog();
 };

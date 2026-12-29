@@ -33,6 +33,7 @@ NodeManager::ReconnectPauses shortPauses()
     NodeManager::ReconnectPauses pauses;
     pauses.first = 50;
     pauses.longest = 200;
+    pauses.longestLocal = 200;
     pauses.networkBackMin = 10;
     pauses.networkBackMax = 30;
     pauses.stable = 60000;
@@ -226,7 +227,7 @@ void TestEkosLiveReconnect::testPausesGrow()
     NodeManager manager(NodeManager::Message | NodeManager::Media);
     auto pauses = shortPauses();
     pauses.first = 100;
-    pauses.longest = 100000;
+    pauses.longestLocal = 100000;
     manager.setReconnectPauses(pauses);
     server.serve(manager);
 
@@ -311,7 +312,7 @@ void TestEkosLiveReconnect::testNetworkBackEndsLongPause()
     server.answer = FakeEkosLive::HangUp;
     NodeManager manager(NodeManager::Message | NodeManager::Media);
     auto pauses = shortPauses();
-    pauses.first = pauses.longest = 600000;
+    pauses.first = pauses.longestLocal = 600000;
     manager.setReconnectPauses(pauses);
     server.serve(manager);
 
@@ -389,6 +390,23 @@ void TestEkosLiveReconnect::testLocalServerIgnoresNetwork()
     QTRY_VERIFY(server.logins >= 2);
     server.answer = FakeEkosLive::Accept;
     QTRY_VERIFY(manager.isConnected());
+}
+
+void TestEkosLiveReconnect::testLocalServerTriedOften()
+{
+    FakeEkosLive server;
+    server.answer = FakeEkosLive::HangUp;
+    NodeManager manager(NodeManager::Message | NodeManager::Media);
+    auto pauses = shortPauses();
+    pauses.longest = 600000;
+    pauses.longestLocal = 100;
+    manager.setReconnectPauses(pauses);
+    server.serve(manager);
+
+    // Pauses of 50, 100, 100... give or take 20%. Growing on, the 7th attempt would start after 2520 ms at the earliest.
+    manager.authenticate();
+    QTest::qWait(2000);
+    QVERIFY2(server.logins >= 10, qPrintable(QString::number(server.logins)));
 }
 
 void TestEkosLiveReconnect::testNoTokenInLog()
