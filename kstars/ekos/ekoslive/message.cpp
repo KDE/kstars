@@ -3491,6 +3491,10 @@ void Message::invokeMethod(QObject *context, const QJsonObject &payload)
     {
         QJsonArray args = payload["args"].toArray();
 
+        // Each generic argument points at its value in typesList, so the list must not grow into
+        // new memory while it is filled: the arguments before would point at freed memory.
+        typesList.reserve(args.size());
+
         for (auto oneArg : args)
         {
             auto argObject = oneArg.toObject();
