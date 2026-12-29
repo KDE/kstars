@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars-gu\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 02:45+0000\n"
+"POT-Creation-Date: 2026-12-29 02:28+0000\n"
 "PO-Revision-Date: 2009-07-10 16:23+0530\n"
 "Last-Translator: Kartik Mistry <kartik.mistry@gmail.com>\n"
 "Language-Team: Gujarati <kde-i18n-doc@kde.org>\n"
@@ -187,9 +187,8 @@ msgid "Visible Satellites"
 msgstr "નેશવિલે"
 
 #: auxiliary/colorscheme.cpp:60 data/qml/whatisinteresting/wiview.qml:243
-#: data/qml/whatisinteresting/wiview.qml:255 dialogs/finddialog.cpp:48
-#: dialogs/skyobjectsearchadapter.cpp:107 kstarsactions.cpp:1151
-#: kstarslite/dialogs/finddialoglite.cpp:37
+#: data/qml/whatisinteresting/wiview.qml:255 dialogs/finddialog.cpp:55
+#: kstarsactions.cpp:1151 kstarslite/dialogs/finddialoglite.cpp:37
 #: kstarslite/qml/modules/TopMenu.qml:178
 #, fuzzy, kde-format, kde-kuit-format
 #| msgctxt "City name (optional, probably does not need a translation)"
@@ -204,11 +203,12 @@ msgstr "નેશવિલે"
 msgid "Satellites Labels"
 msgstr "નેશવિલે"
 
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: auxiliary/colorscheme.cpp:62 data/qml/whatisinteresting/wiview.qml:528
-#: data/qml/whatisinteresting/wiview.qml:540 dialogs/finddialog.cpp:47
-#: dialogs/skyobjectsearchadapter.cpp:106 kstarsactions.cpp:1154
-#: kstarslite/dialogs/finddialoglite.cpp:36
-#: kstarslite/qml/modules/TopMenu.qml:169
+#: data/qml/whatisinteresting/wiview.qml:540 dialogs/finddialog.cpp:54
+#: kstarsactions.cpp:1154 kstarslite/dialogs/finddialoglite.cpp:36
+#: kstarslite/qml/modules/TopMenu.qml:169 tools/obslistwizard.cpp:420
+#: tools/obslistwizard.cpp:518 tools/obslistwizard.ui:185
 #, fuzzy, kde-format, kde-kuit-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Superior"
@@ -218,11 +218,10 @@ msgstr "સુપિરીઅર"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowAsteroids)
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: auxiliary/colorscheme.cpp:63 data/qml/whatisinteresting/wiview.qml:360
-#: data/qml/whatisinteresting/wiview.qml:372 dialogs/finddialog.cpp:45
-#: dialogs/skyobjectsearchadapter.cpp:104
+#: data/qml/whatisinteresting/wiview.qml:372 dialogs/finddialog.cpp:52
 #: kstarslite/dialogs/finddialoglite.cpp:34 options/opssolarsystem.ui:364
-#: tools/conjunctions.cpp:104 tools/obslistwizard.cpp:285
-#: tools/obslistwizard.cpp:412 tools/obslistwizard.cpp:537
+#: tools/conjunctions.cpp:104 tools/obslistwizard.cpp:291
+#: tools/obslistwizard.cpp:418 tools/obslistwizard.cpp:512
 #: tools/obslistwizard.ui:120 tools/wutdialog.cpp:103
 #, kde-format, kde-kuit-format
 msgid "Asteroids"
@@ -547,10 +546,10 @@ msgid "Question"
 msgstr "ક્યુબેક"
 
 #. i18n: ectx: property (text), widget (QRadioButton, webManagerYesR)
-#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:441
-#: dialogs/detaildialog.cpp:499 ekos/profilewizard.ui:560
+#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:438
+#: dialogs/detaildialog.cpp:496 ekos/profilewizard.ui:560
 #: kstarslite/qml/modules/tutorial/TutorialExitPopup.qml:39
-#: printing/detailstable.cpp:373 printing/detailstable.cpp:411
+#: printing/detailstable.cpp:370 printing/detailstable.cpp:408
 #, fuzzy, kde-format, kde-kuit-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Menongue"
@@ -558,15 +557,15 @@ msgid "Yes"
 msgstr "મેનોન્ગુએ"
 
 #. i18n: ectx: property (text), widget (QRadioButton, webManagerNoR)
-#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:443
-#: dialogs/detaildialog.cpp:501 ekos/profilewizard.ui:567
-#: printing/detailstable.cpp:373 printing/detailstable.cpp:411
+#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:440
+#: dialogs/detaildialog.cpp:498 ekos/profilewizard.ui:567
+#: printing/detailstable.cpp:370 printing/detailstable.cpp:408
 #, fuzzy, kde-format
 #| msgid "Now"
 msgid "No"
 msgstr "હવે"
 
-#: auxiliary/ksmessagebox.h:37 dialogs/catalogcsvimport.cpp:120
+#: auxiliary/ksmessagebox.h:37 dialogs/catalogcsvimport.cpp:124
 #: dialogs/catalogdetails.cpp:83 dialogs/catalogdetails.cpp:136
 #: dialogs/catalogdetails.cpp:151 dialogs/catalogdetails.cpp:170
 #: dialogs/catalogdetails.cpp:194 dialogs/catalogdetails.cpp:200
@@ -860,14 +859,14 @@ msgid "Startup Wizard"
 msgstr "સાયફર વિઝાર્ડ"
 
 #: auxiliary/kswizard.cpp:76 printing/printingwizard.cpp:413
-#: tools/obslistwizard.cpp:37
+#: tools/obslistwizard.cpp:67
 #, fuzzy, kde-format
 #| msgid "&Next"
 msgid "&Next >"
 msgstr "આગળ (&N)"
 
 #: auxiliary/kswizard.cpp:78 printing/printingwizard.cpp:416
-#: tools/obslistwizard.cpp:39
+#: tools/obslistwizard.cpp:69
 #, fuzzy, kde-format
 #| msgid "&Back"
 msgid "< &Back"
@@ -1128,20 +1127,20 @@ msgstr "સિસ્ટમ લૉગ દર્શક"
 #: auxiliary/xplanetimageviewer.cpp:204
 #: data/qml/whatisinteresting/wiview.qml:146
 #: data/qml/whatisinteresting/wiview.qml:158 dialogs/detaildialog.cpp:212
-#: dialogs/detaildialog.cpp:270 dialogs/detaildialog.cpp:1124
+#: dialogs/detaildialog.cpp:270 dialogs/detaildialog.cpp:1121
 #: indi/indimount.cpp:835 indi/indimount.cpp:850 options/opssolarsystem.ui:158
-#: printing/detailstable.cpp:140 printing/detailstable.cpp:187
+#: printing/detailstable.cpp:141 printing/detailstable.cpp:188
 #: printing/pwizobjectselection.cpp:119
 #: skycomponents/planetmoonscomponent.cpp:59
 #: skycomponents/skymapcomposite.cpp:598 skyglpainter.cpp:289
 #: skymapdrawabstract.cpp:451 skyobjects/ksplanet.cpp:179
 #: skyobjects/ksplanetbase.cpp:270 skyobjects/kssun.cpp:17
 #: skyobjects/satellite.cpp:1473 skyobjects/skyobject.cpp:287
-#: skyobjects/skypoint.cpp:436 skyqpainter.cpp:524 skyqpainter.cpp:548
-#: skyqpainter.cpp:550 tools/conjunctions.cpp:58 tools/conjunctions.cpp:300
+#: skyobjects/skypoint.cpp:436 skyqpainter.cpp:525 skyqpainter.cpp:549
+#: skyqpainter.cpp:551 tools/conjunctions.cpp:58 tools/conjunctions.cpp:300
 #: tools/imagingplanner.cpp:1544 tools/jmoontool.cpp:106
-#: tools/modcalcdaylength.ui:109 tools/modcalcplanets.cpp:266
-#: tools/modcalcplanets.cpp:392 tools/modcalcplanets.ui:190
+#: tools/modcalcdaylength.ui:109 tools/modcalcplanets.cpp:268
+#: tools/modcalcplanets.cpp:394 tools/modcalcplanets.ui:190
 #: tools/modcalcplanets.ui:614 tools/pvplotwidget.cpp:95
 #: tools/whatsinteresting/modelmanager.cpp:197
 #: tools/whatsinteresting/wiview.cpp:612 tools/wutdialog.cpp:129
@@ -1159,8 +1158,8 @@ msgstr "સૂર્ય"
 #: skymapdrawabstract.cpp:453 skyobjects/ksplanet.cpp:124
 #: skyobjects/ksplanet.cpp:159 skyobjects/ksplanet.cpp:363
 #: skyobjects/ksplanet.cpp:405 skyobjects/ksplanetbase.cpp:146
-#: skyqpainter.cpp:534 tools/conjunctions.cpp:50 tools/ksconjunct.cpp:71
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.ui:145
+#: skyqpainter.cpp:535 tools/conjunctions.cpp:50 tools/ksconjunct.cpp:71
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.ui:145
 #: tools/modcalcplanets.ui:564 tools/pvplotwidget.cpp:103
 #: tools/skycalendar.ui:34
 #, kde-format, kde-kuit-format
@@ -1176,7 +1175,7 @@ msgstr "બુધ"
 #: skyobjects/ksplanet.cpp:127 skyobjects/ksplanet.cpp:161
 #: skyobjects/ksplanet.cpp:369 skyobjects/ksplanet.cpp:409
 #: skyobjects/ksplanetbase.cpp:146 tools/conjunctions.cpp:51
-#: tools/ksconjunct.cpp:71 tools/ksconjunct.cpp:72 tools/modcalcplanets.cpp:264
+#: tools/ksconjunct.cpp:71 tools/ksconjunct.cpp:72 tools/modcalcplanets.cpp:266
 #: tools/modcalcplanets.ui:150 tools/modcalcplanets.ui:569
 #: tools/pvplotwidget.cpp:112 tools/skycalendar.ui:41
 #, kde-format
@@ -1188,8 +1187,8 @@ msgstr "શુક્ર"
 #: auxiliary/xplanetimageviewer.cpp:206
 #: skycomponents/solarsystemcomposite.cpp:26 skyobjects/ksplanet.cpp:173
 #: skyobjects/ksplanet.cpp:413 skyobjects/ksplanetbase.cpp:209
-#: tools/approachsolver.cpp:14 tools/modcalcplanets.cpp:67
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.cpp:384
+#: tools/approachsolver.cpp:14 tools/modcalcplanets.cpp:69
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.cpp:386
 #: tools/modcalcplanets.ui:155 tools/modcalcplanets.ui:574
 #: tools/planetviewer.cpp:78 tools/pvplotwidget.cpp:121
 #: widgets/moonphasecalendarwidget.cpp:321
@@ -1206,20 +1205,20 @@ msgstr "પૃથ્વી"
 #: data/qml/whatisinteresting/wiview.qml:190 dialogs/detaildialog.cpp:216
 #: dialogs/detaildialog.cpp:232 dialogs/detaildialog.cpp:255
 #: dialogs/detaildialog.cpp:270 ekos/scheduler/schedulerjob.cpp:124
-#: options/opssolarsystem.ui:220 printing/detailstable.cpp:145
-#: printing/detailstable.cpp:163 printing/detailstable.cpp:174
-#: printing/detailstable.cpp:187 printing/pwizobjectselection.cpp:124
+#: options/opssolarsystem.ui:220 printing/detailstable.cpp:146
+#: printing/detailstable.cpp:164 printing/detailstable.cpp:175
+#: printing/detailstable.cpp:188 printing/pwizobjectselection.cpp:124
 #: skycomponents/skymapcomposite.cpp:604 skymapdrawabstract.cpp:457
 #: skyobjects/ksmoon.cpp:64 skyobjects/ksplanet.cpp:177
 #: skyobjects/ksplanetbase.cpp:204 skyobjects/ksplanetbase.cpp:270
 #: skyobjects/skyobject.cpp:287 skyobjects/skyobject.cpp:367
-#: skyobjects/skyobject.cpp:417 skyqpainter.cpp:525 skyqpainter.cpp:548
-#: skyqpainter.cpp:551 skyqpainter.cpp:573 tools/conjunctions.cpp:59
+#: skyobjects/skyobject.cpp:417 skyqpainter.cpp:526 skyqpainter.cpp:549
+#: skyqpainter.cpp:552 skyqpainter.cpp:574 tools/conjunctions.cpp:59
 #: tools/eclipsetool.cpp:29 tools/eclipsetool/lunareclipsehandler.h:68
 #: tools/imagingplanner.cpp:87 tools/imagingplanner.cpp:1519
 #: tools/imagingplanner.cpp:3066 tools/ksconjunct.cpp:75
-#: tools/modcalcdaylength.ui:453 tools/modcalcplanets.cpp:266
-#: tools/modcalcplanets.cpp:396 tools/modcalcplanets.ui:185
+#: tools/modcalcdaylength.ui:453 tools/modcalcplanets.cpp:268
+#: tools/modcalcplanets.cpp:398 tools/modcalcplanets.ui:185
 #: tools/modcalcplanets.ui:609 tools/whatsinteresting/wiview.cpp:612
 #: tools/wutdialog.cpp:197
 #, kde-format, kde-kuit-format
@@ -1238,8 +1237,8 @@ msgstr "ચંદ્ર"
 #: skymapdrawabstract.cpp:459 skyobjects/ksplanet.cpp:130
 #: skyobjects/ksplanet.cpp:163 skyobjects/ksplanet.cpp:373
 #: skyobjects/ksplanet.cpp:417 skyobjects/ksplanetbase.cpp:146
-#: skyqpainter.cpp:530 tools/conjunctions.cpp:52 tools/ksconjunct.cpp:68
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.ui:160
+#: skyqpainter.cpp:531 tools/conjunctions.cpp:52 tools/ksconjunct.cpp:68
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.ui:160
 #: tools/modcalcplanets.ui:579 tools/pvplotwidget.cpp:130
 #: tools/skycalendar.ui:48
 #, kde-format, kde-kuit-format
@@ -1266,8 +1265,8 @@ msgstr ""
 #: skymapdrawabstract.cpp:461 skyobjects/ksplanet.cpp:133
 #: skyobjects/ksplanet.cpp:165 skyobjects/ksplanet.cpp:377
 #: skyobjects/ksplanet.cpp:421 skyobjects/ksplanetbase.cpp:146
-#: skyqpainter.cpp:534 tools/conjunctions.cpp:53 tools/jmoontool.cpp:107
-#: tools/ksconjunct.cpp:64 tools/modcalcplanets.cpp:264
+#: skyqpainter.cpp:535 tools/conjunctions.cpp:53 tools/jmoontool.cpp:107
+#: tools/ksconjunct.cpp:64 tools/modcalcplanets.cpp:266
 #: tools/modcalcplanets.ui:165 tools/modcalcplanets.ui:584
 #: tools/pvplotwidget.cpp:139 tools/skycalendar.ui:55
 #, kde-format, kde-kuit-format
@@ -1312,9 +1311,9 @@ msgstr "યુરોપા"
 #: skymapdrawabstract.cpp:463 skyobjects/ksplanet.cpp:136
 #: skyobjects/ksplanet.cpp:167 skyobjects/ksplanet.cpp:381
 #: skyobjects/ksplanet.cpp:425 skyobjects/ksplanetbase.cpp:147
-#: skyobjects/ksplanetbase.cpp:276 skyqpainter.cpp:535
+#: skyobjects/ksplanetbase.cpp:276 skyqpainter.cpp:536
 #: tools/conjunctions.cpp:54 tools/ksconjunct.cpp:64 tools/ksconjunct.cpp:65
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.ui:170
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.ui:170
 #: tools/modcalcplanets.ui:589 tools/pvplotwidget.cpp:148
 #: tools/skycalendar.ui:62
 #, kde-format, kde-kuit-format
@@ -1385,7 +1384,7 @@ msgstr "ફિનિક્સ"
 #: skyobjects/ksplanet.cpp:139 skyobjects/ksplanet.cpp:169
 #: skyobjects/ksplanet.cpp:391 skyobjects/ksplanet.cpp:429
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:55
-#: tools/ksconjunct.cpp:60 tools/ksconjunct.cpp:61 tools/modcalcplanets.cpp:265
+#: tools/ksconjunct.cpp:60 tools/ksconjunct.cpp:61 tools/modcalcplanets.cpp:267
 #: tools/modcalcplanets.ui:175 tools/modcalcplanets.ui:594
 #: tools/skycalendar.ui:76
 #, kde-format
@@ -1434,7 +1433,7 @@ msgstr "બર્લિન"
 #: skyobjects/ksplanet.cpp:142 skyobjects/ksplanet.cpp:171
 #: skyobjects/ksplanet.cpp:395 skyobjects/ksplanet.cpp:433
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:56
-#: tools/ksconjunct.cpp:60 tools/modcalcplanets.cpp:265
+#: tools/ksconjunct.cpp:60 tools/modcalcplanets.cpp:267
 #: tools/modcalcplanets.ui:180 tools/modcalcplanets.ui:599
 #: tools/pvplotwidget.cpp:166 tools/skycalendar.ui:69
 #, kde-format
@@ -1733,140 +1732,147 @@ msgstr "ગૌણ ક્રમ"
 msgid "Saving of the image to %1 failed."
 msgstr "ચિત્ર %1 લાવવામાં નિષ્ફળતા મળી હતી."
 
-#: catalogsdb/catalogsdb.cpp:325
+#: catalogsdb/catalogsdb.cpp:329
 #, kde-format
 msgid "Catalog with that ID already exists."
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:619 catalogsdb/catalogsdb.cpp:756
+#: catalogsdb/catalogsdb.cpp:650 catalogsdb/catalogsdb.cpp:787
 #, fuzzy, kde-format
 msgid "Catalog could not be found."
 msgstr "ફાઇલ '%1' ખોલી શકાતી નથી: %2"
 
-#: catalogsdb/catalogsdb.cpp:709 catalogsdb/catalogsdb.cpp:1065
+#: catalogsdb/catalogsdb.cpp:740 catalogsdb/catalogsdb.cpp:1103
 #, fuzzy, kde-format
 msgid "Catalog with id=%1 not found."
 msgstr "ઈથરનેટ કાર્ડ મળ્યું નહી"
 
-#: catalogsdb/catalogsdb.cpp:712 catalogsdb/catalogsdb.cpp:1068
+#: catalogsdb/catalogsdb.cpp:743 catalogsdb/catalogsdb.cpp:1106
 #, fuzzy, kde-format
 msgid "Catalog is immutable!"
 msgstr "ડોમેઇન નામ:"
 
-#: catalogsdb/catalogsdb.cpp:728 catalogsdb/catalogsdb.cpp:1084
+#: catalogsdb/catalogsdb.cpp:759 catalogsdb/catalogsdb.cpp:1122
 #, fuzzy, kde-format
 msgid "The object is already in the catalog!"
 msgstr "રંગ પધ્ધતિ માટે નામ દાખલ કરો (&E):"
 
-#: catalogsdb/catalogsdb.cpp:730 catalogsdb/catalogsdb.cpp:1086
+#: catalogsdb/catalogsdb.cpp:761 catalogsdb/catalogsdb.cpp:1124
 #, fuzzy, kde-format
 #| msgid "Could not open file %1"
 msgid "Could not insert object! %1"
 msgstr "ફાઇલ %1 ખોલી શકાતી નથી"
 
-#: catalogsdb/catalogsdb.cpp:760
+#: catalogsdb/catalogsdb.cpp:791
 #, kde-format
 msgid "Output file is not writable."
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:768
+#: catalogsdb/catalogsdb.cpp:799
 #, fuzzy, kde-format
 #| msgid "Could not open file %1"
 msgid "Could not attach output file.<br>%1"
 msgstr "ફાઇલ %1 ખોલી શકાતી નથી"
 
-#: catalogsdb/catalogsdb.cpp:779
+#: catalogsdb/catalogsdb.cpp:810
 #, kde-format
 msgid "Could not copy catalog to output file.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:783
+#: catalogsdb/catalogsdb.cpp:814
 #, kde-format
 msgid "Could not create catalog registry in output file.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:795
+#: catalogsdb/catalogsdb.cpp:826
 #, kde-format
 msgid "Could not insert catalog into registry in output file.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:801
+#: catalogsdb/catalogsdb.cpp:832
 #, kde-format
 msgid "Could not insert set exported database version.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:808
+#: catalogsdb/catalogsdb.cpp:839
 #, kde-format
 msgid "Could not insert set exported database application id.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:824
+#: catalogsdb/catalogsdb.cpp:855
 #, kde-format
 msgid "Catalog file is not readable."
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:833
+#: catalogsdb/catalogsdb.cpp:864
 #, fuzzy, kde-format
 #| msgid "Could not open file %1"
 msgid "Could not attach input file.<br>%1"
 msgstr "ફાઇલ %1 ખોલી શકાતી નથી"
 
-#: catalogsdb/catalogsdb.cpp:844
+#: catalogsdb/catalogsdb.cpp:875
 #, fuzzy, kde-format
 #| msgid "Invalid file"
 msgid "Invalid catalog file."
 msgstr "અયોગ્ય ફાઇલ"
 
-#: catalogsdb/catalogsdb.cpp:851
+#: catalogsdb/catalogsdb.cpp:882
 #, fuzzy, kde-format
 #| msgid "Could not open file: %1"
 msgid "Could not migrate old catalog format.<br>%1"
 msgstr "ફાઇલ ખોલી શકાતી નથી: %1"
 
-#: catalogsdb/catalogsdb.cpp:857
+#: catalogsdb/catalogsdb.cpp:888
 #, kde-format
 msgid "Could read the catalog id.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:867
+#: catalogsdb/catalogsdb.cpp:898
 #, kde-format
 msgid "Catalog already exists in the database!"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:884 dialogs/catalogsdbui.cpp:213
+#: catalogsdb/catalogsdb.cpp:915 dialogs/catalogsdbui.cpp:213
 #, kde-format
 msgid "Could not import the catalog.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:889
+#: catalogsdb/catalogsdb.cpp:920
 #, kde-format
 msgid "Could not refresh the master catalog.<br>"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:898
+#: catalogsdb/catalogsdb.cpp:929
 #, kde-format
 msgid "Removing the user catalog is not allowed."
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:918
+#: catalogsdb/catalogsdb.cpp:949
 #, kde-format
 msgid "Could not remove the catalog from the registry.<br>%1"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:932
+#: catalogsdb/catalogsdb.cpp:963
 #, kde-format
 msgid "Both catalogs have to exist!"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:935
+#: catalogsdb/catalogsdb.cpp:966
 #, kde-format
 msgid "Destination catalog has to be mutable!"
 msgstr ""
 
-#: catalogsdb/catalogsdb.cpp:951
+#: catalogsdb/catalogsdb.cpp:982
 #, kde-format
 msgid "Cannot update nonexisting catalog."
 msgstr ""
+
+#: catalogsdb/catalogsdb.cpp:1019
+#, fuzzy, kde-format
+#| msgid "%1 and %2"
+msgctxt "integrated flux value"
+msgid "%1 %2"
+msgstr "%1 અને %2"
 
 #. i18n: ectx: Menu (file)
 #: data/fitsviewerui.rc:5 data/kstarsui.rc:5
@@ -2095,7 +2101,7 @@ msgstr "સાક્રામેન્ટો"
 #: ekos/mount/mounttargetwidget.ui:114
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:171
 #: indi/collimationOptions.ui:427 oal/equipmentwriter.ui:198
-#: oal/equipmentwriter.ui:977 oal/execute.ui:146 printing/detailstable.cpp:319
+#: oal/equipmentwriter.ui:977 oal/execute.ui:146 printing/detailstable.cpp:316
 #, kde-format, kde-kuit-format
 msgid "Type:"
 msgstr "પ્રકાર:"
@@ -2188,19 +2194,17 @@ msgstr "ગ્રહો"
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: data/qml/whatisinteresting/wiview.qml:276
 #: data/qml/whatisinteresting/wiview.qml:288 dialogs/finddialog.cpp:37
-#: dialogs/skyobjectsearchadapter.cpp:96
 #: kstarslite/dialogs/finddialoglite.cpp:26
 #: kstarslite/qml/modules/TopMenu.qml:141 skyobjects/skyobject.cpp:433
-#: tools/conjunctions.cpp:100 tools/obslistwizard.cpp:406
-#: tools/obslistwizard.cpp:450 tools/obslistwizard.ui:105
+#: tools/conjunctions.cpp:100 tools/obslistwizard.cpp:412
+#: tools/obslistwizard.cpp:453 tools/obslistwizard.ui:105
 #: tools/wutdialog.cpp:101
 #, kde-format, kde-kuit-format
 msgid "Stars"
 msgstr "તારાઓ"
 
 #: data/qml/whatisinteresting/wiview.qml:307
-#: data/qml/whatisinteresting/wiview.qml:319 dialogs/finddialog.cpp:46
-#: dialogs/skyobjectsearchadapter.cpp:105
+#: data/qml/whatisinteresting/wiview.qml:319 dialogs/finddialog.cpp:53
 #: kstarslite/dialogs/finddialoglite.cpp:35 tools/wutdialog.cpp:102
 #, fuzzy, kde-format, kde-kuit-format
 msgid "Constellations"
@@ -2214,11 +2218,10 @@ msgstr "વસ્તુ નામ"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowComets)
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: data/qml/whatisinteresting/wiview.qml:393
-#: data/qml/whatisinteresting/wiview.qml:405 dialogs/finddialog.cpp:44
-#: dialogs/skyobjectsearchadapter.cpp:103
+#: data/qml/whatisinteresting/wiview.qml:405 dialogs/finddialog.cpp:51
 #: kstarslite/dialogs/finddialoglite.cpp:33 options/opssolarsystem.ui:380
-#: tools/conjunctions.cpp:103 tools/obslistwizard.cpp:284
-#: tools/obslistwizard.cpp:410 tools/obslistwizard.cpp:531
+#: tools/conjunctions.cpp:103 tools/obslistwizard.cpp:290
+#: tools/obslistwizard.cpp:416 tools/obslistwizard.cpp:506
 #: tools/obslistwizard.ui:115 tools/wutdialog.cpp:103
 #, kde-format, kde-kuit-format
 msgid "Comets"
@@ -2226,12 +2229,9 @@ msgstr "ધૂમકેતુઓ"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: data/qml/whatisinteresting/wiview.qml:426
-#: data/qml/whatisinteresting/wiview.qml:441 dialogs/finddialog.cpp:43
-#: dialogs/skyobjectsearchadapter.cpp:102
+#: data/qml/whatisinteresting/wiview.qml:441 dialogs/finddialog.cpp:44
 #: kstarslite/dialogs/finddialoglite.cpp:32 tools/conjunctions.cpp:109
-#: tools/obslistwizard.cpp:277 tools/obslistwizard.cpp:414
-#: tools/obslistwizard.cpp:483 tools/obslistwizard.cpp:518
-#: tools/obslistwizard.ui:145 tools/wutdialog.cpp:102
+#: tools/obslistwizard.ui:150 tools/wutdialog.cpp:102
 #, kde-format, kde-kuit-format
 msgid "Galaxies"
 msgstr ""
@@ -2578,27 +2578,33 @@ msgstr ""
 msgid "Flux:"
 msgstr ""
 
+#. i18n: ectx: property (suffix), widget (QDoubleSpinBox, flux)
+#: dialogs/addcatalogobject.ui:209
+#, kde-format
+msgid " Jy"
+msgstr ""
+
 #. i18n: ectx: property (text), widget (QLabel, label_10)
-#: dialogs/addcatalogobject.ui:212
+#: dialogs/addcatalogobject.ui:222
 #, fuzzy, kde-format
 msgid "Position angle (°):"
 msgstr "સહીની જગ્યા:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: dialogs/addcatalogobject.ui:229
+#: dialogs/addcatalogobject.ui:239
 #, fuzzy, kde-format
 #| msgid "by Name:"
 msgid "Long name:"
 msgstr "નામ વડે:"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, long_name)
-#: dialogs/addcatalogobject.ui:236
+#: dialogs/addcatalogobject.ui:246
 #, kde-format
 msgid "e.g. Hoag's Object"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, guessFromTextButton)
-#: dialogs/addcatalogobject.ui:251
+#: dialogs/addcatalogobject.ui:261
 #, kde-format
 msgid ""
 "This feature allows you to copy-paste a piece of text from e.g. a website or "
@@ -2606,7 +2612,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, guessFromTextButton)
-#: dialogs/addcatalogobject.ui:254
+#: dialogs/addcatalogobject.ui:264
 #, kde-format
 msgid "Guess from &Text"
 msgstr ""
@@ -2820,7 +2826,7 @@ msgstr "વર્ણન:"
 
 #. i18n: ectx: property (text), widget (QLabel, URLLabel)
 #: dialogs/addlinkdialog.ui:73 dialogs/detaildialog.cpp:334
-#: dialogs/detaildialog.cpp:896
+#: dialogs/detaildialog.cpp:893
 #, kde-format
 msgid "URL:"
 msgstr "URL:"
@@ -2932,18 +2938,18 @@ msgstr "ફાઇલ (&F)"
 msgid "Any File"
 msgstr "ફાઈલ ખોલવામાં ક્ષતિ"
 
-#: dialogs/catalogcsvimport.cpp:121
+#: dialogs/catalogcsvimport.cpp:125
 #, fuzzy, kde-format
 msgid "Could not open the csv file.<br>It does not exist."
 msgstr "લખવા માટે <filename>%1</filename> ફાઇલ ખોલી શકાતી નથી."
 
-#: dialogs/catalogcsvimport.cpp:172 widgets/draglistbox.cpp:71
+#: dialogs/catalogcsvimport.cpp:177 widgets/draglistbox.cpp:71
 #: widgets/draglistbox.cpp:88
 #, kde-format
 msgid "Ignore"
 msgstr "અવગણો"
 
-#: dialogs/catalogcsvimport.cpp:183
+#: dialogs/catalogcsvimport.cpp:188
 #, fuzzy, kde-format
 #| msgid "Object"
 msgid "%1 Object"
@@ -2951,14 +2957,14 @@ msgid_plural "%1 Objects"
 msgstr[0] "વસ્તુ"
 msgstr[1] "વસ્તુ"
 
-#: dialogs/catalogcsvimport.cpp:189
+#: dialogs/catalogcsvimport.cpp:194
 #, kde-format
 msgid "Text"
 msgstr "લખાણ"
 
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
 #. i18n: ectx: property (text), widget (QTreeWidget, OptionsList)
-#: dialogs/catalogcsvimport.cpp:189 dialogs/catalogobjectlistmodel.cpp:65
+#: dialogs/catalogcsvimport.cpp:194 dialogs/catalogobjectlistmodel.cpp:68
 #: ekos/capture/camera.ui:2318 tools/imagingplanner.cpp:86
 #: tools/observinglist.cpp:96 tools/observinglist.cpp:100
 #: tools/optionstreeview.ui:33
@@ -2966,7 +2972,7 @@ msgstr "લખાણ"
 msgid "Type"
 msgstr "પ્રકાર"
 
-#: dialogs/catalogcsvimport.cpp:193
+#: dialogs/catalogcsvimport.cpp:198
 #, fuzzy, kde-format
 msgid "default"
 msgstr "મોટું કરો"
@@ -3318,7 +3324,7 @@ msgstr "ફેરફાર (&E)"
 #. i18n: ectx: property (text), widget (QLabel, l_01)
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #. i18n: ectx: property (text), widget (QLabel, FitsSolverRALabel)
-#: dialogs/catalogobjectlistmodel.cpp:67 ekos/align/align.ui:912
+#: dialogs/catalogobjectlistmodel.cpp:70 ekos/align/align.ui:912
 #: ekos/align/opsastrometry.ui:409 ekos/guide/guide.ui:472
 #: ekos/guide/guidediagnosis.cpp:90 ekos/guide/guidediagnosis.cpp:384
 #: ekos/guide/opscalibration.ui:235 ekos/guide/opsguide.ui:228
@@ -3330,12 +3336,12 @@ msgstr "ફેરફાર (&E)"
 msgid "RA"
 msgstr "અરા"
 
-#: dialogs/catalogobjectlistmodel.cpp:69
+#: dialogs/catalogobjectlistmodel.cpp:72
 #, fuzzy, kde-format
 msgid "Dec"
 msgstr "ડિસે નું"
 
-#: dialogs/catalogobjectlistmodel.cpp:71
+#: dialogs/catalogobjectlistmodel.cpp:74
 #, fuzzy, kde-format
 #| msgid "Max."
 msgid "Mag"
@@ -3344,7 +3350,7 @@ msgstr "મહત્તમ."
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
 #. i18n: ectx: property (text), widget (QTableWidget, subscribersTable)
 #. i18n: ectx: property (text), widget (QTreeWidget, clientTreeWidget)
-#: dialogs/catalogobjectlistmodel.cpp:73 dialogs/catalogsdbui.cpp:27
+#: dialogs/catalogobjectlistmodel.cpp:76 dialogs/catalogsdbui.cpp:27
 #: ekos/scheduler/scheduler.ui:1161 fitsviewer/livestackwebcast.ui:367
 #: indi/drivermanager.ui:327 tools/imagingplanner.cpp:86
 #: tools/observinglist.cpp:95 tools/observinglist.cpp:99
@@ -3352,33 +3358,33 @@ msgstr "મહત્તમ."
 msgid "Name"
 msgstr "નામ"
 
-#: dialogs/catalogobjectlistmodel.cpp:75
+#: dialogs/catalogobjectlistmodel.cpp:78
 #, fuzzy, kde-format
 #| msgid "by Name:"
 msgid "Long Name"
 msgstr "નામ વડે:"
 
-#: dialogs/catalogobjectlistmodel.cpp:77
+#: dialogs/catalogobjectlistmodel.cpp:80
 #, kde-format
 msgid "Identifier"
 msgstr ""
 
-#: dialogs/catalogobjectlistmodel.cpp:79
+#: dialogs/catalogobjectlistmodel.cpp:82
 #, fuzzy, kde-format
 msgid "Major Axis"
 msgstr "મૂલ્ય અક્ષીસ %1: %2"
 
-#: dialogs/catalogobjectlistmodel.cpp:81
+#: dialogs/catalogobjectlistmodel.cpp:84
 #, fuzzy, kde-format
 msgid "Minor Axis"
 msgstr "મૂલ્ય અક્ષીસ %1: %2"
 
-#: dialogs/catalogobjectlistmodel.cpp:83
+#: dialogs/catalogobjectlistmodel.cpp:86
 #, fuzzy, kde-format
 msgid "Position Angle"
 msgstr "સહીની જગ્યા:"
 
-#: dialogs/catalogobjectlistmodel.cpp:85
+#: dialogs/catalogobjectlistmodel.cpp:88
 #, kde-format
 msgid "Flux"
 msgstr ""
@@ -3569,7 +3575,7 @@ msgstr "વિગતો બતાવો"
 #: dialogs/detaildialog.cpp:74 ekos/focus/opsfocussettings.ui:20
 #: ekos/opsekos.ui:21 fitsviewer/livestacking.ui:272
 #: fitsviewer/livestacking.ui:943 indi/opsindi.ui:32
-#: kstarslite/qml/dialogs/DetailsDialog.qml:34 printing/detailstable.cpp:312
+#: kstarslite/qml/dialogs/DetailsDialog.qml:34 printing/detailstable.cpp:309
 #: xplanet/opsxplanet.ui:21
 #, kde-format, kde-kuit-format
 msgid "General"
@@ -3587,12 +3593,12 @@ msgstr "તારો"
 #. }
 #. else{
 #: dialogs/detaildialog.cpp:122 dialogs/detaildialog.cpp:250
-#: dialogs/detaildialog.cpp:299 dialogs/detaildialog.cpp:384
+#: dialogs/detaildialog.cpp:299 dialogs/detaildialog.cpp:381
 #: kstarslite/dialogs/detaildialoglite.cpp:70
 #: kstarslite/dialogs/detaildialoglite.cpp:162
 #: kstarslite/dialogs/detaildialoglite.cpp:210
-#: kstarslite/dialogs/detaildialoglite.cpp:261 printing/detailstable.cpp:78
-#: printing/detailstable.cpp:171 printing/detailstable.cpp:263
+#: kstarslite/dialogs/detaildialoglite.cpp:261 printing/detailstable.cpp:79
+#: printing/detailstable.cpp:172 printing/detailstable.cpp:260
 #: printing/pwizobjectselection.cpp:102 printing/pwizobjectselection.cpp:140
 #, kde-format
 msgctxt "number in magnitudes"
@@ -3600,7 +3606,7 @@ msgid "%1 mag"
 msgstr ""
 
 #: dialogs/detaildialog.cpp:141 kstarslite/dialogs/detaildialoglite.cpp:81
-#: printing/detailstable.cpp:88
+#: printing/detailstable.cpp:89
 #, fuzzy, kde-format
 msgctxt "larger than 2000 parsecs"
 msgid "> 2000 pc"
@@ -3609,8 +3615,8 @@ msgstr "પીસી સ્પીકર વાપરો"
 #: dialogs/detaildialog.cpp:145 dialogs/detaildialog.cpp:150
 #: dialogs/detaildialog.cpp:155 kstarslite/dialogs/detaildialoglite.cpp:86
 #: kstarslite/dialogs/detaildialoglite.cpp:91
-#: kstarslite/dialogs/detaildialoglite.cpp:96 printing/detailstable.cpp:93
-#: printing/detailstable.cpp:98 printing/detailstable.cpp:103
+#: kstarslite/dialogs/detaildialoglite.cpp:96 printing/detailstable.cpp:94
+#: printing/detailstable.cpp:99 printing/detailstable.cpp:104
 #, kde-format
 msgctxt "number in parsecs"
 msgid "%1 pc"
@@ -3618,8 +3624,8 @@ msgstr ""
 
 #: dialogs/detaildialog.cpp:166 dialogs/detaildialog.cpp:172
 #: kstarslite/dialogs/detaildialoglite.cpp:103
-#: kstarslite/dialogs/detaildialoglite.cpp:108 printing/detailstable.cpp:109
-#: printing/detailstable.cpp:115
+#: kstarslite/dialogs/detaildialoglite.cpp:108 printing/detailstable.cpp:110
+#: printing/detailstable.cpp:116
 #, kde-format
 msgctxt "the star is a multiple star"
 msgid "multiple"
@@ -3627,8 +3633,8 @@ msgstr "અનેક"
 
 #: dialogs/detaildialog.cpp:167 dialogs/detaildialog.cpp:177
 #: kstarslite/dialogs/detaildialoglite.cpp:104
-#: kstarslite/dialogs/detaildialoglite.cpp:112 printing/detailstable.cpp:110
-#: printing/detailstable.cpp:120
+#: kstarslite/dialogs/detaildialoglite.cpp:112 printing/detailstable.cpp:111
+#: printing/detailstable.cpp:121
 #, kde-format
 msgctxt "the star is a variable star"
 msgid "variable"
@@ -3652,13 +3658,13 @@ msgid "%1 %2 mas/yr"
 msgstr "%1, %2 અને %3"
 
 #: dialogs/detaildialog.cpp:214 kstarslite/dialogs/detaildialoglite.cpp:129
-#: printing/detailstable.cpp:142 printing/pwizobjectselection.cpp:121
+#: printing/detailstable.cpp:143 printing/pwizobjectselection.cpp:121
 #, fuzzy, kde-format
 #| msgid "star"
 msgid "G5 star"
 msgstr "તારો"
 
-#: dialogs/detaildialog.cpp:220 printing/detailstable.cpp:150
+#: dialogs/detaildialog.cpp:220 printing/detailstable.cpp:151
 #: printing/pwizobjectselection.cpp:129
 #: skycomponents/asteroidscomponent.cpp:154 tools/wutdialog.cpp:360
 #, fuzzy, kde-format
@@ -3667,14 +3673,14 @@ msgctxt "Asteroid name (optional)"
 msgid "Pluto"
 msgstr "પ્લુટો"
 
-#: dialogs/detaildialog.cpp:221 printing/detailstable.cpp:151
+#: dialogs/detaildialog.cpp:221 printing/detailstable.cpp:152
 #: printing/pwizobjectselection.cpp:130
 #, kde-format
 msgctxt "Asteroid name (optional)"
 msgid "Ceres"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:222 printing/detailstable.cpp:152
+#: dialogs/detaildialog.cpp:222 printing/detailstable.cpp:153
 #: printing/pwizobjectselection.cpp:130
 #, kde-format
 msgctxt "Asteroid name (optional)"
@@ -3682,38 +3688,38 @@ msgid "Eris"
 msgstr ""
 
 #: dialogs/detaildialog.cpp:224 kstarslite/dialogs/detaildialoglite.cpp:138
-#: printing/detailstable.cpp:154 printing/pwizobjectselection.cpp:132
+#: printing/detailstable.cpp:155 printing/pwizobjectselection.cpp:132
 #, fuzzy, kde-format
 #| msgid "planet"
 msgid "Dwarf planet"
 msgstr "ગ્રહ"
 
 #: dialogs/detaildialog.cpp:258 kstarslite/dialogs/detaildialoglite.cpp:169
-#: printing/detailstable.cpp:176
+#: printing/detailstable.cpp:177
 #, kde-format
 msgctxt "distance in kilometers"
 msgid "%1 km"
 msgstr "%1 કીમી"
 
 #: dialogs/detaildialog.cpp:263 kstarslite/dialogs/detaildialoglite.cpp:174
-#: printing/detailstable.cpp:181
+#: printing/detailstable.cpp:182
 #, kde-format
 msgctxt "distance in Astronomical Units"
 msgid "%1 AU"
 msgstr "%1 AU"
 
-#: dialogs/detaildialog.cpp:273 dialogs/detaildialog.cpp:397
-#: dialogs/detaildialog.cpp:402 kstarslite/dialogs/detaildialoglite.cpp:186
+#: dialogs/detaildialog.cpp:273 dialogs/detaildialog.cpp:394
+#: dialogs/detaildialog.cpp:399 kstarslite/dialogs/detaildialoglite.cpp:186
 #: kstarslite/dialogs/detaildialoglite.cpp:272
-#: kstarslite/dialogs/detaildialoglite.cpp:277 printing/detailstable.cpp:190
-#: printing/detailstable.cpp:272 printing/detailstable.cpp:277
+#: kstarslite/dialogs/detaildialoglite.cpp:277 printing/detailstable.cpp:191
+#: printing/detailstable.cpp:269 printing/detailstable.cpp:274
 #, kde-format
 msgctxt "angular size in arcminutes"
 msgid "%1 arcmin"
 msgstr ""
 
 #: dialogs/detaildialog.cpp:281 kstarslite/dialogs/detaildialoglite.cpp:193
-#: printing/detailstable.cpp:196
+#: printing/detailstable.cpp:197
 #, fuzzy, kde-format
 #| msgid "seconds"
 msgctxt "angular size in arcseconds"
@@ -3744,21 +3750,14 @@ msgstr "આકાશગંગા"
 msgid "Red Shift:"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:372 printing/detailstable.cpp:250
+#: dialogs/detaildialog.cpp:371 printing/detailstable.cpp:250
 #, kde-format
-msgctxt "integrated flux at a frequency"
-msgid "Flux(%1):"
+msgctxt "integrated radio flux"
+msgid "Flux:"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:373 printing/detailstable.cpp:251
-#, fuzzy, kde-format
-#| msgid "%1 and %2"
-msgctxt "integrated flux value"
-msgid "%1 %2"
-msgstr "%1 અને %2"
-
-#: dialogs/detaildialog.cpp:426 dialogs/detaildialog.cpp:433
-#: dialogs/detaildialog.cpp:484 dialogs/detaildialog.cpp:491
+#: dialogs/detaildialog.cpp:423 dialogs/detaildialog.cpp:430
+#: dialogs/detaildialog.cpp:481 dialogs/detaildialog.cpp:488
 #, fuzzy, kde-format
 #| msgctxt "distance in Astronomical Units"
 #| msgid "%1 AU"
@@ -3766,7 +3765,7 @@ msgctxt "Distance in astronomical units"
 msgid "%1 AU"
 msgstr "%1 AU"
 
-#: dialogs/detaildialog.cpp:453 dialogs/detaildialog.cpp:511
+#: dialogs/detaildialog.cpp:450 dialogs/detaildialog.cpp:508
 #, fuzzy, kde-format
 #| msgctxt "distance in kilometers"
 #| msgid "%1 km"
@@ -3774,7 +3773,7 @@ msgctxt "Diameter in kilometers"
 msgid "%1 km"
 msgstr "%1 કીમી"
 
-#: dialogs/detaildialog.cpp:460 dialogs/detaildialog.cpp:518
+#: dialogs/detaildialog.cpp:457 dialogs/detaildialog.cpp:515
 #, fuzzy, kde-format
 #| msgctxt "distance in kilometers"
 #| msgid "%1 km"
@@ -3782,20 +3781,20 @@ msgctxt "Dimension in kilometers"
 msgid "%1 km"
 msgstr "%1 કીમી"
 
-#: dialogs/detaildialog.cpp:466 dialogs/detaildialog.cpp:524
+#: dialogs/detaildialog.cpp:463 dialogs/detaildialog.cpp:521
 #, kde-format
 msgctxt "Rotation period in hours"
 msgid "%1 h"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:472 dialogs/detaildialog.cpp:530
+#: dialogs/detaildialog.cpp:469 dialogs/detaildialog.cpp:527
 #, kde-format
 msgctxt "Orbit period in years"
 msgid "%1 y"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:545 kstarslite/dialogs/detaildialoglite.cpp:417
-#: printing/detailstable.cpp:298 tools/observinglist.cpp:630
+#: dialogs/detaildialog.cpp:542 kstarslite/dialogs/detaildialoglite.cpp:417
+#: printing/detailstable.cpp:295 tools/observinglist.cpp:630
 #, fuzzy, kde-format
 #| msgid "%1 and %2"
 msgctxt ""
@@ -3806,76 +3805,76 @@ msgstr "%1 અને %2"
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #. i18n: ectx: property (text), widget (QLabel, domeAzimuthPositionLabel)
 #. i18n: ectx: attribute (title), widget (QWidget, XplanetTabPosition)
-#: dialogs/detaildialog.cpp:553 ekos/mount/mount.ui:51
+#: dialogs/detaildialog.cpp:550 ekos/mount/mount.ui:51
 #: ekos/observatory/observatory.ui:109
 #: kstarslite/qml/dialogs/DetailsDialog.qml:38 xplanet/opsxplanet.ui:874
 #, kde-format, kde-kuit-format
 msgid "Position"
 msgstr "સ્થિતિ"
 
-#: dialogs/detaildialog.cpp:570 kstarslite/dialogs/detaildialoglite.cpp:441
-#: printing/detailstable.cpp:519
+#: dialogs/detaildialog.cpp:567 kstarslite/dialogs/detaildialoglite.cpp:441
+#: printing/detailstable.cpp:516
 #, fuzzy, kde-format
 msgid "RA (%1):"
 msgstr "બ્રોડકાસ્ટ ૨૦૦૦"
 
-#: dialogs/detaildialog.cpp:571
+#: dialogs/detaildialog.cpp:568
 #, fuzzy, kde-format
 msgid "DE (%1):"
 msgstr "બ્રોડકાસ્ટ ૨૦૦૦"
 
-#: dialogs/detaildialog.cpp:659 dialogs/detaildialog.cpp:660
+#: dialogs/detaildialog.cpp:656 dialogs/detaildialog.cpp:657
 #: kstarslite/dialogs/detaildialoglite.cpp:523
-#: kstarslite/dialogs/detaildialoglite.cpp:524 printing/detailstable.cpp:623
-#: printing/detailstable.cpp:624 tools/modcalcdaylength.cpp:139
+#: kstarslite/dialogs/detaildialoglite.cpp:524 printing/detailstable.cpp:620
+#: printing/detailstable.cpp:621 tools/modcalcdaylength.cpp:139
 #: tools/modcalcdaylength.cpp:141 tools/modcalcdaylength.cpp:186
 #: tools/modcalcdaylength.cpp:188
 #, kde-format
 msgid "Circumpolar"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:664 dialogs/detaildialog.cpp:665
+#: dialogs/detaildialog.cpp:661 dialogs/detaildialog.cpp:662
 #: kstarslite/dialogs/detaildialoglite.cpp:528
-#: kstarslite/dialogs/detaildialoglite.cpp:529 printing/detailstable.cpp:629
-#: printing/detailstable.cpp:630 tools/observinglist.cpp:192
+#: kstarslite/dialogs/detaildialoglite.cpp:529 printing/detailstable.cpp:626
+#: printing/detailstable.cpp:627 tools/observinglist.cpp:192
 #, kde-format
 msgid "Never rises"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:668 dialogs/detaildialog.cpp:669
+#: dialogs/detaildialog.cpp:665 dialogs/detaildialog.cpp:666
 #: ekos/observatory/observatory.cpp:145
 #: kstarslite/dialogs/detaildialoglite.cpp:532
-#: kstarslite/dialogs/detaildialoglite.cpp:533 printing/detailstable.cpp:633
-#: printing/detailstable.cpp:634
+#: kstarslite/dialogs/detaildialoglite.cpp:533 printing/detailstable.cpp:630
+#: printing/detailstable.cpp:631
 #, kde-format
 msgctxt "Not Applicable"
 msgid "N/A"
 msgstr "N/A"
 
-#: dialogs/detaildialog.cpp:686 kstarslite/qml/dialogs/DetailsDialog.qml:47
+#: dialogs/detaildialog.cpp:683 kstarslite/qml/dialogs/DetailsDialog.qml:47
 #, kde-format, kde-kuit-format
 msgid "Links"
 msgstr "કડીઓ"
 
-#: dialogs/detaildialog.cpp:748
+#: dialogs/detaildialog.cpp:745
 #, fuzzy, kde-format
 #| msgid "Could not download the file."
 msgid "Could not add the link."
 msgstr "ફાઇલ ડાઉનલોડ કરી શકાતી નથી."
 
-#: dialogs/detaildialog.cpp:766 kstarsactions.cpp:1196
+#: dialogs/detaildialog.cpp:763 kstarsactions.cpp:1196
 #, kde-format
 msgid "Advanced"
 msgstr "ઉચ્ચ"
 
-#: dialogs/detaildialog.cpp:781 ekos/analyze/analyze.cpp:751
+#: dialogs/detaildialog.cpp:778 ekos/analyze/analyze.cpp:751
 #: kstarslite/qml/dialogs/DetailsDialog.qml:55
 #: kstarslite/qml/dialogs/DetailsDialog.qml:453
 #, kde-format, kde-kuit-format
 msgid "Log"
 msgstr "લૉગ"
 
-#: dialogs/detaildialog.cpp:788 kstarsdata.cpp:1718
+#: dialogs/detaildialog.cpp:785 kstarsdata.cpp:1718
 #: kstarslite/dialogs/detaildialoglite.cpp:557
 #: kstarslite/qml/dialogs/DetailsDialog.qml:462 tools/observinglist.cpp:564
 #: tools/observinglist.cpp:866
@@ -3883,43 +3882,43 @@ msgstr "લૉગ"
 msgid "Record here observation logs and/or data on %1."
 msgstr ""
 
-#: dialogs/detaildialog.cpp:862
+#: dialogs/detaildialog.cpp:859
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Edit Link"
 msgstr "કડી દૂર કરો"
 
-#: dialogs/detaildialog.cpp:927
+#: dialogs/detaildialog.cpp:924
 #, fuzzy, kde-format
 #| msgid "Could not download the file."
 msgid "Could not edit the entry."
 msgstr "ફાઇલ ડાઉનલોડ કરી શકાતી નથી."
 
-#: dialogs/detaildialog.cpp:962
+#: dialogs/detaildialog.cpp:959
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to remove %1?"
 msgid "Are you sure you want to remove the %1 link?"
 msgstr "શું તમે %1 દૂર કરવા માટે ચોક્કસ છો?"
 
-#: dialogs/detaildialog.cpp:963 indi/drivermanager.cpp:1564
+#: dialogs/detaildialog.cpp:960 indi/drivermanager.cpp:1564
 #: indi/indidriver.cpp:897
 #, kde-format, kde-kuit-format
 msgid "Delete Confirmation"
 msgstr "દુર કરવાની ખાતરી"
 
-#: dialogs/detaildialog.cpp:971
+#: dialogs/detaildialog.cpp:968
 #, fuzzy, kde-format
 #| msgid "Could not open file: %1"
 msgid "Could not delete the entry."
 msgstr "ફાઇલ ખોલી શકાતી નથી: %1"
 
-#: dialogs/detaildialog.cpp:1084 tools/observinglist.cpp:872
+#: dialogs/detaildialog.cpp:1081 tools/observinglist.cpp:872
 #, fuzzy, kde-format
 #| msgid "Could not open file: %1"
 msgid "Could not update the user log."
 msgstr "ફાઇલ ખોલી શકાતી નથી: %1"
 
-#: dialogs/detaildialog.cpp:1104 dialogs/detaildialog.cpp:1136
+#: dialogs/detaildialog.cpp:1101 dialogs/detaildialog.cpp:1133
 #: kstarsactions.cpp:329 tools/flagmanager.cpp:269 tools/flagmanager.cpp:294
 #: tools/observinglist.cpp:690 tools/observinglist.cpp:712
 #: tools/whatsinteresting/wiview.cpp:343 tools/whatsinteresting/wiview.cpp:368
@@ -3928,26 +3927,26 @@ msgstr "ફાઇલ ખોલી શકાતી નથી: %1"
 msgid "No connected mounts found."
 msgstr "જોડાઓ"
 
-#: dialogs/detaildialog.cpp:1115 fitsviewer/fitslabel.cpp:495
+#: dialogs/detaildialog.cpp:1112 fitsviewer/fitslabel.cpp:495
 #: kstarsactions.cpp:314 tools/observinglist.cpp:701
 #: tools/whatsinteresting/wiview.cpp:354
 #, kde-format
 msgid "Mount %1 is offline. Please connect and retry again."
 msgstr ""
 
-#: dialogs/detaildialog.cpp:1127
+#: dialogs/detaildialog.cpp:1124
 #, kde-format
 msgid ""
 "Danger! Viewing the Sun without adequate solar filters is dangerous and will "
 "result in permanent eye damage!"
 msgstr ""
 
-#: dialogs/detaildialog.cpp:1207 dialogs/detaildialog.cpp:1216
+#: dialogs/detaildialog.cpp:1204 dialogs/detaildialog.cpp:1213
 #, fuzzy, kde-format
 msgid "Unable to save image to %1"
 msgstr "ચિત્ર લાવવામાં અસક્ષમ"
 
-#: dialogs/detaildialog.cpp:1208 dialogs/detaildialog.cpp:1217
+#: dialogs/detaildialog.cpp:1205 dialogs/detaildialog.cpp:1214
 #, fuzzy, kde-format
 msgid "Save Thumbnail"
 msgstr "ચિત્ર બનાવનાર કાર્યક્રમ"
@@ -3968,7 +3967,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, textLabel1_19)
 #. i18n: ectx: property (text), widget (QLabel, sizeLabel)
 #: dialogs/details_data.ui:289 ekos/capture/camera.ui:681
-#: indi/collimationOptions.ui:342 printing/detailstable.cpp:327
+#: indi/collimationOptions.ui:342 printing/detailstable.cpp:324
 #, kde-format
 msgid "Size:"
 msgstr "માપ:"
@@ -3986,20 +3985,20 @@ msgid "B - V index:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (KSHelpLabel, DistanceLabel)
-#: dialogs/details_data.ui:342 printing/detailstable.cpp:323
+#: dialogs/details_data.ui:342 printing/detailstable.cpp:320
 #, kde-format
 msgid "Distance:"
 msgstr "અંતર:"
 
 #. i18n: ectx: property (text), widget (KSHelpLabel, MagLabel)
 #. i18n: ectx: property (text), widget (QLabel, label_20)
-#: dialogs/details_data.ui:352 oal/execute.ui:132 printing/detailstable.cpp:331
+#: dialogs/details_data.ui:352 oal/execute.ui:132 printing/detailstable.cpp:55
 #, kde-format
 msgid "Magnitude:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, IllumLabel)
-#: dialogs/details_data.ui:362 printing/detailstable.cpp:339
+#: dialogs/details_data.ui:362 printing/detailstable.cpp:336
 #, kde-format
 msgid "Illumination:"
 msgstr ""
@@ -4073,7 +4072,7 @@ msgid "Center in Telescope"
 msgstr "IPv4-માં-IPv6"
 
 #. i18n: ectx: property (text), widget (QLabel, PerihelionLabel)
-#: dialogs/details_data_comet.ui:30 printing/detailstable.cpp:451
+#: dialogs/details_data_comet.ui:30 printing/detailstable.cpp:448
 #, fuzzy, kde-format
 msgid "Perihelion:"
 msgstr "મોરાન્ટ બે"
@@ -4086,7 +4085,7 @@ msgid "0.0 AU"
 msgstr "પીસી સ્પીકર વાપરો"
 
 #. i18n: ectx: property (text), widget (QLabel, OrbitIDLabel)
-#: dialogs/details_data_comet.ui:52 printing/detailstable.cpp:455
+#: dialogs/details_data_comet.ui:52 printing/detailstable.cpp:452
 #, kde-format
 msgid "Orbit ID:"
 msgstr ""
@@ -4098,7 +4097,7 @@ msgid "Orbit ID"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, NEOLabel)
-#: dialogs/details_data_comet.ui:74 printing/detailstable.cpp:459
+#: dialogs/details_data_comet.ui:74 printing/detailstable.cpp:456
 #, fuzzy, kde-format
 #| msgctxt "Northeast"
 #| msgid "NE"
@@ -4115,7 +4114,7 @@ msgid "NEO"
 msgstr "ઉપૂ"
 
 #. i18n: ectx: property (text), widget (QLabel, DiameterLabel)
-#: dialogs/details_data_comet.ui:95 printing/detailstable.cpp:463
+#: dialogs/details_data_comet.ui:95 printing/detailstable.cpp:460
 #, fuzzy, kde-format
 #| msgid "Date:"
 msgid "Diameter:"
@@ -4129,7 +4128,7 @@ msgid "0.0 km"
 msgstr "પીસી સ્પીકર વાપરો"
 
 #. i18n: ectx: property (text), widget (QLabel, RotationLabel)
-#: dialogs/details_data_comet.ui:117 printing/detailstable.cpp:467
+#: dialogs/details_data_comet.ui:117 printing/detailstable.cpp:464
 #, kde-format
 msgid "Rotation period:"
 msgstr ""
@@ -4141,14 +4140,14 @@ msgid "0.0 h"
 msgstr "પીસી સ્પીકર વાપરો"
 
 #. i18n: ectx: property (text), widget (QLabel, EarthMOIDLabel)
-#: dialogs/details_data_comet.ui:159 printing/detailstable.cpp:471
+#: dialogs/details_data_comet.ui:159 printing/detailstable.cpp:468
 #, fuzzy, kde-format
 #| msgid "Earth"
 msgid "Earth MOID:"
 msgstr "પૃથ્વી"
 
 #. i18n: ectx: property (text), widget (QLabel, OrbitClassLabel)
-#: dialogs/details_data_comet.ui:181 printing/detailstable.cpp:475
+#: dialogs/details_data_comet.ui:181 printing/detailstable.cpp:472
 #, kde-format
 msgid "Orbit class:"
 msgstr ""
@@ -4160,7 +4159,7 @@ msgid "Class"
 msgstr "મે પેન"
 
 #. i18n: ectx: property (text), widget (QLabel, AlbedoLabel)
-#: dialogs/details_data_comet.ui:203 printing/detailstable.cpp:479
+#: dialogs/details_data_comet.ui:203 printing/detailstable.cpp:476
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Albany"
@@ -4177,14 +4176,14 @@ msgid "0.0"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, DimensionsLabel)
-#: dialogs/details_data_comet.ui:225 printing/detailstable.cpp:483
+#: dialogs/details_data_comet.ui:225 printing/detailstable.cpp:480
 #, fuzzy, kde-format
 #| msgid "Version:"
 msgid "Dimensions:"
 msgstr "આવૃત્તિ:"
 
 #. i18n: ectx: property (text), widget (QLabel, PeriodLabel)
-#: dialogs/details_data_comet.ui:247 printing/detailstable.cpp:487
+#: dialogs/details_data_comet.ui:247 printing/detailstable.cpp:484
 #, fuzzy, kde-format
 #| msgid "Version:"
 msgid "Period:"
@@ -4266,7 +4265,7 @@ msgstr "/usr - સ્થિત માહિતી"
 #. i18n: ectx: property (text), widget (QRadioButton, coordinatesR)
 #: dialogs/details_position.ui:66 ekos/guide/manualdither.ui:55
 #: fitsviewer/fitstab.cpp:1050 kstarslite/qml/dialogs/DetailsDialog.qml:236
-#: printing/detailstable.cpp:510
+#: printing/detailstable.cpp:507
 #, kde-format, kde-kuit-format
 msgid "Coordinates"
 msgstr ""
@@ -4336,13 +4335,13 @@ msgstr "બ્રોડકાસ્ટ ૨૦૦૦"
 #. i18n: ectx: property (text), widget (QLabel, label_23)
 #. i18n: ectx: property (text), widget (QLabel, azLabel)
 #: dialogs/details_position.ui:336 oal/execute.ui:216
-#: printing/detailstable.cpp:542 tools/modcalcaltaz.ui:313
+#: printing/detailstable.cpp:539 tools/modcalcaltaz.ui:313
 #, kde-format
 msgid "Azimuth:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, AirmassLabel)
-#: dialogs/details_position.ui:371 printing/detailstable.cpp:560
+#: dialogs/details_position.ui:371 printing/detailstable.cpp:557
 #, kde-format
 msgid "Airmass:"
 msgstr ""
@@ -4351,38 +4350,38 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, label_21)
 #. i18n: ectx: property (text), widget (QLabel, elLabel)
 #: dialogs/details_position.ui:387 oal/execute.ui:202
-#: printing/detailstable.cpp:546 tools/modcalcaltaz.ui:320
+#: printing/detailstable.cpp:543 tools/modcalcaltaz.ui:320
 #, kde-format
 msgid "Altitude:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, HALabel)
-#: dialogs/details_position.ui:427 printing/detailstable.cpp:527
+#: dialogs/details_position.ui:427 printing/detailstable.cpp:524
 #, fuzzy, kde-format
 msgid "Hour angle:"
 msgstr "૨૪-કલાકની ઘડિયાળ"
 
 #. i18n: ectx: property (text), widget (QLabel, RSTTitle)
 #: dialogs/details_position.ui:554 kstarslite/qml/dialogs/DetailsDialog.qml:284
-#: printing/detailstable.cpp:649
+#: printing/detailstable.cpp:646
 #, fuzzy, kde-format, kde-kuit-format
 msgid "Rise/Set/Transit"
 msgstr "પાર્ટિશન નિશાનીઓ ગોઠવો"
 
 #. i18n: ectx: property (text), widget (QLabel, TimeSetLabel)
-#: dialogs/details_position.ui:637 printing/detailstable.cpp:661
+#: dialogs/details_position.ui:637 printing/detailstable.cpp:658
 #, fuzzy, kde-format
 msgid "Set time:"
 msgstr "૨ અક્ષરો વચ્ચે સમય ગોઠવો."
 
 #. i18n: ectx: property (text), widget (QLabel, TimeTransitLabel)
-#: dialogs/details_position.ui:653 printing/detailstable.cpp:656
+#: dialogs/details_position.ui:653 printing/detailstable.cpp:653
 #, fuzzy, kde-format
 msgid "Transit time:"
 msgstr "તારીખ & સમય"
 
 #. i18n: ectx: property (text), widget (QLabel, TimeRiseLabel)
-#: dialogs/details_position.ui:669 printing/detailstable.cpp:652
+#: dialogs/details_position.ui:669 printing/detailstable.cpp:649
 #, fuzzy, kde-format
 msgid "Rise time:"
 msgstr "તારીખ & સમય"
@@ -4416,19 +4415,19 @@ msgid "00:00"
 msgstr "+00°00'00\" પૂ"
 
 #. i18n: ectx: property (text), widget (QLabel, AzSetLabel)
-#: dialogs/details_position.ui:774 printing/detailstable.cpp:673
+#: dialogs/details_position.ui:774 printing/detailstable.cpp:670
 #, fuzzy, kde-format
 msgid "Azimuth at set:"
 msgstr "પાર્ટિશન નિશાનીઓ ગોઠવો"
 
 #. i18n: ectx: property (text), widget (QLabel, AltTransitLabel)
-#: dialogs/details_position.ui:790 printing/detailstable.cpp:669
+#: dialogs/details_position.ui:790 printing/detailstable.cpp:666
 #, fuzzy, kde-format
 msgid "Altitude at transit:"
 msgstr "પાસવર્ડ પૂછતી વખતે"
 
 #. i18n: ectx: property (text), widget (QLabel, AzRiseLabel)
-#: dialogs/details_position.ui:806 printing/detailstable.cpp:665
+#: dialogs/details_position.ui:806 printing/detailstable.cpp:662
 #, fuzzy, kde-format
 msgid "Azimuth at rise:"
 msgstr "પાસવર્ડ પૂછતી વખતે"
@@ -4539,14 +4538,13 @@ msgstr "કોઇ પ્રકાર નથી"
 msgid "Legend position:"
 msgstr "સહીની જગ્યા:"
 
-#: dialogs/finddialog.cpp:36 dialogs/skyobjectsearchadapter.cpp:95
-#: kstarslite/dialogs/finddialoglite.cpp:25 tools/conjunctions.cpp:99
+#: dialogs/finddialog.cpp:36 kstarslite/dialogs/finddialoglite.cpp:25
+#: tools/conjunctions.cpp:99
 #, kde-format
 msgid "Any"
 msgstr "કોઈપણ"
 
-#: dialogs/finddialog.cpp:38 dialogs/skyobjectsearchadapter.cpp:97
-#: kstarsactions.cpp:1148 kstarsinit.cpp:522
+#: dialogs/finddialog.cpp:38 kstarsactions.cpp:1148 kstarsinit.cpp:522
 #: kstarslite/dialogs/finddialoglite.cpp:27
 #: kstarslite/qml/modules/TopMenu.qml:159 tools/astrocalc.cpp:166
 #: tools/conjunctions.cpp:101
@@ -4554,89 +4552,138 @@ msgstr "કોઈપણ"
 msgid "Solar System"
 msgstr "સૂર્ય માળા"
 
-#: dialogs/finddialog.cpp:39 dialogs/skyobjectsearchadapter.cpp:98
-#: kstarslite/dialogs/finddialoglite.cpp:28 tools/conjunctions.cpp:105
+#: dialogs/finddialog.cpp:39 kstarslite/dialogs/finddialoglite.cpp:28
+#: tools/conjunctions.cpp:105
 #, fuzzy, kde-format
 msgid "Open Clusters"
 msgstr "ડિરેક્ટરી ખોલો"
 
-#: dialogs/finddialog.cpp:40 dialogs/skyobjectsearchadapter.cpp:99
-#: kstarslite/dialogs/finddialoglite.cpp:29 tools/conjunctions.cpp:106
+#: dialogs/finddialog.cpp:40 kstarslite/dialogs/finddialoglite.cpp:29
+#: tools/conjunctions.cpp:106
 #, fuzzy, kde-format
 msgid "Globular Clusters"
 msgstr "અલોર સ્ટાર"
 
-#: dialogs/finddialog.cpp:41 dialogs/skyobjectsearchadapter.cpp:100
-#: kstarslite/dialogs/finddialoglite.cpp:30 tools/conjunctions.cpp:107
+#: dialogs/finddialog.cpp:41 kstarslite/dialogs/finddialoglite.cpp:30
+#: tools/conjunctions.cpp:107
 #, fuzzy, kde-format
 msgid "Gaseous Nebulae"
 msgstr "બગ અહેવાલ (&B)"
 
-#: dialogs/finddialog.cpp:42 dialogs/skyobjectsearchadapter.cpp:101
-#: kstarslite/dialogs/finddialoglite.cpp:31 tools/conjunctions.cpp:108
+#: dialogs/finddialog.cpp:42 kstarslite/dialogs/finddialoglite.cpp:31
+#: tools/conjunctions.cpp:108
 #, fuzzy, kde-format
 msgid "Planetary Nebulae"
 msgstr "સફેદ પિટ્યુનિઆ છોડ."
 
-#: dialogs/finddialog.cpp:73
+#: dialogs/finddialog.cpp:43
+#, fuzzy, kde-format
+#| msgctxt "City name (optional, probably does not need a translation)"
+#| msgid "Superior"
+msgid "Supernova Remnants"
+msgstr "સુપિરીઅર"
+
+#: dialogs/finddialog.cpp:45
+#, fuzzy, kde-format
+#| msgid "galaxy cluster"
+msgid "Galaxy Clusters"
+msgstr "આકાશગંગાનું ઝુંમખું"
+
+#: dialogs/finddialog.cpp:46
+#, fuzzy, kde-format
+msgid "Dark Nebulae"
+msgstr "પેટી ફેરફાર"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: dialogs/finddialog.cpp:47 tools/obslistwizard.ui:165
+#, fuzzy, kde-format
+#| msgctxt "City name (optional, probably does not need a translation)"
+#| msgid "Amsterdam"
+msgid "Asterisms"
+msgstr "આમસ્ટરડેમ"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: dialogs/finddialog.cpp:48 tools/obslistwizard.ui:170
+#, fuzzy, kde-format
+#| msgid "quasar"
+msgid "Quasars"
+msgstr "ક્વેસાર"
+
+#: dialogs/finddialog.cpp:49
+#, fuzzy, kde-format
+#| msgid "multiple star"
+msgid "Multiple Stars"
+msgstr "અનેક તારા"
+
+#: dialogs/finddialog.cpp:50
+#, fuzzy, kde-format
+msgid "Radio Sources"
+msgstr "સ્ત્રોત અત્યારે સુધારો"
+
+#: dialogs/finddialog.cpp:56 skyobjects/skyobject.cpp:385
+#, kde-format
+msgid "Unknown Type"
+msgstr "અજાણ્યો પ્રકાર"
+
+#: dialogs/finddialog.cpp:100
 #, fuzzy, kde-format
 #| msgid "Find Object"
 msgctxt "@title:window"
 msgid "Find Object"
 msgstr "વસ્તુ શોધો"
 
-#: dialogs/finddialog.cpp:87
+#: dialogs/finddialog.cpp:114
 #, fuzzy, kde-format
 #| msgid "Details"
 msgid "Details..."
 msgstr "વિગતો"
 
-#: dialogs/finddialog.cpp:191
+#: dialogs/finddialog.cpp:219
 #, fuzzy, kde-format
 #| msgid "Galaxy"
 msgid "Andromeda Galaxy"
 msgstr "આકાશગંગા"
 
-#: dialogs/finddialog.cpp:197
+#: dialogs/finddialog.cpp:225
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Alert"
 msgid "Aldebaran"
 msgstr "ચેતવણી"
 
-#: dialogs/finddialog.cpp:204
+#: dialogs/finddialog.cpp:232
 #, kde-format
 msgid "Aaltje"
 msgstr ""
 
-#: dialogs/finddialog.cpp:210
+#: dialogs/finddialog.cpp:238
 #, kde-format
 msgid "Aarseth-Brewington (1989 W1)"
 msgstr ""
 
-#: dialogs/finddialog.cpp:325
+#: dialogs/finddialog.cpp:357
 #, fuzzy, kde-format
 msgid "Search the Internet for %1"
 msgstr "સુધારવાની સૂચના વાંચવા માટેની ફાઇલ"
 
-#: dialogs/finddialog.cpp:326
+#: dialogs/finddialog.cpp:358
 #, fuzzy, kde-format
 #| msgid "nothing"
 msgctxt "no text to search for"
 msgid "(nothing)"
 msgstr "કંઇ નહીં"
 
-#: dialogs/finddialog.cpp:491
+#: dialogs/finddialog.cpp:523
 #, fuzzy, kde-format
 msgid "Searching the internet for \"%1\""
 msgstr "સુધારવાની સૂચના વાંચવા માટેની ફાઇલ"
 
-#: dialogs/finddialog.cpp:501
+#: dialogs/finddialog.cpp:533
 #, kde-format
 msgid "No object named %1 found."
 msgstr ""
 
-#: dialogs/finddialog.cpp:502
+#: dialogs/finddialog.cpp:534
 #, fuzzy, kde-format
 msgid "Bad object name"
 msgstr "વસ્તુ નામ"
@@ -7386,9 +7433,9 @@ msgstr "ચિત્ર લાવવામાં અસક્ષમ"
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
 #: tools/modcalcgalcoord.cpp:191 tools/modcalcgeodcoord.cpp:231
-#: tools/modcalcjd.cpp:117 tools/modcalcplanets.cpp:195
+#: tools/modcalcjd.cpp:150 tools/modcalcplanets.cpp:197
 #: tools/modcalcsidtime.cpp:205 tools/modcalcvizequinox.cpp:69
-#: tools/modcalcvlsr.cpp:289 tools/observinglist.cpp:908
+#: tools/modcalcvlsr.cpp:291 tools/observinglist.cpp:908
 #: tools/observinglist.cpp:1174 tools/scriptbuilder.cpp:821
 #: tools/scriptbuilder.cpp:901 tools/scriptbuilder.cpp:984
 #, kde-format, kde-kuit-format
@@ -12205,7 +12252,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, motionAbortButton)
 #: ekos/align/pushtoassistant.cpp:271 ekos/capture/capture.cpp:542
 #: ekos/focus/focusmodule.cpp:722 ekos/observatory/observatory.ui:550
-#: kspopupmenu.cpp:644 skycomponents/imageoverlaycomponent.cpp:628
+#: kspopupmenu.cpp:651 skycomponents/imageoverlaycomponent.cpp:628
 #: skycomponents/imageoverlaycomponent.cpp:754
 #: skycomponents/satellitescomponent.cpp:148 tools/conjunctions.cpp:358
 #, fuzzy, kde-format
@@ -14012,7 +14059,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, temperatureToLabel)
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #: ekos/auxiliary/darklibrary.ui:434 ekos/auxiliary/darklibrary.ui:457
-#: tools/obslistwizard.ui:779
+#: tools/obslistwizard.ui:824
 #, kde-format
 msgid "To:"
 msgstr "પ્રતિ:"
@@ -16319,7 +16366,7 @@ msgstr ""
 #: fitsviewer/livestacking.ui:133 fitsviewer/livestacking.ui:1204
 #: fitsviewer/livestacking.ui:1208 fitsviewer/livestacking.ui:1697
 #: indi/drivermanager.cpp:1381 indi/indidriver.cpp:735 kstarsinit.cpp:887
-#: tools/obslistwizard.ui:183
+#: tools/obslistwizard.ui:228
 #, kde-format, kde-kuit-format
 msgid "None"
 msgstr "કોઇ નહી"
@@ -20861,7 +20908,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, abInsTileSelection)
 #. i18n: ectx: property (text), widget (QPushButton, AllButton)
-#: ekos/focus/aberrationinspector.ui:81 tools/obslistwizard.ui:173
+#: ekos/focus/aberrationinspector.ui:81 tools/obslistwizard.ui:218
 #, kde-format
 msgid "All"
 msgstr "બધા"
@@ -30392,7 +30439,7 @@ msgstr "સોન લા"
 #: ekos/mount/mount.ui:746 ekos/observatory/observatory.cpp:275
 #: ekos/observatory/observatory.cpp:309 ekos/observatory/observatory.cpp:336
 #: ekos/observatory/observatory.cpp:363 ekos/observatory/observatory.ui:456
-#: kspopupmenu.cpp:653
+#: kspopupmenu.cpp:660
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Paris"
@@ -30402,7 +30449,7 @@ msgstr "પેરિસ"
 #. i18n: ectx: property (text), widget (QPushButton, unparkB)
 #. i18n: ectx: property (text), widget (QPushButton, domeUnpark)
 #: ekos/mount/mount.ui:776 ekos/observatory/observatory.ui:498
-#: kspopupmenu.cpp:658
+#: kspopupmenu.cpp:665
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Paris"
@@ -41956,26 +42003,26 @@ msgstr ""
 msgid "Transit time: %1"
 msgstr "તારીખ & સમય"
 
-#: kspopupmenu.cpp:138 kspopupmenu.cpp:345 skymapevents.cpp:974
+#: kspopupmenu.cpp:138 kspopupmenu.cpp:352 skymapevents.cpp:974
 #, kde-format
 msgid "Empty sky"
 msgstr "ખાલી આકાશ"
 
-#: kspopupmenu.cpp:139 kspopupmenu.cpp:221 kspopupmenu.cpp:588
+#: kspopupmenu.cpp:139 kspopupmenu.cpp:221 kspopupmenu.cpp:595
 #, fuzzy, kde-format
 msgctxt "Sloan Digital Sky Survey"
 msgid "Show SDSS Image"
 msgstr "ચિત્ર બનાવનાર કાર્યક્રમ"
 
-#: kspopupmenu.cpp:141 kspopupmenu.cpp:223 kspopupmenu.cpp:590
+#: kspopupmenu.cpp:141 kspopupmenu.cpp:223 kspopupmenu.cpp:597
 #, fuzzy, kde-format
 msgctxt "Digitized Sky Survey"
 msgid "Show DSS Image"
 msgstr "ચિત્ર બનાવનાર કાર્યક્રમ"
 
-#: kspopupmenu.cpp:212 kspopupmenu.cpp:341 kstarsinit.cpp:1015
+#: kspopupmenu.cpp:212 kspopupmenu.cpp:348 kstarsinit.cpp:1015
 #: kstarslite/dialogs/detaildialoglite.cpp:69 kstarsliteinit.cpp:68
-#: printing/detailstable.cpp:77 printing/pwizobjectselection.cpp:101
+#: printing/detailstable.cpp:78 printing/pwizobjectselection.cpp:101
 #: skycomponents/starcomponent.cpp:518 skyobjects/starobject.cpp:634
 #, kde-format
 msgid "star"
@@ -41986,186 +42033,191 @@ msgstr "તારો"
 msgid "%1<sup>m</sup>, %2"
 msgstr ""
 
-#: kspopupmenu.cpp:251
+#: kspopupmenu.cpp:241 kspopupmenu.cpp:242
+#, fuzzy, kde-format
+msgid "Catalog: %1"
+msgstr "અલોર સ્ટાર"
+
+#: kspopupmenu.cpp:258
 #, fuzzy, kde-format
 msgid "Solar system object"
 msgstr "વસ્તુઓ બનાવતી વખતે ટીપ્પણીઓ બતાવો"
 
-#: kspopupmenu.cpp:275
+#: kspopupmenu.cpp:282
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Marseille"
 msgid "satellite"
 msgstr "માર્સેલ્લી"
 
-#: kspopupmenu.cpp:283
+#: kspopupmenu.cpp:290
 #, fuzzy, kde-format
 msgid "Velocity: %1 km/s"
 msgstr "પાસવર્ડ પૂછતી વખતે"
 
-#: kspopupmenu.cpp:284
+#: kspopupmenu.cpp:291
 #, fuzzy, kde-format
 msgid "Altitude: %1 km"
 msgstr "પાસવર્ડ પૂછતી વખતે"
 
-#: kspopupmenu.cpp:285
+#: kspopupmenu.cpp:292
 #, fuzzy, kde-format
 msgid "Range: %1 km"
 msgstr "ચલાવો (&R)"
 
-#: kspopupmenu.cpp:290 kspopupmenu.cpp:371
+#: kspopupmenu.cpp:297 kspopupmenu.cpp:378
 #, fuzzy, kde-format
 msgid "Center && Track"
 msgstr "નકશામાં %1 જગ્યા"
 
-#: kspopupmenu.cpp:295 kspopupmenu.cpp:383
+#: kspopupmenu.cpp:302 kspopupmenu.cpp:390
 #, fuzzy, kde-format
 msgid "Angular Distance To...            ["
 msgstr "કુલ અંતર: %1 મી"
 
-#: kspopupmenu.cpp:298 kspopupmenu.cpp:386
+#: kspopupmenu.cpp:305 kspopupmenu.cpp:393
 #, kde-format
 msgid "Starhop from here to...            "
 msgstr ""
 
-#: kspopupmenu.cpp:300
+#: kspopupmenu.cpp:307
 #, kde-format
 msgid "Copy TLE to Clipboard"
 msgstr ""
 
-#: kspopupmenu.cpp:305 kspopupmenu.cpp:402
+#: kspopupmenu.cpp:312 kspopupmenu.cpp:409
 #, fuzzy, kde-format
 msgid "Remove Label"
 msgstr "કડી દૂર કરો"
 
-#: kspopupmenu.cpp:308 kspopupmenu.cpp:407
+#: kspopupmenu.cpp:315 kspopupmenu.cpp:414
 #, kde-format
 msgid "Attach Label"
 msgstr ""
 
-#: kspopupmenu.cpp:330
+#: kspopupmenu.cpp:337
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Superior"
 msgid "supernova"
 msgstr "સુપિરીઅર"
 
-#: kspopupmenu.cpp:367
+#: kspopupmenu.cpp:374
 #, fuzzy, kde-format
 msgid "Select this object"
 msgstr "<કોઇ વસ્તુ નહી>"
 
-#: kspopupmenu.cpp:391 tools/obslistpopupmenu.cpp:49
+#: kspopupmenu.cpp:398 tools/obslistpopupmenu.cpp:49
 #, kde-format
 msgctxt "Show Detailed Information Dialog"
 msgid "Details"
 msgstr "વિગતો"
 
-#: kspopupmenu.cpp:394
+#: kspopupmenu.cpp:401
 #, fuzzy, kde-format
 msgid "Copy Coordinates"
 msgstr "CTAN કેટેલોગ"
 
-#: kspopupmenu.cpp:416
+#: kspopupmenu.cpp:423
 #, fuzzy, kde-format
 msgid "Remove From Observing WishList"
 msgstr "ઉપકરણ યાદી આનાં પર લાગુ પાડો..."
 
-#: kspopupmenu.cpp:419
+#: kspopupmenu.cpp:426
 #, fuzzy, kde-format
 msgid "Add to Observing WishList"
 msgstr "ઉપકરણ યાદી આનાં પર લાગુ પાડો..."
 
-#: kspopupmenu.cpp:427
+#: kspopupmenu.cpp:434
 #, fuzzy, kde-format
 msgid "Remove Trail"
 msgstr "બધી કૂકીઓ દૂર કરો"
 
-#: kspopupmenu.cpp:429
+#: kspopupmenu.cpp:436
 #, kde-format
 msgid "Add Trail"
 msgstr ""
 
-#: kspopupmenu.cpp:438
+#: kspopupmenu.cpp:445
 #, fuzzy, kde-format
 msgid "View in XPlanet"
 msgstr "ગૌણ ક્રમ"
 
-#: kspopupmenu.cpp:443
+#: kspopupmenu.cpp:450
 #, kde-format
 msgid "View in What's Interesting"
 msgstr ""
 
-#: kspopupmenu.cpp:456
+#: kspopupmenu.cpp:463
 #, fuzzy, kde-format
 #| msgid "Find Object"
 msgid "Add Flag (nearby object)..."
 msgstr "વસ્તુ શોધો"
 
-#: kspopupmenu.cpp:458
+#: kspopupmenu.cpp:465
 #, kde-format
 msgid "Add Flag (exactly here)..."
 msgstr ""
 
-#: kspopupmenu.cpp:465
+#: kspopupmenu.cpp:472
 #, fuzzy, kde-format
 msgid "Edit Flag"
 msgstr "ફેરફાર..."
 
-#: kspopupmenu.cpp:467
+#: kspopupmenu.cpp:474
 #, fuzzy, kde-format
 msgid "Delete Flag"
 msgstr "ચિત્ર આ સમયાંતરે બદલો (&C):"
 
-#: kspopupmenu.cpp:476
+#: kspopupmenu.cpp:483
 #, fuzzy, kde-format
 msgid "Edit Flag..."
 msgstr "ફેરફાર..."
 
-#: kspopupmenu.cpp:478
+#: kspopupmenu.cpp:485
 #, fuzzy, kde-format
 msgid "Delete Flag..."
 msgstr "ચિત્ર આ સમયાંતરે બદલો (&C):"
 
-#: kspopupmenu.cpp:537
+#: kspopupmenu.cpp:544
 #, fuzzy, kde-format
 msgid "Image Resources"
 msgstr "X સ્ત્રોત સંપાદક"
 
-#: kspopupmenu.cpp:538
+#: kspopupmenu.cpp:545
 #, fuzzy, kde-format
 #| msgid "Links"
 msgid "Web Links"
 msgstr "કડીઓ"
 
-#: kspopupmenu.cpp:580
+#: kspopupmenu.cpp:587
 #, fuzzy, kde-format
 msgid "Remove From Local Catalog"
 msgstr "CTAN કેટેલોગ"
 
-#: kspopupmenu.cpp:623
+#: kspopupmenu.cpp:630
 #, kde-format
 msgctxt "Move mount to target"
 msgid "Goto"
 msgstr ""
 
-#: kspopupmenu.cpp:632
+#: kspopupmenu.cpp:639
 #, kde-format
 msgctxt "Synchronize mount to target"
 msgid "Sync"
 msgstr ""
 
-#: kspopupmenu.cpp:673
+#: kspopupmenu.cpp:680
 #, fuzzy, kde-format
 msgid "Track satellite"
 msgstr "લીટીઓની ચોક્કસ સંખ્યા: "
 
-#: kspopupmenu.cpp:687
+#: kspopupmenu.cpp:694
 #, kde-format
 msgid "Goto && Set As Parking Position"
 msgstr ""
 
-#: kspopupmenu.cpp:694
+#: kspopupmenu.cpp:701
 #, fuzzy, kde-format
 #| msgctxt "Show the selected object in the telescope"
 #| msgid "Scope"
@@ -44715,7 +44767,7 @@ msgstr ""
 #. i18n: ectx: label, entry (ObsListCoverage), group (ObservingList)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_8)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, coverage)
-#: kstars.kcfg:1147 tools/obslistwizard.ui:756 tools/obslistwizard.ui:766
+#: kstars.kcfg:1147 tools/obslistwizard.ui:801 tools/obslistwizard.ui:811
 #, kde-format
 msgid ""
 "The object must obey the minimum and maximum altitudes at least this much "
@@ -89991,7 +90043,7 @@ msgstr ""
 msgid "Pluto"
 msgstr "પ્લુટો"
 
-#: kstarslite/dialogs/detaildialoglite.cpp:442 printing/detailstable.cpp:523
+#: kstarslite/dialogs/detaildialoglite.cpp:442 printing/detailstable.cpp:520
 #, fuzzy, kde-format
 msgid "Dec (%1):"
 msgstr "બ્રોડકાસ્ટ ૨૦૦૦"
@@ -96093,7 +96145,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_HidePlanets)
 #. i18n: ectx: property (text), widget (QPushButton, SolarSystemButton)
-#: options/opsadvanced.ui:717 tools/obslistwizard.ui:203
+#: options/opsadvanced.ui:717 tools/obslistwizard.ui:248
 #, fuzzy, kde-format
 msgid "Solar system"
 msgstr "સિસ્ટમ ફરી શરૂ કરો"
@@ -96344,7 +96396,7 @@ msgstr "પૃથ્વી. આપણો ગ્રહ!"
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: options/opscatalog.ui:686 options/opscatalog.ui:716
 #: options/opssolarsystem.ui:463 options/opssolarsystem.ui:477
-#: tools/obslistwizard.ui:933
+#: tools/obslistwizard.ui:978
 #, kde-format
 msgid "mag"
 msgstr ""
@@ -97876,18 +97928,18 @@ msgstr ""
 msgid "Transparency speedup"
 msgstr "પારદર્શક"
 
-#: printing/detailstable.cpp:315
+#: printing/detailstable.cpp:312
 #, fuzzy, kde-format
 #| msgid "Name:"
 msgid "Names:"
 msgstr "નામ:"
 
-#: printing/detailstable.cpp:335
+#: printing/detailstable.cpp:332
 #, kde-format
 msgid "B-V index:"
 msgstr ""
 
-#: printing/detailstable.cpp:449
+#: printing/detailstable.cpp:446
 #, kde-format
 msgid "Asteroid/Comet details"
 msgstr ""
@@ -97932,12 +97984,12 @@ msgstr "ચિત્ર આ સમયાંતરે બદલો (&C):"
 msgid "Save to file..."
 msgstr "પરિણામો ફાઇલમાં સંગ્રહાઇ ગયા\n"
 
-#: printing/legend.cpp:346 printing/legend.cpp:381 skyobjects/skyobject.cpp:349
+#: printing/legend.cpp:346 printing/legend.cpp:385 skyobjects/skyobject.cpp:349
 #, fuzzy, kde-format
 msgid "Open Cluster"
 msgstr "ડિરેક્ટરી ખોલો"
 
-#: printing/legend.cpp:346 printing/legend.cpp:381 skyobjects/skyobject.cpp:377
+#: printing/legend.cpp:346 printing/legend.cpp:385 skyobjects/skyobject.cpp:377
 #: skyobjects/skyobject.cpp:427
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
@@ -97945,28 +97997,28 @@ msgstr "ડિરેક્ટરી ખોલો"
 msgid "Asterism"
 msgstr "આમસ્ટરડેમ"
 
-#: printing/legend.cpp:351 printing/legend.cpp:386 skyobjects/skyobject.cpp:351
+#: printing/legend.cpp:351 printing/legend.cpp:390 skyobjects/skyobject.cpp:351
 #, fuzzy, kde-format
 #| msgid "galaxy cluster"
 msgid "Globular Cluster"
 msgstr "આકાશગંગાનું ઝુંમખું"
 
-#: printing/legend.cpp:355 printing/legend.cpp:390 skyobjects/skyobject.cpp:353
+#: printing/legend.cpp:355 printing/legend.cpp:394 skyobjects/skyobject.cpp:353
 #, fuzzy, kde-format
 msgid "Gaseous Nebula"
 msgstr "બગ અહેવાલ (&B)"
 
-#: printing/legend.cpp:355 printing/legend.cpp:390 skyobjects/skyobject.cpp:379
+#: printing/legend.cpp:355 printing/legend.cpp:394 skyobjects/skyobject.cpp:379
 #, fuzzy, kde-format
 msgid "Dark Nebula"
 msgstr "પેટી ફેરફાર"
 
-#: printing/legend.cpp:360 printing/legend.cpp:395 skyobjects/skyobject.cpp:355
+#: printing/legend.cpp:360 printing/legend.cpp:399 skyobjects/skyobject.cpp:355
 #, fuzzy, kde-format
 msgid "Planetary Nebula"
 msgstr "સફેદ પિટ્યુનિઆ છોડ."
 
-#: printing/legend.cpp:364 printing/legend.cpp:399 skyobjects/skyobject.cpp:357
+#: printing/legend.cpp:364 printing/legend.cpp:403 skyobjects/skyobject.cpp:357
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
 #| msgid "Superior"
@@ -97974,31 +98026,37 @@ msgid "Supernova Remnant"
 msgstr "સુપિરીઅર"
 
 #. i18n: ectx: property (text), widget (QCheckBox, GalaxyCB)
-#: printing/legend.cpp:368 printing/legend.cpp:403 skyobjects/skyobject.cpp:359
+#: printing/legend.cpp:368 printing/legend.cpp:407 skyobjects/skyobject.cpp:359
 #: skyobjects/skyobject.cpp:409 tools/imagingplanner.ui:1892
 #, kde-format
 msgid "Galaxy"
 msgstr "આકાશગંગા"
 
-#: printing/legend.cpp:368 printing/legend.cpp:403 skyobjects/skyobject.cpp:381
+#: printing/legend.cpp:368 printing/legend.cpp:407 skyobjects/skyobject.cpp:381
 #: skyobjects/skyobject.cpp:431
 #, fuzzy, kde-format
 #| msgid "quasar"
 msgid "Quasar"
 msgstr "ક્વેસાર"
 
-#: printing/legend.cpp:373 printing/legend.cpp:408
+#: printing/legend.cpp:373 printing/legend.cpp:412
 #, fuzzy, kde-format
 #| msgid "galaxy cluster"
 msgid "Galactic Cluster"
 msgstr "આકાશગંગાનું ઝુંમખું"
 
-#: printing/legend.cpp:437
+#: printing/legend.cpp:377 printing/legend.cpp:416 skyobjects/skyobject.cpp:375
+#: skyobjects/skyobject.cpp:425
+#, fuzzy, kde-format
+msgid "Radio Source"
+msgstr "સ્ત્રોત અત્યારે સુધારો"
+
+#: printing/legend.cpp:445
 #, fuzzy, kde-format
 msgid "Star Magnitudes:"
 msgstr "મહત્તમ ઝડપ (&x):"
 
-#: printing/legend.cpp:505 printing/legend.cpp:522
+#: printing/legend.cpp:513 printing/legend.cpp:530
 #, fuzzy, kde-format
 msgid "Chart Scale:"
 msgstr "તારીખ & સમય"
@@ -98525,28 +98583,28 @@ msgid "Error downloading asteroids data: %1"
 msgstr "ચિત્ર લાવવામાં અસક્ષમ"
 
 #: skycomponents/catalogscomponent.cpp:152
-#: skycomponents/catalogscomponent.cpp:373
-#: skycomponents/catalogscomponent.cpp:415
+#: skycomponents/catalogscomponent.cpp:381
+#: skycomponents/catalogscomponent.cpp:423
 #, fuzzy, kde-format
 #| msgid "Could not download the file."
 msgid "Could not load catalog objects in trixel: %1"
 msgstr "ફાઇલ ડાઉનલોડ કરી શકાતી નથી."
 
-#: skycomponents/catalogscomponent.cpp:445
+#: skycomponents/catalogscomponent.cpp:453
 #, kde-format
 msgid ""
 "Import custom and internet resolved objects from the old DSO database into "
 "the new one?"
 msgstr ""
 
-#: skycomponents/catalogscomponent.cpp:456
-#: skycomponents/catalogscomponent.cpp:463
+#: skycomponents/catalogscomponent.cpp:464
+#: skycomponents/catalogscomponent.cpp:471
 #, fuzzy, kde-format
 #| msgid "Could not open file: %1"
 msgid "Could not import the objects."
 msgstr "ફાઇલ ખોલી શકાતી નથી: %1"
 
-#: skycomponents/catalogscomponent.cpp:468
+#: skycomponents/catalogscomponent.cpp:476
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgid "Successfully added %1 object to the user catalog."
@@ -99212,21 +99270,11 @@ msgstr "આકાશગંગાનું ઝુંમખું"
 msgid "Satellite"
 msgstr "નેશવિલે"
 
-#: skyobjects/skyobject.cpp:375 skyobjects/skyobject.cpp:425
-#, fuzzy, kde-format
-msgid "Radio Source"
-msgstr "સ્ત્રોત અત્યારે સુધારો"
-
 #: skyobjects/skyobject.cpp:383
 #, fuzzy, kde-format
 #| msgid "multiple star"
 msgid "Multiple Star"
 msgstr "અનેક તારા"
-
-#: skyobjects/skyobject.cpp:385
-#, kde-format
-msgid "Unknown Type"
-msgstr "અજાણ્યો પ્રકાર"
 
 #: skyobjects/skyobject.cpp:399
 #, fuzzy, kde-format
@@ -101044,7 +101092,7 @@ msgstr ""
 #: tools/modcalcdaylength.ui:58 tools/modcalcdaylength.ui:805
 #: tools/modcalcplanets.ui:102 tools/modcalcsidtime.ui:70
 #: tools/modcalcsidtime.ui:235 tools/modcalcvlsr.ui:88
-#: tools/obslistwizard.ui:836 tools/skycalendar.ui:228
+#: tools/obslistwizard.ui:881 tools/skycalendar.ui:228
 #, fuzzy, kde-format
 msgid "Greenwich, United Kingdom"
 msgstr "યુનાઇટેડ આરબ ઇમિરાત્સ"
@@ -102455,8 +102503,9 @@ msgstr "બચાવ સ્થિતિ"
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: tools/modcalcaltaz.ui:123 tools/modcalceclipticcoords.ui:44
 #: tools/modcalcjd.ui:36 tools/modcalcplanets.ui:95 tools/modcalcvlsr.ui:54
-#, kde-format
-msgid "Date and time:"
+#, fuzzy, kde-format
+#| msgid "Date and time:"
+msgid "Date and time (UT):"
 msgstr "તારીખ અને સમય:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
@@ -102501,9 +102550,9 @@ msgstr "સહીની જગ્યા:"
 
 #: tools/modcalcangdist.cpp:131 tools/modcalcapcoord.cpp:142
 #: tools/modcalcdaylength.cpp:258 tools/modcalcgalcoord.cpp:191
-#: tools/modcalcgeodcoord.cpp:230 tools/modcalcjd.cpp:116
-#: tools/modcalcplanets.cpp:194 tools/modcalcsidtime.cpp:204
-#: tools/modcalcvizequinox.cpp:69 tools/modcalcvlsr.cpp:289
+#: tools/modcalcgeodcoord.cpp:230 tools/modcalcjd.cpp:149
+#: tools/modcalcplanets.cpp:196 tools/modcalcsidtime.cpp:204
+#: tools/modcalcvizequinox.cpp:69 tools/modcalcvlsr.cpp:291
 #: tools/scriptbuilder.cpp:821 tools/scriptbuilder.cpp:900
 #: tools/scriptbuilder.cpp:983
 #, fuzzy, kde-format
@@ -102512,18 +102561,18 @@ msgstr "ફાઇલ '%1' ખોલી શકાતી નથી: %2"
 
 #: tools/modcalcangdist.cpp:145 tools/modcalcapcoord.cpp:155
 #: tools/modcalcdaylength.cpp:271 tools/modcalcgalcoord.cpp:203
-#: tools/modcalcgeodcoord.cpp:243 tools/modcalcjd.cpp:129
-#: tools/modcalcplanets.cpp:205 tools/modcalcsidtime.cpp:219
-#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:301
+#: tools/modcalcgeodcoord.cpp:243 tools/modcalcjd.cpp:162
+#: tools/modcalcplanets.cpp:207 tools/modcalcsidtime.cpp:219
+#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:303
 #, kde-format
 msgid "Invalid file: %1"
 msgstr "અયોગ્ય ફાઇલ: %1"
 
 #: tools/modcalcangdist.cpp:146 tools/modcalcapcoord.cpp:155
 #: tools/modcalcdaylength.cpp:272 tools/modcalcgalcoord.cpp:204
-#: tools/modcalcgeodcoord.cpp:244 tools/modcalcjd.cpp:130
-#: tools/modcalcplanets.cpp:206 tools/modcalcsidtime.cpp:220
-#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:301
+#: tools/modcalcgeodcoord.cpp:244 tools/modcalcjd.cpp:163
+#: tools/modcalcplanets.cpp:208 tools/modcalcsidtime.cpp:220
+#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:303
 #, kde-format
 msgid "Invalid file"
 msgstr "અયોગ્ય ફાઇલ"
@@ -102991,7 +103040,7 @@ msgstr ""
 msgid "Elev. (m):"
 msgstr ""
 
-#: tools/modcalcjd.cpp:252
+#: tools/modcalcjd.cpp:285
 #, fuzzy, kde-format
 msgid "Results of Julian day calculation"
 msgstr "પરિણામ આ રીતે સંગ્રહો"
@@ -103032,47 +103081,47 @@ msgstr "દિવસની ટીપ્પણી"
 msgid "Modified Julian day"
 msgstr "અઠવાડિયાનો પહેલો દિવસ:"
 
-#: tools/modcalcplanets.cpp:283
+#: tools/modcalcplanets.cpp:285
 #, kde-format
 msgid "Incorrect number of fields in line %1: "
 msgstr ""
 
-#: tools/modcalcplanets.cpp:284
+#: tools/modcalcplanets.cpp:286
 #, fuzzy, kde-format
 msgid "Present fields %1. "
 msgstr "શાંતિનાં વિસ્તારો"
 
-#: tools/modcalcplanets.cpp:285
+#: tools/modcalcplanets.cpp:287
 #, fuzzy, kde-format
 msgid "Required fields %1. "
 msgstr "શાંતિનાં વિસ્તારો"
 
-#: tools/modcalcplanets.cpp:297
+#: tools/modcalcplanets.cpp:299
 #, fuzzy, kde-format
 msgid "Unknown planet "
 msgstr "અજ્ઞાત ઇન્ટરફેસ"
 
-#: tools/modcalcplanets.cpp:297
+#: tools/modcalcplanets.cpp:299
 #, fuzzy, kde-format
 msgid " in line %1: "
 msgstr "આદેશ જગ્યા"
 
-#: tools/modcalcplanets.cpp:319
+#: tools/modcalcplanets.cpp:321
 #, fuzzy, kde-format
 msgid "Line %1 contains an invalid time"
 msgstr "દાખલ કરેલ શરૂઆત તારીખ અયોગ્ય છે."
 
-#: tools/modcalcplanets.cpp:339
+#: tools/modcalcplanets.cpp:341
 #, fuzzy, kde-format
 msgid "Line %1 contains an invalid date: "
 msgstr "દાખલ કરેલ શરૂઆત તારીખ અયોગ્ય છે."
 
-#: tools/modcalcplanets.cpp:442
+#: tools/modcalcplanets.cpp:444
 #, kde-format
 msgid "Errors found while parsing some lines in the input file"
 msgstr ""
 
-#: tools/modcalcplanets.cpp:443
+#: tools/modcalcplanets.cpp:445
 #, fuzzy, kde-format
 msgid "Errors in lines"
 msgstr "લીટીઓની ચોક્કસ સંખ્યા: "
@@ -103409,12 +103458,12 @@ msgid ""
 "connection?"
 msgstr ""
 
-#: tools/nameresolver.cpp:258
+#: tools/nameresolver.cpp:259
 #, kde-kuit-format
 msgid "Error parsing XML from CDS Sesame: %1 on line %2 @ col = %3"
 msgstr ""
 
-#: tools/nameresolver.cpp:275
+#: tools/nameresolver.cpp:276
 #, fuzzy, kde-kuit-format
 msgid "Resolved %1 successfully."
 msgstr "પાસવર્ડ દાખલ કરવામાં ક્ષતિ"
@@ -103625,7 +103674,7 @@ msgid "Could not save observing wishlist"
 msgstr "ફાઇલ ડાઉનલોડ કરી શકાતી નથી."
 
 #: tools/observinglist.cpp:1080 tools/observinglist.cpp:1195
-#: tools/obslistwizard.cpp:34
+#: tools/obslistwizard.cpp:64
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Observing List Wizard"
@@ -104008,55 +104057,23 @@ msgid "Remove from Session Plan"
 msgstr "ડેસ મોઇનેસ"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:273 tools/obslistwizard.cpp:416
-#: tools/obslistwizard.cpp:479 tools/obslistwizard.cpp:498
-#: tools/obslistwizard.ui:125
-#, fuzzy, kde-format
-msgid "Open clusters"
-msgstr "ડિરેક્ટરી ખોલો"
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:274 tools/obslistwizard.cpp:418
-#: tools/obslistwizard.cpp:480 tools/obslistwizard.cpp:503
-#: tools/obslistwizard.ui:130
-#, kde-format
-msgid "Globular clusters"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:275 tools/obslistwizard.cpp:420
-#: tools/obslistwizard.cpp:481 tools/obslistwizard.cpp:509
-#: tools/obslistwizard.ui:135
-#, kde-format
-msgid "Gaseous nebulae"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:276 tools/obslistwizard.cpp:422
-#: tools/obslistwizard.cpp:482 tools/obslistwizard.cpp:514
-#: tools/obslistwizard.ui:140
-#, kde-format
-msgid "Planetary nebulae"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:283 tools/obslistwizard.cpp:408
-#: tools/obslistwizard.cpp:462 tools/obslistwizard.ui:110
+#: tools/obslistwizard.cpp:289 tools/obslistwizard.cpp:414
+#: tools/obslistwizard.cpp:465 tools/obslistwizard.ui:110
 #, fuzzy, kde-format
 msgid "Sun, moon, planets"
 msgstr "આપણો ચંદ્ર બીજ તરીકે."
 
-#: tools/obslistwizard.cpp:354
+#: tools/obslistwizard.cpp:360
 #, kde-format
 msgid "Illegal rectangle specified, no region selection possible."
 msgstr ""
 
-#: tools/obslistwizard.cpp:393
+#: tools/obslistwizard.cpp:399
 #, kde-format
 msgid "Illegal circle specified, no region selection possible."
 msgstr ""
 
-#: tools/obslistwizard.cpp:547
+#: tools/obslistwizard.cpp:528
 #, kde-format
 msgid "Your observing list currently has 1 object"
 msgid_plural "Your observing list currently has %1 objects"
@@ -104093,38 +104110,103 @@ msgid ""
 "\">Next</span> button.</p></body></html>"
 msgstr ""
 
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:125
+#, fuzzy, kde-format
+msgid "Open clusters"
+msgstr "ડિરેક્ટરી ખોલો"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:130
+#, kde-format
+msgid "Globular clusters"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:135
+#, kde-format
+msgid "Gaseous nebulae"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:140
+#, kde-format
+msgid "Planetary nebulae"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:145
+#, fuzzy, kde-format
+#| msgctxt "City name (optional, probably does not need a translation)"
+#| msgid "Superior"
+msgid "Supernova remnants"
+msgstr "સુપિરીઅર"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:155
+#, fuzzy, kde-format
+#| msgid "galaxy cluster"
+msgid "Galaxy clusters"
+msgstr "આકાશગંગાનું ઝુંમખું"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:160
+#, fuzzy, kde-format
+msgid "Dark nebulae"
+msgstr "પેટી ફેરફાર"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:175
+#, fuzzy, kde-format
+#| msgid "multiple star"
+msgid "Multiple stars"
+msgstr "અનેક તારા"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:180
+#, fuzzy, kde-format
+msgid "Radio sources"
+msgstr "X સ્ત્રોત સંપાદક"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:190
+#, fuzzy, kde-format
+#| msgid "Unknown Type"
+msgid "Unknown type"
+msgstr "અજાણ્યો પ્રકાર"
+
 #. i18n: ectx: property (toolTip), widget (QPushButton, AllButton)
-#: tools/obslistwizard.ui:170
+#: tools/obslistwizard.ui:215
 #, kde-format
 msgid "Select all items in the list"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, NoneButton)
-#: tools/obslistwizard.ui:180
+#: tools/obslistwizard.ui:225
 #, kde-format
 msgid "Clear all selected items in the list"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, DeepSkyButton)
-#: tools/obslistwizard.ui:190
+#: tools/obslistwizard.ui:235
 #, kde-format
 msgid "Select all \"deep-sky\" object types in the list"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, DeepSkyButton)
-#: tools/obslistwizard.ui:193
+#: tools/obslistwizard.ui:238
 #, fuzzy, kde-format
 msgid "Deep sky"
 msgstr "આકાશી વાદળી!"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, SolarSystemButton)
-#: tools/obslistwizard.ui:200
+#: tools/obslistwizard.ui:245
 #, kde-format
 msgid "Select all solar system object types in the list"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, RegionSelectText)
-#: tools/obslistwizard.ui:259
+#: tools/obslistwizard.ui:304
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select by region</p><p></p><p>Next, you can "
@@ -104140,37 +104222,37 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, RegionSelectLabel)
-#: tools/obslistwizard.ui:303
+#: tools/obslistwizard.ui:348
 #, fuzzy, kde-format
 msgid "I wish to select objects:"
 msgstr "પાર્ટિશન કરવા માટે ડિસ્ક પસંદ કરો:"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:335
+#: tools/obslistwizard.ui:380
 #, fuzzy, kde-format
 msgid "all over the sky"
 msgstr "૪ જીબી ઉપરના સરનામાં"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:340
+#: tools/obslistwizard.ui:385
 #, fuzzy, kde-format
 msgid "by constellation"
 msgstr "આનાં વડે ગોઠવો"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:345
+#: tools/obslistwizard.ui:390
 #, fuzzy, kde-format
 msgid "in a rectangular region"
 msgstr "દેશ/વિસ્તાર & ભાષાઓ"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:350
+#: tools/obslistwizard.ui:395
 #, fuzzy, kde-format
 msgid "in a circular region"
 msgstr "દેશ/વિસ્તાર & ભાષાઓ"
 
 #. i18n: ectx: property (text), widget (QLabel, ConstellationText)
-#: tools/obslistwizard.ui:392
+#: tools/obslistwizard.ui:437
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects in one or more constellations</"
@@ -104182,7 +104264,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, RectangularRegionText)
-#: tools/obslistwizard.ui:428
+#: tools/obslistwizard.ui:473
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects in a rectangular region</p><p></"
@@ -104195,25 +104277,25 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: tools/obslistwizard.ui:455 tools/obslistwizard.ui:465
+#: tools/obslistwizard.ui:500 tools/obslistwizard.ui:510
 #, kde-format
 msgid "to"
 msgstr "પ્રતિ"
 
 #. i18n: ectx: property (text), widget (QLabel, DecLabel)
-#: tools/obslistwizard.ui:478
+#: tools/obslistwizard.ui:523
 #, fuzzy, kde-format
 msgid "Dec limits:"
 msgstr "જુદીજુદી સીમાઓ"
 
 #. i18n: ectx: property (text), widget (QLabel, RALabel)
-#: tools/obslistwizard.ui:485
+#: tools/obslistwizard.ui:530
 #, fuzzy, kde-format
 msgid "RA limits:"
 msgstr "જુદીજુદી સીમાઓ"
 
 #. i18n: ectx: property (text), widget (QLabel, CircularRegionText)
-#: tools/obslistwizard.ui:529
+#: tools/obslistwizard.ui:574
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects in a circular region</p><p></"
@@ -104226,25 +104308,25 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, CenterRALabel)
-#: tools/obslistwizard.ui:603
+#: tools/obslistwizard.ui:648
 #, kde-format
 msgid "Center RA (in Hours):"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, CenterDecLabel)
-#: tools/obslistwizard.ui:616
+#: tools/obslistwizard.ui:661
 #, fuzzy, kde-format
 msgid "Center Dec (in Degrees):"
 msgstr "IPv4-માં-IPv6"
 
 #. i18n: ectx: property (text), widget (QLabel, RadiusLabel)
-#: tools/obslistwizard.ui:642
+#: tools/obslistwizard.ui:687
 #, fuzzy, kde-format
 msgid "Radius (in Degrees):"
 msgstr "IPv4-માં-IPv6"
 
 #. i18n: ectx: property (text), widget (QLabel, ObserveOnDateText)
-#: tools/obslistwizard.ui:688
+#: tools/obslistwizard.ui:733
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects observable on a date:</p><p></"
@@ -104260,45 +104342,45 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: tools/obslistwizard.ui:728
+#: tools/obslistwizard.ui:773
 #, kde-format
 msgid "From:"
 msgstr "તરફથી:"
 
 #. i18n: ectx: property (text), widget (QLabel, LocationText)
-#: tools/obslistwizard.ui:735
+#: tools/obslistwizard.ui:780
 #, fuzzy, kde-format
 #| msgid "From:"
 msgid "From: "
 msgstr "તરફથી:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
-#: tools/obslistwizard.ui:742
+#: tools/obslistwizard.ui:787
 #, fuzzy, kde-format
 msgid "Min. Altitude:"
 msgstr "નવો કેમેરા"
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
-#: tools/obslistwizard.ui:759
+#: tools/obslistwizard.ui:804
 #, fuzzy, kde-format
 msgid "Coverage:"
 msgstr "સરેરાશ ભાર (૧ મિનિટ)"
 
 #. i18n: ectx: property (text), widget (QLabel, label_7)
-#: tools/obslistwizard.ui:786
+#: tools/obslistwizard.ui:831
 #, fuzzy, kde-format
 #| msgid "Latitude:"
 msgid "Max. Altitude:"
 msgstr "અક્ષાંશ:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, SelectByDate)
-#: tools/obslistwizard.ui:813
+#: tools/obslistwizard.ui:858
 #, kde-format
 msgid "Select objects which are observable on:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, MagnitudeText)
-#: tools/obslistwizard.ui:892
+#: tools/obslistwizard.ui:937
 #, kde-format
 msgid ""
 "<html><head/><body><p>Select bright objects</p><p>On this page, you can "
@@ -104316,25 +104398,25 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, SelectByMagnitude)
-#: tools/obslistwizard.ui:919
+#: tools/obslistwizard.ui:964
 #, kde-format
 msgid "Select objects brighter than:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, IncludeNoMag)
-#: tools/obslistwizard.ui:991
+#: tools/obslistwizard.ui:1036
 #, kde-format
 msgid "Include objects which have no defined magnitude"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, CountLabel)
-#: tools/obslistwizard.ui:1035
+#: tools/obslistwizard.ui:1080
 #, kde-format
 msgid "Your observing list currently has 0 objects."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, updateButton)
-#: tools/obslistwizard.ui:1042
+#: tools/obslistwizard.ui:1087
 #, fuzzy, kde-format
 msgid "Update Count"
 msgstr "અણુઓની સંખ્યા:"
@@ -112751,10 +112833,6 @@ msgstr "દરેક ટેબ માટે પાશ્વભાગ રંગ �
 
 #~ msgid "quasar"
 #~ msgstr "ક્વેસાર"
-
-#, fuzzy
-#~ msgid "radio source"
-#~ msgstr "X સ્ત્રોત સંપાદક"
 
 #~ msgid "no type"
 #~ msgstr "કોઇ પ્રકાર નથી"

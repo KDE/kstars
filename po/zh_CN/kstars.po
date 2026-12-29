@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 02:45+0000\n"
+"POT-Creation-Date: 2026-12-29 02:28+0000\n"
 "PO-Revision-Date: 2024-04-22 16:05\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -182,9 +182,8 @@ msgid "Visible Satellites"
 msgstr "可见卫星"
 
 #: auxiliary/colorscheme.cpp:60 data/qml/whatisinteresting/wiview.qml:243
-#: data/qml/whatisinteresting/wiview.qml:255 dialogs/finddialog.cpp:48
-#: dialogs/skyobjectsearchadapter.cpp:107 kstarsactions.cpp:1151
-#: kstarslite/dialogs/finddialoglite.cpp:37
+#: data/qml/whatisinteresting/wiview.qml:255 dialogs/finddialog.cpp:55
+#: kstarsactions.cpp:1151 kstarslite/dialogs/finddialoglite.cpp:37
 #: kstarslite/qml/modules/TopMenu.qml:178
 #, kde-format, kde-kuit-format
 msgid "Satellites"
@@ -195,11 +194,12 @@ msgstr "卫星"
 msgid "Satellites Labels"
 msgstr "卫星标签"
 
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: auxiliary/colorscheme.cpp:62 data/qml/whatisinteresting/wiview.qml:528
-#: data/qml/whatisinteresting/wiview.qml:540 dialogs/finddialog.cpp:47
-#: dialogs/skyobjectsearchadapter.cpp:106 kstarsactions.cpp:1154
-#: kstarslite/dialogs/finddialoglite.cpp:36
-#: kstarslite/qml/modules/TopMenu.qml:169
+#: data/qml/whatisinteresting/wiview.qml:540 dialogs/finddialog.cpp:54
+#: kstarsactions.cpp:1154 kstarslite/dialogs/finddialoglite.cpp:36
+#: kstarslite/qml/modules/TopMenu.qml:169 tools/obslistwizard.cpp:420
+#: tools/obslistwizard.cpp:518 tools/obslistwizard.ui:185
 #, kde-format, kde-kuit-format
 msgid "Supernovae"
 msgstr "超新星"
@@ -207,11 +207,10 @@ msgstr "超新星"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowAsteroids)
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: auxiliary/colorscheme.cpp:63 data/qml/whatisinteresting/wiview.qml:360
-#: data/qml/whatisinteresting/wiview.qml:372 dialogs/finddialog.cpp:45
-#: dialogs/skyobjectsearchadapter.cpp:104
+#: data/qml/whatisinteresting/wiview.qml:372 dialogs/finddialog.cpp:52
 #: kstarslite/dialogs/finddialoglite.cpp:34 options/opssolarsystem.ui:364
-#: tools/conjunctions.cpp:104 tools/obslistwizard.cpp:285
-#: tools/obslistwizard.cpp:412 tools/obslistwizard.cpp:537
+#: tools/conjunctions.cpp:104 tools/obslistwizard.cpp:291
+#: tools/obslistwizard.cpp:418 tools/obslistwizard.cpp:512
 #: tools/obslistwizard.ui:120 tools/wutdialog.cpp:103
 #, kde-format, kde-kuit-format
 msgid "Asteroids"
@@ -523,23 +522,23 @@ msgid "Question"
 msgstr "问题"
 
 #. i18n: ectx: property (text), widget (QRadioButton, webManagerYesR)
-#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:441
-#: dialogs/detaildialog.cpp:499 ekos/profilewizard.ui:560
+#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:438
+#: dialogs/detaildialog.cpp:496 ekos/profilewizard.ui:560
 #: kstarslite/qml/modules/tutorial/TutorialExitPopup.qml:39
-#: printing/detailstable.cpp:373 printing/detailstable.cpp:411
+#: printing/detailstable.cpp:370 printing/detailstable.cpp:408
 #, kde-format, kde-kuit-format
 msgid "Yes"
 msgstr "是"
 
 #. i18n: ectx: property (text), widget (QRadioButton, webManagerNoR)
-#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:443
-#: dialogs/detaildialog.cpp:501 ekos/profilewizard.ui:567
-#: printing/detailstable.cpp:373 printing/detailstable.cpp:411
+#: auxiliary/ksmessagebox.h:36 dialogs/detaildialog.cpp:440
+#: dialogs/detaildialog.cpp:498 ekos/profilewizard.ui:567
+#: printing/detailstable.cpp:370 printing/detailstable.cpp:408
 #, kde-format
 msgid "No"
 msgstr "否"
 
-#: auxiliary/ksmessagebox.h:37 dialogs/catalogcsvimport.cpp:120
+#: auxiliary/ksmessagebox.h:37 dialogs/catalogcsvimport.cpp:124
 #: dialogs/catalogdetails.cpp:83 dialogs/catalogdetails.cpp:136
 #: dialogs/catalogdetails.cpp:151 dialogs/catalogdetails.cpp:170
 #: dialogs/catalogdetails.cpp:194 dialogs/catalogdetails.cpp:200
@@ -800,13 +799,13 @@ msgid "Startup Wizard"
 msgstr "启动向导"
 
 #: auxiliary/kswizard.cpp:76 printing/printingwizard.cpp:413
-#: tools/obslistwizard.cpp:37
+#: tools/obslistwizard.cpp:67
 #, kde-format
 msgid "&Next >"
 msgstr "下一步(&N) >"
 
 #: auxiliary/kswizard.cpp:78 printing/printingwizard.cpp:416
-#: tools/obslistwizard.cpp:39
+#: tools/obslistwizard.cpp:69
 #, kde-format
 msgid "< &Back"
 msgstr "< 上一步(&B)"
@@ -1058,20 +1057,20 @@ msgstr "XPlanet 太阳系模拟器: %1"
 #: auxiliary/xplanetimageviewer.cpp:204
 #: data/qml/whatisinteresting/wiview.qml:146
 #: data/qml/whatisinteresting/wiview.qml:158 dialogs/detaildialog.cpp:212
-#: dialogs/detaildialog.cpp:270 dialogs/detaildialog.cpp:1124
+#: dialogs/detaildialog.cpp:270 dialogs/detaildialog.cpp:1121
 #: indi/indimount.cpp:835 indi/indimount.cpp:850 options/opssolarsystem.ui:158
-#: printing/detailstable.cpp:140 printing/detailstable.cpp:187
+#: printing/detailstable.cpp:141 printing/detailstable.cpp:188
 #: printing/pwizobjectselection.cpp:119
 #: skycomponents/planetmoonscomponent.cpp:59
 #: skycomponents/skymapcomposite.cpp:598 skyglpainter.cpp:289
 #: skymapdrawabstract.cpp:451 skyobjects/ksplanet.cpp:179
 #: skyobjects/ksplanetbase.cpp:270 skyobjects/kssun.cpp:17
 #: skyobjects/satellite.cpp:1473 skyobjects/skyobject.cpp:287
-#: skyobjects/skypoint.cpp:436 skyqpainter.cpp:524 skyqpainter.cpp:548
-#: skyqpainter.cpp:550 tools/conjunctions.cpp:58 tools/conjunctions.cpp:300
+#: skyobjects/skypoint.cpp:436 skyqpainter.cpp:525 skyqpainter.cpp:549
+#: skyqpainter.cpp:551 tools/conjunctions.cpp:58 tools/conjunctions.cpp:300
 #: tools/imagingplanner.cpp:1544 tools/jmoontool.cpp:106
-#: tools/modcalcdaylength.ui:109 tools/modcalcplanets.cpp:266
-#: tools/modcalcplanets.cpp:392 tools/modcalcplanets.ui:190
+#: tools/modcalcdaylength.ui:109 tools/modcalcplanets.cpp:268
+#: tools/modcalcplanets.cpp:394 tools/modcalcplanets.ui:190
 #: tools/modcalcplanets.ui:614 tools/pvplotwidget.cpp:95
 #: tools/whatsinteresting/modelmanager.cpp:197
 #: tools/whatsinteresting/wiview.cpp:612 tools/wutdialog.cpp:129
@@ -1089,8 +1088,8 @@ msgstr "太阳"
 #: skymapdrawabstract.cpp:453 skyobjects/ksplanet.cpp:124
 #: skyobjects/ksplanet.cpp:159 skyobjects/ksplanet.cpp:363
 #: skyobjects/ksplanet.cpp:405 skyobjects/ksplanetbase.cpp:146
-#: skyqpainter.cpp:534 tools/conjunctions.cpp:50 tools/ksconjunct.cpp:71
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.ui:145
+#: skyqpainter.cpp:535 tools/conjunctions.cpp:50 tools/ksconjunct.cpp:71
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.ui:145
 #: tools/modcalcplanets.ui:564 tools/pvplotwidget.cpp:103
 #: tools/skycalendar.ui:34
 #, kde-format, kde-kuit-format
@@ -1106,7 +1105,7 @@ msgstr "水星"
 #: skyobjects/ksplanet.cpp:127 skyobjects/ksplanet.cpp:161
 #: skyobjects/ksplanet.cpp:369 skyobjects/ksplanet.cpp:409
 #: skyobjects/ksplanetbase.cpp:146 tools/conjunctions.cpp:51
-#: tools/ksconjunct.cpp:71 tools/ksconjunct.cpp:72 tools/modcalcplanets.cpp:264
+#: tools/ksconjunct.cpp:71 tools/ksconjunct.cpp:72 tools/modcalcplanets.cpp:266
 #: tools/modcalcplanets.ui:150 tools/modcalcplanets.ui:569
 #: tools/pvplotwidget.cpp:112 tools/skycalendar.ui:41
 #, kde-format
@@ -1118,8 +1117,8 @@ msgstr "金星"
 #: auxiliary/xplanetimageviewer.cpp:206
 #: skycomponents/solarsystemcomposite.cpp:26 skyobjects/ksplanet.cpp:173
 #: skyobjects/ksplanet.cpp:413 skyobjects/ksplanetbase.cpp:209
-#: tools/approachsolver.cpp:14 tools/modcalcplanets.cpp:67
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.cpp:384
+#: tools/approachsolver.cpp:14 tools/modcalcplanets.cpp:69
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.cpp:386
 #: tools/modcalcplanets.ui:155 tools/modcalcplanets.ui:574
 #: tools/planetviewer.cpp:78 tools/pvplotwidget.cpp:121
 #: widgets/moonphasecalendarwidget.cpp:321
@@ -1136,20 +1135,20 @@ msgstr "地球"
 #: data/qml/whatisinteresting/wiview.qml:190 dialogs/detaildialog.cpp:216
 #: dialogs/detaildialog.cpp:232 dialogs/detaildialog.cpp:255
 #: dialogs/detaildialog.cpp:270 ekos/scheduler/schedulerjob.cpp:124
-#: options/opssolarsystem.ui:220 printing/detailstable.cpp:145
-#: printing/detailstable.cpp:163 printing/detailstable.cpp:174
-#: printing/detailstable.cpp:187 printing/pwizobjectselection.cpp:124
+#: options/opssolarsystem.ui:220 printing/detailstable.cpp:146
+#: printing/detailstable.cpp:164 printing/detailstable.cpp:175
+#: printing/detailstable.cpp:188 printing/pwizobjectselection.cpp:124
 #: skycomponents/skymapcomposite.cpp:604 skymapdrawabstract.cpp:457
 #: skyobjects/ksmoon.cpp:64 skyobjects/ksplanet.cpp:177
 #: skyobjects/ksplanetbase.cpp:204 skyobjects/ksplanetbase.cpp:270
 #: skyobjects/skyobject.cpp:287 skyobjects/skyobject.cpp:367
-#: skyobjects/skyobject.cpp:417 skyqpainter.cpp:525 skyqpainter.cpp:548
-#: skyqpainter.cpp:551 skyqpainter.cpp:573 tools/conjunctions.cpp:59
+#: skyobjects/skyobject.cpp:417 skyqpainter.cpp:526 skyqpainter.cpp:549
+#: skyqpainter.cpp:552 skyqpainter.cpp:574 tools/conjunctions.cpp:59
 #: tools/eclipsetool.cpp:29 tools/eclipsetool/lunareclipsehandler.h:68
 #: tools/imagingplanner.cpp:87 tools/imagingplanner.cpp:1519
 #: tools/imagingplanner.cpp:3066 tools/ksconjunct.cpp:75
-#: tools/modcalcdaylength.ui:453 tools/modcalcplanets.cpp:266
-#: tools/modcalcplanets.cpp:396 tools/modcalcplanets.ui:185
+#: tools/modcalcdaylength.ui:453 tools/modcalcplanets.cpp:268
+#: tools/modcalcplanets.cpp:398 tools/modcalcplanets.ui:185
 #: tools/modcalcplanets.ui:609 tools/whatsinteresting/wiview.cpp:612
 #: tools/wutdialog.cpp:197
 #, kde-format, kde-kuit-format
@@ -1168,8 +1167,8 @@ msgstr "月球"
 #: skymapdrawabstract.cpp:459 skyobjects/ksplanet.cpp:130
 #: skyobjects/ksplanet.cpp:163 skyobjects/ksplanet.cpp:373
 #: skyobjects/ksplanet.cpp:417 skyobjects/ksplanetbase.cpp:146
-#: skyqpainter.cpp:530 tools/conjunctions.cpp:52 tools/ksconjunct.cpp:68
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.ui:160
+#: skyqpainter.cpp:531 tools/conjunctions.cpp:52 tools/ksconjunct.cpp:68
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.ui:160
 #: tools/modcalcplanets.ui:579 tools/pvplotwidget.cpp:130
 #: tools/skycalendar.ui:48
 #, kde-format, kde-kuit-format
@@ -1196,8 +1195,8 @@ msgstr "火卫二 (戴摩斯)"
 #: skymapdrawabstract.cpp:461 skyobjects/ksplanet.cpp:133
 #: skyobjects/ksplanet.cpp:165 skyobjects/ksplanet.cpp:377
 #: skyobjects/ksplanet.cpp:421 skyobjects/ksplanetbase.cpp:146
-#: skyqpainter.cpp:534 tools/conjunctions.cpp:53 tools/jmoontool.cpp:107
-#: tools/ksconjunct.cpp:64 tools/modcalcplanets.cpp:264
+#: skyqpainter.cpp:535 tools/conjunctions.cpp:53 tools/jmoontool.cpp:107
+#: tools/ksconjunct.cpp:64 tools/modcalcplanets.cpp:266
 #: tools/modcalcplanets.ui:165 tools/modcalcplanets.ui:584
 #: tools/pvplotwidget.cpp:139 tools/skycalendar.ui:55
 #, kde-format, kde-kuit-format
@@ -1234,9 +1233,9 @@ msgstr "木卫二（欧罗巴）"
 #: skymapdrawabstract.cpp:463 skyobjects/ksplanet.cpp:136
 #: skyobjects/ksplanet.cpp:167 skyobjects/ksplanet.cpp:381
 #: skyobjects/ksplanet.cpp:425 skyobjects/ksplanetbase.cpp:147
-#: skyobjects/ksplanetbase.cpp:276 skyqpainter.cpp:535
+#: skyobjects/ksplanetbase.cpp:276 skyqpainter.cpp:536
 #: tools/conjunctions.cpp:54 tools/ksconjunct.cpp:64 tools/ksconjunct.cpp:65
-#: tools/modcalcplanets.cpp:264 tools/modcalcplanets.ui:170
+#: tools/modcalcplanets.cpp:266 tools/modcalcplanets.ui:170
 #: tools/modcalcplanets.ui:589 tools/pvplotwidget.cpp:148
 #: tools/skycalendar.ui:62
 #, kde-format, kde-kuit-format
@@ -1297,7 +1296,7 @@ msgstr "土卫九 (菲比)"
 #: skyobjects/ksplanet.cpp:139 skyobjects/ksplanet.cpp:169
 #: skyobjects/ksplanet.cpp:391 skyobjects/ksplanet.cpp:429
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:55
-#: tools/ksconjunct.cpp:60 tools/ksconjunct.cpp:61 tools/modcalcplanets.cpp:265
+#: tools/ksconjunct.cpp:60 tools/ksconjunct.cpp:61 tools/modcalcplanets.cpp:267
 #: tools/modcalcplanets.ui:175 tools/modcalcplanets.ui:594
 #: tools/skycalendar.ui:76
 #, kde-format
@@ -1338,7 +1337,7 @@ msgstr "天卫四 (奥伯龙)"
 #: skyobjects/ksplanet.cpp:142 skyobjects/ksplanet.cpp:171
 #: skyobjects/ksplanet.cpp:395 skyobjects/ksplanet.cpp:433
 #: skyobjects/ksplanetbase.cpp:147 tools/conjunctions.cpp:56
-#: tools/ksconjunct.cpp:60 tools/modcalcplanets.cpp:265
+#: tools/ksconjunct.cpp:60 tools/modcalcplanets.cpp:267
 #: tools/modcalcplanets.ui:180 tools/modcalcplanets.ui:599
 #: tools/pvplotwidget.cpp:166 tools/skycalendar.ui:69
 #, kde-format
@@ -1626,135 +1625,141 @@ msgstr "XPlanet 中渲染的视场："
 msgid "Saving of the image to %1 failed."
 msgstr "保存图像至 %1 失败。"
 
-#: catalogsdb/catalogsdb.cpp:325
+#: catalogsdb/catalogsdb.cpp:329
 #, kde-format
 msgid "Catalog with that ID already exists."
 msgstr "此 ID 对应的星表已经存在。"
 
-#: catalogsdb/catalogsdb.cpp:619 catalogsdb/catalogsdb.cpp:756
+#: catalogsdb/catalogsdb.cpp:650 catalogsdb/catalogsdb.cpp:787
 #, kde-format
 msgid "Catalog could not be found."
 msgstr "无法找到该星表。"
 
-#: catalogsdb/catalogsdb.cpp:709 catalogsdb/catalogsdb.cpp:1065
+#: catalogsdb/catalogsdb.cpp:740 catalogsdb/catalogsdb.cpp:1103
 #, kde-format
 msgid "Catalog with id=%1 not found."
 msgstr "找不到 ID 为%1 的星表。"
 
-#: catalogsdb/catalogsdb.cpp:712 catalogsdb/catalogsdb.cpp:1068
+#: catalogsdb/catalogsdb.cpp:743 catalogsdb/catalogsdb.cpp:1106
 #, kde-format
 msgid "Catalog is immutable!"
 msgstr "星表是不可改动的！"
 
-#: catalogsdb/catalogsdb.cpp:728 catalogsdb/catalogsdb.cpp:1084
+#: catalogsdb/catalogsdb.cpp:759 catalogsdb/catalogsdb.cpp:1122
 #, kde-format
 msgid "The object is already in the catalog!"
 msgstr "该天体已经存在星表！"
 
-#: catalogsdb/catalogsdb.cpp:730 catalogsdb/catalogsdb.cpp:1086
+#: catalogsdb/catalogsdb.cpp:761 catalogsdb/catalogsdb.cpp:1124
 #, kde-format
 msgid "Could not insert object! %1"
 msgstr "未能插入天体！%1"
 
-#: catalogsdb/catalogsdb.cpp:760
+#: catalogsdb/catalogsdb.cpp:791
 #, kde-format
 msgid "Output file is not writable."
 msgstr "输出文件不可写。"
 
-#: catalogsdb/catalogsdb.cpp:768
+#: catalogsdb/catalogsdb.cpp:799
 #, kde-format
 msgid "Could not attach output file.<br>%1"
 msgstr "未能附上输出文件。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:779
+#: catalogsdb/catalogsdb.cpp:810
 #, kde-format
 msgid "Could not copy catalog to output file.<br>%1"
 msgstr "无法复制星表到输出文件。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:783
+#: catalogsdb/catalogsdb.cpp:814
 #, kde-format
 msgid "Could not create catalog registry in output file.<br>%1"
 msgstr "无能在输出文件中创建星表注册表。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:795
+#: catalogsdb/catalogsdb.cpp:826
 #, kde-format
 msgid "Could not insert catalog into registry in output file.<br>%1"
 msgstr "未能在输出文件中插入星表到注册表。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:801
+#: catalogsdb/catalogsdb.cpp:832
 #, kde-format
 msgid "Could not insert set exported database version.<br>%1"
 msgstr "未能插入设置的导出数据库版本。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:808
+#: catalogsdb/catalogsdb.cpp:839
 #, kde-format
 msgid "Could not insert set exported database application id.<br>%1"
 msgstr "未能插入设置的导出数据库程序 ID。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:824
+#: catalogsdb/catalogsdb.cpp:855
 #, kde-format
 msgid "Catalog file is not readable."
 msgstr "星表文件不可读。"
 
-#: catalogsdb/catalogsdb.cpp:833
+#: catalogsdb/catalogsdb.cpp:864
 #, kde-format
 msgid "Could not attach input file.<br>%1"
 msgstr "未能附上输入文件。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:844
+#: catalogsdb/catalogsdb.cpp:875
 #, kde-format
 msgid "Invalid catalog file."
 msgstr "无效的星表文件。"
 
-#: catalogsdb/catalogsdb.cpp:851
+#: catalogsdb/catalogsdb.cpp:882
 #, kde-format
 msgid "Could not migrate old catalog format.<br>%1"
 msgstr "无法迁移旧星表格式。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:857
+#: catalogsdb/catalogsdb.cpp:888
 #, kde-format
 msgid "Could read the catalog id.<br>%1"
 msgstr "无法读取星表 ID。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:867
+#: catalogsdb/catalogsdb.cpp:898
 #, kde-format
 msgid "Catalog already exists in the database!"
 msgstr "星表已在数据库！"
 
-#: catalogsdb/catalogsdb.cpp:884 dialogs/catalogsdbui.cpp:213
+#: catalogsdb/catalogsdb.cpp:915 dialogs/catalogsdbui.cpp:213
 #, kde-format
 msgid "Could not import the catalog.<br>%1"
 msgstr "无法导入星表。 <br>%1"
 
-#: catalogsdb/catalogsdb.cpp:889
+#: catalogsdb/catalogsdb.cpp:920
 #, kde-format
 msgid "Could not refresh the master catalog.<br>"
 msgstr "未能刷新主星表。<br>"
 
-#: catalogsdb/catalogsdb.cpp:898
+#: catalogsdb/catalogsdb.cpp:929
 #, kde-format
 msgid "Removing the user catalog is not allowed."
 msgstr "不允许删除用户星表。"
 
-#: catalogsdb/catalogsdb.cpp:918
+#: catalogsdb/catalogsdb.cpp:949
 #, kde-format
 msgid "Could not remove the catalog from the registry.<br>%1"
 msgstr "无能从注册表中删除星表。<br>%1"
 
-#: catalogsdb/catalogsdb.cpp:932
+#: catalogsdb/catalogsdb.cpp:963
 #, kde-format
 msgid "Both catalogs have to exist!"
 msgstr "这两个目录必须存在！"
 
-#: catalogsdb/catalogsdb.cpp:935
+#: catalogsdb/catalogsdb.cpp:966
 #, kde-format
 msgid "Destination catalog has to be mutable!"
 msgstr "目标星表必须是可变的 ！"
 
-#: catalogsdb/catalogsdb.cpp:951
+#: catalogsdb/catalogsdb.cpp:982
 #, kde-format
 msgid "Cannot update nonexisting catalog."
 msgstr "无法更新不存在的星表。"
+
+#: catalogsdb/catalogsdb.cpp:1019
+#, kde-format
+msgctxt "integrated flux value"
+msgid "%1 %2"
+msgstr "%1 %2"
 
 #. i18n: ectx: Menu (file)
 #: data/fitsviewerui.rc:5 data/kstarsui.rc:5
@@ -1979,7 +1984,7 @@ msgstr "目标："
 #: ekos/mount/mounttargetwidget.ui:114
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:171
 #: indi/collimationOptions.ui:427 oal/equipmentwriter.ui:198
-#: oal/equipmentwriter.ui:977 oal/execute.ui:146 printing/detailstable.cpp:319
+#: oal/equipmentwriter.ui:977 oal/execute.ui:146 printing/detailstable.cpp:316
 #, kde-format, kde-kuit-format
 msgid "Type:"
 msgstr "类型："
@@ -2071,19 +2076,17 @@ msgstr "行星"
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: data/qml/whatisinteresting/wiview.qml:276
 #: data/qml/whatisinteresting/wiview.qml:288 dialogs/finddialog.cpp:37
-#: dialogs/skyobjectsearchadapter.cpp:96
 #: kstarslite/dialogs/finddialoglite.cpp:26
 #: kstarslite/qml/modules/TopMenu.qml:141 skyobjects/skyobject.cpp:433
-#: tools/conjunctions.cpp:100 tools/obslistwizard.cpp:406
-#: tools/obslistwizard.cpp:450 tools/obslistwizard.ui:105
+#: tools/conjunctions.cpp:100 tools/obslistwizard.cpp:412
+#: tools/obslistwizard.cpp:453 tools/obslistwizard.ui:105
 #: tools/wutdialog.cpp:101
 #, kde-format, kde-kuit-format
 msgid "Stars"
 msgstr "恒星"
 
 #: data/qml/whatisinteresting/wiview.qml:307
-#: data/qml/whatisinteresting/wiview.qml:319 dialogs/finddialog.cpp:46
-#: dialogs/skyobjectsearchadapter.cpp:105
+#: data/qml/whatisinteresting/wiview.qml:319 dialogs/finddialog.cpp:53
 #: kstarslite/dialogs/finddialoglite.cpp:35 tools/wutdialog.cpp:102
 #, kde-format, kde-kuit-format
 msgid "Constellations"
@@ -2097,11 +2100,10 @@ msgstr "深空天体"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowComets)
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: data/qml/whatisinteresting/wiview.qml:393
-#: data/qml/whatisinteresting/wiview.qml:405 dialogs/finddialog.cpp:44
-#: dialogs/skyobjectsearchadapter.cpp:103
+#: data/qml/whatisinteresting/wiview.qml:405 dialogs/finddialog.cpp:51
 #: kstarslite/dialogs/finddialoglite.cpp:33 options/opssolarsystem.ui:380
-#: tools/conjunctions.cpp:103 tools/obslistwizard.cpp:284
-#: tools/obslistwizard.cpp:410 tools/obslistwizard.cpp:531
+#: tools/conjunctions.cpp:103 tools/obslistwizard.cpp:290
+#: tools/obslistwizard.cpp:416 tools/obslistwizard.cpp:506
 #: tools/obslistwizard.ui:115 tools/wutdialog.cpp:103
 #, kde-format, kde-kuit-format
 msgid "Comets"
@@ -2109,12 +2111,9 @@ msgstr "彗星"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: data/qml/whatisinteresting/wiview.qml:426
-#: data/qml/whatisinteresting/wiview.qml:441 dialogs/finddialog.cpp:43
-#: dialogs/skyobjectsearchadapter.cpp:102
+#: data/qml/whatisinteresting/wiview.qml:441 dialogs/finddialog.cpp:44
 #: kstarslite/dialogs/finddialoglite.cpp:32 tools/conjunctions.cpp:109
-#: tools/obslistwizard.cpp:277 tools/obslistwizard.cpp:414
-#: tools/obslistwizard.cpp:483 tools/obslistwizard.cpp:518
-#: tools/obslistwizard.ui:145 tools/wutdialog.cpp:102
+#: tools/obslistwizard.ui:150 tools/wutdialog.cpp:102
 #, kde-format, kde-kuit-format
 msgid "Galaxies"
 msgstr "星系群"
@@ -2474,26 +2473,33 @@ msgstr "例如 54559"
 msgid "Flux:"
 msgstr "通量(Flux)"
 
+#. i18n: ectx: property (suffix), widget (QDoubleSpinBox, flux)
+#: dialogs/addcatalogobject.ui:209
+#, fuzzy, kde-format
+#| msgid "0 y"
+msgid " Jy"
+msgstr "0 年"
+
 #. i18n: ectx: property (text), widget (QLabel, label_10)
-#: dialogs/addcatalogobject.ui:212
+#: dialogs/addcatalogobject.ui:222
 #, kde-format
 msgid "Position angle (°):"
 msgstr "位置角 (°):"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: dialogs/addcatalogobject.ui:229
+#: dialogs/addcatalogobject.ui:239
 #, kde-format
 msgid "Long name:"
 msgstr "长名:"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, long_name)
-#: dialogs/addcatalogobject.ui:236
+#: dialogs/addcatalogobject.ui:246
 #, kde-format
 msgid "e.g. Hoag's Object"
 msgstr "例如：Hoag's Object"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, guessFromTextButton)
-#: dialogs/addcatalogobject.ui:251
+#: dialogs/addcatalogobject.ui:261
 #, kde-format
 msgid ""
 "This feature allows you to copy-paste a piece of text from e.g. a website or "
@@ -2503,7 +2509,7 @@ msgstr ""
 "断此表单的内容。"
 
 #. i18n: ectx: property (text), widget (QPushButton, guessFromTextButton)
-#: dialogs/addcatalogobject.ui:254
+#: dialogs/addcatalogobject.ui:264
 #, kde-format
 msgid "Guess from &Text"
 msgstr "从文本猜测（&T）"
@@ -2718,7 +2724,7 @@ msgstr "描述："
 
 #. i18n: ectx: property (text), widget (QLabel, URLLabel)
 #: dialogs/addlinkdialog.ui:73 dialogs/detaildialog.cpp:334
-#: dialogs/detaildialog.cpp:896
+#: dialogs/detaildialog.cpp:893
 #, kde-format
 msgid "URL:"
 msgstr "网址："
@@ -2825,31 +2831,31 @@ msgstr "文件"
 msgid "Any File"
 msgstr "任何文件"
 
-#: dialogs/catalogcsvimport.cpp:121
+#: dialogs/catalogcsvimport.cpp:125
 #, kde-format
 msgid "Could not open the csv file.<br>It does not exist."
 msgstr "无法打开 csv 文件。<br>它不存在。"
 
-#: dialogs/catalogcsvimport.cpp:172 widgets/draglistbox.cpp:71
+#: dialogs/catalogcsvimport.cpp:177 widgets/draglistbox.cpp:71
 #: widgets/draglistbox.cpp:88
 #, kde-format
 msgid "Ignore"
 msgstr "忽略"
 
-#: dialogs/catalogcsvimport.cpp:183
+#: dialogs/catalogcsvimport.cpp:188
 #, kde-format
 msgid "%1 Object"
 msgid_plural "%1 Objects"
 msgstr[0] "%1 天体"
 
-#: dialogs/catalogcsvimport.cpp:189
+#: dialogs/catalogcsvimport.cpp:194
 #, kde-format
 msgid "Text"
 msgstr "文本"
 
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
 #. i18n: ectx: property (text), widget (QTreeWidget, OptionsList)
-#: dialogs/catalogcsvimport.cpp:189 dialogs/catalogobjectlistmodel.cpp:65
+#: dialogs/catalogcsvimport.cpp:194 dialogs/catalogobjectlistmodel.cpp:68
 #: ekos/capture/camera.ui:2318 tools/imagingplanner.cpp:86
 #: tools/observinglist.cpp:96 tools/observinglist.cpp:100
 #: tools/optionstreeview.ui:33
@@ -2857,7 +2863,7 @@ msgstr "文本"
 msgid "Type"
 msgstr "类型"
 
-#: dialogs/catalogcsvimport.cpp:193
+#: dialogs/catalogcsvimport.cpp:198
 #, kde-format
 msgid "default"
 msgstr "默认"
@@ -3189,7 +3195,7 @@ msgstr "编辑"
 #. i18n: ectx: property (text), widget (QLabel, l_01)
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #. i18n: ectx: property (text), widget (QLabel, FitsSolverRALabel)
-#: dialogs/catalogobjectlistmodel.cpp:67 ekos/align/align.ui:912
+#: dialogs/catalogobjectlistmodel.cpp:70 ekos/align/align.ui:912
 #: ekos/align/opsastrometry.ui:409 ekos/guide/guide.ui:472
 #: ekos/guide/guidediagnosis.cpp:90 ekos/guide/guidediagnosis.cpp:384
 #: ekos/guide/opscalibration.ui:235 ekos/guide/opsguide.ui:228
@@ -3199,12 +3205,12 @@ msgstr "编辑"
 msgid "RA"
 msgstr "赤经"
 
-#: dialogs/catalogobjectlistmodel.cpp:69
+#: dialogs/catalogobjectlistmodel.cpp:72
 #, kde-format
 msgid "Dec"
 msgstr "赤纬"
 
-#: dialogs/catalogobjectlistmodel.cpp:71
+#: dialogs/catalogobjectlistmodel.cpp:74
 #, kde-format
 msgid "Mag"
 msgstr "星等"
@@ -3212,7 +3218,7 @@ msgstr "星等"
 #. i18n: ectx: property (text), widget (QTableWidget, queueTable)
 #. i18n: ectx: property (text), widget (QTableWidget, subscribersTable)
 #. i18n: ectx: property (text), widget (QTreeWidget, clientTreeWidget)
-#: dialogs/catalogobjectlistmodel.cpp:73 dialogs/catalogsdbui.cpp:27
+#: dialogs/catalogobjectlistmodel.cpp:76 dialogs/catalogsdbui.cpp:27
 #: ekos/scheduler/scheduler.ui:1161 fitsviewer/livestackwebcast.ui:367
 #: indi/drivermanager.ui:327 tools/imagingplanner.cpp:86
 #: tools/observinglist.cpp:95 tools/observinglist.cpp:99
@@ -3220,32 +3226,32 @@ msgstr "星等"
 msgid "Name"
 msgstr "名称"
 
-#: dialogs/catalogobjectlistmodel.cpp:75
+#: dialogs/catalogobjectlistmodel.cpp:78
 #, kde-format
 msgid "Long Name"
 msgstr "长名"
 
-#: dialogs/catalogobjectlistmodel.cpp:77
+#: dialogs/catalogobjectlistmodel.cpp:80
 #, kde-format
 msgid "Identifier"
 msgstr "标识符"
 
-#: dialogs/catalogobjectlistmodel.cpp:79
+#: dialogs/catalogobjectlistmodel.cpp:82
 #, kde-format
 msgid "Major Axis"
 msgstr "长轴"
 
-#: dialogs/catalogobjectlistmodel.cpp:81
+#: dialogs/catalogobjectlistmodel.cpp:84
 #, kde-format
 msgid "Minor Axis"
 msgstr "短轴"
 
-#: dialogs/catalogobjectlistmodel.cpp:83
+#: dialogs/catalogobjectlistmodel.cpp:86
 #, kde-format
 msgid "Position Angle"
 msgstr "方位角(平经)"
 
-#: dialogs/catalogobjectlistmodel.cpp:85
+#: dialogs/catalogobjectlistmodel.cpp:88
 #, kde-format
 msgid "Flux"
 msgstr "通量(Flux)"
@@ -3414,7 +3420,7 @@ msgstr "天体细节"
 #: dialogs/detaildialog.cpp:74 ekos/focus/opsfocussettings.ui:20
 #: ekos/opsekos.ui:21 fitsviewer/livestacking.ui:272
 #: fitsviewer/livestacking.ui:943 indi/opsindi.ui:32
-#: kstarslite/qml/dialogs/DetailsDialog.qml:34 printing/detailstable.cpp:312
+#: kstarslite/qml/dialogs/DetailsDialog.qml:34 printing/detailstable.cpp:309
 #: xplanet/opsxplanet.ui:21
 #, kde-format, kde-kuit-format
 msgid "General"
@@ -3431,12 +3437,12 @@ msgstr "%1 星"
 #. }
 #. else{
 #: dialogs/detaildialog.cpp:122 dialogs/detaildialog.cpp:250
-#: dialogs/detaildialog.cpp:299 dialogs/detaildialog.cpp:384
+#: dialogs/detaildialog.cpp:299 dialogs/detaildialog.cpp:381
 #: kstarslite/dialogs/detaildialoglite.cpp:70
 #: kstarslite/dialogs/detaildialoglite.cpp:162
 #: kstarslite/dialogs/detaildialoglite.cpp:210
-#: kstarslite/dialogs/detaildialoglite.cpp:261 printing/detailstable.cpp:78
-#: printing/detailstable.cpp:171 printing/detailstable.cpp:263
+#: kstarslite/dialogs/detaildialoglite.cpp:261 printing/detailstable.cpp:79
+#: printing/detailstable.cpp:172 printing/detailstable.cpp:260
 #: printing/pwizobjectselection.cpp:102 printing/pwizobjectselection.cpp:140
 #, kde-format
 msgctxt "number in magnitudes"
@@ -3444,7 +3450,7 @@ msgid "%1 mag"
 msgstr "%1 星等"
 
 #: dialogs/detaildialog.cpp:141 kstarslite/dialogs/detaildialoglite.cpp:81
-#: printing/detailstable.cpp:88
+#: printing/detailstable.cpp:89
 #, kde-format
 msgctxt "larger than 2000 parsecs"
 msgid "> 2000 pc"
@@ -3453,8 +3459,8 @@ msgstr "> 2000 秒差距"
 #: dialogs/detaildialog.cpp:145 dialogs/detaildialog.cpp:150
 #: dialogs/detaildialog.cpp:155 kstarslite/dialogs/detaildialoglite.cpp:86
 #: kstarslite/dialogs/detaildialoglite.cpp:91
-#: kstarslite/dialogs/detaildialoglite.cpp:96 printing/detailstable.cpp:93
-#: printing/detailstable.cpp:98 printing/detailstable.cpp:103
+#: kstarslite/dialogs/detaildialoglite.cpp:96 printing/detailstable.cpp:94
+#: printing/detailstable.cpp:99 printing/detailstable.cpp:104
 #, kde-format
 msgctxt "number in parsecs"
 msgid "%1 pc"
@@ -3462,8 +3468,8 @@ msgstr "%1 秒差距"
 
 #: dialogs/detaildialog.cpp:166 dialogs/detaildialog.cpp:172
 #: kstarslite/dialogs/detaildialoglite.cpp:103
-#: kstarslite/dialogs/detaildialoglite.cpp:108 printing/detailstable.cpp:109
-#: printing/detailstable.cpp:115
+#: kstarslite/dialogs/detaildialoglite.cpp:108 printing/detailstable.cpp:110
+#: printing/detailstable.cpp:116
 #, kde-format
 msgctxt "the star is a multiple star"
 msgid "multiple"
@@ -3471,8 +3477,8 @@ msgstr "聚星"
 
 #: dialogs/detaildialog.cpp:167 dialogs/detaildialog.cpp:177
 #: kstarslite/dialogs/detaildialoglite.cpp:104
-#: kstarslite/dialogs/detaildialoglite.cpp:112 printing/detailstable.cpp:110
-#: printing/detailstable.cpp:120
+#: kstarslite/dialogs/detaildialoglite.cpp:112 printing/detailstable.cpp:111
+#: printing/detailstable.cpp:121
 #, kde-format
 msgctxt "the star is a variable star"
 msgid "variable"
@@ -3493,12 +3499,12 @@ msgid "%1 %2 mas/yr"
 msgstr "%1 %2 毫角秒/年"
 
 #: dialogs/detaildialog.cpp:214 kstarslite/dialogs/detaildialoglite.cpp:129
-#: printing/detailstable.cpp:142 printing/pwizobjectselection.cpp:121
+#: printing/detailstable.cpp:143 printing/pwizobjectselection.cpp:121
 #, kde-format
 msgid "G5 star"
 msgstr "G5 恒星"
 
-#: dialogs/detaildialog.cpp:220 printing/detailstable.cpp:150
+#: dialogs/detaildialog.cpp:220 printing/detailstable.cpp:151
 #: printing/pwizobjectselection.cpp:129
 #: skycomponents/asteroidscomponent.cpp:154 tools/wutdialog.cpp:360
 #, kde-format
@@ -3506,14 +3512,14 @@ msgctxt "Asteroid name (optional)"
 msgid "Pluto"
 msgstr "冥王星"
 
-#: dialogs/detaildialog.cpp:221 printing/detailstable.cpp:151
+#: dialogs/detaildialog.cpp:221 printing/detailstable.cpp:152
 #: printing/pwizobjectselection.cpp:130
 #, kde-format
 msgctxt "Asteroid name (optional)"
 msgid "Ceres"
 msgstr "谷神星"
 
-#: dialogs/detaildialog.cpp:222 printing/detailstable.cpp:152
+#: dialogs/detaildialog.cpp:222 printing/detailstable.cpp:153
 #: printing/pwizobjectselection.cpp:130
 #, kde-format
 msgctxt "Asteroid name (optional)"
@@ -3521,37 +3527,37 @@ msgid "Eris"
 msgstr "阋神星"
 
 #: dialogs/detaildialog.cpp:224 kstarslite/dialogs/detaildialoglite.cpp:138
-#: printing/detailstable.cpp:154 printing/pwizobjectselection.cpp:132
+#: printing/detailstable.cpp:155 printing/pwizobjectselection.cpp:132
 #, kde-format
 msgid "Dwarf planet"
 msgstr "矮行星"
 
 #: dialogs/detaildialog.cpp:258 kstarslite/dialogs/detaildialoglite.cpp:169
-#: printing/detailstable.cpp:176
+#: printing/detailstable.cpp:177
 #, kde-format
 msgctxt "distance in kilometers"
 msgid "%1 km"
 msgstr "%1 千米"
 
 #: dialogs/detaildialog.cpp:263 kstarslite/dialogs/detaildialoglite.cpp:174
-#: printing/detailstable.cpp:181
+#: printing/detailstable.cpp:182
 #, kde-format
 msgctxt "distance in Astronomical Units"
 msgid "%1 AU"
 msgstr "%1 天文单位"
 
-#: dialogs/detaildialog.cpp:273 dialogs/detaildialog.cpp:397
-#: dialogs/detaildialog.cpp:402 kstarslite/dialogs/detaildialoglite.cpp:186
+#: dialogs/detaildialog.cpp:273 dialogs/detaildialog.cpp:394
+#: dialogs/detaildialog.cpp:399 kstarslite/dialogs/detaildialoglite.cpp:186
 #: kstarslite/dialogs/detaildialoglite.cpp:272
-#: kstarslite/dialogs/detaildialoglite.cpp:277 printing/detailstable.cpp:190
-#: printing/detailstable.cpp:272 printing/detailstable.cpp:277
+#: kstarslite/dialogs/detaildialoglite.cpp:277 printing/detailstable.cpp:191
+#: printing/detailstable.cpp:269 printing/detailstable.cpp:274
 #, kde-format
 msgctxt "angular size in arcminutes"
 msgid "%1 arcmin"
 msgstr "%1 角分"
 
 #: dialogs/detaildialog.cpp:281 kstarslite/dialogs/detaildialoglite.cpp:193
-#: printing/detailstable.cpp:196
+#: printing/detailstable.cpp:197
 #, kde-format
 msgctxt "angular size in arcseconds"
 msgid "%1 arcsec"
@@ -3578,51 +3584,46 @@ msgstr "宿主星系："
 msgid "Red Shift:"
 msgstr "红移："
 
-#: dialogs/detaildialog.cpp:372 printing/detailstable.cpp:250
-#, kde-format
-msgctxt "integrated flux at a frequency"
-msgid "Flux(%1):"
-msgstr "通量(%1)："
+#: dialogs/detaildialog.cpp:371 printing/detailstable.cpp:250
+#, fuzzy, kde-format
+#| msgid "Flux:"
+msgctxt "integrated radio flux"
+msgid "Flux:"
+msgstr "通量(Flux)"
 
-#: dialogs/detaildialog.cpp:373 printing/detailstable.cpp:251
-#, kde-format
-msgctxt "integrated flux value"
-msgid "%1 %2"
-msgstr "%1 %2"
-
-#: dialogs/detaildialog.cpp:426 dialogs/detaildialog.cpp:433
-#: dialogs/detaildialog.cpp:484 dialogs/detaildialog.cpp:491
+#: dialogs/detaildialog.cpp:423 dialogs/detaildialog.cpp:430
+#: dialogs/detaildialog.cpp:481 dialogs/detaildialog.cpp:488
 #, kde-format
 msgctxt "Distance in astronomical units"
 msgid "%1 AU"
 msgstr "%1 天文单位"
 
-#: dialogs/detaildialog.cpp:453 dialogs/detaildialog.cpp:511
+#: dialogs/detaildialog.cpp:450 dialogs/detaildialog.cpp:508
 #, kde-format
 msgctxt "Diameter in kilometers"
 msgid "%1 km"
 msgstr "%1 千米"
 
-#: dialogs/detaildialog.cpp:460 dialogs/detaildialog.cpp:518
+#: dialogs/detaildialog.cpp:457 dialogs/detaildialog.cpp:515
 #, kde-format
 msgctxt "Dimension in kilometers"
 msgid "%1 km"
 msgstr "%1 千米"
 
-#: dialogs/detaildialog.cpp:466 dialogs/detaildialog.cpp:524
+#: dialogs/detaildialog.cpp:463 dialogs/detaildialog.cpp:521
 #, kde-format
 msgctxt "Rotation period in hours"
 msgid "%1 h"
 msgstr "%1 小时"
 
-#: dialogs/detaildialog.cpp:472 dialogs/detaildialog.cpp:530
+#: dialogs/detaildialog.cpp:469 dialogs/detaildialog.cpp:527
 #, kde-format
 msgctxt "Orbit period in years"
 msgid "%1 y"
 msgstr "%1 年"
 
-#: dialogs/detaildialog.cpp:545 kstarslite/dialogs/detaildialoglite.cpp:417
-#: printing/detailstable.cpp:298 tools/observinglist.cpp:630
+#: dialogs/detaildialog.cpp:542 kstarslite/dialogs/detaildialoglite.cpp:417
+#: printing/detailstable.cpp:295 tools/observinglist.cpp:630
 #, kde-format
 msgctxt ""
 "%1 type of sky object (planet, asteroid etc), %2 name of a constellation"
@@ -3632,75 +3633,75 @@ msgstr "%2 中的 %1"
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #. i18n: ectx: property (text), widget (QLabel, domeAzimuthPositionLabel)
 #. i18n: ectx: attribute (title), widget (QWidget, XplanetTabPosition)
-#: dialogs/detaildialog.cpp:553 ekos/mount/mount.ui:51
+#: dialogs/detaildialog.cpp:550 ekos/mount/mount.ui:51
 #: ekos/observatory/observatory.ui:109
 #: kstarslite/qml/dialogs/DetailsDialog.qml:38 xplanet/opsxplanet.ui:874
 #, kde-format, kde-kuit-format
 msgid "Position"
 msgstr "位置"
 
-#: dialogs/detaildialog.cpp:570 kstarslite/dialogs/detaildialoglite.cpp:441
-#: printing/detailstable.cpp:519
+#: dialogs/detaildialog.cpp:567 kstarslite/dialogs/detaildialoglite.cpp:441
+#: printing/detailstable.cpp:516
 #, kde-format
 msgid "RA (%1):"
 msgstr "赤经(%1)："
 
-#: dialogs/detaildialog.cpp:571
+#: dialogs/detaildialog.cpp:568
 #, kde-format
 msgid "DE (%1):"
 msgstr "赤纬(%1):"
 
-#: dialogs/detaildialog.cpp:659 dialogs/detaildialog.cpp:660
+#: dialogs/detaildialog.cpp:656 dialogs/detaildialog.cpp:657
 #: kstarslite/dialogs/detaildialoglite.cpp:523
-#: kstarslite/dialogs/detaildialoglite.cpp:524 printing/detailstable.cpp:623
-#: printing/detailstable.cpp:624 tools/modcalcdaylength.cpp:139
+#: kstarslite/dialogs/detaildialoglite.cpp:524 printing/detailstable.cpp:620
+#: printing/detailstable.cpp:621 tools/modcalcdaylength.cpp:139
 #: tools/modcalcdaylength.cpp:141 tools/modcalcdaylength.cpp:186
 #: tools/modcalcdaylength.cpp:188
 #, kde-format
 msgid "Circumpolar"
 msgstr "天极"
 
-#: dialogs/detaildialog.cpp:664 dialogs/detaildialog.cpp:665
+#: dialogs/detaildialog.cpp:661 dialogs/detaildialog.cpp:662
 #: kstarslite/dialogs/detaildialoglite.cpp:528
-#: kstarslite/dialogs/detaildialoglite.cpp:529 printing/detailstable.cpp:629
-#: printing/detailstable.cpp:630 tools/observinglist.cpp:192
+#: kstarslite/dialogs/detaildialoglite.cpp:529 printing/detailstable.cpp:626
+#: printing/detailstable.cpp:627 tools/observinglist.cpp:192
 #, kde-format
 msgid "Never rises"
 msgstr "从不升起"
 
-#: dialogs/detaildialog.cpp:668 dialogs/detaildialog.cpp:669
+#: dialogs/detaildialog.cpp:665 dialogs/detaildialog.cpp:666
 #: ekos/observatory/observatory.cpp:145
 #: kstarslite/dialogs/detaildialoglite.cpp:532
-#: kstarslite/dialogs/detaildialoglite.cpp:533 printing/detailstable.cpp:633
-#: printing/detailstable.cpp:634
+#: kstarslite/dialogs/detaildialoglite.cpp:533 printing/detailstable.cpp:630
+#: printing/detailstable.cpp:631
 #, kde-format
 msgctxt "Not Applicable"
 msgid "N/A"
 msgstr "不适用"
 
-#: dialogs/detaildialog.cpp:686 kstarslite/qml/dialogs/DetailsDialog.qml:47
+#: dialogs/detaildialog.cpp:683 kstarslite/qml/dialogs/DetailsDialog.qml:47
 #, kde-format, kde-kuit-format
 msgid "Links"
 msgstr "链接"
 
-#: dialogs/detaildialog.cpp:748
+#: dialogs/detaildialog.cpp:745
 #, kde-format
 msgid "Could not add the link."
 msgstr "未能添加该链接。"
 
-#: dialogs/detaildialog.cpp:766 kstarsactions.cpp:1196
+#: dialogs/detaildialog.cpp:763 kstarsactions.cpp:1196
 #, kde-format
 msgid "Advanced"
 msgstr "高级"
 
-#: dialogs/detaildialog.cpp:781 ekos/analyze/analyze.cpp:751
+#: dialogs/detaildialog.cpp:778 ekos/analyze/analyze.cpp:751
 #: kstarslite/qml/dialogs/DetailsDialog.qml:55
 #: kstarslite/qml/dialogs/DetailsDialog.qml:453
 #, kde-format, kde-kuit-format
 msgid "Log"
 msgstr "日志"
 
-#: dialogs/detaildialog.cpp:788 kstarsdata.cpp:1718
+#: dialogs/detaildialog.cpp:785 kstarsdata.cpp:1718
 #: kstarslite/dialogs/detaildialoglite.cpp:557
 #: kstarslite/qml/dialogs/DetailsDialog.qml:462 tools/observinglist.cpp:564
 #: tools/observinglist.cpp:866
@@ -3708,39 +3709,39 @@ msgstr "日志"
 msgid "Record here observation logs and/or data on %1."
 msgstr "在 %1 记录观测日志与/或数据。"
 
-#: dialogs/detaildialog.cpp:862
+#: dialogs/detaildialog.cpp:859
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit Link"
 msgstr "编辑链接"
 
-#: dialogs/detaildialog.cpp:927
+#: dialogs/detaildialog.cpp:924
 #, kde-format
 msgid "Could not edit the entry."
 msgstr "未能编辑该条目。"
 
-#: dialogs/detaildialog.cpp:962
+#: dialogs/detaildialog.cpp:959
 #, kde-format
 msgid "Are you sure you want to remove the %1 link?"
 msgstr "您确定要删除 %1 链接吗？"
 
-#: dialogs/detaildialog.cpp:963 indi/drivermanager.cpp:1564
+#: dialogs/detaildialog.cpp:960 indi/drivermanager.cpp:1564
 #: indi/indidriver.cpp:897
 #, kde-format, kde-kuit-format
 msgid "Delete Confirmation"
 msgstr "删除确认"
 
-#: dialogs/detaildialog.cpp:971
+#: dialogs/detaildialog.cpp:968
 #, kde-format
 msgid "Could not delete the entry."
 msgstr "无能删除该条目。"
 
-#: dialogs/detaildialog.cpp:1084 tools/observinglist.cpp:872
+#: dialogs/detaildialog.cpp:1081 tools/observinglist.cpp:872
 #, kde-format
 msgid "Could not update the user log."
 msgstr "未能更新用户日志。"
 
-#: dialogs/detaildialog.cpp:1104 dialogs/detaildialog.cpp:1136
+#: dialogs/detaildialog.cpp:1101 dialogs/detaildialog.cpp:1133
 #: kstarsactions.cpp:329 tools/flagmanager.cpp:269 tools/flagmanager.cpp:294
 #: tools/observinglist.cpp:690 tools/observinglist.cpp:712
 #: tools/whatsinteresting/wiview.cpp:343 tools/whatsinteresting/wiview.cpp:368
@@ -3748,26 +3749,26 @@ msgstr "未能更新用户日志。"
 msgid "No connected mounts found."
 msgstr "未找到已连接的支架。"
 
-#: dialogs/detaildialog.cpp:1115 fitsviewer/fitslabel.cpp:495
+#: dialogs/detaildialog.cpp:1112 fitsviewer/fitslabel.cpp:495
 #: kstarsactions.cpp:314 tools/observinglist.cpp:701
 #: tools/whatsinteresting/wiview.cpp:354
 #, kde-format
 msgid "Mount %1 is offline. Please connect and retry again."
 msgstr "支架 %1 离线。请重新连接设备重试。"
 
-#: dialogs/detaildialog.cpp:1127
+#: dialogs/detaildialog.cpp:1124
 #, kde-format
 msgid ""
 "Danger! Viewing the Sun without adequate solar filters is dangerous and will "
 "result in permanent eye damage!"
 msgstr "危险！不用可靠的太阳滤镜观看太阳是很危险的，将永久地伤害眼睛！"
 
-#: dialogs/detaildialog.cpp:1207 dialogs/detaildialog.cpp:1216
+#: dialogs/detaildialog.cpp:1204 dialogs/detaildialog.cpp:1213
 #, kde-format
 msgid "Unable to save image to %1"
 msgstr "无法保存图像至 %1"
 
-#: dialogs/detaildialog.cpp:1208 dialogs/detaildialog.cpp:1217
+#: dialogs/detaildialog.cpp:1205 dialogs/detaildialog.cpp:1214
 #, kde-format
 msgid "Save Thumbnail"
 msgstr "保存缩略图"
@@ -3788,7 +3789,7 @@ msgstr "0.0 等"
 #. i18n: ectx: property (text), widget (QLabel, textLabel1_19)
 #. i18n: ectx: property (text), widget (QLabel, sizeLabel)
 #: dialogs/details_data.ui:289 ekos/capture/camera.ui:681
-#: indi/collimationOptions.ui:342 printing/detailstable.cpp:327
+#: indi/collimationOptions.ui:342 printing/detailstable.cpp:324
 #, kde-format
 msgid "Size:"
 msgstr "大小："
@@ -3806,20 +3807,20 @@ msgid "B - V index:"
 msgstr "B - V 索引："
 
 #. i18n: ectx: property (text), widget (KSHelpLabel, DistanceLabel)
-#: dialogs/details_data.ui:342 printing/detailstable.cpp:323
+#: dialogs/details_data.ui:342 printing/detailstable.cpp:320
 #, kde-format
 msgid "Distance:"
 msgstr "距离："
 
 #. i18n: ectx: property (text), widget (KSHelpLabel, MagLabel)
 #. i18n: ectx: property (text), widget (QLabel, label_20)
-#: dialogs/details_data.ui:352 oal/execute.ui:132 printing/detailstable.cpp:331
+#: dialogs/details_data.ui:352 oal/execute.ui:132 printing/detailstable.cpp:55
 #, kde-format
 msgid "Magnitude:"
 msgstr "星等："
 
 #. i18n: ectx: property (text), widget (QLabel, IllumLabel)
-#: dialogs/details_data.ui:362 printing/detailstable.cpp:339
+#: dialogs/details_data.ui:362 printing/detailstable.cpp:336
 #, kde-format
 msgid "Illumination:"
 msgstr "照度："
@@ -3893,7 +3894,7 @@ msgid "Center in Telescope"
 msgstr "在望远镜里居中"
 
 #. i18n: ectx: property (text), widget (QLabel, PerihelionLabel)
-#: dialogs/details_data_comet.ui:30 printing/detailstable.cpp:451
+#: dialogs/details_data_comet.ui:30 printing/detailstable.cpp:448
 #, kde-format
 msgid "Perihelion:"
 msgstr "近日点："
@@ -3906,7 +3907,7 @@ msgid "0.0 AU"
 msgstr "0.0 天文单位"
 
 #. i18n: ectx: property (text), widget (QLabel, OrbitIDLabel)
-#: dialogs/details_data_comet.ui:52 printing/detailstable.cpp:455
+#: dialogs/details_data_comet.ui:52 printing/detailstable.cpp:452
 #, kde-format
 msgid "Orbit ID:"
 msgstr "轨道 ID："
@@ -3918,7 +3919,7 @@ msgid "Orbit ID"
 msgstr "轨道 ID"
 
 #. i18n: ectx: property (text), widget (QLabel, NEOLabel)
-#: dialogs/details_data_comet.ui:74 printing/detailstable.cpp:459
+#: dialogs/details_data_comet.ui:74 printing/detailstable.cpp:456
 #, kde-format
 msgid "NEO:"
 msgstr "NEO："
@@ -3931,7 +3932,7 @@ msgid "NEO"
 msgstr "NEO"
 
 #. i18n: ectx: property (text), widget (QLabel, DiameterLabel)
-#: dialogs/details_data_comet.ui:95 printing/detailstable.cpp:463
+#: dialogs/details_data_comet.ui:95 printing/detailstable.cpp:460
 #, kde-format
 msgid "Diameter:"
 msgstr "直径："
@@ -3944,7 +3945,7 @@ msgid "0.0 km"
 msgstr "0.0 千米"
 
 #. i18n: ectx: property (text), widget (QLabel, RotationLabel)
-#: dialogs/details_data_comet.ui:117 printing/detailstable.cpp:467
+#: dialogs/details_data_comet.ui:117 printing/detailstable.cpp:464
 #, kde-format
 msgid "Rotation period:"
 msgstr "旋转周期："
@@ -3956,13 +3957,13 @@ msgid "0.0 h"
 msgstr "0.0 小时"
 
 #. i18n: ectx: property (text), widget (QLabel, EarthMOIDLabel)
-#: dialogs/details_data_comet.ui:159 printing/detailstable.cpp:471
+#: dialogs/details_data_comet.ui:159 printing/detailstable.cpp:468
 #, kde-format
 msgid "Earth MOID:"
 msgstr "地球最小轨道交会距离："
 
 #. i18n: ectx: property (text), widget (QLabel, OrbitClassLabel)
-#: dialogs/details_data_comet.ui:181 printing/detailstable.cpp:475
+#: dialogs/details_data_comet.ui:181 printing/detailstable.cpp:472
 #, kde-format
 msgid "Orbit class:"
 msgstr "轨道类别："
@@ -3974,7 +3975,7 @@ msgid "Class"
 msgstr "分类"
 
 #. i18n: ectx: property (text), widget (QLabel, AlbedoLabel)
-#: dialogs/details_data_comet.ui:203 printing/detailstable.cpp:479
+#: dialogs/details_data_comet.ui:203 printing/detailstable.cpp:476
 #, kde-format
 msgid "Albedo:"
 msgstr "反射率："
@@ -3989,13 +3990,13 @@ msgid "0.0"
 msgstr "0.0"
 
 #. i18n: ectx: property (text), widget (QLabel, DimensionsLabel)
-#: dialogs/details_data_comet.ui:225 printing/detailstable.cpp:483
+#: dialogs/details_data_comet.ui:225 printing/detailstable.cpp:480
 #, kde-format
 msgid "Dimensions:"
 msgstr "尺寸："
 
 #. i18n: ectx: property (text), widget (QLabel, PeriodLabel)
-#: dialogs/details_data_comet.ui:247 printing/detailstable.cpp:487
+#: dialogs/details_data_comet.ui:247 printing/detailstable.cpp:484
 #, kde-format
 msgid "Period:"
 msgstr "周期："
@@ -4076,7 +4077,7 @@ msgstr "细节 - 位置数据"
 #. i18n: ectx: property (text), widget (QRadioButton, coordinatesR)
 #: dialogs/details_position.ui:66 ekos/guide/manualdither.ui:55
 #: fitsviewer/fitstab.cpp:1050 kstarslite/qml/dialogs/DetailsDialog.qml:236
-#: printing/detailstable.cpp:510
+#: printing/detailstable.cpp:507
 #, kde-format, kde-kuit-format
 msgid "Coordinates"
 msgstr "坐标"
@@ -4146,13 +4147,13 @@ msgstr "赤纬(J2000.0):"
 #. i18n: ectx: property (text), widget (QLabel, label_23)
 #. i18n: ectx: property (text), widget (QLabel, azLabel)
 #: dialogs/details_position.ui:336 oal/execute.ui:216
-#: printing/detailstable.cpp:542 tools/modcalcaltaz.ui:313
+#: printing/detailstable.cpp:539 tools/modcalcaltaz.ui:313
 #, kde-format
 msgid "Azimuth:"
 msgstr "方位角："
 
 #. i18n: ectx: property (text), widget (QLabel, AirmassLabel)
-#: dialogs/details_position.ui:371 printing/detailstable.cpp:560
+#: dialogs/details_position.ui:371 printing/detailstable.cpp:557
 #, kde-format
 msgid "Airmass:"
 msgstr "大气质量："
@@ -4161,38 +4162,38 @@ msgstr "大气质量："
 #. i18n: ectx: property (text), widget (QLabel, label_21)
 #. i18n: ectx: property (text), widget (QLabel, elLabel)
 #: dialogs/details_position.ui:387 oal/execute.ui:202
-#: printing/detailstable.cpp:546 tools/modcalcaltaz.ui:320
+#: printing/detailstable.cpp:543 tools/modcalcaltaz.ui:320
 #, kde-format
 msgid "Altitude:"
 msgstr "高度角："
 
 #. i18n: ectx: property (text), widget (QLabel, HALabel)
-#: dialogs/details_position.ui:427 printing/detailstable.cpp:527
+#: dialogs/details_position.ui:427 printing/detailstable.cpp:524
 #, kde-format
 msgid "Hour angle:"
 msgstr "时角："
 
 #. i18n: ectx: property (text), widget (QLabel, RSTTitle)
 #: dialogs/details_position.ui:554 kstarslite/qml/dialogs/DetailsDialog.qml:284
-#: printing/detailstable.cpp:649
+#: printing/detailstable.cpp:646
 #, kde-format, kde-kuit-format
 msgid "Rise/Set/Transit"
 msgstr "升起/落下/中天"
 
 #. i18n: ectx: property (text), widget (QLabel, TimeSetLabel)
-#: dialogs/details_position.ui:637 printing/detailstable.cpp:661
+#: dialogs/details_position.ui:637 printing/detailstable.cpp:658
 #, kde-format
 msgid "Set time:"
 msgstr "落下时间："
 
 #. i18n: ectx: property (text), widget (QLabel, TimeTransitLabel)
-#: dialogs/details_position.ui:653 printing/detailstable.cpp:656
+#: dialogs/details_position.ui:653 printing/detailstable.cpp:653
 #, kde-format
 msgid "Transit time:"
 msgstr "中天时间："
 
 #. i18n: ectx: property (text), widget (QLabel, TimeRiseLabel)
-#: dialogs/details_position.ui:669 printing/detailstable.cpp:652
+#: dialogs/details_position.ui:669 printing/detailstable.cpp:649
 #, kde-format
 msgid "Rise time:"
 msgstr "升起时间："
@@ -4226,19 +4227,19 @@ msgid "00:00"
 msgstr "00:00"
 
 #. i18n: ectx: property (text), widget (QLabel, AzSetLabel)
-#: dialogs/details_position.ui:774 printing/detailstable.cpp:673
+#: dialogs/details_position.ui:774 printing/detailstable.cpp:670
 #, kde-format
 msgid "Azimuth at set:"
 msgstr "落下方位："
 
 #. i18n: ectx: property (text), widget (QLabel, AltTransitLabel)
-#: dialogs/details_position.ui:790 printing/detailstable.cpp:669
+#: dialogs/details_position.ui:790 printing/detailstable.cpp:666
 #, kde-format
 msgid "Altitude at transit:"
 msgstr "中天高度："
 
 #. i18n: ectx: property (text), widget (QLabel, AzRiseLabel)
-#: dialogs/details_position.ui:806 printing/detailstable.cpp:665
+#: dialogs/details_position.ui:806 printing/detailstable.cpp:662
 #, kde-format
 msgid "Azimuth at rise:"
 msgstr "升起方位："
@@ -4346,14 +4347,13 @@ msgstr "图例类型："
 msgid "Legend position:"
 msgstr "图例位置："
 
-#: dialogs/finddialog.cpp:36 dialogs/skyobjectsearchadapter.cpp:95
-#: kstarslite/dialogs/finddialoglite.cpp:25 tools/conjunctions.cpp:99
+#: dialogs/finddialog.cpp:36 kstarslite/dialogs/finddialoglite.cpp:25
+#: tools/conjunctions.cpp:99
 #, kde-format
 msgid "Any"
 msgstr "任意"
 
-#: dialogs/finddialog.cpp:38 dialogs/skyobjectsearchadapter.cpp:97
-#: kstarsactions.cpp:1148 kstarsinit.cpp:522
+#: dialogs/finddialog.cpp:38 kstarsactions.cpp:1148 kstarsinit.cpp:522
 #: kstarslite/dialogs/finddialoglite.cpp:27
 #: kstarslite/qml/modules/TopMenu.qml:159 tools/astrocalc.cpp:166
 #: tools/conjunctions.cpp:101
@@ -4361,83 +4361,133 @@ msgstr "任意"
 msgid "Solar System"
 msgstr "太阳系"
 
-#: dialogs/finddialog.cpp:39 dialogs/skyobjectsearchadapter.cpp:98
-#: kstarslite/dialogs/finddialoglite.cpp:28 tools/conjunctions.cpp:105
+#: dialogs/finddialog.cpp:39 kstarslite/dialogs/finddialoglite.cpp:28
+#: tools/conjunctions.cpp:105
 #, kde-format
 msgid "Open Clusters"
 msgstr "疏散星团"
 
-#: dialogs/finddialog.cpp:40 dialogs/skyobjectsearchadapter.cpp:99
-#: kstarslite/dialogs/finddialoglite.cpp:29 tools/conjunctions.cpp:106
+#: dialogs/finddialog.cpp:40 kstarslite/dialogs/finddialoglite.cpp:29
+#: tools/conjunctions.cpp:106
 #, kde-format
 msgid "Globular Clusters"
 msgstr "球状星团"
 
-#: dialogs/finddialog.cpp:41 dialogs/skyobjectsearchadapter.cpp:100
-#: kstarslite/dialogs/finddialoglite.cpp:30 tools/conjunctions.cpp:107
+#: dialogs/finddialog.cpp:41 kstarslite/dialogs/finddialoglite.cpp:30
+#: tools/conjunctions.cpp:107
 #, kde-format
 msgid "Gaseous Nebulae"
 msgstr "气体星云"
 
-#: dialogs/finddialog.cpp:42 dialogs/skyobjectsearchadapter.cpp:101
-#: kstarslite/dialogs/finddialoglite.cpp:31 tools/conjunctions.cpp:108
+#: dialogs/finddialog.cpp:42 kstarslite/dialogs/finddialoglite.cpp:31
+#: tools/conjunctions.cpp:108
 #, kde-format
 msgid "Planetary Nebulae"
 msgstr "行星状星云"
 
-#: dialogs/finddialog.cpp:73
+#: dialogs/finddialog.cpp:43
+#, fuzzy, kde-format
+#| msgid "Supernova Remnant"
+msgid "Supernova Remnants"
+msgstr "超新星遗迹"
+
+#: dialogs/finddialog.cpp:45
+#, fuzzy, kde-format
+#| msgid "Galaxy Cluster"
+msgid "Galaxy Clusters"
+msgstr "星系团"
+
+#: dialogs/finddialog.cpp:46
+#, fuzzy, kde-format
+#| msgid "Dark Nebula"
+msgid "Dark Nebulae"
+msgstr "暗星云"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: dialogs/finddialog.cpp:47 tools/obslistwizard.ui:165
+#, fuzzy, kde-format
+#| msgctxt "Sky Culture"
+#| msgid "Asterisms"
+msgid "Asterisms"
+msgstr "星群"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: dialogs/finddialog.cpp:48 tools/obslistwizard.ui:170
+#, fuzzy, kde-format
+#| msgid "Quasar"
+msgid "Quasars"
+msgstr "类星体"
+
+#: dialogs/finddialog.cpp:49
+#, fuzzy, kde-format
+#| msgid "Multiple Star"
+msgid "Multiple Stars"
+msgstr "聚星"
+
+#: dialogs/finddialog.cpp:50
+#, fuzzy, kde-format
+#| msgid "Radio Source"
+msgid "Radio Sources"
+msgstr "射电源"
+
+#: dialogs/finddialog.cpp:56 skyobjects/skyobject.cpp:385
+#, kde-format
+msgid "Unknown Type"
+msgstr "未知类型"
+
+#: dialogs/finddialog.cpp:100
 #, kde-format
 msgctxt "@title:window"
 msgid "Find Object"
 msgstr "查找天体"
 
-#: dialogs/finddialog.cpp:87
+#: dialogs/finddialog.cpp:114
 #, kde-format
 msgid "Details..."
 msgstr "详情..."
 
-#: dialogs/finddialog.cpp:191
+#: dialogs/finddialog.cpp:219
 #, kde-format
 msgid "Andromeda Galaxy"
 msgstr "仙女座星系"
 
-#: dialogs/finddialog.cpp:197
+#: dialogs/finddialog.cpp:225
 #, kde-format
 msgid "Aldebaran"
 msgstr "毕宿五(Aldebaran)"
 
-#: dialogs/finddialog.cpp:204
+#: dialogs/finddialog.cpp:232
 #, kde-format
 msgid "Aaltje"
 msgstr "小行星677 Aaltje"
 
-#: dialogs/finddialog.cpp:210
+#: dialogs/finddialog.cpp:238
 #, kde-format
 msgid "Aarseth-Brewington (1989 W1)"
 msgstr "1989 W1彗星"
 
-#: dialogs/finddialog.cpp:325
+#: dialogs/finddialog.cpp:357
 #, kde-format
 msgid "Search the Internet for %1"
 msgstr "在线搜索 %1"
 
-#: dialogs/finddialog.cpp:326
+#: dialogs/finddialog.cpp:358
 #, kde-format
 msgctxt "no text to search for"
 msgid "(nothing)"
 msgstr "(无)"
 
-#: dialogs/finddialog.cpp:491
+#: dialogs/finddialog.cpp:523
 #, kde-format
 msgid "Searching the internet for \"%1\""
 msgstr "在网络上搜索\"%1\""
 
-#: dialogs/finddialog.cpp:501
+#: dialogs/finddialog.cpp:533
 #, kde-format
 msgid "No object named %1 found."
 msgstr "未找到名为 %1 的天体。"
 
-#: dialogs/finddialog.cpp:502
+#: dialogs/finddialog.cpp:534
 #, kde-format
 msgid "Bad object name"
 msgstr "无效的天体名称"
@@ -7208,9 +7258,9 @@ msgstr "无法写入到文件 %1"
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
 #: tools/modcalcgalcoord.cpp:191 tools/modcalcgeodcoord.cpp:231
-#: tools/modcalcjd.cpp:117 tools/modcalcplanets.cpp:195
+#: tools/modcalcjd.cpp:150 tools/modcalcplanets.cpp:197
 #: tools/modcalcsidtime.cpp:205 tools/modcalcvizequinox.cpp:69
-#: tools/modcalcvlsr.cpp:289 tools/observinglist.cpp:908
+#: tools/modcalcvlsr.cpp:291 tools/observinglist.cpp:908
 #: tools/observinglist.cpp:1174 tools/scriptbuilder.cpp:821
 #: tools/scriptbuilder.cpp:901 tools/scriptbuilder.cpp:984
 #, kde-format, kde-kuit-format
@@ -12047,7 +12097,7 @@ msgstr "开始解析当前指向的位置。"
 #. i18n: ectx: property (text), widget (QPushButton, motionAbortButton)
 #: ekos/align/pushtoassistant.cpp:271 ekos/capture/capture.cpp:542
 #: ekos/focus/focusmodule.cpp:722 ekos/observatory/observatory.ui:550
-#: kspopupmenu.cpp:644 skycomponents/imageoverlaycomponent.cpp:628
+#: kspopupmenu.cpp:651 skycomponents/imageoverlaycomponent.cpp:628
 #: skycomponents/imageoverlaycomponent.cpp:754
 #: skycomponents/satellitescomponent.cpp:148 tools/conjunctions.cpp:358
 #, kde-format
@@ -13852,7 +13902,7 @@ msgstr "每种设置的拍摄次数。用于平均后生成主暗场的总图像
 #. i18n: ectx: property (text), widget (QLabel, temperatureToLabel)
 #. i18n: ectx: property (text), widget (QLabel, label_5)
 #: ekos/auxiliary/darklibrary.ui:434 ekos/auxiliary/darklibrary.ui:457
-#: tools/obslistwizard.ui:779
+#: tools/obslistwizard.ui:824
 #, kde-format
 msgid "To:"
 msgstr "至："
@@ -16108,7 +16158,7 @@ msgstr "在可能的多核心上运行多线程以快速解析的算法"
 #: fitsviewer/livestacking.ui:133 fitsviewer/livestacking.ui:1204
 #: fitsviewer/livestacking.ui:1208 fitsviewer/livestacking.ui:1697
 #: indi/drivermanager.cpp:1381 indi/indidriver.cpp:735 kstarsinit.cpp:887
-#: tools/obslistwizard.ui:183
+#: tools/obslistwizard.ui:228
 #, kde-format, kde-kuit-format
 msgid "None"
 msgstr "无"
@@ -20540,7 +20590,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, abInsTileSelection)
 #. i18n: ectx: property (text), widget (QPushButton, AllButton)
-#: ekos/focus/aberrationinspector.ui:81 tools/obslistwizard.ui:173
+#: ekos/focus/aberrationinspector.ui:81 tools/obslistwizard.ui:218
 #, kde-format
 msgid "All"
 msgstr "全部"
@@ -30149,7 +30199,7 @@ msgstr "开"
 #: ekos/mount/mount.ui:746 ekos/observatory/observatory.cpp:275
 #: ekos/observatory/observatory.cpp:309 ekos/observatory/observatory.cpp:336
 #: ekos/observatory/observatory.cpp:363 ekos/observatory/observatory.ui:456
-#: kspopupmenu.cpp:653
+#: kspopupmenu.cpp:660
 #, kde-format
 msgid "Park"
 msgstr "归位"
@@ -30157,7 +30207,7 @@ msgstr "归位"
 #. i18n: ectx: property (text), widget (QPushButton, unparkB)
 #. i18n: ectx: property (text), widget (QPushButton, domeUnpark)
 #: ekos/mount/mount.ui:776 ekos/observatory/observatory.ui:498
-#: kspopupmenu.cpp:658
+#: kspopupmenu.cpp:665
 #, kde-format
 msgid "UnPark"
 msgstr "启动"
@@ -41580,26 +41630,26 @@ msgstr "没有落下时间：从不升起"
 msgid "Transit time: %1"
 msgstr "中天时间：%1"
 
-#: kspopupmenu.cpp:138 kspopupmenu.cpp:345 skymapevents.cpp:974
+#: kspopupmenu.cpp:138 kspopupmenu.cpp:352 skymapevents.cpp:974
 #, kde-format
 msgid "Empty sky"
 msgstr "空无一物的天空"
 
-#: kspopupmenu.cpp:139 kspopupmenu.cpp:221 kspopupmenu.cpp:588
+#: kspopupmenu.cpp:139 kspopupmenu.cpp:221 kspopupmenu.cpp:595
 #, kde-format
 msgctxt "Sloan Digital Sky Survey"
 msgid "Show SDSS Image"
 msgstr "显示斯隆数字巡天(SDSS)图像"
 
-#: kspopupmenu.cpp:141 kspopupmenu.cpp:223 kspopupmenu.cpp:590
+#: kspopupmenu.cpp:141 kspopupmenu.cpp:223 kspopupmenu.cpp:597
 #, kde-format
 msgctxt "Digitized Sky Survey"
 msgid "Show DSS Image"
 msgstr "显示数字巡天(DSS)图像"
 
-#: kspopupmenu.cpp:212 kspopupmenu.cpp:341 kstarsinit.cpp:1015
+#: kspopupmenu.cpp:212 kspopupmenu.cpp:348 kstarsinit.cpp:1015
 #: kstarslite/dialogs/detaildialoglite.cpp:69 kstarsliteinit.cpp:68
-#: printing/detailstable.cpp:77 printing/pwizobjectselection.cpp:101
+#: printing/detailstable.cpp:78 printing/pwizobjectselection.cpp:101
 #: skycomponents/starcomponent.cpp:518 skyobjects/starobject.cpp:634
 #, kde-format
 msgid "star"
@@ -41610,180 +41660,186 @@ msgstr "恒星"
 msgid "%1<sup>m</sup>, %2"
 msgstr "%1<sup>m</sup>, %2"
 
-#: kspopupmenu.cpp:251
+#: kspopupmenu.cpp:241 kspopupmenu.cpp:242
+#, fuzzy, kde-format
+#| msgid "Catalog:"
+msgid "Catalog: %1"
+msgstr "星表:"
+
+#: kspopupmenu.cpp:258
 #, kde-format
 msgid "Solar system object"
 msgstr "太阳系天体"
 
-#: kspopupmenu.cpp:275
+#: kspopupmenu.cpp:282
 #, kde-format
 msgid "satellite"
 msgstr "卫星"
 
-#: kspopupmenu.cpp:283
+#: kspopupmenu.cpp:290
 #, kde-format
 msgid "Velocity: %1 km/s"
 msgstr "速率： %1 km/s"
 
-#: kspopupmenu.cpp:284
+#: kspopupmenu.cpp:291
 #, kde-format
 msgid "Altitude: %1 km"
 msgstr "高度：%1 km"
 
-#: kspopupmenu.cpp:285
+#: kspopupmenu.cpp:292
 #, kde-format
 msgid "Range: %1 km"
 msgstr "范围：%1 km"
 
-#: kspopupmenu.cpp:290 kspopupmenu.cpp:371
+#: kspopupmenu.cpp:297 kspopupmenu.cpp:378
 #, kde-format
 msgid "Center && Track"
 msgstr "居中并跟踪"
 
-#: kspopupmenu.cpp:295 kspopupmenu.cpp:383
+#: kspopupmenu.cpp:302 kspopupmenu.cpp:390
 #, kde-format
 msgid "Angular Distance To...            ["
 msgstr "与...的角距离            ["
 
-#: kspopupmenu.cpp:298 kspopupmenu.cpp:386
+#: kspopupmenu.cpp:305 kspopupmenu.cpp:393
 #, kde-format
 msgid "Starhop from here to...            "
 msgstr "从这里跳跃至..."
 
-#: kspopupmenu.cpp:300
+#: kspopupmenu.cpp:307
 #, kde-format
 msgid "Copy TLE to Clipboard"
 msgstr "复制 TLE 到剪贴板"
 
-#: kspopupmenu.cpp:305 kspopupmenu.cpp:402
+#: kspopupmenu.cpp:312 kspopupmenu.cpp:409
 #, kde-format
 msgid "Remove Label"
 msgstr "删除标签"
 
-#: kspopupmenu.cpp:308 kspopupmenu.cpp:407
+#: kspopupmenu.cpp:315 kspopupmenu.cpp:414
 #, kde-format
 msgid "Attach Label"
 msgstr "添加标签"
 
-#: kspopupmenu.cpp:330
+#: kspopupmenu.cpp:337
 #, kde-format
 msgid "supernova"
 msgstr "超新星"
 
-#: kspopupmenu.cpp:367
+#: kspopupmenu.cpp:374
 #, kde-format
 msgid "Select this object"
 msgstr "选择本天体"
 
-#: kspopupmenu.cpp:391 tools/obslistpopupmenu.cpp:49
+#: kspopupmenu.cpp:398 tools/obslistpopupmenu.cpp:49
 #, kde-format
 msgctxt "Show Detailed Information Dialog"
 msgid "Details"
 msgstr "详细信息"
 
-#: kspopupmenu.cpp:394
+#: kspopupmenu.cpp:401
 #, kde-format
 msgid "Copy Coordinates"
 msgstr "复制坐标"
 
-#: kspopupmenu.cpp:416
+#: kspopupmenu.cpp:423
 #, kde-format
 msgid "Remove From Observing WishList"
 msgstr "从观测列表中删除"
 
-#: kspopupmenu.cpp:419
+#: kspopupmenu.cpp:426
 #, kde-format
 msgid "Add to Observing WishList"
 msgstr "添加到观测列表"
 
-#: kspopupmenu.cpp:427
+#: kspopupmenu.cpp:434
 #, kde-format
 msgid "Remove Trail"
 msgstr "删除轨迹"
 
-#: kspopupmenu.cpp:429
+#: kspopupmenu.cpp:436
 #, kde-format
 msgid "Add Trail"
 msgstr "添加轨迹"
 
-#: kspopupmenu.cpp:438
+#: kspopupmenu.cpp:445
 #, kde-format
 msgid "View in XPlanet"
 msgstr "在 XPlanet 中查看"
 
-#: kspopupmenu.cpp:443
+#: kspopupmenu.cpp:450
 #, kde-format
 msgid "View in What's Interesting"
 msgstr "在“有趣天体”内查看"
 
-#: kspopupmenu.cpp:456
+#: kspopupmenu.cpp:463
 #, kde-format
 msgid "Add Flag (nearby object)..."
 msgstr "添加旗标（靠近天体）"
 
-#: kspopupmenu.cpp:458
+#: kspopupmenu.cpp:465
 #, kde-format
 msgid "Add Flag (exactly here)..."
 msgstr "添加旗标（就在这里）..."
 
-#: kspopupmenu.cpp:465
+#: kspopupmenu.cpp:472
 #, kde-format
 msgid "Edit Flag"
 msgstr "编辑标记"
 
-#: kspopupmenu.cpp:467
+#: kspopupmenu.cpp:474
 #, kde-format
 msgid "Delete Flag"
 msgstr "删除标记"
 
-#: kspopupmenu.cpp:476
+#: kspopupmenu.cpp:483
 #, kde-format
 msgid "Edit Flag..."
 msgstr "编辑标记..."
 
-#: kspopupmenu.cpp:478
+#: kspopupmenu.cpp:485
 #, kde-format
 msgid "Delete Flag..."
 msgstr "删除标记..."
 
-#: kspopupmenu.cpp:537
+#: kspopupmenu.cpp:544
 #, kde-format
 msgid "Image Resources"
 msgstr "图像资源"
 
-#: kspopupmenu.cpp:538
+#: kspopupmenu.cpp:545
 #, kde-format
 msgid "Web Links"
 msgstr "网页链接"
 
-#: kspopupmenu.cpp:580
+#: kspopupmenu.cpp:587
 #, kde-format
 msgid "Remove From Local Catalog"
 msgstr "从本地星表中删除"
 
-#: kspopupmenu.cpp:623
+#: kspopupmenu.cpp:630
 #, kde-format
 msgctxt "Move mount to target"
 msgid "Goto"
 msgstr "Goto"
 
-#: kspopupmenu.cpp:632
+#: kspopupmenu.cpp:639
 #, kde-format
 msgctxt "Synchronize mount to target"
 msgid "Sync"
 msgstr "同步"
 
-#: kspopupmenu.cpp:673
+#: kspopupmenu.cpp:680
 #, kde-format
 msgid "Track satellite"
 msgstr "跟踪卫星"
 
-#: kspopupmenu.cpp:687
+#: kspopupmenu.cpp:694
 #, kde-format
 msgid "Goto && Set As Parking Position"
 msgstr "Goto 并设为归位位置"
 
-#: kspopupmenu.cpp:694
+#: kspopupmenu.cpp:701
 #, kde-format
 msgid "Find Telescope"
 msgstr "寻找望远镜"
@@ -44354,7 +44410,7 @@ msgstr ""
 #. i18n: ectx: label, entry (ObsListCoverage), group (ObservingList)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_8)
 #. i18n: ectx: property (toolTip), widget (QDoubleSpinBox, coverage)
-#: kstars.kcfg:1147 tools/obslistwizard.ui:756 tools/obslistwizard.ui:766
+#: kstars.kcfg:1147 tools/obslistwizard.ui:801 tools/obslistwizard.ui:811
 #, kde-format
 msgid ""
 "The object must obey the minimum and maximum altitudes at least this much "
@@ -84293,7 +84349,7 @@ msgstr "许可证： GPLv2"
 msgid "Pluto"
 msgstr "冥王星"
 
-#: kstarslite/dialogs/detaildialoglite.cpp:442 printing/detailstable.cpp:523
+#: kstarslite/dialogs/detaildialoglite.cpp:442 printing/detailstable.cpp:520
 #, kde-format
 msgid "Dec (%1):"
 msgstr "赤纬(%1)："
@@ -89963,7 +90019,7 @@ msgstr "如果选中,在星图移动过程中所有的太阳系天体都将被�
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_HidePlanets)
 #. i18n: ectx: property (text), widget (QPushButton, SolarSystemButton)
-#: options/opsadvanced.ui:717 tools/obslistwizard.ui:203
+#: options/opsadvanced.ui:717 tools/obslistwizard.ui:248
 #, kde-format
 msgid "Solar system"
 msgstr "太阳系"
@@ -90213,7 +90269,7 @@ msgstr "增大视野时，设置显示的最暗深空天体星等。"
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: options/opscatalog.ui:686 options/opscatalog.ui:716
 #: options/opssolarsystem.ui:463 options/opssolarsystem.ui:477
-#: tools/obslistwizard.ui:933
+#: tools/obslistwizard.ui:978
 #, kde-format
 msgid "mag"
 msgstr "星等"
@@ -91739,17 +91795,17 @@ msgstr "跳过像素加速"
 msgid "Transparency speedup"
 msgstr "透明度加速"
 
-#: printing/detailstable.cpp:315
+#: printing/detailstable.cpp:312
 #, kde-format
 msgid "Names:"
 msgstr "名称："
 
-#: printing/detailstable.cpp:335
+#: printing/detailstable.cpp:332
 #, kde-format
 msgid "B-V index:"
 msgstr "B-V 索引："
 
-#: printing/detailstable.cpp:449
+#: printing/detailstable.cpp:446
 #, kde-format
 msgid "Asteroid/Comet details"
 msgstr "小行星/彗星细节"
@@ -91794,66 +91850,72 @@ msgstr "删除快照"
 msgid "Save to file..."
 msgstr "保存到文件..."
 
-#: printing/legend.cpp:346 printing/legend.cpp:381 skyobjects/skyobject.cpp:349
+#: printing/legend.cpp:346 printing/legend.cpp:385 skyobjects/skyobject.cpp:349
 #, kde-format
 msgid "Open Cluster"
 msgstr "疏散星团"
 
-#: printing/legend.cpp:346 printing/legend.cpp:381 skyobjects/skyobject.cpp:377
+#: printing/legend.cpp:346 printing/legend.cpp:385 skyobjects/skyobject.cpp:377
 #: skyobjects/skyobject.cpp:427
 #, kde-format
 msgid "Asterism"
 msgstr "星群"
 
-#: printing/legend.cpp:351 printing/legend.cpp:386 skyobjects/skyobject.cpp:351
+#: printing/legend.cpp:351 printing/legend.cpp:390 skyobjects/skyobject.cpp:351
 #, kde-format
 msgid "Globular Cluster"
 msgstr "球状星团"
 
-#: printing/legend.cpp:355 printing/legend.cpp:390 skyobjects/skyobject.cpp:353
+#: printing/legend.cpp:355 printing/legend.cpp:394 skyobjects/skyobject.cpp:353
 #, kde-format
 msgid "Gaseous Nebula"
 msgstr "气体星云"
 
-#: printing/legend.cpp:355 printing/legend.cpp:390 skyobjects/skyobject.cpp:379
+#: printing/legend.cpp:355 printing/legend.cpp:394 skyobjects/skyobject.cpp:379
 #, kde-format
 msgid "Dark Nebula"
 msgstr "暗星云"
 
-#: printing/legend.cpp:360 printing/legend.cpp:395 skyobjects/skyobject.cpp:355
+#: printing/legend.cpp:360 printing/legend.cpp:399 skyobjects/skyobject.cpp:355
 #, kde-format
 msgid "Planetary Nebula"
 msgstr "行星状星云"
 
-#: printing/legend.cpp:364 printing/legend.cpp:399 skyobjects/skyobject.cpp:357
+#: printing/legend.cpp:364 printing/legend.cpp:403 skyobjects/skyobject.cpp:357
 #, kde-format
 msgid "Supernova Remnant"
 msgstr "超新星遗迹"
 
 #. i18n: ectx: property (text), widget (QCheckBox, GalaxyCB)
-#: printing/legend.cpp:368 printing/legend.cpp:403 skyobjects/skyobject.cpp:359
+#: printing/legend.cpp:368 printing/legend.cpp:407 skyobjects/skyobject.cpp:359
 #: skyobjects/skyobject.cpp:409 tools/imagingplanner.ui:1892
 #, kde-format
 msgid "Galaxy"
 msgstr "星系"
 
-#: printing/legend.cpp:368 printing/legend.cpp:403 skyobjects/skyobject.cpp:381
+#: printing/legend.cpp:368 printing/legend.cpp:407 skyobjects/skyobject.cpp:381
 #: skyobjects/skyobject.cpp:431
 #, kde-format
 msgid "Quasar"
 msgstr "类星体"
 
-#: printing/legend.cpp:373 printing/legend.cpp:408
+#: printing/legend.cpp:373 printing/legend.cpp:412
 #, kde-format
 msgid "Galactic Cluster"
 msgstr "银河星团"
 
-#: printing/legend.cpp:437
+#: printing/legend.cpp:377 printing/legend.cpp:416 skyobjects/skyobject.cpp:375
+#: skyobjects/skyobject.cpp:425
+#, kde-format
+msgid "Radio Source"
+msgstr "射电源"
+
+#: printing/legend.cpp:445
 #, kde-format
 msgid "Star Magnitudes:"
 msgstr "星等："
 
-#: printing/legend.cpp:505 printing/legend.cpp:522
+#: printing/legend.cpp:513 printing/legend.cpp:530
 #, kde-format
 msgid "Chart Scale:"
 msgstr "图表比例："
@@ -92358,26 +92420,26 @@ msgid "Error downloading asteroids data: %1"
 msgstr "下载小行星数据时出错： %1"
 
 #: skycomponents/catalogscomponent.cpp:152
-#: skycomponents/catalogscomponent.cpp:373
-#: skycomponents/catalogscomponent.cpp:415
+#: skycomponents/catalogscomponent.cpp:381
+#: skycomponents/catalogscomponent.cpp:423
 #, kde-format
 msgid "Could not load catalog objects in trixel: %1"
 msgstr ""
 
-#: skycomponents/catalogscomponent.cpp:445
+#: skycomponents/catalogscomponent.cpp:453
 #, kde-format
 msgid ""
 "Import custom and internet resolved objects from the old DSO database into "
 "the new one?"
 msgstr ""
 
-#: skycomponents/catalogscomponent.cpp:456
-#: skycomponents/catalogscomponent.cpp:463
+#: skycomponents/catalogscomponent.cpp:464
+#: skycomponents/catalogscomponent.cpp:471
 #, kde-format
 msgid "Could not import the objects."
 msgstr "未能导入天体。"
 
-#: skycomponents/catalogscomponent.cpp:468
+#: skycomponents/catalogscomponent.cpp:476
 #, kde-format
 msgid "Successfully added %1 object to the user catalog."
 msgid_plural "Successfully added %1 objects to the user catalog."
@@ -93025,20 +93087,10 @@ msgstr "星系团"
 msgid "Satellite"
 msgstr "卫星图"
 
-#: skyobjects/skyobject.cpp:375 skyobjects/skyobject.cpp:425
-#, kde-format
-msgid "Radio Source"
-msgstr "射电源"
-
 #: skyobjects/skyobject.cpp:383
 #, kde-format
 msgid "Multiple Star"
 msgstr "聚星"
-
-#: skyobjects/skyobject.cpp:385
-#, kde-format
-msgid "Unknown Type"
-msgstr "未知类型"
 
 #: skyobjects/skyobject.cpp:399
 #, kde-format
@@ -95048,7 +95100,7 @@ msgstr "冲"
 #: tools/modcalcdaylength.ui:58 tools/modcalcdaylength.ui:805
 #: tools/modcalcplanets.ui:102 tools/modcalcsidtime.ui:70
 #: tools/modcalcsidtime.ui:235 tools/modcalcvlsr.ui:88
-#: tools/obslistwizard.ui:836 tools/skycalendar.ui:228
+#: tools/obslistwizard.ui:881 tools/skycalendar.ui:228
 #, kde-format
 msgid "Greenwich, United Kingdom"
 msgstr "格林威治，英国"
@@ -96389,8 +96441,9 @@ msgstr "交互模式"
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: tools/modcalcaltaz.ui:123 tools/modcalceclipticcoords.ui:44
 #: tools/modcalcjd.ui:36 tools/modcalcplanets.ui:95 tools/modcalcvlsr.ui:54
-#, kde-format
-msgid "Date and time:"
+#, fuzzy, kde-format
+#| msgid "Date and time:"
+msgid "Date and time (UT):"
 msgstr "日期和时间："
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
@@ -96435,9 +96488,9 @@ msgstr "第二个位置"
 
 #: tools/modcalcangdist.cpp:131 tools/modcalcapcoord.cpp:142
 #: tools/modcalcdaylength.cpp:258 tools/modcalcgalcoord.cpp:191
-#: tools/modcalcgeodcoord.cpp:230 tools/modcalcjd.cpp:116
-#: tools/modcalcplanets.cpp:194 tools/modcalcsidtime.cpp:204
-#: tools/modcalcvizequinox.cpp:69 tools/modcalcvlsr.cpp:289
+#: tools/modcalcgeodcoord.cpp:230 tools/modcalcjd.cpp:149
+#: tools/modcalcplanets.cpp:196 tools/modcalcsidtime.cpp:204
+#: tools/modcalcvizequinox.cpp:69 tools/modcalcvlsr.cpp:291
 #: tools/scriptbuilder.cpp:821 tools/scriptbuilder.cpp:900
 #: tools/scriptbuilder.cpp:983
 #, kde-format
@@ -96446,18 +96499,18 @@ msgstr "无法打开文件 %1。"
 
 #: tools/modcalcangdist.cpp:145 tools/modcalcapcoord.cpp:155
 #: tools/modcalcdaylength.cpp:271 tools/modcalcgalcoord.cpp:203
-#: tools/modcalcgeodcoord.cpp:243 tools/modcalcjd.cpp:129
-#: tools/modcalcplanets.cpp:205 tools/modcalcsidtime.cpp:219
-#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:301
+#: tools/modcalcgeodcoord.cpp:243 tools/modcalcjd.cpp:162
+#: tools/modcalcplanets.cpp:207 tools/modcalcsidtime.cpp:219
+#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:303
 #, kde-format
 msgid "Invalid file: %1"
 msgstr "无效的文件：%1"
 
 #: tools/modcalcangdist.cpp:146 tools/modcalcapcoord.cpp:155
 #: tools/modcalcdaylength.cpp:272 tools/modcalcgalcoord.cpp:204
-#: tools/modcalcgeodcoord.cpp:244 tools/modcalcjd.cpp:130
-#: tools/modcalcplanets.cpp:206 tools/modcalcsidtime.cpp:220
-#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:301
+#: tools/modcalcgeodcoord.cpp:244 tools/modcalcjd.cpp:163
+#: tools/modcalcplanets.cpp:208 tools/modcalcsidtime.cpp:220
+#: tools/modcalcvizequinox.cpp:83 tools/modcalcvlsr.cpp:303
 #, kde-format
 msgid "Invalid file"
 msgstr "无效的文件"
@@ -96924,7 +96977,7 @@ msgstr "海拔(米)："
 msgid "Elev. (m):"
 msgstr "海拔(米)："
 
-#: tools/modcalcjd.cpp:252
+#: tools/modcalcjd.cpp:285
 #, kde-format
 msgid "Results of Julian day calculation"
 msgstr "儒略日计算结果"
@@ -96965,47 +97018,47 @@ msgstr "儒略日"
 msgid "Modified Julian day"
 msgstr "简化儒略日"
 
-#: tools/modcalcplanets.cpp:283
+#: tools/modcalcplanets.cpp:285
 #, kde-format
 msgid "Incorrect number of fields in line %1: "
 msgstr "第 %1 行的域数值不正确"
 
-#: tools/modcalcplanets.cpp:284
+#: tools/modcalcplanets.cpp:286
 #, kde-format
 msgid "Present fields %1. "
 msgstr "已存在的域 %1。"
 
-#: tools/modcalcplanets.cpp:285
+#: tools/modcalcplanets.cpp:287
 #, kde-format
 msgid "Required fields %1. "
 msgstr "需要填的域 %1。"
 
-#: tools/modcalcplanets.cpp:297
+#: tools/modcalcplanets.cpp:299
 #, kde-format
 msgid "Unknown planet "
 msgstr "未知行星"
 
-#: tools/modcalcplanets.cpp:297
+#: tools/modcalcplanets.cpp:299
 #, kde-format
 msgid " in line %1: "
 msgstr " 在第 %1 行："
 
-#: tools/modcalcplanets.cpp:319
+#: tools/modcalcplanets.cpp:321
 #, kde-format
 msgid "Line %1 contains an invalid time"
 msgstr "第 %1 行存在一个无效的时间"
 
-#: tools/modcalcplanets.cpp:339
+#: tools/modcalcplanets.cpp:341
 #, kde-format
 msgid "Line %1 contains an invalid date: "
 msgstr "第 %1 行存在一个无效的日期"
 
-#: tools/modcalcplanets.cpp:442
+#: tools/modcalcplanets.cpp:444
 #, kde-format
 msgid "Errors found while parsing some lines in the input file"
 msgstr "解析输入文件时发现有些行存在错误"
 
-#: tools/modcalcplanets.cpp:443
+#: tools/modcalcplanets.cpp:445
 #, kde-format
 msgid "Errors in lines"
 msgstr "在某些行发现错误"
@@ -97346,12 +97399,12 @@ msgid ""
 "connection?"
 msgstr ""
 
-#: tools/nameresolver.cpp:258
+#: tools/nameresolver.cpp:259
 #, kde-kuit-format
 msgid "Error parsing XML from CDS Sesame: %1 on line %2 @ col = %3"
 msgstr ""
 
-#: tools/nameresolver.cpp:275
+#: tools/nameresolver.cpp:276
 #, kde-kuit-format
 msgid "Resolved %1 successfully."
 msgstr "解析 %1 成功。"
@@ -97561,7 +97614,7 @@ msgid "Could not save observing wishlist"
 msgstr ""
 
 #: tools/observinglist.cpp:1080 tools/observinglist.cpp:1195
-#: tools/obslistwizard.cpp:34
+#: tools/obslistwizard.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Observing List Wizard"
@@ -97938,55 +97991,23 @@ msgid "Remove from Session Plan"
 msgstr "从会话计划中删除"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:273 tools/obslistwizard.cpp:416
-#: tools/obslistwizard.cpp:479 tools/obslistwizard.cpp:498
-#: tools/obslistwizard.ui:125
-#, kde-format
-msgid "Open clusters"
-msgstr "疏散星团"
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:274 tools/obslistwizard.cpp:418
-#: tools/obslistwizard.cpp:480 tools/obslistwizard.cpp:503
-#: tools/obslistwizard.ui:130
-#, kde-format
-msgid "Globular clusters"
-msgstr "球状星团"
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:275 tools/obslistwizard.cpp:420
-#: tools/obslistwizard.cpp:481 tools/obslistwizard.cpp:509
-#: tools/obslistwizard.ui:135
-#, kde-format
-msgid "Gaseous nebulae"
-msgstr "气体星云"
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:276 tools/obslistwizard.cpp:422
-#: tools/obslistwizard.cpp:482 tools/obslistwizard.cpp:514
-#: tools/obslistwizard.ui:140
-#, kde-format
-msgid "Planetary nebulae"
-msgstr "行星状星云"
-
-#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
-#: tools/obslistwizard.cpp:283 tools/obslistwizard.cpp:408
-#: tools/obslistwizard.cpp:462 tools/obslistwizard.ui:110
+#: tools/obslistwizard.cpp:289 tools/obslistwizard.cpp:414
+#: tools/obslistwizard.cpp:465 tools/obslistwizard.ui:110
 #, kde-format
 msgid "Sun, moon, planets"
 msgstr "太阳，月亮和行星"
 
-#: tools/obslistwizard.cpp:354
+#: tools/obslistwizard.cpp:360
 #, kde-format
 msgid "Illegal rectangle specified, no region selection possible."
 msgstr ""
 
-#: tools/obslistwizard.cpp:393
+#: tools/obslistwizard.cpp:399
 #, kde-format
 msgid "Illegal circle specified, no region selection possible."
 msgstr ""
 
-#: tools/obslistwizard.cpp:547
+#: tools/obslistwizard.cpp:528
 #, kde-format
 msgid "Your observing list currently has 1 object"
 msgid_plural "Your observing list currently has %1 objects"
@@ -98034,38 +98055,104 @@ msgstr ""
 "一些最为主要的类型.</p><p></p><p>当您选择完毕之后,请点击 <span style=\" font-"
 "weight:600;\">下一步</span> 按钮.</p></body></html>"
 
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:125
+#, kde-format
+msgid "Open clusters"
+msgstr "疏散星团"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:130
+#, kde-format
+msgid "Globular clusters"
+msgstr "球状星团"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:135
+#, kde-format
+msgid "Gaseous nebulae"
+msgstr "气体星云"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:140
+#, kde-format
+msgid "Planetary nebulae"
+msgstr "行星状星云"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:145
+#, fuzzy, kde-format
+#| msgid "Supernova Remnant"
+msgid "Supernova remnants"
+msgstr "超新星遗迹"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:155
+#, fuzzy, kde-format
+#| msgid "Galaxy Cluster"
+msgid "Galaxy clusters"
+msgstr "星系团"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:160
+#, fuzzy, kde-format
+#| msgid "Dark Nebula"
+msgid "Dark nebulae"
+msgstr "暗星云"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:175
+#, fuzzy, kde-format
+#| msgid "Multiple Star"
+msgid "Multiple stars"
+msgstr "聚星"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:180
+#, fuzzy, kde-format
+#| msgid "Radio Source"
+msgid "Radio sources"
+msgstr "射电源"
+
+#. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
+#: tools/obslistwizard.ui:190
+#, fuzzy, kde-format
+#| msgid "Unknown Type"
+msgid "Unknown type"
+msgstr "未知类型"
+
 #. i18n: ectx: property (toolTip), widget (QPushButton, AllButton)
-#: tools/obslistwizard.ui:170
+#: tools/obslistwizard.ui:215
 #, kde-format
 msgid "Select all items in the list"
 msgstr "选择列表中所有天体"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, NoneButton)
-#: tools/obslistwizard.ui:180
+#: tools/obslistwizard.ui:225
 #, kde-format
 msgid "Clear all selected items in the list"
 msgstr "清除列表内所有已选择的项"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, DeepSkyButton)
-#: tools/obslistwizard.ui:190
+#: tools/obslistwizard.ui:235
 #, kde-format
 msgid "Select all \"deep-sky\" object types in the list"
 msgstr "选择列表内的所有“深空”天体类型"
 
 #. i18n: ectx: property (text), widget (QPushButton, DeepSkyButton)
-#: tools/obslistwizard.ui:193
+#: tools/obslistwizard.ui:238
 #, kde-format
 msgid "Deep sky"
 msgstr "深空"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, SolarSystemButton)
-#: tools/obslistwizard.ui:200
+#: tools/obslistwizard.ui:245
 #, kde-format
 msgid "Select all solar system object types in the list"
 msgstr "选择列表内的所有太阳系天体"
 
 #. i18n: ectx: property (text), widget (QLabel, RegionSelectText)
-#: tools/obslistwizard.ui:259
+#: tools/obslistwizard.ui:304
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select by region</p><p></p><p>Next, you can "
@@ -98088,37 +98175,37 @@ msgstr ""
 "<span style=\" font-weight:600;\">下一步</span>.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, RegionSelectLabel)
-#: tools/obslistwizard.ui:303
+#: tools/obslistwizard.ui:348
 #, kde-format
 msgid "I wish to select objects:"
 msgstr "我想要用来选择天体的方式："
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:335
+#: tools/obslistwizard.ui:380
 #, kde-format
 msgid "all over the sky"
 msgstr "全天"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:340
+#: tools/obslistwizard.ui:385
 #, kde-format
 msgid "by constellation"
 msgstr "按星座"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:345
+#: tools/obslistwizard.ui:390
 #, kde-format
 msgid "in a rectangular region"
 msgstr "在方形区域内"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, RegionList)
-#: tools/obslistwizard.ui:350
+#: tools/obslistwizard.ui:395
 #, kde-format
 msgid "in a circular region"
 msgstr "在圆形区域内"
 
 #. i18n: ectx: property (text), widget (QLabel, ConstellationText)
-#: tools/obslistwizard.ui:392
+#: tools/obslistwizard.ui:437
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects in one or more constellations</"
@@ -98134,7 +98221,7 @@ msgstr ""
 "span>以继续操作。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, RectangularRegionText)
-#: tools/obslistwizard.ui:428
+#: tools/obslistwizard.ui:473
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects in a rectangular region</p><p></"
@@ -98151,25 +98238,25 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: tools/obslistwizard.ui:455 tools/obslistwizard.ui:465
+#: tools/obslistwizard.ui:500 tools/obslistwizard.ui:510
 #, kde-format
 msgid "to"
 msgstr "至"
 
 #. i18n: ectx: property (text), widget (QLabel, DecLabel)
-#: tools/obslistwizard.ui:478
+#: tools/obslistwizard.ui:523
 #, kde-format
 msgid "Dec limits:"
 msgstr "赤纬限制："
 
 #. i18n: ectx: property (text), widget (QLabel, RALabel)
-#: tools/obslistwizard.ui:485
+#: tools/obslistwizard.ui:530
 #, kde-format
 msgid "RA limits:"
 msgstr "赤经限制："
 
 #. i18n: ectx: property (text), widget (QLabel, CircularRegionText)
-#: tools/obslistwizard.ui:529
+#: tools/obslistwizard.ui:574
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects in a circular region</p><p></"
@@ -98186,25 +98273,25 @@ msgstr ""
 "\" font-weight:600;\">下一步</span>来继续。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, CenterRALabel)
-#: tools/obslistwizard.ui:603
+#: tools/obslistwizard.ui:648
 #, kde-format
 msgid "Center RA (in Hours):"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, CenterDecLabel)
-#: tools/obslistwizard.ui:616
+#: tools/obslistwizard.ui:661
 #, kde-format
 msgid "Center Dec (in Degrees):"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, RadiusLabel)
-#: tools/obslistwizard.ui:642
+#: tools/obslistwizard.ui:687
 #, kde-format
 msgid "Radius (in Degrees):"
 msgstr "半径(单位：度)："
 
 #. i18n: ectx: property (text), widget (QLabel, ObserveOnDateText)
-#: tools/obslistwizard.ui:688
+#: tools/obslistwizard.ui:733
 #, kde-format
 msgid ""
 "<html><head></head><body><p>Select objects observable on a date:</p><p></"
@@ -98227,43 +98314,43 @@ msgstr ""
 "p><p></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: tools/obslistwizard.ui:728
+#: tools/obslistwizard.ui:773
 #, kde-format
 msgid "From:"
 msgstr "来自："
 
 #. i18n: ectx: property (text), widget (QLabel, LocationText)
-#: tools/obslistwizard.ui:735
+#: tools/obslistwizard.ui:780
 #, kde-format
 msgid "From: "
 msgstr "发件人："
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
-#: tools/obslistwizard.ui:742
+#: tools/obslistwizard.ui:787
 #, kde-format
 msgid "Min. Altitude:"
 msgstr "最小高度："
 
 #. i18n: ectx: property (text), widget (QLabel, label_8)
-#: tools/obslistwizard.ui:759
+#: tools/obslistwizard.ui:804
 #, kde-format
 msgid "Coverage:"
 msgstr "覆盖率："
 
 #. i18n: ectx: property (text), widget (QLabel, label_7)
-#: tools/obslistwizard.ui:786
+#: tools/obslistwizard.ui:831
 #, kde-format
 msgid "Max. Altitude:"
 msgstr "最大高度："
 
 #. i18n: ectx: property (text), widget (QCheckBox, SelectByDate)
-#: tools/obslistwizard.ui:813
+#: tools/obslistwizard.ui:858
 #, kde-format
 msgid "Select objects which are observable on:"
 msgstr "选择正在观测中的天体"
 
 #. i18n: ectx: property (text), widget (QLabel, MagnitudeText)
-#: tools/obslistwizard.ui:892
+#: tools/obslistwizard.ui:937
 #, kde-format
 msgid ""
 "<html><head/><body><p>Select bright objects</p><p>On this page, you can "
@@ -98281,25 +98368,25 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, SelectByMagnitude)
-#: tools/obslistwizard.ui:919
+#: tools/obslistwizard.ui:964
 #, kde-format
 msgid "Select objects brighter than:"
 msgstr "选择亮于此数值的天体："
 
 #. i18n: ectx: property (text), widget (QCheckBox, IncludeNoMag)
-#: tools/obslistwizard.ui:991
+#: tools/obslistwizard.ui:1036
 #, kde-format
 msgid "Include objects which have no defined magnitude"
 msgstr "包括没有确定星等的天体"
 
 #. i18n: ectx: property (text), widget (QLabel, CountLabel)
-#: tools/obslistwizard.ui:1035
+#: tools/obslistwizard.ui:1080
 #, kde-format
 msgid "Your observing list currently has 0 objects."
 msgstr "观测列表目前包含 0 个天体"
 
 #. i18n: ectx: property (text), widget (QPushButton, updateButton)
-#: tools/obslistwizard.ui:1042
+#: tools/obslistwizard.ui:1087
 #, kde-format
 msgid "Update Count"
 msgstr "更新计数"
@@ -100725,3 +100812,7 @@ msgstr "背景颜色："
 #, kde-format
 msgid "Set the color for the background."
 msgstr "设置背景颜色。"
+
+#~ msgctxt "integrated flux at a frequency"
+#~ msgid "Flux(%1):"
+#~ msgstr "通量(%1)："
