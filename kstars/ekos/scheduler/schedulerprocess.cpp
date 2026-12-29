@@ -811,6 +811,12 @@ void SchedulerProcess::stop()
 
 void SchedulerProcess::removeAllJobs()
 {
+    // The load button is disabled while the scheduler runs, but EkosLive and D-Bus clients get here then too.
+    // Stop what the active job is doing, as nothing else would once the job is forgotten.
+    if (activeJob() != nullptr && (moduleState()->schedulerState() == SCHEDULER_RUNNING
+                                   || moduleState()->schedulerState() == SCHEDULER_PAUSED))
+        stopCurrentJobAction();
+
     Q_EMIT clearJobTable();
 
     // Forget the jobs before they are deleted. The mapping keeps the last job of each optical train even after it
@@ -3063,9 +3069,13 @@ int SchedulerProcess::runSchedulerIteration()
 
 void SchedulerProcess::checkJobStage()
 {
-    Q_ASSERT_X(activeJob(), __FUNCTION__, "Actual current job is required to check job stage");
+    // The job may be gone, e.g. when the list was cleared. Look for the next one instead of checking for ever.
     if (!activeJob())
+    {
+        qCWarning(KSTARS_EKOS_SCHEDULER) << "No active job to check, evaluating the jobs again.";
+        moduleState()->setupNextIteration(RUN_SCHEDULER);
         return;
+    }
 
     if (checkJobStageCounter == 0)
     {
