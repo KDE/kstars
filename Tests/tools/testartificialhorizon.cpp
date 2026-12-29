@@ -38,6 +38,7 @@ class TestArtificialHorizon : public QObject
     private Q_SLOTS:
         void artificialHorizonTest();
         void artificialCeilingTest();
+        void clearedRegionTest();
         void greatCircleTest();
 
     private:
@@ -258,6 +259,36 @@ void TestArtificialHorizon::artificialCeilingTest()
     QVERIFY(checkHorizon(horizon, 306, 48, true, polygons));
     QVERIFY(checkHorizon(horizon, 328, 14, false, polygons));
     QVERIFY(checkHorizon(horizon, 351, 3, false, polygons));
+}
+
+// Clearing the points of a region in the horizon manager leaves the region without a line list.
+// Such a region must neither crash the drawing code nor constrain anything, and must not affect other regions.
+void TestArtificialHorizon::clearedRegionTest()
+{
+    ArtificialHorizon horizon;
+    horizon.setTesting();
+
+    horizon.addRegion("R1", true, setupHorizonEntities({10.0, 20.0, 30.0}, {20.0, 40.0, 26.0}), false);
+    horizon.addRegion("R2", true, setupHorizonEntities({110.0, 120.0, 130.0}, {20.0, 40.0, 26.0}), false);
+    QVERIFY(!horizon.isVisible(20, 39));
+
+    horizon.removeRegion("R1", true);
+    QCOMPARE(horizon.horizonList()->size(), 2);
+    QVERIFY(horizon.findRegion("R1")->list() == nullptr);
+    QVERIFY(horizon.findRegion("R1")->enabled());
+
+    QList<LineList> polygons;
+    horizon.drawPolygons(nullptr, &polygons);
+    QVERIFY(checkHorizon(horizon, 20, 39, true, polygons));
+    QVERIFY(checkHorizon(horizon, 120, 39, false, polygons));
+    QVERIFY(checkHorizon(horizon, 120, 41, true, polygons));
+
+    // Nothing is drawn once all regions are cleared.
+    horizon.removeRegion("R2", true);
+    polygons.clear();
+    horizon.drawPolygons(nullptr, &polygons);
+    QVERIFY(polygons.isEmpty());
+    QVERIFY(horizon.isVisible(120, 39));
 }
 
 void TestArtificialHorizon::greatCircleTest()

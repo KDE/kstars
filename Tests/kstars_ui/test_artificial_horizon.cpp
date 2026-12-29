@@ -15,6 +15,7 @@
 #include "kstars_ui_tests.h"
 #include "horizonmanager.h"
 #include "linelist.h"
+#include "Options.h"
 #include "skycomponents/skymapcomposite.h"
 #include "skymap.h"
 #include "starhopperdialog.h"
@@ -506,6 +507,64 @@ void TestArtificialHorizon::testCloseAfterSkyMapDeleted()
 
     // Setting the time over D-Bus updates the sky map and sky objects too
     ks->slotSetTimeToNow();
+}
+
+void TestArtificialHorizon::testClearAppliedRegion()
+{
+    KStars::Instance()->slotHorizonManager();
+    SkyMap *skymap = KStars::Instance()->map();
+    HorizonManager *manager = KStars::Instance()->m_HorizonManager;
+    ArtificialHorizonComponent *horizonComponent = KStarsData::Instance()->skyComposite()->artificialHorizon();
+
+    KTRY_AH_GADGET(QPushButton, addRegionB);
+    KTRY_AH_GADGET(QPushButton, removeRegionB);
+    KTRY_AH_GADGET(QPushButton, clearPointsB);
+    KTRY_AH_GADGET(QPushButton, selectPointsB);
+    KTRY_AH_GADGET(QListView, regionsList);
+    m_Model = static_cast<QStandardItemModel*>(regionsList->model());
+    QCOMPARE(m_Model->rowCount(), 0);
+
+    // The regions are only drawn along with the ground, or while there is a live preview.
+    const bool showGround = Options::showGround();
+    Options::setShowGround(true);
+
+    KTRY_AH_CLICK(addRegionB);
+    KTRY_AH_CLICK(selectPointsB);
+    skyClick(skymap, 200, 300);
+    skyClick(skymap, 250, 250);
+    skyClick(skymap, 300, 300);
+    QCOMPARE(getRegion(0)->rowCount(), 3);
+    manager->slotSaveChanges();
+
+    const auto &regions = *horizonComponent->getHorizon().horizonList();
+    QCOMPARE(regions.size(), 1);
+    QVERIFY(regions[0]->enabled());
+    QCOMPARE(regions[0]->list()->points()->size(), 3);
+
+    // The region remains, without points. Redraw and save it in this state.
+    KTRY_AH_CLICK(clearPointsB);
+    QCOMPARE(getRegion(0)->rowCount(), 0);
+    QCOMPARE(regions.size(), 1);
+    QVERIFY(regions[0]->list() == nullptr);
+    skymap->forceUpdateNow();
+    horizonComponent->save();
+
+    // The region can get new points.
+    KTRY_AH_CLICK(selectPointsB);
+    skyClick(skymap, 250, 300);
+    skyClick(skymap, 300, 250);
+    QCOMPARE(getRegion(0)->rowCount(), 2);
+    manager->slotSaveChanges();
+    QCOMPARE(regions.size(), 1);
+    QCOMPARE(regions[0]->list()->points()->size(), 2);
+
+    // Leave no regions behind for the next test function.
+    KTRY_AH_CLICK(removeRegionB);
+    QCOMPARE(m_Model->rowCount(), 0);
+    manager->slotSaveChanges();
+    QVERIFY(regions.isEmpty());
+    manager->close();
+    Options::setShowGround(showGround);
 }
 
 QTEST_KSTARS_MAIN(TestArtificialHorizon)

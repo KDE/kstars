@@ -63,6 +63,11 @@ class TestArtificialHorizon : public QObject
         void init();
         void cleanup();
 
+        /** @brief Clearing the points of an applied, enabled region must not crash when the sky map is
+         * redrawn, nor when the horizon is saved before the region gets new points.
+         */
+        void testClearAppliedRegion();
+
         void testArtificialHorizon_data();
         void testArtificialHorizon();
 

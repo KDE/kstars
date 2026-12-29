@@ -2565,6 +2565,10 @@ bool KSUserDB::AddHorizon(ArtificialHorizonEntity *horizon)
     QSqlQuery query(db);
     query.exec(tableQuery);
 
+    // A region has no list after its points were cleared in the horizon manager. Store it without points.
+    if (horizon->list() == nullptr)
+        return true;
+
     QSqlTableModel points(nullptr, db);
 
     points.setTable(tableName);

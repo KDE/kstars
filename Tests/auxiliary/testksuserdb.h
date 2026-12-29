@@ -45,6 +45,7 @@ class TestKSUserDB : public QObject
         void testCreateProfilees();
         void testCreateDatabase();
         void testCoordinates();
+        void testHorizonWithoutPoints();
 };
 
 #endif // TESTKSUSERDB_H

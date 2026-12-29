@@ -7,6 +7,8 @@
 #include "testksuserdb.h"
 #include "../testhelpers.h"
 #include "ksuserdb.h"
+#include "artificialhorizoncomponent.h"
+#include "linelist.h"
 #include "cdsmirrors.h"
 
 #include <QSqlDatabase>
@@ -246,6 +248,37 @@ void TestKSUserDB::testCreateDatabase()
 void TestKSUserDB::testCoordinates()
 {
     QSKIP("Not implemented yet.");
+}
+
+// A region whose points were cleared in the horizon manager has no line list. It is stored without points.
+void TestKSUserDB::testHorizonWithoutPoints()
+{
+    QVERIFY(QDir(KSPaths::writableLocation(QStandardPaths::AppLocalDataLocation)).mkpath("."));
+    QScopedPointer<KSUserDB> testDB(new KSUserDB());
+    QVERIFY(testDB->Initialize());
+
+    ArtificialHorizonEntity cleared;
+    cleared.setRegion("Cleared");
+    cleared.setEnabled(true);
+    cleared.setCeiling(true);
+    QVERIFY(cleared.list() == nullptr);
+    QVERIFY(testDB->AddHorizon(&cleared));
+
+    QList<ArtificialHorizonEntity *> stored;
+    QVERIFY(testDB->GetAllHorizons(stored));
+    QCOMPARE(stored.size(), 1);
+    QCOMPARE(stored[0]->region(), QString("Cleared"));
+    QVERIFY(stored[0]->enabled());
+    QVERIFY(stored[0]->ceiling());
+    QVERIFY(stored[0]->list() != nullptr);
+    QVERIFY(stored[0]->list()->points()->isEmpty());
+    qDeleteAll(stored);
+    stored.clear();
+
+    // The region can be removed again.
+    QVERIFY(testDB->DeleteAllHorizons());
+    QVERIFY(testDB->GetAllHorizons(stored));
+    QVERIFY(stored.isEmpty());
 }
 
 QTEST_GUILESS_MAIN(TestKSUserDB)

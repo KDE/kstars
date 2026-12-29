@@ -494,6 +494,9 @@ void ArtificialHorizon::drawSampledPolygons(int entity, double az1, double alt1,
 void ArtificialHorizon::drawPolygons(int entity, SkyPainter *painter, QList<LineList> *regions)
 {
     const ArtificialHorizonEntity &ah = *(horizonList()->at(entity));
+    // A region has no list after its points were cleared in the horizon manager.
+    if (ah.list() == nullptr)
+        return;
     const SkyList &points = *(ah.list()->points());
 
     // The skylist shouldn't contain NaN values, but, it has in the past,
