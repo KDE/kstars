@@ -918,6 +918,105 @@ void TestEkosSchedulerOps::testRemoveAllJobsReported()
     QVERIFY(spy.first().first().toJsonArray().isEmpty());
 }
 
+void TestEkosSchedulerOps::testListChangesWhileRunning()
+{
+    GeoLocation geo(dms(-122, 10), dms(37, 26, 30), "Silicon Valley", "CA", "USA", -8);
+    SkyObject *altair = KStars::Instance()->data()->skyComposite()->findByName("Altair");
+    QVERIFY(altair != nullptr);
+    // 00:30 local time: Altair is well above the 30 degree minimum altitude, so the job starts right away.
+    const QDateTime startUTime(QDate(2021, 6, 14), QTime(7, 30, 0), QTimeZone::utc());
+
+    KStarsDateTime currentUTime;
+    int sleepMs = 0;
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    startup(geo, {altair}, startUTime, currentUTime, sleepMs, dir);
+    WithInterval interval(1000, scheduler);
+    QVERIFY(iterateScheduler("Wait for Capturing", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return (scheduler->activeJob() != nullptr && scheduler->activeJob()->getStage() == Ekos::SCHEDSTAGE_CAPTURING);
+    }));
+    Ekos::SchedulerJob * const running = scheduler->activeJob();
+    QCOMPARE(running->getState(), Ekos::SCHEDJOB_BUSY);
+    scheduler->process()->moduleState()->setAutofocusCompleted(running->getOpticalTrain(), true);
+
+    // This is the signal that the EkosLive client forwards
+    QSignalSpy spy(scheduler.data(), &Ekos::Scheduler::jobsUpdated);
+    TestEkosSchedulerHelper::StartupCondition start {Ekos::START_ASAP, 0, QDateTime()};
+    TestEkosSchedulerHelper::CompletionCondition completion {Ekos::FINISH_SEQUENCE, 1, QDateTime()};
+    QVector<TestEkosSchedulerHelper::CaptureJob> captureJob {{1, 1, "Red", "."}};
+    loadGreedySchedule(false, "Vega", start, completion, dir, captureJob);
+    loadGreedySchedule(false, "Deneb", start, completion, dir, captureJob);
+    QCOMPARE(scheduler->moduleState()->jobs().size(), 3);
+    QCOMPARE(running->getState(), Ekos::SCHEDJOB_BUSY);
+
+    // Swap the two that wait
+    scheduler->queueTable->setCurrentCell(1, 0);
+    const QString second = scheduler->moduleState()->jobs().at(1)->getName();
+    scheduler->moveJobDown();
+    QCOMPARE(scheduler->moduleState()->jobs().at(2)->getName(), second);
+    QCOMPARE(scheduler->moduleState()->jobs().first(), running);
+    QCOMPARE(running->getState(), Ekos::SCHEDJOB_BUSY);
+
+    QVERIFY(!iterateScheduler("Go on Capturing", 20, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return scheduler->activeJob() != running || running->getStage() != Ekos::SCHEDSTAGE_CAPTURING;
+    }));
+    QVERIFY(spy.count() > 0);
+    for (const auto &report : spy)
+        for (const auto &job : report.first().toJsonArray())
+            if (job.toObject()["name"].toString() == running->getName())
+                QCOMPARE(job.toObject()["state"].toInt(), static_cast<int>(Ekos::SCHEDJOB_BUSY));
+    // It was not executed a second time
+    QVERIFY(scheduler->moduleState()->autofocusCompleted());
+}
+
+void TestEkosSchedulerOps::testReplaceListWhileRunning()
+{
+    GeoLocation geo(dms(-122, 10), dms(37, 26, 30), "Silicon Valley", "CA", "USA", -8);
+    SkyObject *altair = KStars::Instance()->data()->skyComposite()->findByName("Altair");
+    SkyObject *vega = KStars::Instance()->data()->skyComposite()->findByName("Vega");
+    QVERIFY(altair != nullptr && vega != nullptr);
+    const QDateTime startUTime(QDate(2021, 6, 14), QTime(7, 30, 0), QTimeZone::utc());
+
+    KStarsDateTime currentUTime;
+    int sleepMs = 0;
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    startup(geo, {altair}, startUTime, currentUTime, sleepMs, dir);
+    WithInterval interval(1000, scheduler);
+    const auto capturing = [&]() -> bool
+    {
+        return scheduler->activeJob() != nullptr && scheduler->activeJob()->getStage() == Ekos::SCHEDSTAGE_CAPTURING;
+    };
+    QVERIFY(iterateScheduler("Wait for Capturing", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, capturing));
+    QCOMPARE(scheduler->activeJob()->getName(), altair->name());
+    QCOMPARE(scheduler->moduleState()->timerState(), Ekos::RUN_JOBCHECK);
+    capture->setStatus(Ekos::CAPTURE_CAPTURING);
+
+    // As EkosLive does
+    const QString list = dir.filePath("other.esl");
+    QVERIFY(TestEkosSchedulerHelper::writeFile(list, TestEkosSchedulerHelper::getSchedulerFile(vega, m_startupCondition,
+            m_completionCondition, {true, true, true, true}, true, true).arg(dir.filePath("test0.esq"))));
+    QVERIFY(scheduler->load(true, list));
+    QCOMPARE(scheduler->moduleState()->jobs().size(), 1);
+    // The first job's capture was stopped
+    QTRY_COMPARE_WITH_TIMEOUT(capture->status(), Ekos::CAPTURE_ABORTED, 5000);
+
+    // The scheduler goes on with the job that is in the list now
+    QVERIFY(iterateScheduler("Wait for the other job", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return scheduler->activeJob() != nullptr && scheduler->activeJob()->getState() == Ekos::SCHEDJOB_BUSY;
+    }));
+    QCOMPARE(scheduler->activeJob()->getName(), vega->name());
+    QCOMPARE(scheduler->moduleState()->schedulerState(), Ekos::SCHEDULER_RUNNING);
+
+    // With nothing left in the list, it shuts down
+    scheduler->process()->removeAllJobs();
+    QVERIFY(iterateScheduler("Wait for Shutdown", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+    {
+        return (scheduler->moduleState()->schedulerState() == Ekos::SCHEDULER_IDLE);
+    }));
+}
+
 void TestEkosSchedulerOps::testRemoveJobUnderEdit_data()
 {
     QTest::addColumn<int>("jobs");

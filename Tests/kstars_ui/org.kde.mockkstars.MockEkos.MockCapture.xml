@@ -12,6 +12,7 @@
       <arg type="s" direction="out"/>
     </method>
     <method name="abort">
+      <arg name="train" type="s" direction="in"/>
       <annotation name="org.freedesktop.DBus.Method.NoReply" value="true"/>
     </method>
     <method name="loadSequenceQueue">

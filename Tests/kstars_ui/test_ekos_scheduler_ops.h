@@ -63,6 +63,10 @@ class TestEkosSchedulerOps : public QObject
         void testSaveAfterJobChange();
         // Removing all jobs reports the empty list, so that clients such as EkosLive don't keep the removed jobs.
         void testRemoveAllJobsReported();
+        // Adding and moving jobs leaves the running one alone, and it stays busy in every report of the list.
+        void testListChangesWhileRunning();
+        // Replacing or clearing the list stops the running job, and the scheduler goes on with what is in the list then.
+        void testReplaceListWhileRunning();
         // A job removed while it is edited ends the edit: the next [+] adds a job and does not access the removed one.
         void testRemoveJobUnderEdit_data();
         void testRemoveJobUnderEdit();
