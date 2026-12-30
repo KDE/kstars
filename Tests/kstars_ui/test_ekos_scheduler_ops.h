@@ -104,6 +104,8 @@ class TestEkosSchedulerOps : public QObject
         void testSlewSwitchesTrackingOn();
         void testSlewRestartLimit_data();
         void testSlewRestartLimit();
+        void testOutdatedMountIdle_data();
+        void testOutdatedMountIdle();
         void testGuidingTimeoutAfterStopDuringGuiding();
         // A guiding restart within the run keeps the job running, also with "Restart after all jobs" and a delay.
         void testGuideRecoveryKeepsJob_data();

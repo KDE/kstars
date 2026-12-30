@@ -4466,6 +4466,8 @@ void SchedulerProcess::setMountStatus(ISD::Mount::Status status)
             }
             else if (status == ISD::Mount::MOUNT_IDLE)
             {
+                if (mountIdleIsOutdated())
+                    break;
                 if (switchTrackingOnAtTarget())
                     break;
                 // A mount that keeps refusing the goto (e.g. stuck at a limit) would be restarted forever
@@ -4502,6 +4504,8 @@ void SchedulerProcess::setMountStatus(ISD::Mount::Status status)
             }
             else if (status == ISD::Mount::MOUNT_IDLE)
             {
+                if (mountIdleIsOutdated())
+                    break;
                 appendLogText(i18n("Warning: job '%1' found not repositioning, restarting.", activeJob()->getName()));
                 moduleState()->updateJobStage(SCHEDSTAGE_IDLE);
                 getNextAction();
@@ -4706,6 +4710,17 @@ SkyPoint SchedulerProcess::mountCoords()
     }
 
     return SkyPoint(coords[0], coords[1]);
+}
+
+bool SchedulerProcess::mountIdleIsOutdated()
+{
+    QVariant const currentStatus = mountInterface()->property("status");
+    if (!currentStatus.isValid() || currentStatus.toInt() == ISD::Mount::MOUNT_IDLE)
+        return false;
+
+    qCDebug(KSTARS_EKOS_SCHEDULER) << "Ignoring an outdated idle report, the mount is now"
+                                   << ISD::Mount::getMountStatusString(static_cast<ISD::Mount::Status>(currentStatus.toInt()));
+    return true;
 }
 
 bool SchedulerProcess::switchTrackingOnAtTarget()

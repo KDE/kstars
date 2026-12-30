@@ -161,6 +161,14 @@ class SchedulerProcess : public QObject, public ModuleLogger
         bool switchTrackingOnAtTarget();
 
         /**
+         * @brief mountIdleIsOutdated Check an idle report against the mount's current status. The status arrives both by
+         * polling and by signal, so the signal of an idle state that was already handled can arrive after the next slew
+         * was sent.
+         * @return true if the mount is no longer idle and the report should be ignored
+         */
+        bool mountIdleIsOutdated();
+
+        /**
          * @brief startSlew DBus call for initiating slew
          */
         Q_SCRIPTABLE Q_NOREPLY void startSlew();

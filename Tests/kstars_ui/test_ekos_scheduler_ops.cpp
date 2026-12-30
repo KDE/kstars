@@ -2293,6 +2293,73 @@ void TestEkosSchedulerOps::testSlewRestartLimit()
     }
 }
 
+void TestEkosSchedulerOps::testOutdatedMountIdle_data()
+{
+    QTest::addColumn<int>("stage");
+    QTest::addColumn<bool>("isIdle");
+
+    QTest::newRow("SlewingOutdated") << static_cast<int>(Ekos::SCHEDSTAGE_SLEWING) << false;
+    QTest::newRow("SlewingIdle") << static_cast<int>(Ekos::SCHEDSTAGE_SLEWING) << true;
+    QTest::newRow("ReslewingOutdated") << static_cast<int>(Ekos::SCHEDSTAGE_RESLEWING) << false;
+    QTest::newRow("ReslewingIdle") << static_cast<int>(Ekos::SCHEDSTAGE_RESLEWING) << true;
+}
+
+// Regression test: the scheduler polls the mount status and also gets it by signal. After polling had already
+// restarted the slew of an idle mount, the late signal of the same idle state restarted it once more, which aborted
+// the new goto. An idle report must only restart the slew if the mount is still idle.
+void TestEkosSchedulerOps::testOutdatedMountIdle()
+{
+    QFETCH(int, stage);
+    QFETCH(bool, isIdle);
+    const QString restartLine = stage == Ekos::SCHEDSTAGE_SLEWING ?
+                                "Warning: job 'Altair' found not slewing, restarting." :
+                                "Warning: job 'Altair' found not repositioning, restarting.";
+
+    GeoLocation geo(dms(-122, 10), dms(37, 26, 30), "Silicon Valley", "CA", "USA", -8);
+    SkyObject *altair = KStars::Instance()->data()->skyComposite()->findByName("Altair");
+    QVERIFY(altair != nullptr);
+    // 00:30 local time: Altair is well above the 30 degree minimum altitude, so the job starts right away.
+    const QDateTime startUTime(QDate(2021, 6, 14), QTime(7, 30, 0), QTimeZone::utc());
+
+    // Away from the target, so an idle mount isn't treated as one that ended its slew at the target
+    mount->setCoords(6.0, 90.0);
+    QObject context;
+    connect(scheduler->process().data(), &Ekos::SchedulerProcess::newLog, &context, [this](const QString & text)
+    {
+        m_schedulerLog.append(text);
+    });
+
+    KStarsDateTime currentUTime;
+    int sleepMs = 0;
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    const TestEkosSchedulerHelper::ScheduleSteps trackOnly = {true, false, false, false};
+    startupJob(geo, startUTime, &dir, TestEkosSchedulerHelper::getSchedulerFile(altair, m_startupCondition,
+               m_completionCondition, trackOnly, false, true),
+               TestEkosSchedulerHelper::getDefaultEsqContent(), QDateTime(), currentUTime, sleepMs);
+    {
+        WithInterval interval(1000, scheduler);
+        QVERIFY(iterateScheduler("Wait for the slew", DEFAULT_ITERATIONS, &sleepMs, &currentUTime, [&]() -> bool
+        {
+            return mount->slewCount == 1;
+        }));
+    }
+    QTest::qWait(10 * QWAIT_TIME);  // deliver the signals sent so far
+    QCOMPARE(mount->status(), ISD::Mount::MOUNT_SLEWING);
+    scheduler->moduleState()->updateJobStage(static_cast<Ekos::SchedulerJobStage>(stage));
+
+    if (isIdle)
+        mount->setStatus(ISD::Mount::MOUNT_IDLE);
+    else
+        Q_EMIT mount->newStatus(ISD::Mount::MOUNT_IDLE);  // the signal only, the mount is still slewing
+    QTest::qWait(10 * QWAIT_TIME);
+
+    const QString summary = QString("%1 slews, log: %2").arg(mount->slewCount).arg(m_schedulerLog.join(" | "));
+    QVERIFY2(m_schedulerLog.count(restartLine) == (isIdle ? 1 : 0), qPrintable(summary));
+    QVERIFY2(mount->slewCount == (isIdle ? 2 : 1), qPrintable(summary));
+    if (!isIdle)
+        QCOMPARE(static_cast<int>(scheduler->moduleState()->activeJob()->getStage()), stage);
+}
+
 // Regression test: the guiding stage timeout (CaptureOperationsTimeout) must count each job run on its own.
 // A scheduler stop during the guiding stage (e.g. during a long calibration) doesn't go through findNextJob(),
 // which used to be the only place apart from a successful guiding start that reset the timer. The next run
