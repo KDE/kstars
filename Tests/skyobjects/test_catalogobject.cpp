@@ -17,6 +17,7 @@
 #include <QPen>
 #include <QTest>
 #include <cmath>
+#include <limits>
 
 /**
  * @brief Tests SkyQPainter symbol rendering and label offsets for RADIO_SOURCE and MULT_STAR (Bug 385327).
@@ -32,6 +33,10 @@ class TestCatalogObject : public QObject
         void testRadioSourceLabelOffset();
         void testRadioSourceAndMultStarSymbols();
         void testExtendedRadioSymbolAndVisibility();
+        void testDarkNebulaSymbolAndVisibility();
+        void testNebulaSpacing();
+        void testNebulaSeparations();
+        void testNebulaSeparationsAcrossCatalogs();
 
     private:
         static QImage renderSymbol(SkyObject::TYPE type, float size, int canvasSize = 64);
@@ -184,6 +189,105 @@ void TestCatalogObject::testExtendedRadioSymbolAndVisibility()
     QVERIFY(CatalogsComponent::shouldDrawUnknownMagObject(compact3c48, wideScale, 1.0, wideZoom));
     QVERIFY(CatalogsComponent::shouldDrawUnknownMagObject(compact3c48, deepScale, 16.0, deepZoom));
     QVERIFY(!CatalogsComponent::shouldDrawUnknownMagObject(pgcGalaxy, wideScale, 1.0, wideZoom));
+}
+
+namespace
+{
+CatalogObject makeNebula(const QString &name, SkyObject::TYPE type, double raDeg, double decDeg, float size,
+                         int catalog)
+{
+    return CatalogObject(CatalogObject::oid{}, type, dms{ raDeg }, dms{ decDeg }, NaN::f, name, QString(), name,
+                         catalog, size, size);
+}
+}
+
+void TestCatalogObject::testDarkNebulaSymbolAndVisibility()
+{
+    // Dark nebulae are fainter and dashed, so they cover fewer pixels than the solid gaseous nebula outline
+    const QImage gaseous = renderSymbol(SkyObject::GASEOUS_NEBULA, 100.0f, 200);
+    const QImage dark    = renderSymbol(SkyObject::DARK_NEBULA, 100.0f, 200);
+    const QColor bg(gaseous.pixel(0, 0));
+    const int gaseousPixels = countForegroundPixels(gaseous, bg);
+    const int darkPixels    = countForegroundPixels(dark, bg);
+    QVERIFY(gaseousPixels > 0);
+    QVERIFY(darkPixels > 0);
+    QVERIFY2(darkPixels < 0.9 * gaseousPixels, qPrintable(QString("%1 vs %2").arg(darkPixels).arg(gaseousPixels)));
+
+    // Tiny dark nebulae are hidden until zoomed in, large ones and those of unknown size are not
+    const auto small   = makeNebula("LDN small", SkyObject::DARK_NEBULA, 10, 10, 5.0f, 6);
+    const auto large   = makeNebula("LDN large", SkyObject::DARK_NEBULA, 10, 10, 100.0f, 6);
+    const auto unsized = makeNebula("LDN unsized", SkyObject::DARK_NEBULA, 10, 10, 0.0f, 6);
+    const auto scale   = [](double zoom)
+    {
+        return dms::PI * zoom / 10800.0;
+    };
+    QVERIFY(!CatalogsComponent::shouldDrawUnknownMagObject(small, scale(1000), 16.0, 1000));
+    QVERIFY(CatalogsComponent::shouldDrawUnknownMagObject(small, scale(5000), 16.0, 5000));
+    QVERIFY(CatalogsComponent::shouldDrawUnknownMagObject(large, scale(1000), 16.0, 1000));
+    QVERIFY(CatalogsComponent::shouldDrawUnknownMagObject(unsized, scale(1000), 16.0, 1000));
+}
+
+void TestCatalogObject::testNebulaSpacing()
+{
+    QCOMPARE(CatalogsComponent::nebulaSpacing(100), 0.0);
+    QCOMPARE(CatalogsComponent::nebulaSpacing(150), 0.0);
+    QVERIFY(CatalogsComponent::nebulaSpacing(50) > 0.0);
+    QVERIFY(CatalogsComponent::nebulaSpacing(0) > CatalogsComponent::nebulaSpacing(50));
+    QCOMPARE(CatalogsComponent::nebulaSpacing(-10), CatalogsComponent::nebulaSpacing(0));
+
+    // Zooming in reveals more nebulae, finally even those at the position of a larger one
+    QVERIFY(CatalogsComponent::isNebulaSeparated(std::numeric_limits<double>::infinity(), 400.0, 60.0));
+    QVERIFY(!CatalogsComponent::isNebulaSeparated(0.01, 1000.0, 60.0));
+    QVERIFY(CatalogsComponent::isNebulaSeparated(0.01, 6000.0, 60.0));
+    QVERIFY(!CatalogsComponent::isNebulaSeparated(0.0, 10000.0, 60.0));
+    QVERIFY(CatalogsComponent::isNebulaSeparated(0.0, 100000.0, 60.0));
+}
+
+void TestCatalogObject::testNebulaSeparations()
+{
+    // The medium one is 1 degree from the large one, the small one 0.25 degrees from the medium one.
+    // The pair around RA 0h must be recognized as close.
+    const auto large  = makeNebula("large", SkyObject::DARK_NEBULA, 100, 0, 200, 6);
+    const auto medium = makeNebula("medium", SkyObject::DARK_NEBULA, 101, 0, 50, 6);
+    const auto small  = makeNebula("small", SkyObject::DARK_NEBULA, 101.25, 0, 10, 6);
+    const auto wrapA  = makeNebula("wrapA", SkyObject::DARK_NEBULA, 359.75, 0, 40, 6);
+    const auto wrapB  = makeNebula("wrapB", SkyObject::DARK_NEBULA, 0.25, 0, 30, 6);
+
+    const auto separations = CatalogsComponent::nebulaSeparations({ small, wrapB, large, medium, wrapA });
+    QCOMPARE(separations.size(), 5);
+    QVERIFY(std::isinf(separations[large.getObjectId()]));
+
+    const auto degrees = [&](const CatalogObject & object)
+    {
+        return separations[object.getObjectId()] * 180.0 / dms::PI;
+    };
+    QVERIFY(std::abs(degrees(medium) - 1.0) < 1e-6);
+    QVERIFY(std::abs(degrees(small) - 0.25) < 1e-6);
+    QVERIFY(std::abs(degrees(wrapB) - 0.5) < 1e-6);
+    QVERIFY(degrees(wrapA) > 90.0);
+
+    // The order of the input doesn't matter, even for nebulae of the same size
+    const auto twinA = makeNebula("twinA", SkyObject::DARK_NEBULA, 10, 0, 20, 6);
+    const auto twinB = makeNebula("twinB", SkyObject::DARK_NEBULA, 11, 0, 20, 6);
+    QCOMPARE(CatalogsComponent::nebulaSeparations({ twinA, twinB }),
+             CatalogsComponent::nebulaSeparations({ twinB, twinA }));
+
+    QVERIFY(CatalogsComponent::nebulaSeparations({}).isEmpty());
+}
+
+void TestCatalogObject::testNebulaSeparationsAcrossCatalogs()
+{
+    // Nebulae don't displace those of other catalogs. OpenNGC, the user catalog and other types are not thinned.
+    const auto lynds     = makeNebula("LDN", SkyObject::DARK_NEBULA, 10, 10, 10, 6);
+    const auto sharpless = makeNebula("Sh2", SkyObject::GASEOUS_NEBULA, 10, 10, 100, 4);
+    const auto openNGC   = makeNebula("NGC", SkyObject::GASEOUS_NEBULA, 10, 10, 200, 1);
+    const auto user      = makeNebula("User", SkyObject::DARK_NEBULA, 10, 10, 200, CatalogsDB::user_catalog_id);
+    const auto galaxy    = makeNebula("Galaxy", SkyObject::GALAXY, 10, 10, 200, 6);
+
+    const auto separations = CatalogsComponent::nebulaSeparations({ lynds, sharpless, openNGC, user, galaxy });
+    QCOMPARE(separations.size(), 2);
+    QVERIFY(std::isinf(separations[lynds.getObjectId()]));
+    QVERIFY(std::isinf(separations[sharpless.getObjectId()]));
 }
 
 QTEST_MAIN(TestCatalogObject)

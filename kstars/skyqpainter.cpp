@@ -1134,8 +1134,19 @@ void SkyQPainter::drawDeepSkySymbol(const QPointF &pos, int type, float size, fl
             break;
 
         case SkyObject::GASEOUS_NEBULA:  //Gaseous Nebula
-        case SkyObject::DARK_NEBULA: // Dark Nebula
+        case SkyObject::DARK_NEBULA: // Dark Nebula - fainter and dashed
             save();
+            if (type == SkyObject::DARK_NEBULA)
+            {
+                QPen darkPen     = pen();
+                QColor darkColor = darkPen.color();
+                darkColor.setAlphaF(0.6 * darkColor.alphaF());
+                darkPen.setColor(darkColor);
+                // Dashes are illegible on small outlines and slow on huge ones
+                if (size > 20. && size < 4000.)
+                    darkPen.setStyle(Qt::DashLine);
+                setPen(darkPen);
+            }
             translate(x, y);
             rotate(positionAngle); //rotate the coordinate system
             color = pen().color().name();

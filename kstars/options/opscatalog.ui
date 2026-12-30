@@ -580,6 +580,70 @@
          </layout>
         </item>
         <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutNebulaDensity">
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <spacer name="nebulaDensitySpacerLeft">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="DeepSkyNebulaDensityLabel">
+            <property name="toolTip">
+             <string>Density of the dark and gaseous nebulae of add-on catalogs, such as Lynds or Sharpless.
+Lower values hide more of the nebulae next to larger ones until you zoom in. All nebulae are drawn at the maximum value.</string>
+            </property>
+            <property name="text">
+             <string>Nebula density:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSlider" name="kcfg_DeepSkyNebulaDensity">
+            <property name="toolTip">
+             <string>Density of the dark and gaseous nebulae of add-on catalogs, such as Lynds or Sharpless.
+Lower values hide more of the nebulae next to larger ones until you zoom in. All nebulae are drawn at the maximum value.</string>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="nebulaDensitySpacerRight">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Expanding</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
          <layout class="QHBoxLayout" name="horizontalLayout_7">
           <property name="topMargin">
            <number>0</number>

@@ -919,6 +919,13 @@
          <whatsthis>The relative density for drawing deep-sky object name and magnitude labels.</whatsthis>
          <default>5.0</default>
       </entry>
+      <entry name="DeepSkyNebulaDensity" type="Int">
+         <label>Relative density of the nebulae of add-on catalogs</label>
+         <whatsthis>The relative density for drawing the dark and gaseous nebulae of add-on deep-sky catalogs, such as Lynds or Sharpless. Lower values hide more of the nebulae next to larger ones until you zoom in. All nebulae are drawn at the maximum value.</whatsthis>
+         <default>50</default>
+         <min>0</min>
+         <max>100</max>
+      </entry>
       <entry name="DeepSkyLongLabels" type="Bool">
          <label>Show long names in deep-sky object name labels?</label>
          <whatsthis>If true, long names (common names) for deep-sky objects are shown in the labels.</whatsthis>

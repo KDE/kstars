@@ -56,6 +56,9 @@ OpsCatalog::OpsCatalog() : QFrame(KStars::Instance())
             [&] { isDirty = true; });
 #endif
 
+    kcfg_DeepSkyNebulaDensity->setValue(Options::deepSkyNebulaDensity());
+    connect(kcfg_DeepSkyNebulaDensity, &QSlider::valueChanged, this, [&] { isDirty = true; });
+
     //disable star-related widgets if not showing stars
     if (!kcfg_ShowStars->isChecked())
         slotStarWidgets(false);
@@ -100,6 +103,7 @@ void OpsCatalog::slotApply()
     isDirty = false;
 
     Options::setStarDensity(kcfg_StarDensity->value());
+    Options::setDeepSkyNebulaDensity(kcfg_DeepSkyNebulaDensity->value());
     //    Options::setMagLimitDrawStarZoomOut( kcfg_MagLimitDrawStarZoomOut->value() );
 
     //FIXME: need to add the ShowDeepSky meta-option to the config dialog!
@@ -162,6 +166,8 @@ void OpsCatalog::slotDeepSkyWidgets(bool on)
     DeepSkyLabelDensityLabel->setEnabled(on);
     kcfg_DeepSkyLabelDensity->setEnabled(on);
     kcfg_DeepSkyLongLabels->setEnabled(on);
+    DeepSkyNebulaDensityLabel->setEnabled(on);
+    kcfg_DeepSkyNebulaDensity->setEnabled(on);
     LabelMag3->setEnabled(on);
     LabelMag4->setEnabled(on);
 }

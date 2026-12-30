@@ -15,6 +15,7 @@
 #include "Options.h"
 
 #include "polyfills/qstring_hash.h"
+#include <QHash>
 #include <unordered_map>
 
 class SkyMesh;
@@ -121,6 +122,7 @@ class CatalogsComponent : public SkyComponent
             m_mainCache.clear();
             m_unknownMagCache.clear();
             m_catalog_colors = m_db_manager.get_catalog_colors();
+            m_nebula_separations_loaded = false;
         };
 
         /**
@@ -136,6 +138,39 @@ class CatalogsComponent : public SkyComponent
          */
         static bool shouldDrawUnknownMagObject(const CatalogObject &object, double sizeScale,
                                                double maglim, double zoomFactor);
+
+        /** Maps the id of a nebula to its separation in radians, see `nebulaSeparations`. */
+        using SeparationMap = QHash<CatalogObject::oid, double>;
+
+        /**
+         * @return whether \p object is subject to the nebula density limit: dark and gaseous
+         * nebulae of the add-on catalogs (e.g. Lynds, Sharpless). The objects of the user
+         * catalog and of the default catalog (OpenNGC) are never thinned out.
+         */
+        static bool isThinnedNebula(const CatalogObject &object);
+
+        /**
+         * Compute the angular distance of each thinned nebula to the nearest larger nebula of
+         * the same catalog. The largest nebula of a catalog gets an infinite separation.
+         *
+         * Drawing only the nebulae whose separation covers a given number of pixels keeps any
+         * two of them at least that far apart. As this depends on the zoom level only, nebulae
+         * neither appear nor vanish while panning, and zooming in only ever adds some.
+         */
+        static SeparationMap nebulaSeparations(const CatalogsDB::CatalogObjectList &objects);
+
+        /**
+         * @return the minimum distance in pixels between two nebulae of the same catalog for a
+         * \p density in percent. It is zero, i.e. there is no limit, for a density of 100.
+         */
+        static double nebulaSpacing(int density);
+
+        /**
+         * @return whether a nebula with the given \p separation (in radians) is at least \p spacing
+         * pixels away from the larger ones. Always true when zoomed in deeply, so that nebulae at
+         * the same position as a larger one can be seen, too.
+         */
+        static bool isNebulaSeparated(double separation, double zoomFactor, double spacing);
 
     private:
         /**
@@ -191,10 +226,20 @@ class CatalogsComponent : public SkyComponent
          */
         CatalogsDB::ColorMap m_catalog_colors;
 
+        /**
+         * The separations of the thinned nebulae, loaded when they are first needed.
+         */
+        SeparationMap m_nebula_separations;
+        bool m_nebula_separations_loaded{ false };
+
         //@{
         /** Helpers */
 
         void updateSkyMesh(SkyMap &map, MeshBufNum_t buf = DRAW_BUF);
+
+        /** Fill `m_nebula_separations` from the database, if necessary. */
+        void loadNebulaSeparations();
+
         size_t calculateCacheSize(const unsigned int percentage)
         {
             return m_skyMesh->size() * percentage / 100.f;

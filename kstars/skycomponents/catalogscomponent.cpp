@@ -21,10 +21,26 @@
 
 #include <QtConcurrent>
 
+#include <algorithm>
+#include <array>
 #include <cmath>
+#include <limits>
+#include <map>
 
 constexpr std::size_t expectedKnownMagObjectsPerTrixel = 500;
 constexpr std::size_t expectedUnknownMagObjectsPerTrixel = 1500;
+
+// The catalog id of OpenNGC, the default catalog
+constexpr int defaultCatalogId = 1;
+
+// Dark nebulae smaller than this (in pixels) are only drawn when zoomed in
+constexpr double minDarkNebulaSize = 4.0;
+
+// The distance (in pixels) between nebulae of the same catalog at the lowest density
+constexpr double maxNebulaSpacing = 120.0;
+
+// All nebulae are drawn from this zoom level on, even those at the same position
+constexpr double allNebulaeZoomFactor = 50000.0;
 
 CatalogsComponent::CatalogsComponent(SkyComposite *parent, const QString &db_filename,
                                      bool load_default)
@@ -129,6 +145,25 @@ void CatalogsComponent::draw(SkyPainter *skyp)
     // galaxies of unknown magnitude, and many of them also of unknown
     // size, remains smooth.
 
+    // Large nebulae of the add-on catalogs overlap heavily along the Milky
+    // Way, so we only draw those that are sufficiently far apart. The object
+    // in focus is always drawn, as the user is looking for it.
+    const double nebulaSpacing = CatalogsComponent::nebulaSpacing(Options::deepSkyNebulaDensity());
+    if (nebulaSpacing > 0)
+        loadNebulaSeparations();
+
+    const auto *focusObject = dynamic_cast<const CatalogObject *>(map.focusObject());
+    auto passesNebulaDensity = [&](const CatalogObject & object)
+    {
+        if (nebulaSpacing <= 0 || !isThinnedNebula(object))
+            return true;
+
+        const auto separation = m_nebula_separations.constFind(object.getObjectId());
+        return separation == m_nebula_separations.constEnd() ||
+               isNebulaSeparated(separation.value(), zoomFactor, nebulaSpacing) ||
+               (focusObject && *focusObject == object);
+    };
+
     // Helper lambda to fill the appropriate cache for a given trixel
     auto fillCache = [&](
                          TrixelCache<ObjectList>::element & cacheElement,
@@ -224,6 +259,9 @@ void CatalogsComponent::draw(SkyPainter *skyp)
             if (!sizeCriterion)
                 break;
 
+            if (!passesNebulaDensity(object))
+                continue;
+
             drawListKnownMag.push_back(const_cast<CatalogObject*>(&object));
         }
 
@@ -253,7 +291,8 @@ void CatalogsComponent::draw(SkyPainter *skyp)
                 objectsUnknownMag.data(),
                 [&](const auto & object)
             {
-                if (!shouldDrawUnknownMagObject(object, sizeScale, maglim, zoomFactor))
+                if (!shouldDrawUnknownMagObject(object, sizeScale, maglim, zoomFactor) ||
+                        !passesNebulaDensity(object))
                     return;
 
                 QMutexLocker _{&drawListUnknownMagLock};
@@ -289,10 +328,94 @@ bool CatalogsComponent::shouldDrawUnknownMagObject(const CatalogObject &object, 
     if (!magCriterion)
         return false;
 
+    // Dark nebulae have no brightness to tell which ones matter, so don't
+    // clutter the map with their tiny outlines.
+    if (object.type() == SkyObject::DARK_NEBULA && a > 0.0 && size < minDarkNebulaSize && zoomFactor <= 10000.)
+        return false;
+
     bool sizeCriterion =
         (isRadio || size > 1.0 || (size == 0 && object.type() != SkyObject::GALAXY) || zoomFactor > 10000.);
 
     return sizeCriterion;
+}
+
+bool CatalogsComponent::isThinnedNebula(const CatalogObject &object)
+{
+    return (object.type() == SkyObject::DARK_NEBULA || object.type() == SkyObject::GASEOUS_NEBULA) &&
+           object.catalogId() != CatalogsDB::user_catalog_id && object.catalogId() != defaultCatalogId;
+}
+
+CatalogsComponent::SeparationMap CatalogsComponent::nebulaSeparations(const CatalogsDB::CatalogObjectList &objects)
+{
+    // Bounds the time spent on huge catalogs
+    constexpr std::size_t maxCompared = 5000;
+
+    std::map<int, std::vector<const CatalogObject *>> catalogs;
+    for (const auto &object : objects)
+    {
+        if (isThinnedNebula(object))
+            catalogs[object.catalogId()].push_back(&object);
+    }
+
+    SeparationMap separations;
+    for (auto &catalog : catalogs)
+    {
+        auto &nebulae = catalog.second;
+
+        // Largest first, the id makes the order unique
+        std::sort(nebulae.begin(), nebulae.end(), [](const CatalogObject * n1, const CatalogObject * n2)
+        {
+            return n1->a() != n2->a() ? n1->a() > n2->a() : n1->getObjectId() < n2->getObjectId();
+        });
+
+        std::vector<std::array<double, 3>> larger;
+        larger.reserve(std::min(nebulae.size(), maxCompared));
+        for (const auto *nebula : nebulae)
+        {
+            double sinRa, cosRa, sinDec, cosDec;
+            nebula->ra0().SinCos(sinRa, cosRa);
+            nebula->dec0().SinCos(sinDec, cosDec);
+            const std::array<double, 3> position{ cosDec * cosRa, cosDec * sinRa, sinDec };
+
+            double minChord2 = std::numeric_limits<double>::infinity();
+            for (const auto &other : larger)
+            {
+                const double dx = position[0] - other[0];
+                const double dy = position[1] - other[1];
+                const double dz = position[2] - other[2];
+                minChord2       = std::min(minChord2, dx * dx + dy * dy + dz * dz);
+            }
+
+            separations.insert(nebula->getObjectId(),
+                               larger.empty() ? minChord2 : 2 * std::asin(std::min(1.0, std::sqrt(minChord2) / 2)));
+            if (larger.size() < maxCompared)
+                larger.push_back(position);
+        }
+    }
+
+    return separations;
+}
+
+bool CatalogsComponent::isNebulaSeparated(double separation, double zoomFactor, double spacing)
+{
+    return zoomFactor >= allNebulaeZoomFactor || separation * zoomFactor >= spacing;
+}
+
+double CatalogsComponent::nebulaSpacing(int density)
+{
+    return maxNebulaSpacing * (100 - std::clamp(density, 0, 100)) / 100.0;
+}
+
+void CatalogsComponent::loadNebulaSeparations()
+{
+    if (m_nebula_separations_loaded)
+        return;
+
+    auto nebulae = m_db_manager.get_objects_by_type(SkyObject::DARK_NEBULA);
+    nebulae.splice(nebulae.end(), m_db_manager.get_objects_by_type(SkyObject::GASEOUS_NEBULA));
+
+    m_nebula_separations        = nebulaSeparations(nebulae);
+    m_nebula_separations_loaded = true;
 }
 
 void CatalogsComponent::updateSkyMesh(SkyMap &map, MeshBufNum_t buf)
