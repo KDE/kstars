@@ -55,6 +55,12 @@ class NodeManager : public QObject
             m_AuthResponse = response;
         }
 
+        /**
+         * @brief sendAlert Send a message that must not get lost, see Node::sendAlert(). When the user doesn't want this
+         * connection there is nobody to keep it for.
+         */
+        void sendAlert(const QString &command, const QJsonObject &payload);
+
         static QString ekosLiveDataPath();
 
         Node *message()

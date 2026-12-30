@@ -68,7 +68,17 @@ class Message : public QObject
         void sendDiagnosisUpdate(const QJsonObject &update);
 
         // Send devices as they come
-        void sendEvent(const QString &message, KSNotification::EventSource source, KSNotification::EventType event);
+        /**
+         * @brief sendEvent Send a notification to EkosLive. An alert is kept until the server has it, so that it also
+         * arrives when the connection is down at that moment.
+         * @param name Name of the event as in kstars.notifyrc, or another fixed name. Unlike the message it is not
+         * translated, so the server can tell the events apart.
+         */
+        void sendEvent(const QString &name, const QString &message, KSNotification::EventSource source,
+                       KSNotification::EventType event);
+        /** @brief notificationPayload The payload of a notification (new_notification), dated now. */
+        static QJsonObject notificationPayload(const QString &name, const QString &message,
+                                               KSNotification::EventSource source, KSNotification::EventType event);
         void sendScopes();
         void sendDSLRLenses();
         void sendDrivers();

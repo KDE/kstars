@@ -3729,9 +3729,10 @@ void Manager::watchDebugProperty(INDI::Property prop)
     }
 }
 
-void Manager::announceEvent(const QString &message, KSNotification::EventSource source, KSNotification::EventType event)
+void Manager::announceEvent(const QString &name, const QString &message, KSNotification::EventSource source,
+                            KSNotification::EventType event)
 {
-    ekosLiveClient.get()->message()->sendEvent(message, source, event);
+    ekosLiveClient.get()->message()->sendEvent(name, message, source, event);
 }
 
 void Manager::connectModules()

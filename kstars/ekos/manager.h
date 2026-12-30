@@ -183,7 +183,8 @@ class Manager : public QDialog, public Ui::Manager
         bool existRotatorController();
 
         QString getCurrentJobName();
-        void announceEvent(const QString &message, KSNotification::EventSource source, KSNotification::EventType event);
+        void announceEvent(const QString &name, const QString &message, KSNotification::EventSource source,
+                           KSNotification::EventType event);
 
         extensions m_extensions;
 

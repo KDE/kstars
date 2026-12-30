@@ -1353,7 +1353,8 @@ void Message::processSchedulerCommands(const QString &command, const QJsonObject
         if (scheduler->importMosaic(payload))
             sendSchedulerJobs();
         else
-            sendEvent(i18n("Mosaic import failed."), KSNotification::Scheduler, KSNotification::Alert);
+            sendEvent(QStringLiteral("MosaicImportFailed"), i18n("Mosaic import failed."), KSNotification::Scheduler,
+                      KSNotification::Alert);
     }
 }
 
@@ -3087,20 +3088,39 @@ void Message::sendStates()
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///
 ///////////////////////////////////////////////////////////////////////////////////////////
-void Message::sendEvent(const QString &message, KSNotification::EventSource source, KSNotification::EventType event)
+QJsonObject Message::notificationPayload(const QString &name, const QString &message, KSNotification::EventSource source,
+        KSNotification::EventType event)
+{
+    return
+    {
+        {"name", name},
+        {"source", source},
+        {"severity", event},
+        {"message", message},
+        // An alert can arrive long after it happened
+        {"time", QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
+        {"uuid", QUuid::createUuid().toString()}
+    };
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+void Message::sendEvent(const QString &name, const QString &message, KSNotification::EventSource source,
+                        KSNotification::EventType event)
 {
     if (Options::ekosLiveNotifications() == false)
         return;
 
-    QJsonObject newEvent =
+    const QJsonObject payload = notificationPayload(name, message, source, event);
+    if (event != KSNotification::Alert)
     {
-        {"source", source},
-        {"severity", event},
-        {"message", message},
-        {"uuid", QUuid::createUuid().toString()}
-    };
+        sendEvent(commands[NEW_NOTIFICATION], payload);
+        return;
+    }
 
-    sendEvent(commands[NEW_NOTIFICATION], newEvent);
+    for (auto &nodeManager : m_NodeManagers)
+        nodeManager->sendAlert(commands[NEW_NOTIFICATION], payload);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////

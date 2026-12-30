@@ -6,10 +6,15 @@
 
 #include "testekoslivereconnect.h"
 
+#include "ekos/ekoslive/message.h"
 #include "ekos/ekoslive/node.h"
 #include "ekos/ekoslive/nodemanager.h"
 
+#include <QCryptographicHash>
+#include <QDateTime>
 #include <QHostAddress>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLoggingCategory>
 #include <QPointer>
 #include <QSignalSpy>
@@ -20,6 +25,7 @@
 #include <QWebSocket>
 #include <QWebSocketServer>
 
+using EkosLive::Node;
 using EkosLive::NodeManager;
 
 QTEST_GUILESS_MAIN(TestEkosLiveReconnect)
@@ -39,6 +45,19 @@ NodeManager::ReconnectPauses shortPauses()
     pauses.stable = 60000;
     pauses.attempt = 5000;
     return pauses;
+}
+
+Node::AlertDelivery shortDelivery()
+{
+    Node::AlertDelivery delivery;
+    delivery.settle = 50;
+    delivery.confirm = 300;
+    return delivery;
+}
+
+QJsonObject alert(const QString &text)
+{
+    return {{"message", text}};
 }
 
 QStringList logged;
@@ -77,7 +96,12 @@ class FakeEkosLive
             });
             QObject::connect(&sockets, &QWebSocketServer::newConnection, &sockets, [this]()
             {
-                clients.append(sockets.nextPendingConnection());
+                QWebSocket *client = sockets.nextPendingConnection();
+                clients.append(client);
+                QObject::connect(client, &QWebSocket::textMessageReceived, client, [this](const QString & text)
+                {
+                    received.append(QJsonDocument::fromJson(text.toUtf8()).object()["payload"].toObject()["message"].toString());
+                });
             });
         }
 
@@ -128,6 +152,42 @@ class FakeEkosLive
         QTcpServer http;
         QWebSocketServer sockets;
         QList<QPointer<QWebSocket>> clients;
+        // The messages of the alerts that arrived.
+        QStringList received;
+};
+
+/// Takes connections and answers their websocket handshake, then never reads or says anything again, as a link that died.
+class DeadEnd
+{
+    public:
+        DeadEnd()
+        {
+            tcp.listen(QHostAddress::AnyIPv4, 0);
+            QObject::connect(&tcp, &QTcpServer::newConnection, &tcp, [this]()
+            {
+                connections++;
+                QTcpSocket *socket = tcp.nextPendingConnection();
+                QObject::connect(socket, &QTcpSocket::readyRead, socket, [this, socket]()
+                {
+                    const QByteArray data = socket->readAll();
+                    const int at = data.indexOf("Sec-WebSocket-Key: ");
+                    if (at < 0)
+                    {
+                        sent += data.size();
+                        return;
+                    }
+                    const QByteArray key = data.mid(at + 19, data.indexOf("\r\n", at) - at - 19);
+                    socket->write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                                  "Sec-WebSocket-Accept: "
+                                  + QCryptographicHash::hash(key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11",
+                                          QCryptographicHash::Sha1).toBase64() + "\r\n\r\n");
+                });
+            });
+        }
+
+        QTcpServer tcp;
+        int connections { 0 };
+        qint64 sent { 0 };
 };
 
 void TestEkosLiveReconnect::initTestCase()
@@ -432,4 +492,193 @@ void TestEkosLiveReconnect::testNoTokenInLog()
     QVERIFY(log.contains(QLatin1String("Websocket server at")));
     QVERIFY(!log.contains(QLatin1String("secret-tok")));
     QVERIFY(!log.contains(QLatin1String("me@example.com")));
+}
+
+void TestEkosLiveReconnect::testAlertWhileConnected()
+{
+    FakeEkosLive server;
+    NodeManager manager(NodeManager::Message | NodeManager::Media);
+    manager.setReconnectPauses(shortPauses());
+    manager.message()->setAlertDelivery(shortDelivery());
+    server.serve(manager);
+    manager.authenticate();
+    QTRY_VERIFY(manager.isConnected());
+
+    manager.sendAlert("new_notification", alert("one"));
+    manager.sendAlert("new_notification", alert("two"));
+    QTRY_COMPARE(server.received, QStringList({"one", "two"}));
+    // The server's pongs confirm them.
+    QTRY_COMPARE(manager.message()->pendingAlerts(), 0);
+
+    // Nothing is sent twice, and the connection stays.
+    QTest::qWait(600);
+    QCOMPARE(server.received.size(), 2);
+    QCOMPARE(server.logins, 1);
+}
+
+void TestEkosLiveReconnect::testAlertKeptWhileOffline()
+{
+    FakeEkosLive server;
+    NodeManager manager(NodeManager::Message | NodeManager::Media);
+    manager.setReconnectPauses(shortPauses());
+    manager.message()->setAlertDelivery(shortDelivery());
+    server.serve(manager);
+    manager.authenticate();
+    QTRY_VERIFY(manager.isConnected());
+    QTRY_COMPARE(server.clients.size(), 2);
+
+    server.answer = FakeEkosLive::HangUp;
+    server.dropClients();
+    QTRY_VERIFY(!manager.message()->isConnected());
+    manager.sendAlert("new_notification", alert("one"));
+    manager.sendAlert("new_notification", alert("two"));
+    // An event that is no alert is of no use later.
+    manager.message()->sendEvent("new_notification", alert("info"));
+    QCOMPARE(manager.message()->pendingAlerts(), 2);
+
+    server.answer = FakeEkosLive::Accept;
+    QTRY_COMPARE(server.received, QStringList({"one", "two"}));
+    QTRY_COMPARE(manager.message()->pendingAlerts(), 0);
+}
+
+void TestEkosLiveReconnect::testAlertWaitsUntilConnectionSettles()
+{
+    FakeEkosLive server;
+    NodeManager manager(NodeManager::Message | NodeManager::Media);
+    manager.setReconnectPauses(shortPauses());
+    auto delivery = shortDelivery();
+    delivery.settle = 500;
+    manager.message()->setAlertDelivery(delivery);
+    server.serve(manager);
+    manager.authenticate();
+    QTRY_VERIFY(manager.isConnected());
+
+    manager.sendAlert("new_notification", alert("one"));
+    QTest::qWait(200);
+    QCOMPARE(server.received.size(), 0);
+    QTRY_COMPARE(server.received, QStringList({"one"}));
+}
+
+void TestEkosLiveReconnect::testAlertSentAgainWhenNotConfirmed()
+{
+    // The link dies without a word: only the missing answer tells.
+    FakeEkosLive server;
+    DeadEnd dead;
+    NodeManager manager(NodeManager::Message);
+    manager.setReconnectPauses(shortPauses());
+    manager.message()->setAlertDelivery(shortDelivery());
+    server.serve(manager);
+    manager.message()->setProperty("url", QUrl(QStringLiteral("ws://127.0.0.1:%1").arg(dead.tcp.serverPort())));
+    manager.authenticate();
+    QTRY_VERIFY(manager.isConnected());
+
+    manager.sendAlert("new_notification", alert("one"));
+    QTRY_VERIFY(dead.sent > 0);
+    QCOMPARE(manager.message()->pendingAlerts(), 1);
+
+    // The next connection reaches the server.
+    manager.message()->setProperty("url", QUrl(QStringLiteral("ws://127.0.0.1:%1").arg(server.sockets.serverPort())));
+    QTRY_COMPARE(server.received, QStringList({"one"}));
+    QTRY_COMPARE(manager.message()->pendingAlerts(), 0);
+    QCOMPARE(dead.connections, 1);
+}
+
+void TestEkosLiveReconnect::testAlertGivenUpWhenNeverConfirmed()
+{
+    // A server that never confirms must not bring the same alert, and a new connection, for ever.
+    FakeEkosLive server;
+    DeadEnd dead;
+    NodeManager manager(NodeManager::Message);
+    manager.setReconnectPauses(shortPauses());
+    auto delivery = shortDelivery();
+    delivery.confirm = 100;
+    manager.message()->setAlertDelivery(delivery);
+    server.serve(manager);
+    manager.message()->setProperty("url", QUrl(QStringLiteral("ws://127.0.0.1:%1").arg(dead.tcp.serverPort())));
+    manager.authenticate();
+    QTRY_VERIFY(manager.isConnected());
+
+    manager.sendAlert("new_notification", alert("one"));
+    QTRY_COMPARE(manager.message()->pendingAlerts(), 0);
+    // The three connections it was sent on, and the one that stays.
+    QCOMPARE(dead.connections, 4);
+    QTest::qWait(500);
+    QCOMPARE(dead.connections, 4);
+    QVERIFY(manager.isConnected());
+}
+
+void TestEkosLiveReconnect::testAlertsKeptAreLimited()
+{
+    FakeEkosLive server;
+    server.answer = FakeEkosLive::HangUp;
+    NodeManager manager(NodeManager::Message | NodeManager::Media);
+    manager.setReconnectPauses(shortPauses());
+    auto delivery = shortDelivery();
+    delivery.most = 3;
+    delivery.longest = 400;
+    manager.message()->setAlertDelivery(delivery);
+    server.serve(manager);
+    manager.authenticate();
+
+    manager.sendAlert("new_notification", alert("old"));
+    QTest::qWait(500);
+    for (int i = 1; i <= 2; i++)
+        manager.sendAlert("new_notification", alert(QString::number(i)));
+    QCOMPARE(manager.message()->pendingAlerts(), 3);
+
+    // The one that is too old is left out.
+    server.answer = FakeEkosLive::Accept;
+    QTRY_COMPARE(server.received, QStringList({"1", "2"}));
+
+    // Of too many the last ones are kept.
+    server.answer = FakeEkosLive::HangUp;
+    server.dropClients();
+    server.received.clear();
+    QTRY_VERIFY(!manager.message()->isConnected());
+    for (int i = 1; i <= 5; i++)
+        manager.sendAlert("new_notification", alert(QString::number(i)));
+    server.answer = FakeEkosLive::Accept;
+    QTRY_COMPARE(server.received, QStringList({"3", "4", "5"}));
+}
+
+void TestEkosLiveReconnect::testAlertOfAnotherUserDropped()
+{
+    FakeEkosLive server;
+    server.answer = FakeEkosLive::HangUp;
+    NodeManager manager(NodeManager::Message | NodeManager::Media);
+    manager.setReconnectPauses(shortPauses());
+    manager.message()->setAlertDelivery(shortDelivery());
+    server.serve(manager);
+    manager.authenticate();
+    manager.sendAlert("new_notification", alert("one"));
+
+    // The same user signs in again, as after a session expired.
+    manager.setCredentials(QStringLiteral("me"), QStringLiteral("other password"));
+    QCOMPARE(manager.message()->pendingAlerts(), 1);
+    manager.setCredentials(QStringLiteral("you"), QStringLiteral("password"));
+    QCOMPARE(manager.message()->pendingAlerts(), 0);
+}
+
+void TestEkosLiveReconnect::testAlertNotKeptWithoutConnectionWanted()
+{
+    FakeEkosLive server;
+    NodeManager manager(NodeManager::Message | NodeManager::Media);
+    server.serve(manager);
+    manager.sendAlert("new_notification", alert("one"));
+    QCOMPARE(manager.message()->pendingAlerts(), 0);
+}
+
+void TestEkosLiveReconnect::testNotificationPayload()
+{
+    const QJsonObject payload = EkosLive::Message::notificationPayload("EkosSchedulerJobFail", "Ekos job failed (M 42)",
+                                KSNotification::Scheduler, KSNotification::Alert);
+    QCOMPARE(payload["name"].toString(), QStringLiteral("EkosSchedulerJobFail"));
+    QCOMPARE(payload["message"].toString(), QStringLiteral("Ekos job failed (M 42)"));
+    // The server goes by these numbers.
+    QCOMPARE(payload["source"].toInt(), 8);
+    QCOMPARE(payload["severity"].toInt(), 3);
+    QVERIFY(!payload["uuid"].toString().isEmpty());
+    QVERIFY(payload["time"].toString().endsWith('Z'));
+    const QDateTime time = QDateTime::fromString(payload["time"].toString(), Qt::ISODateWithMs);
+    QVERIFY(qAbs(time.secsTo(QDateTime::currentDateTimeUtc())) < 60);
 }

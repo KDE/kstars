@@ -159,8 +159,20 @@ void NodeManager::disconnectNodes()
 ///////////////////////////////////////////////////////////////////////////////////////////
 void NodeManager::setCredentials(const QString &username, const QString &password)
 {
+    // The alerts that wait are of the user who was signed in
+    if (username != m_Username && m_Nodes.contains(Message))
+        message()->dropAlerts();
     m_Username = username;
     m_Password = password;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///
+///////////////////////////////////////////////////////////////////////////////////////////
+void NodeManager::sendAlert(const QString &command, const QJsonObject &payload)
+{
+    if (m_KeepConnected || message()->isConnected())
+        message()->sendAlert(command, payload);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////

@@ -35,4 +35,15 @@ class TestEkosLiveReconnect : public QObject
         void testLocalServerIgnoresNetwork();
         void testLocalServerTriedOften();
         void testNoTokenInLog();
+
+        // Alerts: delivered once, also when the connection is down, still settling, or dead without telling.
+        void testAlertWhileConnected();
+        void testAlertKeptWhileOffline();
+        void testAlertWaitsUntilConnectionSettles();
+        void testAlertSentAgainWhenNotConfirmed();
+        void testAlertGivenUpWhenNeverConfirmed();
+        void testAlertsKeptAreLimited();
+        void testAlertOfAnotherUserDropped();
+        void testAlertNotKeptWithoutConnectionWanted();
+        void testNotificationPayload();
 };

@@ -107,7 +107,7 @@ void event(const QLatin1String &name, const QString &message, EventSource source
 
 #ifdef HAVE_INDI
 #ifdef HAVE_CFITSIO
-    Ekos::Manager::Instance()->announceEvent(message, source, type);
+    Ekos::Manager::Instance()->announceEvent(name, message, source, type);
 #endif
 #endif
 
