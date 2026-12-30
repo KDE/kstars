@@ -9,3 +9,4 @@ from .abell_planetary_nebulae import AbellPlanetaryNebulae
 from .sharpless_2 import Sharpless2
 from .hickson_compact_groups import Hickson
 from .lynds_dark import LyndsDark
+from .three_crr import ThreeCRR

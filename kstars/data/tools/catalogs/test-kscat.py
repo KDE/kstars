@@ -26,7 +26,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import builder  # noqa: E402
 from lxml import etree  # noqa: E402
-from catalogs import AbellPlanetaryNebulae, Hickson, LyndsDark, Sharpless2  # noqa: E402
+from catalogs import (  # noqa: E402
+    AbellPlanetaryNebulae,
+    Hickson,
+    LyndsDark,
+    Sharpless2,
+    ThreeCRR,
+)
 from lib import dupe_set, utility  # noqa: E402
 from lib.catalogfactory import Catalog, Factory  # noqa: E402
 from pykstars import ObjectType  # noqa: E402
@@ -159,7 +165,8 @@ class CatalogListTest(unittest.TestCase):
     def test_ids_are_unique(self):
         ids = [catalog.meta.id for catalog in builder.CATALOGS]
         self.assertEqual(sorted(ids), sorted(set(ids)))
-        self.assertGreaterEqual(len(ids), 6)
+        self.assertGreaterEqual(len(ids), 7)
+        self.assertIn(ThreeCRR.meta.id, ids)
 
     def test_every_catalog_has_a_license_and_a_source(self):
         for catalog in builder.CATALOGS:
@@ -207,6 +214,39 @@ class SourceTest(unittest.TestCase):
                 b"<tr><td>32</td><td>See Notes</td><td>15.0p</td><td>1</td><td>03 00 00</td><td>+10 00 00</td></tr>"
                 b"</table>")
         self.check(self.parse(AbellPlanetaryNebulae, "abell", html), "Abell 21", 112.2688, 13.2486, 10.3)
+
+    def test_three_crr(self):
+        header = (
+            b"3CRR name IAU name 178-MHz flux FR class RA           DEC          "
+            b"Type LAS   V magnitude Radio RA     Radio DEC    New IAU name \n"
+            b"---------------------------------------------------------------------"
+            b"------------------------------------------------------------\n"
+        )
+        ngc6251 = (
+            b"NGC6251   1637+826 11.6         1        16 37 56.800 +82 38 17.40 0    "
+            b"3940  --          16 32 31.946 +82 32 16.36 J1632+825    \n"
+        )
+        obj = self.parse(ThreeCRR, "table", header + ngc6251)
+        self.assertEqual(obj.name, "3CRR NGC 6251")
+        self.assertEqual(obj.long_name, "3CRR NGC6251")
+        self.assertEqual(obj.catalog_identifier, "J1632+825")
+        self.assertEqual(obj.type, ObjectType.RADIO_SOURCE)
+        self.assertAlmostEqual(obj.ra, 248.1331, delta=0.002)
+        self.assertAlmostEqual(obj.dec, 82.5379, delta=0.002)
+        self.assertAlmostEqual(obj.major_axis, 65.6667, delta=0.01)
+        self.assertIsNone(obj.minor_axis)
+        self.assertIsNone(obj.magnitude)
+        self.assertAlmostEqual(obj.flux, 11.6, places=4)
+
+        m82 = (
+            b"3C231     0951+699 15.9         1        09 51 44.200 +69 55 00.03 0    "
+            b"--    8.39        09 55 52.923 +69 40 46.14 J0955+696    \n"
+        )
+        point_obj = self.parse(ThreeCRR, "table", header + m82)
+        self.assertEqual(point_obj.name, "3C 231")
+        self.assertIsNone(point_obj.major_axis)
+        self.assertIsNone(point_obj.magnitude)
+        self.assertAlmostEqual(point_obj.flux, 15.9, places=4)
 
 
 class DownloadTest(unittest.TestCase):

@@ -15,6 +15,7 @@ The tool was written by Valentin Boettcher and imported from
 | 4 | Sharpless HII region Catalog | `sharpless_2.py` |
 | 5 | Hickson Compact Groups | `hickson_compact_groups.py` |
 | 6 | Lynds' Catalogue of Dark Nebulae | `lynds_dark.py` |
+| 8 | 3CRR Radio Sources | `three_crr.py` |
 
 ## Setup
 
