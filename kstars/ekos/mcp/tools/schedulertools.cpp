@@ -172,9 +172,9 @@ void initSchedulerTools(ToolRegistry *registry, Ekos::Manager *manager)
                 error = "Scheduler process not available";
                 return {};
             }
-            // SchedulerProcess::stop() is Q_NOREPLY — success here acknowledges
-            // dispatch only; scheduler_status reports the resulting state.
-            process->stop();
+            // Success here acknowledges dispatch only; scheduler_status reports
+            // the resulting state.
+            process->stopByUser();
             return QJsonObject { { QStringLiteral("success"), true } };
         }
     });

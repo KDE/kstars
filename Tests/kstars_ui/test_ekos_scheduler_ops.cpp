@@ -1118,6 +1118,54 @@ void TestEkosSchedulerOps::testStopGuidingAfterRemovingFinishedJobs()
     }
 }
 
+void TestEkosSchedulerOps::testStopSeverity_data()
+{
+    QTest::addColumn<bool>("byUser");
+    QTest::addColumn<int>("severity");
+    QTest::newRow("Stop button or App") << true << static_cast<int>(KSNotification::Info);
+    QTest::newRow("on its own") << false << static_cast<int>(KSNotification::Alert);
+}
+
+void TestEkosSchedulerOps::testStopSeverity()
+{
+    QFETCH(bool, byUser);
+    QFETCH(int, severity);
+    GeoLocation geo(dms(-122, 10), dms(37, 26, 30), "Silicon Valley", "CA", "USA", -8);
+    SkyObject *altair = KStars::Instance()->data()->skyComposite()->findByName("Altair");
+    QVERIFY(altair != nullptr);
+    const QDateTime startUTime(QDate(2021, 6, 14), QTime(7, 30, 0), QTimeZone::utc());
+    KStarsDateTime currentUTime;
+    int sleepMs = 0;
+    QTemporaryDir dir(KTest::tempDirPattern(QStringLiteral("scheduler")));
+    startupJob(geo, startUTime, &dir, TestEkosSchedulerHelper::getSchedulerFile(altair, m_startupCondition,
+               m_completionCondition, {true, true, true, true}, false, true),
+               TestEkosSchedulerHelper::getDefaultEsqContent(), QDateTime(), currentUTime, sleepMs);
+    startModules(currentUTime, sleepMs);
+    QVERIFY(scheduler->activeJob() != nullptr);
+    Ekos::SchedulerJob * const job = scheduler->activeJob();
+
+    // What the scheduler goes by when it reports the stop
+    QList<int> reported;
+    connect(scheduler->process().data(), &Ekos::SchedulerProcess::schedulerStopped, this, [&reported, byUser, this]()
+    {
+        // A second press while it stops: aborting a capture keeps handling clicks
+        if (byUser)
+            scheduler->process()->stopByUser();
+        reported.append(static_cast<int>(scheduler->process()->stopSeverity()));
+    });
+    if (byUser)
+        scheduler->toggleScheduler();
+    else
+        scheduler->process()->stop();
+    disconnect(scheduler->process().data(), &Ekos::SchedulerProcess::schedulerStopped, this, nullptr);
+
+    QCOMPARE(scheduler->moduleState()->schedulerState(), Ekos::SCHEDULER_IDLE);
+    QCOMPARE(job->getState(), Ekos::SCHEDJOB_ABORTED);
+    QCOMPARE(reported, QList<int>({severity}));
+    // Only that stop was the user's
+    QCOMPARE(scheduler->process()->stopSeverity(), KSNotification::Alert);
+}
+
 void TestEkosSchedulerOps::testMosaicJobCompletion_data()
 {
     QTest::addColumn<QString>("condition");

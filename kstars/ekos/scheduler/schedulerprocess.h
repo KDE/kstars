@@ -15,6 +15,7 @@
 #include "indi/indiweather.h"
 #include "indi/clientmanager.h"
 #include "indi/deviceinfo.h"
+#include "ksnotification.h"
 #include "dms.h"
 
 #include <QObject>
@@ -100,6 +101,21 @@ class SchedulerProcess : public QObject, public ModuleLogger
          * a {@see #schedulerStopped()} signal is emitted
          */
         Q_SCRIPTABLE Q_NOREPLY void stop();
+
+        /**
+         * @brief stopByUser As stop(), when the user asked for it. Nobody needs to be alerted then.
+         */
+        void stopByUser();
+
+        /**
+         * @brief stopSeverity How urgent it is that the scheduler stopped with aborted jobs. To be used when handling
+         * {@see #schedulerStopped()}.
+         * @return Info if the user stopped it, Alert if it stopped on its own or was stopped by a script.
+         */
+        KSNotification::EventType stopSeverity() const
+        {
+            return m_stoppedByUser ? KSNotification::Info : KSNotification::Alert;
+        }
 
         /** DBUS interface function.
          * @brief Remove all scheduler jobs
@@ -864,6 +880,8 @@ class SchedulerProcess : public QObject, public ModuleLogger
         QDateTime m_mountMotionWaitStart;
         // The shutdown waits for running tasks, see waitForRunningQueue()
         bool m_shutdownWaitsForQueue { false };
+        // True while stop() runs on the request of the user
+        bool m_stoppedByUser { false };
         // Target of the current slew (as sent to the mount) and the tracking request for a slew that ended idle
         SkyPoint m_slewTarget;
         bool m_slewTrackingRequested { false };

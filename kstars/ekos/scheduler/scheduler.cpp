@@ -2065,7 +2065,7 @@ void Scheduler::toggleScheduler()
     if (moduleState()->schedulerState() == SCHEDULER_RUNNING)
     {
         moduleState()->disablePreemptiveShutdown();
-        process()->stop();
+        process()->stopByUser();
     }
     else
         process()->start();
@@ -2124,7 +2124,7 @@ void Scheduler::schedulerStopped()
 
     if (wasAborted)
         KSNotification::event(QLatin1String("SchedulerAborted"), i18n("Scheduler aborted."), KSNotification::Scheduler,
-                              KSNotification::Alert);
+                              process()->stopSeverity());
 
     // If soft shutdown, we return for now
     if (moduleState()->preemptiveShutdown())

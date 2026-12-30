@@ -809,6 +809,15 @@ void SchedulerProcess::stop()
     Q_EMIT schedulerStopped();
 }
 
+void SchedulerProcess::stopByUser()
+{
+    // Aborting a capture keeps handling clicks, so a second press can get here while the first one still stops
+    const bool before = m_stoppedByUser;
+    m_stoppedByUser = true;
+    stop();
+    m_stoppedByUser = before;
+}
+
 void SchedulerProcess::removeAllJobs()
 {
     // The load button is disabled while the scheduler runs, but EkosLive and D-Bus clients get here then too.

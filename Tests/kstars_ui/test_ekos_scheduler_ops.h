@@ -81,6 +81,9 @@ class TestEkosSchedulerOps : public QObject
         // Settings changed by a client are stored and reported back with the values the scheduler took.
         void testSetAllSettingsReported();
         void testSimpleJob();
+        // A scheduler that stops on its own is an alert, one stopped by the user is not.
+        void testStopSeverity_data();
+        void testStopSeverity();
         void testTimeZone();
         void testDawnShutdown();
         // A job that fails with an error is restarted after the error delay when "Re-schedule errors"
