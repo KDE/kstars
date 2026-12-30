@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 02:28+0000\n"
+"POT-Creation-Date: 2026-12-30 03:16+0000\n"
 "PO-Revision-Date: 2026-04-10 12:00+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -2818,7 +2818,7 @@ msgstr "Katalóg s id %1 nenájdený."
 #: dialogs/catalogcoloreditor.cpp:109
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:441
 #: ekos/scheduler/scheduler.ui:552 ekos/scheduler/schedulermodulestate.cpp:63
-#: ekos/scheduler/schedulerprocess.cpp:2187
+#: ekos/scheduler/schedulerprocess.cpp:2193
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:210
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:469
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1197
@@ -6348,7 +6348,7 @@ msgstr ""
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
 #: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2553 ekos/mount/mount.cpp:780
 #: ekos/observatory/observatoryprocess.cpp:59
-#: ekos/scheduler/schedulerprocess.cpp:4034
+#: ekos/scheduler/schedulerprocess.cpp:4058
 #, kde-format
 msgctxt "log entry; %1 is the date, %2 is the text"
 msgid "%1 %2"
@@ -7360,8 +7360,8 @@ msgstr "Neplatné URL: %1"
 
 #: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:410
 #: ekos/capture/sequencequeue.cpp:259 ekos/guide/guidedriftgraph.cpp:511
-#: ekos/scheduler/schedulerprocess.cpp:3365
-#: ekos/scheduler/schedulerprocess.cpp:5029
+#: ekos/scheduler/schedulerprocess.cpp:3389
+#: ekos/scheduler/schedulerprocess.cpp:5053
 #, kde-format
 msgid "Unable to write to file %1"
 msgstr "Nemôžem zapisovať do súboru %1"
@@ -7369,10 +7369,10 @@ msgstr "Nemôžem zapisovať do súboru %1"
 #: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:293
 #: ekos/align/mountmodel.cpp:411 ekos/capture/camera_jobs.cpp:354
 #: ekos/capture/cameraprocess.cpp:3372 ekos/capture/sequencequeue.cpp:33
-#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3366
-#: ekos/scheduler/schedulerprocess.cpp:3857
-#: ekos/scheduler/schedulerprocess.cpp:5030
-#: ekos/scheduler/schedulerprocess.cpp:5045 indi/drivermanager.cpp:1589
+#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3390
+#: ekos/scheduler/schedulerprocess.cpp:3881
+#: ekos/scheduler/schedulerprocess.cpp:5054
+#: ekos/scheduler/schedulerprocess.cpp:5069 indi/drivermanager.cpp:1589
 #: indi/indidriver.cpp:921 kstarsactions.cpp:1499 oal/execute.cpp:321
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
@@ -9104,8 +9104,8 @@ msgstr "Otvoriť zoznam zarovnania Ekos"
 
 #: ekos/align/mountmodel.cpp:292 ekos/capture/camera_jobs.cpp:353
 #: ekos/capture/cameraprocess.cpp:3371 ekos/capture/sequencequeue.cpp:32
-#: ekos/scheduler/schedulerprocess.cpp:3856
-#: ekos/scheduler/schedulerprocess.cpp:5044
+#: ekos/scheduler/schedulerprocess.cpp:3880
+#: ekos/scheduler/schedulerprocess.cpp:5068
 #, kde-format
 msgid "Unable to open file %1"
 msgstr "Nedá sa otvoriť súbor %1"
@@ -15648,7 +15648,7 @@ msgstr "Port"
 #. i18n: ectx: property (text), widget (QPushButton, connectB)
 #. i18n: ectx: property (text), widget (QPushButton, externalConnectB)
 #. i18n: ectx: property (text), widget (QPushButton, connectHostB)
-#: ekos/auxiliary/portselector.cpp:184 ekos/ekoslive/ekosliveclient.cpp:527
+#: ekos/auxiliary/portselector.cpp:184 ekos/ekoslive/ekosliveclient.cpp:579
 #: ekos/ekoslive/ekoslivedialog.ui:327 ekos/guide/guide.ui:373
 #: ekos/manager.ui:563 indi/drivermanager.ui:361
 #: kstarslite/qml/indi/INDIControlPanel.qml:212
@@ -15659,7 +15659,7 @@ msgstr "Pripojiť"
 #. i18n: ectx: property (text), widget (QPushButton, externalDisconnectB)
 #. i18n: ectx: property (text), widget (QPushButton, disconnectB)
 #. i18n: ectx: property (text), widget (QPushButton, disconnectHostB)
-#: ekos/auxiliary/portselector.cpp:191 ekos/ekoslive/ekosliveclient.cpp:394
+#: ekos/auxiliary/portselector.cpp:191 ekos/ekoslive/ekosliveclient.cpp:446
 #: ekos/guide/guide.ui:439 ekos/manager.ui:579 indi/drivermanager.ui:368
 #: kstarslite/qml/indi/INDIControlPanel.qml:212
 #, kde-format, kde-kuit-format
@@ -21094,28 +21094,28 @@ msgstr "Spustiť"
 msgid "Stopping"
 msgstr "Zastavujem"
 
-#: ekos/ekoslive/ekosliveclient.cpp:635
+#: ekos/ekoslive/ekosliveclient.cpp:677
 #, kde-format
 msgctxt "@title:window"
 msgid "Select EkosLive Servers"
 msgstr "Vybrať servery EkosLive"
 
-#: ekos/ekoslive/ekosliveclient.cpp:637
+#: ekos/ekoslive/ekosliveclient.cpp:679
 #, kde-format
 msgid "Observatory:"
 msgstr "Hvezdáreň:"
 
-#: ekos/ekoslive/ekosliveclient.cpp:638
+#: ekos/ekoslive/ekosliveclient.cpp:680
 #, kde-format
 msgid "Offline:"
 msgstr "Offline:"
 
-#: ekos/ekoslive/ekosliveclient.cpp:639
+#: ekos/ekoslive/ekosliveclient.cpp:681
 #, kde-format
 msgid "Online:"
 msgstr "Online:"
 
-#: ekos/ekoslive/ekosliveclient.cpp:640
+#: ekos/ekoslive/ekosliveclient.cpp:682
 #, kde-format
 msgid "Machine ID:"
 msgstr "ID zariadenia:"
@@ -21184,12 +21184,18 @@ msgstr "Cieľ"
 msgid "Mosaic import failed."
 msgstr "Import mozaiky zlyhal."
 
-#: ekos/ekoslive/nodemanager.cpp:244
+#: ekos/ekoslive/nodemanager.cpp:49
+#, fuzzy, kde-format
+#| msgid "The rotator did not finish turning in time."
+msgid "EkosLive server did not answer in time."
+msgstr "Rotátor nedokončil otáčanie včas."
+
+#: ekos/ekoslive/nodemanager.cpp:275 ekos/ekoslive/nodemanager.cpp:301
 #, kde-format
 msgid "Error authenticating with EkosLive server: %1"
 msgstr "Chyba autentifikácie na serveri EkosLive: %1"
 
-#: ekos/ekoslive/nodemanager.cpp:257
+#: ekos/ekoslive/nodemanager.cpp:286
 #, kde-format
 msgid "Error parsing server response: %1"
 msgstr "Chyba spracovania odpovede servera: %1"
@@ -34624,7 +34630,7 @@ msgstr ""
 "potom vyhodnotí úlohy."
 
 #: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2395
-#: ekos/scheduler/schedulerprocess.cpp:3943
+#: ekos/scheduler/schedulerprocess.cpp:3967
 #, kde-format
 msgid ""
 "Warning: The Classic scheduler algorithm has been retired. Switching you to "
@@ -34775,7 +34781,7 @@ msgstr "Plánované pozastavenie plánovača..."
 msgid "Resume Scheduler"
 msgstr "Znovu spustiť plánovač"
 
-#: ekos/scheduler/scheduler.cpp:2096 ekos/scheduler/schedulerprocess.cpp:2329
+#: ekos/scheduler/scheduler.cpp:2096 ekos/scheduler/schedulerprocess.cpp:2335
 #, kde-format
 msgid "Observatory is in the shutdown process"
 msgstr "Observatórium je v procese zatvárania"
@@ -35726,12 +35732,12 @@ msgstr ""
 "Úloha '%1' nebola spracovaná pri zastavení plánovača, označuje sa ako "
 "prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:881
+#: ekos/scheduler/schedulerprocess.cpp:887
 #, kde-format
 msgid "Job '%1' cannot start, weather grace period is active."
 msgstr "Úloha '%1' nemôže začať, doba odkladu počasia je aktívna."
 
-#: ekos/scheduler/schedulerprocess.cpp:900
+#: ekos/scheduler/schedulerprocess.cpp:906
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Observatory scheduled for shutdown "
@@ -35740,7 +35746,7 @@ msgstr ""
 "Pozorovacia úloha %1 je naplánovaná na spustenie o %2. Observatórium je "
 "naplánované na vypnutie do ďalšej úlohy."
 
-#: ekos/scheduler/schedulerprocess.cpp:934
+#: ekos/scheduler/schedulerprocess.cpp:940
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Parking the mount until the job is "
@@ -35749,19 +35755,19 @@ msgstr ""
 "Pozorovacia úloha %1 je naplánovaná na spustenie o %2. Parkujem montáž, kým "
 "sa pripraví úloha."
 
-#: ekos/scheduler/schedulerprocess.cpp:955
+#: ekos/scheduler/schedulerprocess.cpp:961
 #, kde-format
 msgid ""
 "Warning: the park task could not be started, parking the mount directly."
 msgstr ""
 "Varovanie: úlohu parkovania sa nepodarilo spustiť, montáž sa parkuje priamo."
 
-#: ekos/scheduler/schedulerprocess.cpp:978
+#: ekos/scheduler/schedulerprocess.cpp:984
 #, kde-format
 msgid "Sleeping until observation job %1 is ready at %2"
 msgstr "%1 pozorovacia úloha je naplánovaná na %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:989
+#: ekos/scheduler/schedulerprocess.cpp:995
 #, kde-format
 msgid ""
 "Warning: Job '%1' is %2 away from now, you may want to enable Preemptive "
@@ -35770,12 +35776,12 @@ msgstr ""
 "Upozornenie: Úloha '%1' je %2 od teraz, možno budete chcieť povoliť "
 "Preventívne vypnutie."
 
-#: ekos/scheduler/schedulerprocess.cpp:1023
+#: ekos/scheduler/schedulerprocess.cpp:1029
 #, kde-format
 msgid "Mount is parked, adding unpark task before slewing."
 msgstr "Montáž je zaparkovaná, pred natáčaním sa pridáva úloha odparkovania."
 
-#: ekos/scheduler/schedulerprocess.cpp:1030
+#: ekos/scheduler/schedulerprocess.cpp:1036
 #, kde-format
 msgid ""
 "Warning: the unpark task could not be started, unparking the mount directly."
@@ -35783,12 +35789,12 @@ msgstr ""
 "Varovanie: úlohu odparkovania sa nepodarilo spustiť, montáž sa odparkuje "
 "priamo."
 
-#: ekos/scheduler/schedulerprocess.cpp:1068
+#: ekos/scheduler/schedulerprocess.cpp:1074
 #, kde-format
 msgid "Job '%1' is slewing to target."
 msgstr "Úloha '%1' sa natáča na cieľ."
 
-#: ekos/scheduler/schedulerprocess.cpp:1149
+#: ekos/scheduler/schedulerprocess.cpp:1155
 #, kde-format
 msgid ""
 "Warning: job '%1' is unable to proceed with autofocus on train '%2', not "
@@ -35797,124 +35803,124 @@ msgstr ""
 "Upozornenie: úloha '%1' nemôže pokračovať s automatickým zaostrovaním na "
 "zostave '%2', nie je podporované."
 
-#: ekos/scheduler/schedulerprocess.cpp:1271
+#: ekos/scheduler/schedulerprocess.cpp:1277
 #, kde-format
 msgid "Job '%1' is focusing."
 msgstr "Úloha '%1' zaostruje."
 
-#: ekos/scheduler/schedulerprocess.cpp:1298
+#: ekos/scheduler/schedulerprocess.cpp:1304
 #, kde-format
 msgid "Warning: job '%1' target FITS file does not exist."
 msgstr "Upozornenie: cieľový súbor FITS úlohy '%1' neexistuje."
 
-#: ekos/scheduler/schedulerprocess.cpp:1310
+#: ekos/scheduler/schedulerprocess.cpp:1316
 #, kde-format
 msgid "Warning: job '%1' loadAndSlew request received DBUS error: %2"
 msgstr "Upozornenie: úloha '%1' žiadosť loadAndSlew dostala chybu DBUS: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1321
+#: ekos/scheduler/schedulerprocess.cpp:1327
 #, kde-format
 msgid "Warning: job '%1' loadAndSlew request failed."
 msgstr "Upozornenie: požiadavka úlohy '%1' loadAndSlew zlyhala."
 
-#: ekos/scheduler/schedulerprocess.cpp:1327
+#: ekos/scheduler/schedulerprocess.cpp:1333
 #, kde-format
 msgid "Job '%1' is plate solving %2."
 msgstr "Úloha '%1' rieši platničku %2."
 
-#: ekos/scheduler/schedulerprocess.cpp:1341
+#: ekos/scheduler/schedulerprocess.cpp:1347
 #, kde-format
 msgid "Warning: job '%1' setTargetCoords request received DBUS error: %2"
 msgstr "Upozornenie: úloha '%1' žiadosť setTargetCoords dostala chybu DBUS: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1357
+#: ekos/scheduler/schedulerprocess.cpp:1363
 #, kde-format
 msgid ""
 "Warning: job '%1' setTargetPositionAngle request received DBUS error: %2"
 msgstr ""
 "Upozornenie: úloha '%1' žiadosť setTargetPositionAngle dostala chybu DBUS: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1370
+#: ekos/scheduler/schedulerprocess.cpp:1376
 #, kde-format
 msgid "Warning: job '%1' captureAndSolve request received DBUS error: %2"
 msgstr "Upozornenie: úloha '%1' žiadosť captureAndSolve dostala chybu DBUS: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1381
+#: ekos/scheduler/schedulerprocess.cpp:1387
 #, kde-format
 msgid "Warning: job '%1' captureAndSolve request failed."
 msgstr "chyba captureAndSolve DBUS: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1387
+#: ekos/scheduler/schedulerprocess.cpp:1393
 #, kde-format
 msgid "Job '%1' is capturing and plate solving."
 msgstr "Snímam a riešim %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1403
+#: ekos/scheduler/schedulerprocess.cpp:1409
 #, kde-format
 msgid "Guiding already running for %1, starting next scheduler action..."
 msgstr "Vedenie už beží pre %1, spúšťa sa ďalšia akcia plánovača..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1427
+#: ekos/scheduler/schedulerprocess.cpp:1433
 #, kde-format
 msgid "Starting guiding procedure for %1 ..."
 msgstr "Reštartujem navádzaciu procedúru %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1499
+#: ekos/scheduler/schedulerprocess.cpp:1505
 #, kde-format
 msgid "Ekos job (%1) - Capture started"
 msgstr "Ekos úloha (%1) – Snímanie začalo"
 
-#: ekos/scheduler/schedulerprocess.cpp:1502
+#: ekos/scheduler/schedulerprocess.cpp:1508
 #, kde-format
 msgid "Job '%1' capture is in progress (batch #%2)..."
 msgstr "%1 prebieha zachytenie (dávka #%2)..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1505
+#: ekos/scheduler/schedulerprocess.cpp:1511
 #, kde-format
 msgid "Job '%1' capture is in progress..."
 msgstr "Prebieha zachytávanie Job '%1'..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1648
+#: ekos/scheduler/schedulerprocess.cpp:1654
 #, kde-format
 msgid "Ekos started."
 msgstr "Ekos spustený."
 
-#: ekos/scheduler/schedulerprocess.cpp:1657
+#: ekos/scheduler/schedulerprocess.cpp:1663
 #, kde-format
 msgid "Starting Ekos failed. Retrying..."
 msgstr "Spustenie Ekos zlyhalo. Opakujem..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1662
+#: ekos/scheduler/schedulerprocess.cpp:1668
 #, kde-format
 msgid "Starting Ekos failed."
 msgstr "Rozptyľovanie"
 
-#: ekos/scheduler/schedulerprocess.cpp:1673
+#: ekos/scheduler/schedulerprocess.cpp:1679
 #, kde-format
 msgid "Starting Ekos timed out. Retrying..."
 msgstr "Spusteniu Ekos vypršal časový limit. Opakujem..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1683
+#: ekos/scheduler/schedulerprocess.cpp:1689
 #, kde-format
 msgid "Starting Ekos timed out."
 msgstr "Spúšťanie Ekos vypršalo."
 
-#: ekos/scheduler/schedulerprocess.cpp:1694
+#: ekos/scheduler/schedulerprocess.cpp:1700
 #, kde-format
 msgid "Ekos stopped."
 msgstr "Ekos zastavený."
 
-#: ekos/scheduler/schedulerprocess.cpp:1737
+#: ekos/scheduler/schedulerprocess.cpp:1743
 #, kde-format
 msgid "INDI devices connected."
 msgstr "INDI zariadenia pripojené."
 
-#: ekos/scheduler/schedulerprocess.cpp:1744
+#: ekos/scheduler/schedulerprocess.cpp:1750
 #, kde-format
 msgid "One or more INDI devices failed to connect. Retrying..."
 msgstr "Jedno alebo viac zariadení INDI sa nepodarilo pripojiť. Opakujem..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1749
+#: ekos/scheduler/schedulerprocess.cpp:1755
 #, kde-format
 msgid ""
 "One or more INDI devices failed to connect. Check INDI control panel for "
@@ -35923,13 +35929,13 @@ msgstr ""
 "Zlyhalo pripojenie INDI zariadení. Skontrolujte ovládací panel INDI pre "
 "podrobnosti."
 
-#: ekos/scheduler/schedulerprocess.cpp:1758
+#: ekos/scheduler/schedulerprocess.cpp:1764
 #, kde-format
 msgid "One or more INDI devices timed out. Retrying..."
 msgstr ""
 "Vypršal časový limit jedného alebo viacerých zariadení INDI. Opakujem..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1764
+#: ekos/scheduler/schedulerprocess.cpp:1770
 #, kde-format
 msgid ""
 "One or more INDI devices timed out. Check INDI control panel for details."
@@ -35937,52 +35943,52 @@ msgstr ""
 "Chyba synchronizácia informácií o teleskope. Skontrolujte ovládací panel "
 "INDI pre viac podrobností."
 
-#: ekos/scheduler/schedulerprocess.cpp:1775
+#: ekos/scheduler/schedulerprocess.cpp:1781
 #, kde-format
 msgid "INDI devices disconnected."
 msgstr "Zariadenia INDI odpojené."
 
-#: ekos/scheduler/schedulerprocess.cpp:1825
+#: ekos/scheduler/schedulerprocess.cpp:1831
 #, kde-format
 msgid "INDI devices ready. Proceeding to post-startup phase..."
 msgstr "Zariadenia INDI sú pripravené. Pokračuje sa k fáze po spustení..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1900
+#: ekos/scheduler/schedulerprocess.cpp:1906
 #, kde-format
 msgid "Executing post-shutdown tasks from %1..."
 msgstr "Vykonávam úlohy po vypnutí z %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1908
+#: ekos/scheduler/schedulerprocess.cpp:1914
 #, kde-format
 msgid "Post-shutdown queue is empty, shutdown complete."
 msgstr "Rad úloh po vypnutí je prázdny, vypnutie dokončené."
 
-#: ekos/scheduler/schedulerprocess.cpp:1931
+#: ekos/scheduler/schedulerprocess.cpp:1937
 #, kde-format
 msgid "Shutdown complete."
 msgstr "Zastavenie ukončené."
 
-#: ekos/scheduler/schedulerprocess.cpp:1933
+#: ekos/scheduler/schedulerprocess.cpp:1939
 #, kde-format
 msgid "Shutdown procedure failed, aborting..."
 msgstr "Procedúra ukončenia zlyhala, prerušujem..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1939
+#: ekos/scheduler/schedulerprocess.cpp:1945
 #, kde-format
 msgid "Entering weather monitoring mode. Waiting for weather to improve..."
 msgstr "Vstup do režimu monitorovania počasia. Čaká sa na zlepšenie počasia..."
 
-#: ekos/scheduler/schedulerprocess.cpp:1965
+#: ekos/scheduler/schedulerprocess.cpp:1971
 #, kde-format
 msgid "Failed to load pre-shutdown queue from %1"
 msgstr "Nepodarilo sa načítať frontu pred vypnutím z %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1966
+#: ekos/scheduler/schedulerprocess.cpp:1972
 #, kde-format
 msgid "Failed to load post-shutdown queue from %1"
 msgstr "Nepodarilo sa načítať frontu po vypnutí z %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1968
+#: ekos/scheduler/schedulerprocess.cpp:1974
 #, fuzzy, kde-format
 #| msgctxt "name of the failed task, then its error message"
 #| msgid "%1: %2"
@@ -35990,34 +35996,34 @@ msgctxt "what failed, then the reason"
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1978
+#: ekos/scheduler/schedulerprocess.cpp:1984
 #, fuzzy, kde-format
 #| msgid "Executing post-shutdown tasks from %1..."
 msgid "Running the other shutdown tasks."
 msgstr "Vykonávam úlohy po vypnutí z %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2000
+#: ekos/scheduler/schedulerprocess.cpp:2006
 #, fuzzy, kde-format
 #| msgid "Warning: shutdown script URL %1 is not valid."
 msgid "Warning: shutdown queue %1 cannot be loaded."
 msgstr "Vypínací skript URL %1 nie je platný."
 
-#: ekos/scheduler/schedulerprocess.cpp:2002
+#: ekos/scheduler/schedulerprocess.cpp:2008
 #, kde-format
 msgid "Warning: shutdown queue %1 has tasks that cannot run: %2"
 msgstr ""
 
-#: ekos/scheduler/schedulerprocess.cpp:2012
+#: ekos/scheduler/schedulerprocess.cpp:2018
 #, kde-format
 msgid "Shutdown procedure failed: %1"
 msgstr "Postup zatvárania zlyhal: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2052
+#: ekos/scheduler/schedulerprocess.cpp:2058
 #, kde-format
 msgid "The mount no longer reports tracking."
 msgstr "Montáž už nehlási sledovanie."
 
-#: ekos/scheduler/schedulerprocess.cpp:2058
+#: ekos/scheduler/schedulerprocess.cpp:2064
 #, kde-format
 msgid ""
 "Warning: the mount still reports tracking after %1 second, it may keep "
@@ -36035,7 +36041,7 @@ msgstr[2] ""
 "Varovanie: montáž po %1 sekundách stále hlási sledovanie, po zatvorení môže "
 "ďalej sledovať."
 
-#: ekos/scheduler/schedulerprocess.cpp:2075
+#: ekos/scheduler/schedulerprocess.cpp:2081
 #, kde-format
 msgid ""
 "Warning: the mount is not parked, switching tracking off before "
@@ -36043,12 +36049,12 @@ msgid ""
 msgstr ""
 "Varovanie: montáž nie je zaparkovaná, pred odpojením sa vypína sledovanie."
 
-#: ekos/scheduler/schedulerprocess.cpp:2077
+#: ekos/scheduler/schedulerprocess.cpp:2083
 #, kde-format
 msgid "Warning: the mount is not parked, switching tracking off."
 msgstr "Varovanie: montáž nie je zaparkovaná, vypína sa sledovanie."
 
-#: ekos/scheduler/schedulerprocess.cpp:2083
+#: ekos/scheduler/schedulerprocess.cpp:2089
 #, kde-format
 msgid ""
 "Warning: tracking can't be switched off, the mount may keep tracking after "
@@ -36057,53 +36063,53 @@ msgstr ""
 "Varovanie: sledovanie nemožno vypnúť, montáž môže po zatvorení ďalej "
 "sledovať."
 
-#: ekos/scheduler/schedulerprocess.cpp:2182
+#: ekos/scheduler/schedulerprocess.cpp:2188
 #, kde-format
 msgid "Observatory is in the startup process"
 msgstr "Observatórium je vo fáze spúšťania"
 
-#: ekos/scheduler/schedulerprocess.cpp:2202
+#: ekos/scheduler/schedulerprocess.cpp:2208
 #, kde-format
 msgid "Executing pre-startup tasks from %1..."
 msgstr "Spúšťam úlohy pred štartom zo súboru %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2210
+#: ekos/scheduler/schedulerprocess.cpp:2216
 #, kde-format
 msgid "Failed to load pre-startup queue from %1"
 msgstr "Zlyhalo načítanie obrázku na %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2216
+#: ekos/scheduler/schedulerprocess.cpp:2222
 #, kde-format
 msgid "No pre-startup tasks, pre-startup phase complete. Starting Ekos..."
 msgstr ""
 "Žiadne úlohy pred spustením, fáza pred spustením dokončená. Spúšťa sa Ekos..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2240
+#: ekos/scheduler/schedulerprocess.cpp:2246
 #, kde-format
 msgid "Executing post-startup tasks from %1..."
 msgstr "Spúšťam úlohy po štarte zo súboru %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2248
+#: ekos/scheduler/schedulerprocess.cpp:2254
 #, kde-format
 msgid "Failed to load post-startup tasks from %1"
 msgstr "Nepodarilo sa načítať úlohy po spustení z %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2254
+#: ekos/scheduler/schedulerprocess.cpp:2260
 #, kde-format
 msgid "No post-startup tasks, startup complete."
 msgstr "Žiadne úlohy po spustení, spustenie dokončené."
 
-#: ekos/scheduler/schedulerprocess.cpp:2342
+#: ekos/scheduler/schedulerprocess.cpp:2348
 #, kde-format
 msgid "Observatory was not started, skipping shutdown procedure."
 msgstr "Observatórium nebolo spustené, vynecháva sa proces vypínania."
 
-#: ekos/scheduler/schedulerprocess.cpp:2355
+#: ekos/scheduler/schedulerprocess.cpp:2361
 #, kde-format
 msgid "Executing pre-shutdown tasks from %1..."
 msgstr "Vykonávam úlohy pred vypnutím z %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2384
+#: ekos/scheduler/schedulerprocess.cpp:2390
 #, kde-format
 msgid ""
 "No pre-shutdown tasks during weather grace period; soft shutdown complete."
@@ -36111,30 +36117,30 @@ msgstr ""
 "Žiadne úlohy pred vypnutím počas doby odkladu pre počasie; mäkké vypnutie "
 "dokončené."
 
-#: ekos/scheduler/schedulerprocess.cpp:2395
+#: ekos/scheduler/schedulerprocess.cpp:2401
 #, kde-format
 msgid "No pre-shutdown tasks, proceeding to stop Ekos/INDI."
 msgstr "Žiadne úlohy pred vypnutím, pokračuje sa k zastaveniu Ekos/INDI."
 
-#: ekos/scheduler/schedulerprocess.cpp:2447
+#: ekos/scheduler/schedulerprocess.cpp:2453
 #, kde-format
 msgid "Waiting for the meridian flip to finish before parking the mount..."
 msgstr ""
 "Pred zaparkovaním montáže sa čaká na dokončenie preklopenia cez meridián..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2461
+#: ekos/scheduler/schedulerprocess.cpp:2467
 #, kde-format
 msgid "Waiting for the mount to stop slewing before parking..."
 msgstr "Pred parkovaním sa čaká, kým montáž zastaví natáčanie..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2482
+#: ekos/scheduler/schedulerprocess.cpp:2488
 #, fuzzy, kde-format
 #| msgid "Waiting for the meridian flip to finish before parking the mount..."
 msgid "Waiting for the running tasks to finish before the shutdown starts."
 msgstr ""
 "Pred zaparkovaním montáže sa čaká na dokončenie preklopenia cez meridián..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2507
+#: ekos/scheduler/schedulerprocess.cpp:2513
 #, kde-format
 msgid ""
 "Safety alert: waiting at most %1 minute for the mount, then continuing the "
@@ -36152,7 +36158,7 @@ msgstr[2] ""
 "Bezpečnostné upozornenie: na montáž sa čaká najviac %1 minút, potom "
 "zatváranie pokračuje."
 
-#: ekos/scheduler/schedulerprocess.cpp:2515
+#: ekos/scheduler/schedulerprocess.cpp:2521
 #, kde-format
 msgid "Warning: the mount is still busy after %1 minute, continuing."
 msgid_plural "Warning: the mount is still busy after %1 minutes, continuing."
@@ -36163,22 +36169,22 @@ msgstr[1] ""
 msgstr[2] ""
 "Varovanie: montáž je po %1 minútach stále zaneprázdnená, pokračuje sa."
 
-#: ekos/scheduler/schedulerprocess.cpp:2549
+#: ekos/scheduler/schedulerprocess.cpp:2555
 #, kde-format
 msgid "Park/unpark procedure failed, aborting..."
 msgstr "procedúra čakania na parkovanie/odparkovanie zlyhala, prerušujem..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2562
+#: ekos/scheduler/schedulerprocess.cpp:2568
 #, kde-format
 msgid "Scheduler paused."
 msgstr "Plánovač pozastavený.."
 
-#: ekos/scheduler/schedulerprocess.cpp:2605
+#: ekos/scheduler/schedulerprocess.cpp:2611
 #, kde-format
 msgid "No jobs left in the scheduler queue after evaluating."
 msgstr "V rade plánovača nezostali žiadne úlohy po vyhodnotení."
 
-#: ekos/scheduler/schedulerprocess.cpp:2615
+#: ekos/scheduler/schedulerprocess.cpp:2621
 #, kde-format
 msgid ""
 "Only aborted jobs left in the scheduler queue after evaluating, rescheduling "
@@ -36186,33 +36192,33 @@ msgid ""
 msgstr ""
 "V rade plánovača zostali iba prerušené úlohy po vyhodnotení, preplánujem ich."
 
-#: ekos/scheduler/schedulerprocess.cpp:2629
+#: ekos/scheduler/schedulerprocess.cpp:2635
 #, kde-format
 msgid "No jobs scheduled."
 msgstr "Žiadne úlohy nie sú naplánované."
 
-#: ekos/scheduler/schedulerprocess.cpp:2778
+#: ekos/scheduler/schedulerprocess.cpp:2798
 #, kde-format
 msgid "No jobs left to run while waiting for safety to improve."
 msgstr ""
 "Počas čakania na zlepšenie bezpečnosti nezostali žiadne úlohy na spustenie."
 
-#: ekos/scheduler/schedulerprocess.cpp:2805
+#: ekos/scheduler/schedulerprocess.cpp:2825
 #, kde-format
 msgid "Starting job sequence iteration #%1"
 msgstr "Iterácia riešiteľa #%1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2823
+#: ekos/scheduler/schedulerprocess.cpp:2843
 #, kde-format
 msgid "No executable jobs found. Stopping scheduler."
 msgstr "Nenašli sa platné úlohy, prerušujem..."
 
-#: ekos/scheduler/schedulerprocess.cpp:2891
+#: ekos/scheduler/schedulerprocess.cpp:2911
 #, kde-format
 msgid "Guiding already running, directly start capturing."
 msgstr "Vedenie už beží, priamo sa spúšťa snímanie."
 
-#: ekos/scheduler/schedulerprocess.cpp:2903
+#: ekos/scheduler/schedulerprocess.cpp:2923
 #, kde-format
 msgid ""
 "Job '%1' is proceeding directly to capture stage because only calibration "
@@ -36221,28 +36227,28 @@ msgstr ""
 "Úloha '%1' priamo prechádza k fáze snímania, pretože čakajú len kalibračné "
 "rámce."
 
-#: ekos/scheduler/schedulerprocess.cpp:3124
-#: ekos/scheduler/schedulerprocess.cpp:4102
+#: ekos/scheduler/schedulerprocess.cpp:3148
+#: ekos/scheduler/schedulerprocess.cpp:4126
 #, kde-format
 msgid "Warning: job '%1' alignment procedure failed, marking aborted."
 msgstr ""
 "Upozornenie: úloha '%1' postup zarovnávania zlyhal, označuje sa ako "
 "prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:3150
+#: ekos/scheduler/schedulerprocess.cpp:3174
 #, kde-format
 msgid "Warning: job '%1' capture procedure failed, marking aborted."
 msgstr ""
 "Upozornenie: úloha '%1' postup snímania zlyhal, označuje sa ako prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:3196
+#: ekos/scheduler/schedulerprocess.cpp:3220
 #, kde-format
 msgid "Warning: job '%1' focusing procedure failed, marking aborted."
 msgstr ""
 "Upozornenie: úloha '%1' postup zaostrovania zlyhal, označuje sa ako "
 "prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:3212
+#: ekos/scheduler/schedulerprocess.cpp:3236
 #, kde-format
 msgid ""
 "Warning: job '%1' guiding stage exceeded operations timeout (%2 seconds), "
@@ -36251,14 +36257,14 @@ msgstr ""
 "Upozornenie: fáza navádzania úlohy „%1“ prekročila časový limit operácií (%2 "
 "s), označuje sa ako prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:3233
-#: ekos/scheduler/schedulerprocess.cpp:4175
+#: ekos/scheduler/schedulerprocess.cpp:3257
+#: ekos/scheduler/schedulerprocess.cpp:4199
 #, kde-format
 msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgstr ""
 "Upozornenie: úloha '%1' postup vedenia zlyhal, označuje sa ako prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:3257
+#: ekos/scheduler/schedulerprocess.cpp:3281
 #, kde-format
 msgid ""
 "Warning: job '%1' lost connection to the mount, attempting to reconnect."
@@ -36266,108 +36272,108 @@ msgstr ""
 "Upozornenie: úloha '%1' stratila spojenie s montážou, pokúša sa o opätovné "
 "pripojenie."
 
-#: ekos/scheduler/schedulerprocess.cpp:3274
+#: ekos/scheduler/schedulerprocess.cpp:3298
 #, kde-format
 msgid "Warning: job '%1' lost connection to the dome, attempting to reconnect."
 msgstr ""
 "Upozornenie: úloha '%1' stratila spojenie s kupolou, pokúša sa o opätovné "
 "pripojenie."
 
-#: ekos/scheduler/schedulerprocess.cpp:3351
+#: ekos/scheduler/schedulerprocess.cpp:3375
 #, kde-format
 msgid "Ekos job started (%1)"
 msgstr "Ekos úloha začala (%1)"
 
-#: ekos/scheduler/schedulerprocess.cpp:3544
+#: ekos/scheduler/schedulerprocess.cpp:3568
 #, kde-format
 msgid "Scheduler list saved to %1"
 msgstr "Zoznam plánovača uložený do %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3652
+#: ekos/scheduler/schedulerprocess.cpp:3676
 #, kde-format
 msgid "Solver timed out: %1s %2"
 msgstr "Riešiteľ vypršal: %1 s %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3654
+#: ekos/scheduler/schedulerprocess.cpp:3678
 #, kde-format
 msgid "Solver failed: %1s %2"
 msgstr "Riešiteľ zlyhal: %1 s %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3699
+#: ekos/scheduler/schedulerprocess.cpp:3723
 #, kde-format
 msgid "Captured frame is %1 arcminutes away from target, re-aligning..."
 msgstr "Nasnímaný rámec je %1 oblúkových minút od cieľa, znova zarovnávanie..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3711
+#: ekos/scheduler/schedulerprocess.cpp:3735
 #, kde-format
 msgid "Pre-startup queue completed successfully. Starting Ekos..."
 msgstr "Fronta pred spustením ukončená úspešne. Spúšťam Ekos..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3719
+#: ekos/scheduler/schedulerprocess.cpp:3743
 #, kde-format
 msgid "Post-startup queue completed successfully."
 msgstr "Fronta po spustení ukončená úspešne."
 
-#: ekos/scheduler/schedulerprocess.cpp:3733
+#: ekos/scheduler/schedulerprocess.cpp:3757
 #, kde-format
 msgid "Resuming scheduler after safety recovery startup tasks..."
 msgstr "Obnovenie plánovača po úlohách spustenia obnovy bezpečnosti..."
 
-#: ekos/scheduler/schedulerprocess.cpp:3749
+#: ekos/scheduler/schedulerprocess.cpp:3773
 #, kde-format
 msgid "Pre-shutdown queue completed successfully."
 msgstr "Rad úloh pred vypnutím bol úspešne dokončený."
 
-#: ekos/scheduler/schedulerprocess.cpp:3782
+#: ekos/scheduler/schedulerprocess.cpp:3806
 #, kde-format
 msgid "Post-shutdown queue completed successfully."
 msgstr "Rad úloh po vypnutí bol úspešne dokončený."
 
-#: ekos/scheduler/schedulerprocess.cpp:3803
+#: ekos/scheduler/schedulerprocess.cpp:3827
 #, kde-format
 msgctxt "name of the failed task, then its error message"
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3811
+#: ekos/scheduler/schedulerprocess.cpp:3835
 #, kde-format
 msgid "Startup queue failed: %1"
 msgstr "Fronta spustenia zlyhala: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3818
+#: ekos/scheduler/schedulerprocess.cpp:3842
 #, kde-format
 msgid "Pre-shutdown queue failed: %1"
 msgstr "Fronta pred vypnutím zlyhala: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3827
+#: ekos/scheduler/schedulerprocess.cpp:3851
 #, kde-format
 msgid "Post-shutdown queue failed: %1"
 msgstr "Fronta po vypnutí zlyhala: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3840
+#: ekos/scheduler/schedulerprocess.cpp:3864
 #, kde-format
 msgid "Warning: task failed during job '%1': %2. Marking job aborted."
 msgstr ""
 "Upozornenie: úloha zlyhala počas úlohy '%1': %2. Označuje sa úloha ako "
 "prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:3906
+#: ekos/scheduler/schedulerprocess.cpp:3930
 #, kde-format
 msgid "Warning: train name is empty, selecting \"%1\"."
 msgstr "Upozornenie: názov trasy je prázdny, vyberá sa \"%1\"."
 
-#: ekos/scheduler/schedulerprocess.cpp:3907
+#: ekos/scheduler/schedulerprocess.cpp:3931
 #, kde-format
 msgid "Warning: train name %2 does not exist, selecting \"%1\"."
 msgstr "Upozornenie: názov trasy %2 neexistuje, vyberá sa \"%1\"."
 
-#: ekos/scheduler/schedulerprocess.cpp:3909
-#: ekos/scheduler/schedulerprocess.cpp:3921
+#: ekos/scheduler/schedulerprocess.cpp:3933
+#: ekos/scheduler/schedulerprocess.cpp:3945
 #, kde-format
 msgid "Select optical train"
 msgstr "Vybrať optickú sústavu"
 
-#: ekos/scheduler/schedulerprocess.cpp:3918
+#: ekos/scheduler/schedulerprocess.cpp:3942
 #, kde-format
 msgid ""
 "Warning: no available train name for scheduler job, select the optical train "
@@ -36376,17 +36382,17 @@ msgstr ""
 "Upozornenie: žiadny dostupný názov trasy pre úlohu plánovača, vyberte názov "
 "optickej trasy manuálne."
 
-#: ekos/scheduler/schedulerprocess.cpp:4068
+#: ekos/scheduler/schedulerprocess.cpp:4092
 #, kde-format
 msgid "Job '%1' alignment is complete."
 msgstr "Zarovnanie Job '%1' ukončené."
 
-#: ekos/scheduler/schedulerprocess.cpp:4087
+#: ekos/scheduler/schedulerprocess.cpp:4111
 #, kde-format
 msgid "Warning: job '%1' alignment failed."
 msgstr "Zarovnanie %1 zlyhalo!"
 
-#: ekos/scheduler/schedulerprocess.cpp:4093
+#: ekos/scheduler/schedulerprocess.cpp:4117
 #, kde-format
 msgid ""
 "Warning: job '%1' forcing mount model reset after failing alignment #%2."
@@ -36394,88 +36400,88 @@ msgstr ""
 "Upozornenie: úloha '%1' vynucuje obnovenie modelu montáže po zlyhaní "
 "zarovnávania č. %2."
 
-#: ekos/scheduler/schedulerprocess.cpp:4097
-#: ekos/scheduler/schedulerprocess.cpp:4163
+#: ekos/scheduler/schedulerprocess.cpp:4121
+#: ekos/scheduler/schedulerprocess.cpp:4187
 #, kde-format
 msgid "Restarting %1 alignment procedure..."
 msgstr "Reštartujem procedúru zarovnania %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:4133
+#: ekos/scheduler/schedulerprocess.cpp:4157
 #, kde-format
 msgid "Job '%1' guiding is in progress."
 msgstr "Prebieha navádzanie %1..."
 
-#: ekos/scheduler/schedulerprocess.cpp:4147
+#: ekos/scheduler/schedulerprocess.cpp:4171
 #, kde-format
 msgid "Warning: job '%1' guiding failed."
 msgstr "Navádzanie %1 zlyhalo!"
 
-#: ekos/scheduler/schedulerprocess.cpp:4149
+#: ekos/scheduler/schedulerprocess.cpp:4173
 #, kde-format
 msgid "Warning: job '%1' calibration failed."
 msgstr "Kalibrácia %1 zlyhala!"
 
-#: ekos/scheduler/schedulerprocess.cpp:4168
+#: ekos/scheduler/schedulerprocess.cpp:4192
 #, kde-format
 msgid "Job '%1' is guiding, guiding procedure will be restarted in %2 seconds."
 msgstr "Úloha '%1' vedie, postup vedenia bude reštartovaný za %2 sekúnd."
 
-#: ekos/scheduler/schedulerprocess.cpp:4231
+#: ekos/scheduler/schedulerprocess.cpp:4255
 #, kde-format
 msgid "[%2] Warning: job '%1' failed to capture target."
 msgstr "[%2] Upozornenie: úloha '%1' zlyhala pri nasnímaní cieľa."
 
-#: ekos/scheduler/schedulerprocess.cpp:4249
+#: ekos/scheduler/schedulerprocess.cpp:4273
 #, kde-format
 msgid ""
 "[%2] Job '%1' is capturing, is restarting its guiding procedure (attempt #%3 "
 "of %4)."
 msgstr "[%2] Úloha '%1' sníma, reštartuje postup vedenia (pokus č. %3 z %4)."
 
-#: ekos/scheduler/schedulerprocess.cpp:4260
+#: ekos/scheduler/schedulerprocess.cpp:4284
 #, kde-format
 msgid "Warning: job '%1' failed its capture procedure, restarting capture."
 msgstr ""
 "Upozornenie: úloha '%1' zlyhala v postupe snímania, reštartuje sa snímanie."
 
-#: ekos/scheduler/schedulerprocess.cpp:4266
+#: ekos/scheduler/schedulerprocess.cpp:4290
 #, kde-format
 msgid "[%2] Warning: job '%1' failed its capture procedure, marking aborted."
 msgstr ""
 "[%2] Upozornenie: úloha '%1' zlyhala v postupe snímania, označuje sa ako "
 "prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:4279
+#: ekos/scheduler/schedulerprocess.cpp:4303
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted, is restarting."
 msgstr "[%2] Sledujúca úloha '%1' bola prerušená, reštartuje sa."
 
-#: ekos/scheduler/schedulerprocess.cpp:4285
+#: ekos/scheduler/schedulerprocess.cpp:4309
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted."
 msgstr "[%2] Sledujúca úloha '%1' bola prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:4293
+#: ekos/scheduler/schedulerprocess.cpp:4317
 #, kde-format
 msgid "[%2] Job (%1) - Capture finished"
 msgstr "[%2] Úloha (%1) – Snímanie dokončené"
 
-#: ekos/scheduler/schedulerprocess.cpp:4369
+#: ekos/scheduler/schedulerprocess.cpp:4393
 #, kde-format
 msgid "Job '%1' focusing train '%2' is complete."
 msgstr "Zaostrovanie trasy '%2' úlohy '%1' je dokončené."
 
-#: ekos/scheduler/schedulerprocess.cpp:4381
+#: ekos/scheduler/schedulerprocess.cpp:4405
 #, kde-format
 msgid "Warning: job '%1' focusing failed."
 msgstr "Zameranie %1 zlyhalo!"
 
-#: ekos/scheduler/schedulerprocess.cpp:4385
+#: ekos/scheduler/schedulerprocess.cpp:4409
 #, kde-format
 msgid "Job '%1' for train '%2' is restarting its focusing procedure."
 msgstr "Úloha '%1' pre trasu '%2' reštartuje postup zaostrovania."
 
-#: ekos/scheduler/schedulerprocess.cpp:4390
+#: ekos/scheduler/schedulerprocess.cpp:4414
 #, kde-format
 msgid ""
 "Warning: job '%1' on train '%2' focusing procedure failed, marking aborted."
@@ -36483,18 +36489,18 @@ msgstr ""
 "Upozornenie: úloha '%1' na trase '%2' postup zaostrovania zlyhal, označuje "
 "sa ako prerušená."
 
-#: ekos/scheduler/schedulerprocess.cpp:4423
+#: ekos/scheduler/schedulerprocess.cpp:4447
 #, kde-format
 msgid "Job '%1' slew is complete."
 msgstr "Otočenie Job '%1' hotové."
 
-#: ekos/scheduler/schedulerprocess.cpp:4430
+#: ekos/scheduler/schedulerprocess.cpp:4454
 #, kde-format
 msgid "Warning: job '%1' slew failed, marking terminated due to errors."
 msgstr ""
 "Upozornenie: presun úlohy '%1' zlyhal, označujem ako ukončenú kvôli chybám."
 
-#: ekos/scheduler/schedulerprocess.cpp:4441
+#: ekos/scheduler/schedulerprocess.cpp:4465
 #, kde-format
 msgid ""
 "Warning: job '%1' is still not slewing after several restarts, marking "
@@ -36503,17 +36509,17 @@ msgstr ""
 "Varovanie: úloha '%1' sa ani po niekoľkých reštartoch stále nenatáča, "
 "označuje sa ako ukončená kvôli chybám."
 
-#: ekos/scheduler/schedulerprocess.cpp:4447
+#: ekos/scheduler/schedulerprocess.cpp:4471
 #, kde-format
 msgid "Warning: job '%1' found not slewing, restarting."
 msgstr "Upozornenie: úloha '%1' sa nenastavuje, reštartujem."
 
-#: ekos/scheduler/schedulerprocess.cpp:4460
+#: ekos/scheduler/schedulerprocess.cpp:4484
 #, kde-format
 msgid "Job '%1' repositioning is complete."
 msgstr "Zmena polohy Job '%1' ukončená."
 
-#: ekos/scheduler/schedulerprocess.cpp:4466
+#: ekos/scheduler/schedulerprocess.cpp:4490
 #, kde-format
 msgid ""
 "Warning: job '%1' repositioning failed, marking terminated due to errors."
@@ -36521,13 +36527,13 @@ msgstr ""
 "Upozornenie: presunutie úlohy '%1' zlyhalo, označujem ako ukončenú kvôli "
 "chybám."
 
-#: ekos/scheduler/schedulerprocess.cpp:4472
+#: ekos/scheduler/schedulerprocess.cpp:4496
 #, kde-format
 msgid "Warning: job '%1' found not repositioning, restarting."
 msgstr "Upozornenie: úloha '%1' sa neprestavuje, reštartujem."
 
-#: ekos/scheduler/schedulerprocess.cpp:4486
-#: ekos/scheduler/schedulerprocess.cpp:4497
+#: ekos/scheduler/schedulerprocess.cpp:4510
+#: ekos/scheduler/schedulerprocess.cpp:4521
 #, kde-format
 msgid ""
 "Warning: Mount is parked while scheduler for job '%1' is active. Aborting."
@@ -36535,19 +36541,19 @@ msgstr ""
 "Upozornenie: Montáž je zaparkovaná, kým je plánovač pre úlohu '%1' aktívny. "
 "Ruší sa."
 
-#: ekos/scheduler/schedulerprocess.cpp:4563
+#: ekos/scheduler/schedulerprocess.cpp:4587
 #, kde-format
 msgid "Safety has improved. Resuming operations."
 msgstr "Bezpečnostná situácia sa zlepšila. Obnovujem operácie."
 
-#: ekos/scheduler/schedulerprocess.cpp:4579
+#: ekos/scheduler/schedulerprocess.cpp:4603
 #, kde-format
 msgid "Safety alert detected. Starting soft shutdown procedure in %1 seconds."
 msgstr ""
 "Zistená bezpečnostná výstraha. Spúšťa sa procedúra mäkkého vypnutia za %1 "
 "sekúnd."
 
-#: ekos/scheduler/schedulerprocess.cpp:4610
+#: ekos/scheduler/schedulerprocess.cpp:4634
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown. Monitoring weather indefinitely "
@@ -36556,7 +36562,7 @@ msgstr ""
 "Observatórium naplánované pre mäkké vypnutie. Monitorovanie počasia na "
 "neurčito, kým sa bezpečnosť nezlepší."
 
-#: ekos/scheduler/schedulerprocess.cpp:4612
+#: ekos/scheduler/schedulerprocess.cpp:4636
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown until safety improves or until %1."
@@ -36564,29 +36570,29 @@ msgstr ""
 "Observatórium naplánované pre mäkké vypnutie, kým sa bezpečnosť nezlepší "
 "alebo do %1."
 
-#: ekos/scheduler/schedulerprocess.cpp:4640
+#: ekos/scheduler/schedulerprocess.cpp:4664
 #, kde-format
 msgid "Manual shutdown procedure completed successfully."
 msgstr "Ručná procedúra ukončenia prebehla úspešne."
 
-#: ekos/scheduler/schedulerprocess.cpp:4646
+#: ekos/scheduler/schedulerprocess.cpp:4670
 #, kde-format
 msgid "Manual shutdown procedure terminated due to errors."
 msgstr "Ručná procedúra vypnutia ukončená kvôli chybám."
 
-#: ekos/scheduler/schedulerprocess.cpp:4695
+#: ekos/scheduler/schedulerprocess.cpp:4719
 #, kde-format
 msgid "Warning: job '%1': the mount didn't start tracking."
 msgstr "Varovanie: úloha '%1': montáž nezačala sledovať."
 
-#: ekos/scheduler/schedulerprocess.cpp:4712
+#: ekos/scheduler/schedulerprocess.cpp:4736
 #, kde-format
 msgid ""
 "Job '%1': the mount reached the target without tracking, switching tracking "
 "on."
 msgstr "Úloha '%1': montáž dosiahla cieľ bez sledovania, zapína sa sledovanie."
 
-#: ekos/scheduler/schedulerprocess.cpp:4846
+#: ekos/scheduler/schedulerprocess.cpp:4870
 #, kde-format
 msgid ""
 "Sleeping for %1 on simulation clock update until next observation job is "
@@ -36595,29 +36601,29 @@ msgstr ""
 "Spí sa %1 pri aktualizácii simulačných hodín, kým nie je pripravená ďalšia "
 "pozorovacia úloha..."
 
-#: ekos/scheduler/schedulerprocess.cpp:5148
+#: ekos/scheduler/schedulerprocess.cpp:5172
 #, kde-format
 msgid "Warning: job '%1' has inaccessible sequence '%2', marking invalid."
 msgstr ""
 "Upozornenie: úloha '%1' má neprístupnú sekvenciu '%2', označuje sa ako "
 "neplatná."
 
-#: ekos/scheduler/schedulerprocess.cpp:5238
+#: ekos/scheduler/schedulerprocess.cpp:5262
 #, kde-format
 msgid "Safety monitor initialized with connection string: %1"
 msgstr "Bezpečnostný monitor inicializovaný s reťazcom pripojenia: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:5276
+#: ekos/scheduler/schedulerprocess.cpp:5300
 #, kde-format
 msgid "Unknown error occurred during startup queue execution."
 msgstr "Počas vykonávania fronty spustenia sa vyskytla neznáma chyba."
 
-#: ekos/scheduler/schedulerprocess.cpp:5279
+#: ekos/scheduler/schedulerprocess.cpp:5303
 #, kde-format
 msgid "Startup Queue Failed"
 msgstr "Rad pri štarte zlyhal"
 
-#: ekos/scheduler/schedulerprocess.cpp:5280
+#: ekos/scheduler/schedulerprocess.cpp:5304
 #, kde-format
 msgid ""
 "The scheduler startup queue has failed:\n"
@@ -97956,58 +97962,58 @@ msgstr "Uložiť zmeny"
 msgid "Slew to the flag coordinates"
 msgstr "Natočiť teleskop na označené súradnice"
 
-#: tools/horizonmanager.cpp:60 tools/horizonmanager.cpp:205
+#: tools/horizonmanager.cpp:78 tools/horizonmanager.cpp:224
 #, kde-format
 msgid "Region is invalid."
 msgstr "Oblasť je platná."
 
-#: tools/horizonmanager.cpp:63
+#: tools/horizonmanager.cpp:81
 #, kde-format
 msgctxt "@title:window"
 msgid "Artificial Horizon Manager"
 msgstr "Správca umelého horizontu"
 
-#: tools/horizonmanager.cpp:80 tools/horizonmanager.cpp:485
+#: tools/horizonmanager.cpp:98 tools/horizonmanager.cpp:509
 #, kde-format
 msgid "Region"
 msgstr "Región"
 
-#: tools/horizonmanager.cpp:80 tools/horizonmanager.cpp:485
+#: tools/horizonmanager.cpp:98 tools/horizonmanager.cpp:509
 #: tools/observinglist.cpp:102 widgets/infoboxwidget.cpp:121
 #, kde-format
 msgctxt "Azimuth"
 msgid "Az"
 msgstr "Az"
 
-#: tools/horizonmanager.cpp:80 tools/horizonmanager.cpp:485
+#: tools/horizonmanager.cpp:98 tools/horizonmanager.cpp:509
 #: tools/observinglist.cpp:101 widgets/infoboxwidget.cpp:121
 #, kde-format
 msgctxt "Altitude"
 msgid "Alt"
 msgstr "Alt"
 
-#: tools/horizonmanager.cpp:198
+#: tools/horizonmanager.cpp:217
 #, kde-format
 msgid "Region is valid"
 msgstr "Oblasť je platná"
 
-#: tools/horizonmanager.cpp:296
+#: tools/horizonmanager.cpp:315
 #, kde-format
 msgid "Region %1"
 msgstr "Región %1"
 
-#: tools/horizonmanager.cpp:389
+#: tools/horizonmanager.cpp:408
 #, kde-format
 msgid "%1 region is invalid."
 msgstr "Oblasť %1 je neplatná."
 
-#: tools/horizonmanager.cpp:554
+#: tools/horizonmanager.cpp:581
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Artificial Horizon"
 msgstr "Uložiť umelý horizont"
 
-#: tools/horizonmanager.cpp:670
+#: tools/horizonmanager.cpp:697
 #, kde-format
 msgid "Invalid angle value: %1"
 msgstr "Neplatná hodnota uhla: %1"

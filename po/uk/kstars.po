@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 02:28+0000\n"
-"PO-Revision-Date: 2026-12-27 18:43+0200\n"
+"POT-Creation-Date: 2026-12-30 03:16+0000\n"
+"PO-Revision-Date: 2026-12-29 14:59+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -2523,10 +2523,9 @@ msgstr "Потік:"
 
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, flux)
 #: dialogs/addcatalogobject.ui:209
-#, fuzzy, kde-format
-#| msgid "0 y"
+#, kde-format
 msgid " Jy"
-msgstr "0 р"
+msgstr " Юр"
 
 #. i18n: ectx: property (text), widget (QLabel, label_10)
 #: dialogs/addcatalogobject.ui:222
@@ -2825,7 +2824,7 @@ msgstr "Каталогу з ідентифікатором %1 не знайде�
 #: dialogs/catalogcoloreditor.cpp:109
 #: ekos/auxiliary/stellarsolverprofileeditor.ui:441
 #: ekos/scheduler/scheduler.ui:552 ekos/scheduler/schedulermodulestate.cpp:63
-#: ekos/scheduler/schedulerprocess.cpp:2187
+#: ekos/scheduler/schedulerprocess.cpp:2193
 #: ekos/scheduler/taskqueue/ui/deviceselectiondialog.cpp:210
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:469
 #: ekos/scheduler/taskqueue/ui/propertytemplatebuilder.cpp:1197
@@ -3644,8 +3643,7 @@ msgid "Red Shift:"
 msgstr "Червоний зсув:"
 
 #: dialogs/detaildialog.cpp:371 printing/detailstable.cpp:250
-#, fuzzy, kde-format
-#| msgid "Flux:"
+#, kde-format
 msgctxt "integrated radio flux"
 msgid "Flux:"
 msgstr "Потік:"
@@ -4447,49 +4445,41 @@ msgid "Planetary Nebulae"
 msgstr "Планетарні туманності"
 
 #: dialogs/finddialog.cpp:43
-#, fuzzy, kde-format
-#| msgid "Supernova Remnant"
+#, kde-format
 msgid "Supernova Remnants"
-msgstr "Залишок наднової"
+msgstr "Залишки наднових"
 
 #: dialogs/finddialog.cpp:45
-#, fuzzy, kde-format
-#| msgid "Galaxy Cluster"
+#, kde-format
 msgid "Galaxy Clusters"
 msgstr "Скупчення галактик"
 
 #: dialogs/finddialog.cpp:46
-#, fuzzy, kde-format
-#| msgid "Dark Nebula"
+#, kde-format
 msgid "Dark Nebulae"
-msgstr "Темна туманність"
+msgstr "Темні туманності"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: dialogs/finddialog.cpp:47 tools/obslistwizard.ui:165
-#, fuzzy, kde-format
-#| msgctxt "Sky Culture"
-#| msgid "Asterisms"
+#, kde-format
 msgid "Asterisms"
 msgstr "Астеризми"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: dialogs/finddialog.cpp:48 tools/obslistwizard.ui:170
-#, fuzzy, kde-format
-#| msgid "Quasar"
+#, kde-format
 msgid "Quasars"
-msgstr "Квазар"
+msgstr "Квазари"
 
 #: dialogs/finddialog.cpp:49
-#, fuzzy, kde-format
-#| msgid "Multiple Star"
+#, kde-format
 msgid "Multiple Stars"
-msgstr "Кратна зірка"
+msgstr "Кратні зірки"
 
 #: dialogs/finddialog.cpp:50
-#, fuzzy, kde-format
-#| msgid "Radio Source"
+#, kde-format
 msgid "Radio Sources"
-msgstr "Радіоджерело"
+msgstr "Радіоджерела"
 
 #: dialogs/finddialog.cpp:56 skyobjects/skyobject.cpp:385
 #, kde-format
@@ -6359,7 +6349,7 @@ msgstr ""
 #: ekos/capture/capture.cpp:359 ekos/focus/focusmodule.cpp:459
 #: ekos/guide/guide.cpp:1538 ekos/manager.cpp:2553 ekos/mount/mount.cpp:780
 #: ekos/observatory/observatoryprocess.cpp:59
-#: ekos/scheduler/schedulerprocess.cpp:4034
+#: ekos/scheduler/schedulerprocess.cpp:4058
 #, kde-format
 msgctxt "log entry; %1 is the date, %2 is the text"
 msgid "%1 %2"
@@ -7397,8 +7387,8 @@ msgstr "Некоректна адреса: %1"
 
 #: ekos/align/align_solution.cpp:462 ekos/align/mountmodel.cpp:410
 #: ekos/capture/sequencequeue.cpp:259 ekos/guide/guidedriftgraph.cpp:511
-#: ekos/scheduler/schedulerprocess.cpp:3365
-#: ekos/scheduler/schedulerprocess.cpp:5029
+#: ekos/scheduler/schedulerprocess.cpp:3389
+#: ekos/scheduler/schedulerprocess.cpp:5053
 #, kde-format
 msgid "Unable to write to file %1"
 msgstr "Не вдалося виконати запис до файла %1"
@@ -7406,10 +7396,10 @@ msgstr "Не вдалося виконати запис до файла %1"
 #: ekos/align/align_solution.cpp:463 ekos/align/mountmodel.cpp:293
 #: ekos/align/mountmodel.cpp:411 ekos/capture/camera_jobs.cpp:354
 #: ekos/capture/cameraprocess.cpp:3372 ekos/capture/sequencequeue.cpp:33
-#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3366
-#: ekos/scheduler/schedulerprocess.cpp:3857
-#: ekos/scheduler/schedulerprocess.cpp:5030
-#: ekos/scheduler/schedulerprocess.cpp:5045 indi/drivermanager.cpp:1589
+#: ekos/guide/guidedriftgraph.cpp:512 ekos/scheduler/schedulerprocess.cpp:3390
+#: ekos/scheduler/schedulerprocess.cpp:3881
+#: ekos/scheduler/schedulerprocess.cpp:5054
+#: ekos/scheduler/schedulerprocess.cpp:5069 indi/drivermanager.cpp:1589
 #: indi/indidriver.cpp:921 kstarsactions.cpp:1499 oal/execute.cpp:321
 #: options/opscolors.cpp:267 tools/modcalcangdist.cpp:132
 #: tools/modcalcapcoord.cpp:142 tools/modcalcdaylength.cpp:259
@@ -9190,8 +9180,8 @@ msgstr "Відкриття списку вирівнювання Ekos"
 
 #: ekos/align/mountmodel.cpp:292 ekos/capture/camera_jobs.cpp:353
 #: ekos/capture/cameraprocess.cpp:3371 ekos/capture/sequencequeue.cpp:32
-#: ekos/scheduler/schedulerprocess.cpp:3856
-#: ekos/scheduler/schedulerprocess.cpp:5044
+#: ekos/scheduler/schedulerprocess.cpp:3880
+#: ekos/scheduler/schedulerprocess.cpp:5068
 #, kde-format
 msgid "Unable to open file %1"
 msgstr "Не вдалося відкрити файл %1"
@@ -15974,7 +15964,7 @@ msgstr "Порт"
 #. i18n: ectx: property (text), widget (QPushButton, connectB)
 #. i18n: ectx: property (text), widget (QPushButton, externalConnectB)
 #. i18n: ectx: property (text), widget (QPushButton, connectHostB)
-#: ekos/auxiliary/portselector.cpp:184 ekos/ekoslive/ekosliveclient.cpp:527
+#: ekos/auxiliary/portselector.cpp:184 ekos/ekoslive/ekosliveclient.cpp:579
 #: ekos/ekoslive/ekoslivedialog.ui:327 ekos/guide/guide.ui:373
 #: ekos/manager.ui:563 indi/drivermanager.ui:361
 #: kstarslite/qml/indi/INDIControlPanel.qml:212
@@ -15985,7 +15975,7 @@ msgstr "З'єднатися"
 #. i18n: ectx: property (text), widget (QPushButton, externalDisconnectB)
 #. i18n: ectx: property (text), widget (QPushButton, disconnectB)
 #. i18n: ectx: property (text), widget (QPushButton, disconnectHostB)
-#: ekos/auxiliary/portselector.cpp:191 ekos/ekoslive/ekosliveclient.cpp:394
+#: ekos/auxiliary/portselector.cpp:191 ekos/ekoslive/ekosliveclient.cpp:446
 #: ekos/guide/guide.ui:439 ekos/manager.ui:579 indi/drivermanager.ui:368
 #: kstarslite/qml/indi/INDIControlPanel.qml:212
 #, kde-format, kde-kuit-format
@@ -21575,28 +21565,28 @@ msgstr "Запущено"
 msgid "Stopping"
 msgstr "Зупиняємо"
 
-#: ekos/ekoslive/ekosliveclient.cpp:635
+#: ekos/ekoslive/ekosliveclient.cpp:677
 #, kde-format
 msgctxt "@title:window"
 msgid "Select EkosLive Servers"
 msgstr "Виберіть сервери EkosLive"
 
-#: ekos/ekoslive/ekosliveclient.cpp:637
+#: ekos/ekoslive/ekosliveclient.cpp:679
 #, kde-format
 msgid "Observatory:"
 msgstr "Обсерваторія:"
 
-#: ekos/ekoslive/ekosliveclient.cpp:638
+#: ekos/ekoslive/ekosliveclient.cpp:680
 #, kde-format
 msgid "Offline:"
 msgstr "Локальний:"
 
-#: ekos/ekoslive/ekosliveclient.cpp:639
+#: ekos/ekoslive/ekosliveclient.cpp:681
 #, kde-format
 msgid "Online:"
 msgstr "Інтернет:"
 
-#: ekos/ekoslive/ekosliveclient.cpp:640
+#: ekos/ekoslive/ekosliveclient.cpp:682
 #, kde-format
 msgid "Machine ID:"
 msgstr "Ід. комп’ютера:"
@@ -21665,12 +21655,18 @@ msgstr "ціль"
 msgid "Mosaic import failed."
 msgstr "Не вдалося імпортувати мозаїку."
 
-#: ekos/ekoslive/nodemanager.cpp:244
+#: ekos/ekoslive/nodemanager.cpp:49
+#, fuzzy, kde-format
+#| msgid "The rotator did not finish turning in time."
+msgid "EkosLive server did not answer in time."
+msgstr "Засіб обертання не завершив обертання вчасно."
+
+#: ekos/ekoslive/nodemanager.cpp:275 ekos/ekoslive/nodemanager.cpp:301
 #, kde-format
 msgid "Error authenticating with EkosLive server: %1"
 msgstr "Помилка розпізнавання на сервері EkosLive: %1"
 
-#: ekos/ekoslive/nodemanager.cpp:257
+#: ekos/ekoslive/nodemanager.cpp:286
 #, kde-format
 msgid "Error parsing server response: %1"
 msgstr "Помилка під час обробки відповіді сервера: %1"
@@ -35565,7 +35561,7 @@ msgstr ""
 "потім виконує оцінку пріоритетності завдань."
 
 #: ekos/scheduler/scheduler.cpp:515 ekos/scheduler/scheduler.cpp:2395
-#: ekos/scheduler/schedulerprocess.cpp:3943
+#: ekos/scheduler/schedulerprocess.cpp:3967
 #, kde-format
 msgid ""
 "Warning: The Classic scheduler algorithm has been retired. Switching you to "
@@ -35719,7 +35715,7 @@ msgstr "Заплановано призупинення плану…"
 msgid "Resume Scheduler"
 msgstr "Відновити виконання плану"
 
-#: ekos/scheduler/scheduler.cpp:2096 ekos/scheduler/schedulerprocess.cpp:2329
+#: ekos/scheduler/scheduler.cpp:2096 ekos/scheduler/schedulerprocess.cpp:2335
 #, kde-format
 msgid "Observatory is in the shutdown process"
 msgstr "Обсерваторія виконує процедуру завершення роботи"
@@ -36703,14 +36699,14 @@ msgstr ""
 "Завдання «%1» не було оброблено до завершення роботи засобу планування. "
 "Позначаємо завдання як перерване."
 
-#: ekos/scheduler/schedulerprocess.cpp:881
+#: ekos/scheduler/schedulerprocess.cpp:887
 #, kde-format
 msgid "Job '%1' cannot start, weather grace period is active."
 msgstr ""
 "Виконання завдання «%1» неможливо розпочати, оскільки активним є період "
 "лояльності щодо погоди."
 
-#: ekos/scheduler/schedulerprocess.cpp:900
+#: ekos/scheduler/schedulerprocess.cpp:906
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Observatory scheduled for shutdown "
@@ -36719,7 +36715,7 @@ msgstr ""
 "Завдання зі спостереження «%1» заплановано до виконання о %2. Плануємо "
 "вимикання обсерваторії до завершення приготувань до наступного завдання."
 
-#: ekos/scheduler/schedulerprocess.cpp:934
+#: ekos/scheduler/schedulerprocess.cpp:940
 #, kde-format
 msgid ""
 "Job '%1' scheduled for execution at %2. Parking the mount until the job is "
@@ -36728,7 +36724,7 @@ msgstr ""
 "Завдання зі спостереження «%1» заплановано до виконання о %2. Паркуємо лафет "
 "до готовності завдання до виконання."
 
-#: ekos/scheduler/schedulerprocess.cpp:955
+#: ekos/scheduler/schedulerprocess.cpp:961
 #, kde-format
 msgid ""
 "Warning: the park task could not be started, parking the mount directly."
@@ -36736,12 +36732,12 @@ msgstr ""
 "Попередження: не вдалося запустити завдання з паркування, паркуємо лафет "
 "безпосередньо."
 
-#: ekos/scheduler/schedulerprocess.cpp:978
+#: ekos/scheduler/schedulerprocess.cpp:984
 #, kde-format
 msgid "Sleeping until observation job %1 is ready at %2"
 msgstr "Присипляємо до того, як буде готове завдання зі спостереження %1 о %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:989
+#: ekos/scheduler/schedulerprocess.cpp:995
 #, kde-format
 msgid ""
 "Warning: Job '%1' is %2 away from now, you may want to enable Preemptive "
@@ -36750,13 +36746,13 @@ msgstr ""
 "Попередження: завдання «%1» за %2 від поточного моменту. Можливо, вам слід "
 "увімкнути вимикання із попереднім спорожненням списку завдань."
 
-#: ekos/scheduler/schedulerprocess.cpp:1023
+#: ekos/scheduler/schedulerprocess.cpp:1029
 #, kde-format
 msgid "Mount is parked, adding unpark task before slewing."
 msgstr ""
 "Лафет запарковано, додаємо завдання зі зняття з паркування перед наведенням."
 
-#: ekos/scheduler/schedulerprocess.cpp:1030
+#: ekos/scheduler/schedulerprocess.cpp:1036
 #, kde-format
 msgid ""
 "Warning: the unpark task could not be started, unparking the mount directly."
@@ -36764,12 +36760,12 @@ msgstr ""
 "Попередження: не вдалося запустити завдання зі зняття з паркування, знімаємо "
 "з паркування безпосередньо."
 
-#: ekos/scheduler/schedulerprocess.cpp:1068
+#: ekos/scheduler/schedulerprocess.cpp:1074
 #, kde-format
 msgid "Job '%1' is slewing to target."
 msgstr "Завдання «%1» полягає у наведенні на ціль."
 
-#: ekos/scheduler/schedulerprocess.cpp:1149
+#: ekos/scheduler/schedulerprocess.cpp:1155
 #, kde-format
 msgid ""
 "Warning: job '%1' is unable to proceed with autofocus on train '%2', not "
@@ -36778,40 +36774,40 @@ msgstr ""
 "Увага! У завданні «%1» неможливо виконати автоматичне фокусування у тракті "
 "«%2». Його підтримки не передбачено."
 
-#: ekos/scheduler/schedulerprocess.cpp:1271
+#: ekos/scheduler/schedulerprocess.cpp:1277
 #, kde-format
 msgid "Job '%1' is focusing."
 msgstr "Завдання «%1» полягає у фокусуванні."
 
-#: ekos/scheduler/schedulerprocess.cpp:1298
+#: ekos/scheduler/schedulerprocess.cpp:1304
 #, kde-format
 msgid "Warning: job '%1' target FITS file does not exist."
 msgstr "Увага! файла призначення FITS завдання «%1» не існує."
 
-#: ekos/scheduler/schedulerprocess.cpp:1310
+#: ekos/scheduler/schedulerprocess.cpp:1316
 #, kde-format
 msgid "Warning: job '%1' loadAndSlew request received DBUS error: %2"
 msgstr ""
 "Увага! У відповідь на запит loadAndSlew завдання «%1» отримано помилку DBUS: "
 "%2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1321
+#: ekos/scheduler/schedulerprocess.cpp:1327
 #, kde-format
 msgid "Warning: job '%1' loadAndSlew request failed."
 msgstr "Увага! Запит loadAndSlew завдання «%1» зазнав невдачі."
 
-#: ekos/scheduler/schedulerprocess.cpp:1327
+#: ekos/scheduler/schedulerprocess.cpp:1333
 #, kde-format
 msgid "Job '%1' is plate solving %2."
 msgstr "Завдання «%1» є завданням із прив'язки зображення %2."
 
-#: ekos/scheduler/schedulerprocess.cpp:1341
+#: ekos/scheduler/schedulerprocess.cpp:1347
 #, kde-format
 msgid "Warning: job '%1' setTargetCoords request received DBUS error: %2"
 msgstr ""
 "Увага! У завданні «%1» на запит setTargetCoords отримано помилку D-Bus: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1357
+#: ekos/scheduler/schedulerprocess.cpp:1363
 #, kde-format
 msgid ""
 "Warning: job '%1' setTargetPositionAngle request received DBUS error: %2"
@@ -36819,93 +36815,93 @@ msgstr ""
 "Увага! У завданні «%1» на запит setTargetPositionAngle отримано помилку D-"
 "Bus: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1370
+#: ekos/scheduler/schedulerprocess.cpp:1376
 #, kde-format
 msgid "Warning: job '%1' captureAndSolve request received DBUS error: %2"
 msgstr ""
 "Увага! У завданні «%1» на запит captureAndSolve отримано помилку D-Bus: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1381
+#: ekos/scheduler/schedulerprocess.cpp:1387
 #, kde-format
 msgid "Warning: job '%1' captureAndSolve request failed."
 msgstr "Увага! Не вдалося виконати запит щодо captureAndSolve у завданні «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:1387
+#: ekos/scheduler/schedulerprocess.cpp:1393
 #, kde-format
 msgid "Job '%1' is capturing and plate solving."
 msgstr ""
 "Завдання «%1» полягає у захопленні зображення і його прив'язці до координат."
 
-#: ekos/scheduler/schedulerprocess.cpp:1403
+#: ekos/scheduler/schedulerprocess.cpp:1409
 #, kde-format
 msgid "Guiding already running for %1, starting next scheduler action..."
 msgstr ""
 "Наведення на %1 вже виконується, починаємо виконувати наступну заплановану "
 "дію…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1427
+#: ekos/scheduler/schedulerprocess.cpp:1433
 #, kde-format
 msgid "Starting guiding procedure for %1 ..."
 msgstr "Розпочинаємо процедуру наведення для %1…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1499
+#: ekos/scheduler/schedulerprocess.cpp:1505
 #, kde-format
 msgid "Ekos job (%1) - Capture started"
 msgstr "Завдання Ekos (%1) — розпочато зйомку"
 
-#: ekos/scheduler/schedulerprocess.cpp:1502
+#: ekos/scheduler/schedulerprocess.cpp:1508
 #, kde-format
 msgid "Job '%1' capture is in progress (batch #%2)..."
 msgstr "Виконуємо захоплення зображення у %1 (пакет %2)…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1505
+#: ekos/scheduler/schedulerprocess.cpp:1511
 #, kde-format
 msgid "Job '%1' capture is in progress..."
 msgstr "Виконуємо захоплення зображення у %1…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1648
+#: ekos/scheduler/schedulerprocess.cpp:1654
 #, kde-format
 msgid "Ekos started."
 msgstr "Ekos запущено."
 
-#: ekos/scheduler/schedulerprocess.cpp:1657
+#: ekos/scheduler/schedulerprocess.cpp:1663
 #, kde-format
 msgid "Starting Ekos failed. Retrying..."
 msgstr "Не вдалося запустити Ekos. Виконуємо повторну спробу…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1662
+#: ekos/scheduler/schedulerprocess.cpp:1668
 #, kde-format
 msgid "Starting Ekos failed."
 msgstr "Не вдалося запустити Ekos."
 
-#: ekos/scheduler/schedulerprocess.cpp:1673
+#: ekos/scheduler/schedulerprocess.cpp:1679
 #, kde-format
 msgid "Starting Ekos timed out. Retrying..."
 msgstr "Перевищено час очікування на запуск Ekos. Виконуємо повторну спробу…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1683
+#: ekos/scheduler/schedulerprocess.cpp:1689
 #, kde-format
 msgid "Starting Ekos timed out."
 msgstr "Перевищення часу очікування на запуск Ekos."
 
-#: ekos/scheduler/schedulerprocess.cpp:1694
+#: ekos/scheduler/schedulerprocess.cpp:1700
 #, kde-format
 msgid "Ekos stopped."
 msgstr "Ekos зупинено."
 
-#: ekos/scheduler/schedulerprocess.cpp:1737
+#: ekos/scheduler/schedulerprocess.cpp:1743
 #, kde-format
 msgid "INDI devices connected."
 msgstr "З'єднано пристрої INDI."
 
-#: ekos/scheduler/schedulerprocess.cpp:1744
+#: ekos/scheduler/schedulerprocess.cpp:1750
 #, kde-format
 msgid "One or more INDI devices failed to connect. Retrying..."
 msgstr ""
 "Не вдалося встановити з'єднання із одним або декількома пристроями INDI. "
 "Повторюємо спробу…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1749
+#: ekos/scheduler/schedulerprocess.cpp:1755
 #, kde-format
 msgid ""
 "One or more INDI devices failed to connect. Check INDI control panel for "
@@ -36914,14 +36910,14 @@ msgstr ""
 "Не вдалося встановити з'єднання із одним або декількома пристроями INDI. "
 "Подробиці можна знайти на панелі керування INDI."
 
-#: ekos/scheduler/schedulerprocess.cpp:1758
+#: ekos/scheduler/schedulerprocess.cpp:1764
 #, kde-format
 msgid "One or more INDI devices timed out. Retrying..."
 msgstr ""
 "Перевищено час очікування на дані від одного або декількох пристроїв INDI. "
 "Повторюємо спробу…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1764
+#: ekos/scheduler/schedulerprocess.cpp:1770
 #, kde-format
 msgid ""
 "One or more INDI devices timed out. Check INDI control panel for details."
@@ -36929,86 +36925,86 @@ msgstr ""
 "Перевищено час очікування на дані від одного або декількох пристроїв INDI. "
 "Подробиці можна знайти на панелі керування INDI."
 
-#: ekos/scheduler/schedulerprocess.cpp:1775
+#: ekos/scheduler/schedulerprocess.cpp:1781
 #, kde-format
 msgid "INDI devices disconnected."
 msgstr "Пристрої INDI від'єднано."
 
-#: ekos/scheduler/schedulerprocess.cpp:1825
+#: ekos/scheduler/schedulerprocess.cpp:1831
 #, kde-format
 msgid "INDI devices ready. Proceeding to post-startup phase..."
 msgstr "Пристрої INDI готові. Переходимо до стадії після запуску…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1900
+#: ekos/scheduler/schedulerprocess.cpp:1906
 #, kde-format
 msgid "Executing post-shutdown tasks from %1..."
 msgstr "Виконуємо завдання після вимикання з %1…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1908
+#: ekos/scheduler/schedulerprocess.cpp:1914
 #, kde-format
 msgid "Post-shutdown queue is empty, shutdown complete."
 msgstr "Черга завдань після вимикання порожня. Вимикання завершено."
 
-#: ekos/scheduler/schedulerprocess.cpp:1931
+#: ekos/scheduler/schedulerprocess.cpp:1937
 #, kde-format
 msgid "Shutdown complete."
 msgstr "Вимикання завершено."
 
-#: ekos/scheduler/schedulerprocess.cpp:1933
+#: ekos/scheduler/schedulerprocess.cpp:1939
 #, kde-format
 msgid "Shutdown procedure failed, aborting..."
 msgstr "Не вдалося виконати вимикання. Перериваємо обробку…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1939
+#: ekos/scheduler/schedulerprocess.cpp:1945
 #, kde-format
 msgid "Entering weather monitoring mode. Waiting for weather to improve..."
 msgstr ""
 "Переходимо до режиму спостереження за погодою. Очікуємо на поліпшення "
 "погодних умов…"
 
-#: ekos/scheduler/schedulerprocess.cpp:1965
+#: ekos/scheduler/schedulerprocess.cpp:1971
 #, kde-format
 msgid "Failed to load pre-shutdown queue from %1"
 msgstr "Не вдалося завантажити чергу завдань перед вимиканням з %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1966
+#: ekos/scheduler/schedulerprocess.cpp:1972
 #, kde-format
 msgid "Failed to load post-shutdown queue from %1"
 msgstr "Не вдалося завантажити чергу завдань після вимикання з %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:1968
+#: ekos/scheduler/schedulerprocess.cpp:1974
 #, kde-format
 msgctxt "what failed, then the reason"
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:1978
+#: ekos/scheduler/schedulerprocess.cpp:1984
 #, kde-format
 msgid "Running the other shutdown tasks."
 msgstr "Запуск інших завдань з вимикання."
 
-#: ekos/scheduler/schedulerprocess.cpp:2000
+#: ekos/scheduler/schedulerprocess.cpp:2006
 #, kde-format
 msgid "Warning: shutdown queue %1 cannot be loaded."
 msgstr "Увага! Не вдалося завантажити чергу вимикання %1."
 
-#: ekos/scheduler/schedulerprocess.cpp:2002
+#: ekos/scheduler/schedulerprocess.cpp:2008
 #, kde-format
 msgid "Warning: shutdown queue %1 has tasks that cannot run: %2"
 msgstr ""
 "Попередження: у черзі вимикання %1 є завдання, які не можна запустити: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:2012
+#: ekos/scheduler/schedulerprocess.cpp:2018
 #, kde-format
 msgid "Shutdown procedure failed: %1"
 msgstr "Не вдалося виконати вимикання: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2052
+#: ekos/scheduler/schedulerprocess.cpp:2058
 #, kde-format
 msgid "The mount no longer reports tracking."
 msgstr "Лафет припинив звітування про стеження."
 
-#: ekos/scheduler/schedulerprocess.cpp:2058
+#: ekos/scheduler/schedulerprocess.cpp:2064
 #, kde-format
 msgid ""
 "Warning: the mount still reports tracking after %1 second, it may keep "
@@ -37029,7 +37025,7 @@ msgstr[3] ""
 "Попередження: лафет продовжує повідомляти про стеження протягом %1 секунди — "
 "він може продовжити стеження після вимикання."
 
-#: ekos/scheduler/schedulerprocess.cpp:2075
+#: ekos/scheduler/schedulerprocess.cpp:2081
 #, kde-format
 msgid ""
 "Warning: the mount is not parked, switching tracking off before "
@@ -37038,12 +37034,12 @@ msgstr ""
 "Попередження: лафет не запарковано, вимикаємо стеження перед розірванням "
 "з'єднання."
 
-#: ekos/scheduler/schedulerprocess.cpp:2077
+#: ekos/scheduler/schedulerprocess.cpp:2083
 #, kde-format
 msgid "Warning: the mount is not parked, switching tracking off."
 msgstr "Попередження: лафет не запарковано, вимикаємо стеження."
 
-#: ekos/scheduler/schedulerprocess.cpp:2083
+#: ekos/scheduler/schedulerprocess.cpp:2089
 #, kde-format
 msgid ""
 "Warning: tracking can't be switched off, the mount may keep tracking after "
@@ -37052,54 +37048,54 @@ msgstr ""
 "Попередження: не можна вимкнути стеження, лафет може продовжити стеження "
 "після вимикання."
 
-#: ekos/scheduler/schedulerprocess.cpp:2182
+#: ekos/scheduler/schedulerprocess.cpp:2188
 #, kde-format
 msgid "Observatory is in the startup process"
 msgstr "Обсерваторія виконує процедуру започаткування роботи"
 
-#: ekos/scheduler/schedulerprocess.cpp:2202
+#: ekos/scheduler/schedulerprocess.cpp:2208
 #, kde-format
 msgid "Executing pre-startup tasks from %1..."
 msgstr "Виконуємо завдання до запуску з %1…"
 
-#: ekos/scheduler/schedulerprocess.cpp:2210
+#: ekos/scheduler/schedulerprocess.cpp:2216
 #, kde-format
 msgid "Failed to load pre-startup queue from %1"
 msgstr "Не вдалося завантажити чергу завдань перед запуском з %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2216
+#: ekos/scheduler/schedulerprocess.cpp:2222
 #, kde-format
 msgid "No pre-startup tasks, pre-startup phase complete. Starting Ekos..."
 msgstr ""
 "Немає завдань перед запуском. Стадію перед запуском завершено. Запускаємо "
 "Ekos…"
 
-#: ekos/scheduler/schedulerprocess.cpp:2240
+#: ekos/scheduler/schedulerprocess.cpp:2246
 #, kde-format
 msgid "Executing post-startup tasks from %1..."
 msgstr "Виконуємо завдання після запуску з %1…"
 
-#: ekos/scheduler/schedulerprocess.cpp:2248
+#: ekos/scheduler/schedulerprocess.cpp:2254
 #, kde-format
 msgid "Failed to load post-startup tasks from %1"
 msgstr "Не вдалося завантажити завдання після запуску з %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2254
+#: ekos/scheduler/schedulerprocess.cpp:2260
 #, kde-format
 msgid "No post-startup tasks, startup complete."
 msgstr "Немає завдань після запуску. Запуск завершено."
 
-#: ekos/scheduler/schedulerprocess.cpp:2342
+#: ekos/scheduler/schedulerprocess.cpp:2348
 #, kde-format
 msgid "Observatory was not started, skipping shutdown procedure."
 msgstr "Роботу обсерваторії не розпочато — пропускаємо процедуру вимикання."
 
-#: ekos/scheduler/schedulerprocess.cpp:2355
+#: ekos/scheduler/schedulerprocess.cpp:2361
 #, kde-format
 msgid "Executing pre-shutdown tasks from %1..."
 msgstr "Виконуємо завдання перед вимиканням з %1…"
 
-#: ekos/scheduler/schedulerprocess.cpp:2384
+#: ekos/scheduler/schedulerprocess.cpp:2390
 #, kde-format
 msgid ""
 "No pre-shutdown tasks during weather grace period; soft shutdown complete."
@@ -37107,31 +37103,31 @@ msgstr ""
 "Немає завдань до вимикання під час періоду лояльності щодо погоди; м'яке "
 "вимикання завершено."
 
-#: ekos/scheduler/schedulerprocess.cpp:2395
+#: ekos/scheduler/schedulerprocess.cpp:2401
 #, kde-format
 msgid "No pre-shutdown tasks, proceeding to stop Ekos/INDI."
 msgstr ""
 "Немає завдань для виконання перед вимиканням, переходимо до припинення "
 "роботи Ekos/INDI."
 
-#: ekos/scheduler/schedulerprocess.cpp:2447
+#: ekos/scheduler/schedulerprocess.cpp:2453
 #, kde-format
 msgid "Waiting for the meridian flip to finish before parking the mount..."
 msgstr ""
 "Очікування на завершення переходу за меридіаном перед паркуванням лафета…"
 
-#: ekos/scheduler/schedulerprocess.cpp:2461
+#: ekos/scheduler/schedulerprocess.cpp:2467
 #, kde-format
 msgid "Waiting for the mount to stop slewing before parking..."
 msgstr "Очікуємо на зупинку обертання лафета перед паркуванням…"
 
-#: ekos/scheduler/schedulerprocess.cpp:2482
+#: ekos/scheduler/schedulerprocess.cpp:2488
 #, kde-format
 msgid "Waiting for the running tasks to finish before the shutdown starts."
 msgstr ""
 "Очікування на завершення поточних завдань перед початком процедури вимикання."
 
-#: ekos/scheduler/schedulerprocess.cpp:2507
+#: ekos/scheduler/schedulerprocess.cpp:2513
 #, kde-format
 msgid ""
 "Safety alert: waiting at most %1 minute for the mount, then continuing the "
@@ -37152,7 +37148,7 @@ msgstr[3] ""
 "Попередження щодо безпеки: очікування на лафет щонайбільше %1 хвилину, після "
 "чого буде продовжено процес вимкнення."
 
-#: ekos/scheduler/schedulerprocess.cpp:2515
+#: ekos/scheduler/schedulerprocess.cpp:2521
 #, kde-format
 msgid "Warning: the mount is still busy after %1 minute, continuing."
 msgid_plural "Warning: the mount is still busy after %1 minutes, continuing."
@@ -37161,25 +37157,25 @@ msgstr[1] "Попередження: лафет все ще зайнято за 
 msgstr[2] "Попередження: лафет все ще зайнято за %1 хвилин, продовжуємо."
 msgstr[3] "Попередження: лафет все ще зайнято за %1 хвилину, продовжуємо."
 
-#: ekos/scheduler/schedulerprocess.cpp:2549
+#: ekos/scheduler/schedulerprocess.cpp:2555
 #, kde-format
 msgid "Park/unpark procedure failed, aborting..."
 msgstr ""
 "Процедура паркування або зняття з паркування завершилася з помилками, "
 "перериваємо обробку…"
 
-#: ekos/scheduler/schedulerprocess.cpp:2562
+#: ekos/scheduler/schedulerprocess.cpp:2568
 #, kde-format
 msgid "Scheduler paused."
 msgstr "Виконання плану призупинено."
 
-#: ekos/scheduler/schedulerprocess.cpp:2605
+#: ekos/scheduler/schedulerprocess.cpp:2611
 #, kde-format
 msgid "No jobs left in the scheduler queue after evaluating."
 msgstr ""
 "Після оцінки можливості виконання у черзі планувальника не лишилося завдань."
 
-#: ekos/scheduler/schedulerprocess.cpp:2615
+#: ekos/scheduler/schedulerprocess.cpp:2621
 #, kde-format
 msgid ""
 "Only aborted jobs left in the scheduler queue after evaluating, rescheduling "
@@ -37188,34 +37184,34 @@ msgstr ""
 "Після оцінки можливості виконання у черзі планувальника лишилися лише "
 "перервані завдання. Переплановуємо їх."
 
-#: ekos/scheduler/schedulerprocess.cpp:2629
+#: ekos/scheduler/schedulerprocess.cpp:2635
 #, kde-format
 msgid "No jobs scheduled."
 msgstr "Завдань не заплановано."
 
-#: ekos/scheduler/schedulerprocess.cpp:2778
+#: ekos/scheduler/schedulerprocess.cpp:2798
 #, kde-format
 msgid "No jobs left to run while waiting for safety to improve."
 msgstr ""
 "Не стало завдань для виконання під час очікування на поліпшення умов безпеки."
 
-#: ekos/scheduler/schedulerprocess.cpp:2805
+#: ekos/scheduler/schedulerprocess.cpp:2825
 #, kde-format
 msgid "Starting job sequence iteration #%1"
 msgstr "Розпочинаємо ітерацію послідовності завдань %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:2823
+#: ekos/scheduler/schedulerprocess.cpp:2843
 #, kde-format
 msgid "No executable jobs found. Stopping scheduler."
 msgstr "Не знайдено виконуваних завдань. Зупиняємо планувальник."
 
-#: ekos/scheduler/schedulerprocess.cpp:2891
+#: ekos/scheduler/schedulerprocess.cpp:2911
 #, kde-format
 msgid "Guiding already running, directly start capturing."
 msgstr ""
 "Вже виконуємо наведення. Далі, негайно розпочнемо захоплення зображень."
 
-#: ekos/scheduler/schedulerprocess.cpp:2903
+#: ekos/scheduler/schedulerprocess.cpp:2923
 #, kde-format
 msgid ""
 "Job '%1' is proceeding directly to capture stage because only calibration "
@@ -37224,29 +37220,29 @@ msgstr ""
 "Завдання «%1» полягає у переході безпосередньо до етапу створення знімків, "
 "оскільки у черзі лише кадри калібрування."
 
-#: ekos/scheduler/schedulerprocess.cpp:3124
-#: ekos/scheduler/schedulerprocess.cpp:4102
+#: ekos/scheduler/schedulerprocess.cpp:3148
+#: ekos/scheduler/schedulerprocess.cpp:4126
 #, kde-format
 msgid "Warning: job '%1' alignment procedure failed, marking aborted."
 msgstr ""
 "Увага! Процедура вирівнювання у завданні «%1» зазнала невдачі. Позначаємо "
 "завдання перерваним."
 
-#: ekos/scheduler/schedulerprocess.cpp:3150
+#: ekos/scheduler/schedulerprocess.cpp:3174
 #, kde-format
 msgid "Warning: job '%1' capture procedure failed, marking aborted."
 msgstr ""
 "Увага! Процедура захоплення зображення у завданні «%1» зазнала невдачі, "
 "позначаємо завдання як перерване."
 
-#: ekos/scheduler/schedulerprocess.cpp:3196
+#: ekos/scheduler/schedulerprocess.cpp:3220
 #, kde-format
 msgid "Warning: job '%1' focusing procedure failed, marking aborted."
 msgstr ""
 "Увага! Процедура фокусування у завданні «%1» зазнала невдачі. Позначаємо "
 "завдання перерваним."
 
-#: ekos/scheduler/schedulerprocess.cpp:3212
+#: ekos/scheduler/schedulerprocess.cpp:3236
 #, kde-format
 msgid ""
 "Warning: job '%1' guiding stage exceeded operations timeout (%2 seconds), "
@@ -37255,15 +37251,15 @@ msgstr ""
 "Увага! Під час виконання процедури наведення у завданні «%1» перевищено час "
 "очікування (%2 секунд), позначення перервано."
 
-#: ekos/scheduler/schedulerprocess.cpp:3233
-#: ekos/scheduler/schedulerprocess.cpp:4175
+#: ekos/scheduler/schedulerprocess.cpp:3257
+#: ekos/scheduler/schedulerprocess.cpp:4199
 #, kde-format
 msgid "Warning: job '%1' guiding procedure failed, marking aborted."
 msgstr ""
 "Увага! Процедура наведення у завданні «%1» зазнала невдачі. Позначаємо "
 "завдання перерваним."
 
-#: ekos/scheduler/schedulerprocess.cpp:3257
+#: ekos/scheduler/schedulerprocess.cpp:3281
 #, kde-format
 msgid ""
 "Warning: job '%1' lost connection to the mount, attempting to reconnect."
@@ -37271,111 +37267,111 @@ msgstr ""
 "Увага! У завданні «%1» втрачено з'єднання із лафетом. Намагаємося відновити "
 "з'єднання."
 
-#: ekos/scheduler/schedulerprocess.cpp:3274
+#: ekos/scheduler/schedulerprocess.cpp:3298
 #, kde-format
 msgid "Warning: job '%1' lost connection to the dome, attempting to reconnect."
 msgstr ""
 "Увага! У завданні «%1» втрачено з'єднання із куполом. Намагаємося відновити "
 "з'єднання."
 
-#: ekos/scheduler/schedulerprocess.cpp:3351
+#: ekos/scheduler/schedulerprocess.cpp:3375
 #, kde-format
 msgid "Ekos job started (%1)"
 msgstr "Розпочато виконання завдання Ekos (%1)"
 
-#: ekos/scheduler/schedulerprocess.cpp:3544
+#: ekos/scheduler/schedulerprocess.cpp:3568
 #, kde-format
 msgid "Scheduler list saved to %1"
 msgstr "Список планування збережено до %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3652
+#: ekos/scheduler/schedulerprocess.cpp:3676
 #, kde-format
 msgid "Solver timed out: %1s %2"
 msgstr "Час очікування на розв'язок вичерпано: %1 с %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3654
+#: ekos/scheduler/schedulerprocess.cpp:3678
 #, kde-format
 msgid "Solver failed: %1s %2"
 msgstr "Помилка розв'язувача: %1 с %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3699
+#: ekos/scheduler/schedulerprocess.cpp:3723
 #, kde-format
 msgid "Captured frame is %1 arcminutes away from target, re-aligning..."
 msgstr ""
 "Захоплений кадр зсунуто на %1 кутових мінут від цілі, повторне вирівнювання…"
 
-#: ekos/scheduler/schedulerprocess.cpp:3711
+#: ekos/scheduler/schedulerprocess.cpp:3735
 #, kde-format
 msgid "Pre-startup queue completed successfully. Starting Ekos..."
 msgstr "Чергу завдань перед запуском успішно завершено. Запускаємо Ekos…"
 
-#: ekos/scheduler/schedulerprocess.cpp:3719
+#: ekos/scheduler/schedulerprocess.cpp:3743
 #, kde-format
 msgid "Post-startup queue completed successfully."
 msgstr "Успішно завершено чергу завдань після запуску."
 
-#: ekos/scheduler/schedulerprocess.cpp:3733
+#: ekos/scheduler/schedulerprocess.cpp:3757
 #, kde-format
 msgid "Resuming scheduler after safety recovery startup tasks..."
 msgstr ""
 "Відновлюємо роботу планувальника після виконання завдань запуску у відповідь "
 "на зміну умови безпеки…"
 
-#: ekos/scheduler/schedulerprocess.cpp:3749
+#: ekos/scheduler/schedulerprocess.cpp:3773
 #, kde-format
 msgid "Pre-shutdown queue completed successfully."
 msgstr "Успішно завершено чергу завдань до вимикання."
 
-#: ekos/scheduler/schedulerprocess.cpp:3782
+#: ekos/scheduler/schedulerprocess.cpp:3806
 #, kde-format
 msgid "Post-shutdown queue completed successfully."
 msgstr "Успішно завершено чергу завдань після вимикання."
 
-#: ekos/scheduler/schedulerprocess.cpp:3803
+#: ekos/scheduler/schedulerprocess.cpp:3827
 #, kde-format
 msgctxt "name of the failed task, then its error message"
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: ekos/scheduler/schedulerprocess.cpp:3811
+#: ekos/scheduler/schedulerprocess.cpp:3835
 #, kde-format
 msgid "Startup queue failed: %1"
 msgstr "Помилка у черзі запуску: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3818
+#: ekos/scheduler/schedulerprocess.cpp:3842
 #, kde-format
 msgid "Pre-shutdown queue failed: %1"
 msgstr "Помилка у черзі завдань до вимикання: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3827
+#: ekos/scheduler/schedulerprocess.cpp:3851
 #, kde-format
 msgid "Post-shutdown queue failed: %1"
 msgstr "Помилка у черзі завдань після вимикання: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:3840
+#: ekos/scheduler/schedulerprocess.cpp:3864
 #, kde-format
 msgid "Warning: task failed during job '%1': %2. Marking job aborted."
 msgstr ""
 "Увага! Помилка під час виконання завдання «%1»: %2. Позначаємо завдання як "
 "перерване."
 
-#: ekos/scheduler/schedulerprocess.cpp:3906
+#: ekos/scheduler/schedulerprocess.cpp:3930
 #, kde-format
 msgid "Warning: train name is empty, selecting \"%1\"."
 msgstr "Попередження: назва тракту порожня, вибираємо «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:3907
+#: ekos/scheduler/schedulerprocess.cpp:3931
 #, kde-format
 msgid "Warning: train name %2 does not exist, selecting \"%1\"."
 msgstr "Попередження: тракту з назвою %2 не існує, вибираємо «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:3909
-#: ekos/scheduler/schedulerprocess.cpp:3921
+#: ekos/scheduler/schedulerprocess.cpp:3933
+#: ekos/scheduler/schedulerprocess.cpp:3945
 #, kde-format
 msgid "Select optical train"
 msgstr "Виберіть оптичний тракт"
 
-#: ekos/scheduler/schedulerprocess.cpp:3918
+#: ekos/scheduler/schedulerprocess.cpp:3942
 #, kde-format
 msgid ""
 "Warning: no available train name for scheduler job, select the optical train "
@@ -37384,17 +37380,17 @@ msgstr ""
 "Попередження: немає доступної назви тракту для завдання планувальника, "
 "виберіть назву оптичного тракту вручну."
 
-#: ekos/scheduler/schedulerprocess.cpp:4068
+#: ekos/scheduler/schedulerprocess.cpp:4092
 #, kde-format
 msgid "Job '%1' alignment is complete."
 msgstr "Вирівнювання у завданні «%1» завершено."
 
-#: ekos/scheduler/schedulerprocess.cpp:4087
+#: ekos/scheduler/schedulerprocess.cpp:4111
 #, kde-format
 msgid "Warning: job '%1' alignment failed."
 msgstr "Увага! Спроба вирівнювання у завданні «%1» зазнала невдачі."
 
-#: ekos/scheduler/schedulerprocess.cpp:4093
+#: ekos/scheduler/schedulerprocess.cpp:4117
 #, kde-format
 msgid ""
 "Warning: job '%1' forcing mount model reset after failing alignment #%2."
@@ -37402,39 +37398,39 @@ msgstr ""
 "Увага! У завданні «%1» примусово скинуто модель лафета після невдалої спроби "
 "вирівнювання №%2."
 
-#: ekos/scheduler/schedulerprocess.cpp:4097
-#: ekos/scheduler/schedulerprocess.cpp:4163
+#: ekos/scheduler/schedulerprocess.cpp:4121
+#: ekos/scheduler/schedulerprocess.cpp:4187
 #, kde-format
 msgid "Restarting %1 alignment procedure..."
 msgstr "Перезапускаємо процес вирівнювання %1…"
 
-#: ekos/scheduler/schedulerprocess.cpp:4133
+#: ekos/scheduler/schedulerprocess.cpp:4157
 #, kde-format
 msgid "Job '%1' guiding is in progress."
 msgstr "Виконуємо наведення у «%1»…"
 
-#: ekos/scheduler/schedulerprocess.cpp:4147
+#: ekos/scheduler/schedulerprocess.cpp:4171
 #, kde-format
 msgid "Warning: job '%1' guiding failed."
 msgstr "Увага! Спроба наведення у %1 зазнала невдачі."
 
-#: ekos/scheduler/schedulerprocess.cpp:4149
+#: ekos/scheduler/schedulerprocess.cpp:4173
 #, kde-format
 msgid "Warning: job '%1' calibration failed."
 msgstr "Увага! Не вдалося виконати калібрування у завданні «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:4168
+#: ekos/scheduler/schedulerprocess.cpp:4192
 #, kde-format
 msgid "Job '%1' is guiding, guiding procedure will be restarted in %2 seconds."
 msgstr ""
 "Виконуємо завдання «%1», процедуру наведення буде перезапущено за %2 секунд."
 
-#: ekos/scheduler/schedulerprocess.cpp:4231
+#: ekos/scheduler/schedulerprocess.cpp:4255
 #, kde-format
 msgid "[%2] Warning: job '%1' failed to capture target."
 msgstr "[%2] Увага! У завданні «%1» не вдалося захопити ціль."
 
-#: ekos/scheduler/schedulerprocess.cpp:4249
+#: ekos/scheduler/schedulerprocess.cpp:4273
 #, kde-format
 msgid ""
 "[%2] Job '%1' is capturing, is restarting its guiding procedure (attempt #%3 "
@@ -37443,51 +37439,51 @@ msgstr ""
 "[%2] Виконуємо захоплення за завданням «%1», перезапускаємо процедуру "
 "наведення (спроба %3 з %4)."
 
-#: ekos/scheduler/schedulerprocess.cpp:4260
+#: ekos/scheduler/schedulerprocess.cpp:4284
 #, kde-format
 msgid "Warning: job '%1' failed its capture procedure, restarting capture."
 msgstr ""
 "Увага! Процедура захоплення зображення у завданні «%1» зазнала невдачі. "
 "Перезапускаємо процедуру захоплення зображення."
 
-#: ekos/scheduler/schedulerprocess.cpp:4266
+#: ekos/scheduler/schedulerprocess.cpp:4290
 #, kde-format
 msgid "[%2] Warning: job '%1' failed its capture procedure, marking aborted."
 msgstr ""
 "[%2] Увага! Процедура захоплення зображення у завданні «%1» зазнала невдачі, "
 "позначаємо завдання як перерване."
 
-#: ekos/scheduler/schedulerprocess.cpp:4279
+#: ekos/scheduler/schedulerprocess.cpp:4303
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted, is restarting."
 msgstr "[%2] Перервано виконання завдання-наступника «%1», перезапускаємо."
 
-#: ekos/scheduler/schedulerprocess.cpp:4285
+#: ekos/scheduler/schedulerprocess.cpp:4309
 #, kde-format
 msgid "[%2] Follower job '%1' has been aborted."
 msgstr "[%2] Перервано виконання завдання-наступника «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:4293
+#: ekos/scheduler/schedulerprocess.cpp:4317
 #, kde-format
 msgid "[%2] Job (%1) - Capture finished"
 msgstr "[%2] Завдання (%1) — зйомку завершено"
 
-#: ekos/scheduler/schedulerprocess.cpp:4369
+#: ekos/scheduler/schedulerprocess.cpp:4393
 #, kde-format
 msgid "Job '%1' focusing train '%2' is complete."
 msgstr "Завершено фокусування у завданні «%1» для тракту «%2»."
 
-#: ekos/scheduler/schedulerprocess.cpp:4381
+#: ekos/scheduler/schedulerprocess.cpp:4405
 #, kde-format
 msgid "Warning: job '%1' focusing failed."
 msgstr "Увага! Помилка фокусування у завданні «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:4385
+#: ekos/scheduler/schedulerprocess.cpp:4409
 #, kde-format
 msgid "Job '%1' for train '%2' is restarting its focusing procedure."
 msgstr "Перезапускаємо процедуру фокусування у завданні «%1» для тракту «%2»."
 
-#: ekos/scheduler/schedulerprocess.cpp:4390
+#: ekos/scheduler/schedulerprocess.cpp:4414
 #, kde-format
 msgid ""
 "Warning: job '%1' on train '%2' focusing procedure failed, marking aborted."
@@ -37495,19 +37491,19 @@ msgstr ""
 "Увага! Процедура фокусування у завданні «%1» для тракту «%2» зазнала "
 "невдачі. Позначаємо завдання перерваним."
 
-#: ekos/scheduler/schedulerprocess.cpp:4423
+#: ekos/scheduler/schedulerprocess.cpp:4447
 #, kde-format
 msgid "Job '%1' slew is complete."
 msgstr "Завершено обертання у завданні «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:4430
+#: ekos/scheduler/schedulerprocess.cpp:4454
 #, kde-format
 msgid "Warning: job '%1' slew failed, marking terminated due to errors."
 msgstr ""
 "Увага! Обертання у завданні «%1» зазнало невдачі, позначаємо завдання як "
 "перерване через помилки."
 
-#: ekos/scheduler/schedulerprocess.cpp:4441
+#: ekos/scheduler/schedulerprocess.cpp:4465
 #, kde-format
 msgid ""
 "Warning: job '%1' is still not slewing after several restarts, marking "
@@ -37516,17 +37512,17 @@ msgstr ""
 "Увага! Обертання у завданні «%1» не виконано після декількох перезапусків, "
 "позначаємо завдання як перерване через помилки."
 
-#: ekos/scheduler/schedulerprocess.cpp:4447
+#: ekos/scheduler/schedulerprocess.cpp:4471
 #, kde-format
 msgid "Warning: job '%1' found not slewing, restarting."
 msgstr "Увага! Не виявлено обертання для завдання «%1», перезапускаємо."
 
-#: ekos/scheduler/schedulerprocess.cpp:4460
+#: ekos/scheduler/schedulerprocess.cpp:4484
 #, kde-format
 msgid "Job '%1' repositioning is complete."
 msgstr "Завершено зміну позиції у завданні «%1»."
 
-#: ekos/scheduler/schedulerprocess.cpp:4466
+#: ekos/scheduler/schedulerprocess.cpp:4490
 #, kde-format
 msgid ""
 "Warning: job '%1' repositioning failed, marking terminated due to errors."
@@ -37534,13 +37530,13 @@ msgstr ""
 "Увага! Зміна позиції у завданні «%1» зазнала невдачі, позначаємо завдання як "
 "перерване через помилки."
 
-#: ekos/scheduler/schedulerprocess.cpp:4472
+#: ekos/scheduler/schedulerprocess.cpp:4496
 #, kde-format
 msgid "Warning: job '%1' found not repositioning, restarting."
 msgstr "Увага! Не виявлено зміни позиції для завдання «%1», перезапускаємо."
 
-#: ekos/scheduler/schedulerprocess.cpp:4486
-#: ekos/scheduler/schedulerprocess.cpp:4497
+#: ekos/scheduler/schedulerprocess.cpp:4510
+#: ekos/scheduler/schedulerprocess.cpp:4521
 #, kde-format
 msgid ""
 "Warning: Mount is parked while scheduler for job '%1' is active. Aborting."
@@ -37548,19 +37544,19 @@ msgstr ""
 "Увага! Лафет запарковано під час виконання завдання «%1» планувальника. "
 "Перериваємо обробку."
 
-#: ekos/scheduler/schedulerprocess.cpp:4563
+#: ekos/scheduler/schedulerprocess.cpp:4587
 #, kde-format
 msgid "Safety has improved. Resuming operations."
 msgstr "Умови безпеки поліпшилися. Відновлюємо роботу."
 
-#: ekos/scheduler/schedulerprocess.cpp:4579
+#: ekos/scheduler/schedulerprocess.cpp:4603
 #, kde-format
 msgid "Safety alert detected. Starting soft shutdown procedure in %1 seconds."
 msgstr ""
 "Виявлено попередження щодо умов безпеки. Починаємо процедуру м'якого "
 "вимикання за %1 секунд."
 
-#: ekos/scheduler/schedulerprocess.cpp:4610
+#: ekos/scheduler/schedulerprocess.cpp:4634
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown. Monitoring weather indefinitely "
@@ -37569,7 +37565,7 @@ msgstr ""
 "Заплановано переведення обсерваторії у стан м'якого вимикання. Вестимемо "
 "неперервне спостереження за погодою, доки спостереження не стане безпечним."
 
-#: ekos/scheduler/schedulerprocess.cpp:4612
+#: ekos/scheduler/schedulerprocess.cpp:4636
 #, kde-format
 msgid ""
 "Observatory scheduled for soft shutdown until safety improves or until %1."
@@ -37577,29 +37573,29 @@ msgstr ""
 "Заплановано переведення обсерваторії у стан м'якого вимикання, доки не "
 "поліпшаться умови безпеки або до %1."
 
-#: ekos/scheduler/schedulerprocess.cpp:4640
+#: ekos/scheduler/schedulerprocess.cpp:4664
 #, kde-format
 msgid "Manual shutdown procedure completed successfully."
 msgstr "Процедуру вимикання вручну успішно завершено."
 
-#: ekos/scheduler/schedulerprocess.cpp:4646
+#: ekos/scheduler/schedulerprocess.cpp:4670
 #, kde-format
 msgid "Manual shutdown procedure terminated due to errors."
 msgstr "Процедуру вимикання вручну перервано через помилки."
 
-#: ekos/scheduler/schedulerprocess.cpp:4695
+#: ekos/scheduler/schedulerprocess.cpp:4719
 #, kde-format
 msgid "Warning: job '%1': the mount didn't start tracking."
 msgstr "Увага! Завдання «%1»: лафет не почав стеження."
 
-#: ekos/scheduler/schedulerprocess.cpp:4712
+#: ekos/scheduler/schedulerprocess.cpp:4736
 #, kde-format
 msgid ""
 "Job '%1': the mount reached the target without tracking, switching tracking "
 "on."
 msgstr "Завдання «%1»»: лафет досяг цілі без стеження, вмикаємо стеження."
 
-#: ekos/scheduler/schedulerprocess.cpp:4846
+#: ekos/scheduler/schedulerprocess.cpp:4870
 #, kde-format
 msgid ""
 "Sleeping for %1 on simulation clock update until next observation job is "
@@ -37608,30 +37604,30 @@ msgstr ""
 "Присипляємо на %1 за годинником оновлення імітації, до того, як буде готове "
 "наступне завдання зі спостереження…"
 
-#: ekos/scheduler/schedulerprocess.cpp:5148
+#: ekos/scheduler/schedulerprocess.cpp:5172
 #, kde-format
 msgid "Warning: job '%1' has inaccessible sequence '%2', marking invalid."
 msgstr ""
 "Увага! У завданні «%1» є недоступна послідовність «%2», позначаємо завдання "
 "як некоректне."
 
-#: ekos/scheduler/schedulerprocess.cpp:5238
+#: ekos/scheduler/schedulerprocess.cpp:5262
 #, kde-format
 msgid "Safety monitor initialized with connection string: %1"
 msgstr "Монітор безпеки ініціалізовано за допомогою такого рядка з'єднання: %1"
 
-#: ekos/scheduler/schedulerprocess.cpp:5276
+#: ekos/scheduler/schedulerprocess.cpp:5300
 #, kde-format
 msgid "Unknown error occurred during startup queue execution."
 msgstr ""
 "Під час виконання черги дій із запуску сталася помилка невідомої природи."
 
-#: ekos/scheduler/schedulerprocess.cpp:5279
+#: ekos/scheduler/schedulerprocess.cpp:5303
 #, kde-format
 msgid "Startup Queue Failed"
 msgstr "Помилка у черзі запуску"
 
-#: ekos/scheduler/schedulerprocess.cpp:5280
+#: ekos/scheduler/schedulerprocess.cpp:5304
 #, kde-format
 msgid ""
 "The scheduler startup queue has failed:\n"
@@ -44465,10 +44461,9 @@ msgid "%1<sup>m</sup>, %2"
 msgstr "%1<sup>m</sup>, %2"
 
 #: kspopupmenu.cpp:241 kspopupmenu.cpp:242
-#, fuzzy, kde-format
-#| msgid "Catalog:"
+#, kde-format
 msgid "Catalog: %1"
-msgstr "Каталог:"
+msgstr "Каталог: %1"
 
 #: kspopupmenu.cpp:258
 #, kde-format
@@ -96228,10 +96223,9 @@ msgid "Downloading comets updates..."
 msgstr "Отримуємо оновлення даних щодо комет…"
 
 #: skycomponents/cometscomponent.cpp:453
-#, fuzzy, kde-format
-#| msgid "Error downloading asteroids data: %1"
+#, kde-format
 msgid "Error downloading comets data: %1"
-msgstr "Помилка під час спроби отримати дані астероїдів: %1"
+msgstr "Помилка під час спроби отримати дані комет: %1"
 
 #: skycomponents/constellationboundarylines.cpp:27
 #, kde-format
@@ -99406,58 +99400,58 @@ msgstr "Зберегти зміни"
 msgid "Slew to the flag coordinates"
 msgstr "Повернути телескоп до координат прапорця"
 
-#: tools/horizonmanager.cpp:60 tools/horizonmanager.cpp:205
+#: tools/horizonmanager.cpp:78 tools/horizonmanager.cpp:224
 #, kde-format
 msgid "Region is invalid."
 msgstr "Область є некоректною."
 
-#: tools/horizonmanager.cpp:63
+#: tools/horizonmanager.cpp:81
 #, kde-format
 msgctxt "@title:window"
 msgid "Artificial Horizon Manager"
 msgstr "Керування штучним горизонтом"
 
-#: tools/horizonmanager.cpp:80 tools/horizonmanager.cpp:485
+#: tools/horizonmanager.cpp:98 tools/horizonmanager.cpp:509
 #, kde-format
 msgid "Region"
 msgstr "Область"
 
-#: tools/horizonmanager.cpp:80 tools/horizonmanager.cpp:485
+#: tools/horizonmanager.cpp:98 tools/horizonmanager.cpp:509
 #: tools/observinglist.cpp:102 widgets/infoboxwidget.cpp:121
 #, kde-format
 msgctxt "Azimuth"
 msgid "Az"
 msgstr "Аз"
 
-#: tools/horizonmanager.cpp:80 tools/horizonmanager.cpp:485
+#: tools/horizonmanager.cpp:98 tools/horizonmanager.cpp:509
 #: tools/observinglist.cpp:101 widgets/infoboxwidget.cpp:121
 #, kde-format
 msgctxt "Altitude"
 msgid "Alt"
 msgstr "Вис"
 
-#: tools/horizonmanager.cpp:198
+#: tools/horizonmanager.cpp:217
 #, kde-format
 msgid "Region is valid"
 msgstr "Область є коректною"
 
-#: tools/horizonmanager.cpp:296
+#: tools/horizonmanager.cpp:315
 #, kde-format
 msgid "Region %1"
 msgstr "Область %1"
 
-#: tools/horizonmanager.cpp:389
+#: tools/horizonmanager.cpp:408
 #, kde-format
 msgid "%1 region is invalid."
 msgstr "Область %1 є некоректною."
 
-#: tools/horizonmanager.cpp:554
+#: tools/horizonmanager.cpp:581
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Artificial Horizon"
 msgstr "Зберегти штучний горизонт"
 
-#: tools/horizonmanager.cpp:670
+#: tools/horizonmanager.cpp:697
 #, kde-format
 msgid "Invalid angle value: %1"
 msgstr "Некоректне значення кута: %1"
@@ -100680,10 +100674,9 @@ msgstr "Інтерактивний режим"
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: tools/modcalcaltaz.ui:123 tools/modcalceclipticcoords.ui:44
 #: tools/modcalcjd.ui:36 tools/modcalcplanets.ui:95 tools/modcalcvlsr.ui:54
-#, fuzzy, kde-format
-#| msgid "Date and time:"
+#, kde-format
 msgid "Date and time (UT):"
-msgstr "Дата та час:"
+msgstr "Дата та час (всесвітні):"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
@@ -102401,43 +102394,37 @@ msgstr "Планетарні туманності"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:145
-#, fuzzy, kde-format
-#| msgid "Supernova Remnant"
+#, kde-format
 msgid "Supernova remnants"
-msgstr "Залишок наднової"
+msgstr "Залишки наднових"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:155
-#, fuzzy, kde-format
-#| msgid "Galaxy Cluster"
+#, kde-format
 msgid "Galaxy clusters"
 msgstr "Скупчення галактик"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:160
-#, fuzzy, kde-format
-#| msgid "Dark Nebula"
+#, kde-format
 msgid "Dark nebulae"
-msgstr "Темна туманність"
+msgstr "Темні туманності"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:175
-#, fuzzy, kde-format
-#| msgid "Multiple Star"
+#, kde-format
 msgid "Multiple stars"
-msgstr "Кратна зірка"
+msgstr "Кратні зірки"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:180
-#, fuzzy, kde-format
-#| msgid "Radio Source"
+#, kde-format
 msgid "Radio sources"
-msgstr "Радіоджерело"
+msgstr "Радіоджерела"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:190
-#, fuzzy, kde-format
-#| msgid "Unknown Type"
+#, kde-format
 msgid "Unknown type"
 msgstr "Невідомий тип"
 
