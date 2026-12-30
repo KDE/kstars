@@ -45,6 +45,23 @@ QSqlQuery make_query(QSqlDatabase &db, const QString &statement, const bool forw
     return query;
 }
 
+struct TableCheckResult
+{
+    bool ok     = false;
+    bool exists = false;
+    QString error;
+};
+
+TableCheckResult table_exists(QSqlDatabase &db, const QString &table_name)
+{
+    QSqlQuery query{ db };
+    query.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = :name LIMIT 1");
+    query.bindValue(":name", table_name);
+    if (!query.exec())
+        return { false, false, query.lastError().text() };
+    return { true, query.next(), {} };
+}
+
 /**
  * Migrate the database from \p version to the current version.
  */
@@ -73,6 +90,42 @@ std::pair<bool, QString> migrate_db(const int version, QSqlDatabase &db,
         const auto success = add_colors.exec(SqlStatements::create_colors_table);
         if (!success)
             return { false, add_colors.lastError().text() };
+    }
+
+    // Clear stale optical B magnitudes stored in the flux column by NameResolver
+    // before radio flux support; skip exported .kscat files that lack cat_0.
+    if (version < 4 && prefix.isEmpty())
+    {
+        const QString user_table =
+            SqlStatements::catalog_prefix + QString::number(SqlStatements::user_catalog_id);
+        const auto userCheck = table_exists(db, user_table);
+        if (!userCheck.ok)
+            return { false, userCheck.error };
+
+        if (userCheck.exists)
+        {
+            for (const QString &table :
+                    {
+                        user_table, SqlStatements::master_catalog
+                    })
+            {
+                const auto check = table_exists(db, table);
+                if (!check.ok)
+                    return { false, check.error };
+                if (!check.exists)
+                    continue;
+
+                QString statement = SqlStatements::clear_legacy_resolved_radio_flux(table);
+                if (table == SqlStatements::master_catalog)
+                    statement += QString(" AND catalog = %1").arg(SqlStatements::user_catalog_id);
+
+                QSqlQuery cleanup{ db };
+                cleanup.prepare(statement);
+                cleanup.bindValue(":type", static_cast<int>(SkyObject::RADIO_SOURCE));
+                if (!cleanup.exec())
+                    return { false, cleanup.lastError().text() };
+            }
+        }
     }
 
     return { true, "" };

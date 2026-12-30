@@ -12,6 +12,8 @@
 #endif
 
 #include <QtConcurrent/QtConcurrentRun>
+#include <QSqlDatabase>
+#include <QSqlQuery>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <cstring>
@@ -738,6 +740,116 @@ class TestCatalogsDB_DBManager : public QObject
                 QCOMPARE(matches.size(), 1);
                 QVERIFY(m_manager.remove_object(user_catalog_id, matches.front().getId()).first);
             }
+        }
+
+        void migrate_v3_clears_legacy_resolved_radio_flux()
+        {
+            QTemporaryDir tempDir;
+            QVERIFY(tempDir.isValid());
+            const QString dbPath   = tempDir.filePath(QStringLiteral("migrate_v3.kscat"));
+            const QString v3Kscat  = tempDir.filePath(QStringLiteral("legacy_v3.kscat"));
+            const int customCatId  = 1000;
+
+            auto addEntry = [](DBManager & mgr, int catId, const QString & name, float mag,
+                               const QString & lname, float major, float flux)
+            {
+                return mgr.add_object(catId, SkyObject::RADIO_SOURCE, dms{ 15.0 }, dms{ 25.0 },
+                                      name, mag, lname, QStringLiteral("ID"), major, 0.0f, 0.0, flux);
+            };
+
+            {
+                DBManager mgr(dbPath);
+                // Resolved online pre-MR with B mag only (mag == 0) and with V + B (mag != flux)
+                QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("Cyg A"), 0.0f, QStringLiteral("Cyg A"), 0.0f, 16.2f).first);
+                QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("3C 273 Radio"), 12.85f, QStringLiteral("3C 273 Radio"), 0.0f, 13.06f).first);
+                QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("Old Resolver Radio"), 15.1f, QString(), 0.0f, 15.1f).first);
+
+                // Legitimate user radio entries that must keep their flux
+                QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("Manual Custom Pulsar"), qQNaN(), QStringLiteral("PSR Custom"), 0.0f, 42.5f).first);
+                QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("Manual Radio With Mag"), 14.0f, QStringLiteral("Custom 3C"), 2.0f, 25.0f).first);
+
+                // Custom catalog entries (non-cat_0) must never be modified by cat_0 cleanup
+                QVERIFY(mgr.register_catalog(customCatId, QStringLiteral("Custom Radio"), true, true, 0.5).first);
+                QVERIFY(addEntry(mgr, customCatId, QStringLiteral("Cat1000 Radio"), 11.0f, QStringLiteral("Cat1000 Radio"), 0.0f, 9.5f).first);
+                QVERIFY(mgr.dump_catalog(customCatId, v3Kscat).first);
+            }
+
+            // Downgrade database metadata (and standalone .kscat user_version) to v3
+            {
+                QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("test_downgrade_v3"));
+                db.setDatabaseName(dbPath);
+                QVERIFY(db.open());
+                QSqlQuery q(db);
+                QVERIFY(q.exec(QStringLiteral("UPDATE meta SET version = 3")));
+                db.close();
+            }
+            QSqlDatabase::removeDatabase(QStringLiteral("test_downgrade_v3"));
+
+            {
+                QSqlDatabase kdb = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("test_kscat_v3"));
+                kdb.setDatabaseName(v3Kscat);
+                QVERIFY(kdb.open());
+                QSqlQuery q(kdb);
+                QVERIFY(q.exec(QStringLiteral("PRAGMA user_version = 3")));
+                kdb.close();
+            }
+            QSqlDatabase::removeDatabase(QStringLiteral("test_kscat_v3"));
+
+            // Reopening DBManager runs v3 -> v4 migration once
+            {
+                DBManager migrated(dbPath);
+
+                auto checkObj = [&](int catId, const QString & name, float expectedFlux, float expectedMag)
+                {
+                    const auto found = migrated.find_objects_by_name(catId, name, 1);
+                    QCOMPARE(found.size(), size_t(1));
+                    QCOMPARE(found.front().name(), name);
+                    QCOMPARE(found.front().flux(), expectedFlux);
+                    if (std::isnan(expectedMag))
+                        QVERIFY(std::isnan(found.front().mag()));
+                    else
+                        QCOMPARE(found.front().mag(), expectedMag);
+
+                    // Also verify master cache reflects the migrated row
+                    const auto masterObj = migrated.get_object(found.front().getObjectId());
+                    QVERIFY(masterObj.first);
+                    QCOMPARE(masterObj.second.flux(), expectedFlux);
+                };
+
+                checkObj(user_catalog_id, QStringLiteral("Cyg A"), 0.0f, 0.0f);
+                checkObj(user_catalog_id, QStringLiteral("3C 273 Radio"), 0.0f, 12.85f);
+                checkObj(user_catalog_id, QStringLiteral("Old Resolver Radio"), 0.0f, 15.1f);
+                checkObj(user_catalog_id, QStringLiteral("Manual Custom Pulsar"), 42.5f, qQNaN());
+                checkObj(user_catalog_id, QStringLiteral("Manual Radio With Mag"), 25.0f, 14.0f);
+                checkObj(customCatId, QStringLiteral("Cat1000 Radio"), 9.5f, 11.0f);
+
+                // Post-migration manual user entries in cat_0 must not be cleared on subsequent restarts
+                QVERIFY(addEntry(migrated, user_catalog_id, QStringLiteral("PostV4 Radio"), 13.0f, QStringLiteral("PostV4 Radio"), 0.0f, 19.0f).first);
+            }
+
+            {
+                QSqlDatabase checkDb = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("test_check_v4"));
+                checkDb.setDatabaseName(dbPath);
+                QVERIFY(checkDb.open());
+                QSqlQuery q(checkDb);
+                QVERIFY(q.exec(QStringLiteral("SELECT version FROM meta LIMIT 1")) && q.next());
+                QCOMPARE(q.value(0).toInt(), 4);
+                checkDb.close();
+            }
+            QSqlDatabase::removeDatabase(QStringLiteral("test_check_v4"));
+
+            {
+                DBManager reopened(dbPath);
+                const auto postV4 = reopened.find_objects_by_name(user_catalog_id, QStringLiteral("PostV4 Radio"), 1);
+                QCOMPARE(postV4.size(), size_t(1));
+                QCOMPARE(postV4.front().name(), QStringLiteral("PostV4 Radio"));
+                QCOMPARE(postV4.front().flux(), 19.0f);
+            }
+
+            // Reading metadata of a v3 exported .kscat (without cat_0/master) must also succeed cleanly
+            const auto v3Meta = read_catalog_meta_from_file(v3Kscat);
+            QVERIFY(v3Meta.first);
+            QCOMPARE(v3Meta.second.id, customCatId);
         }
 };
 

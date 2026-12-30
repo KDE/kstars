@@ -27,7 +27,7 @@ const QString mag_desc = "magnitude DESC NULLS LAST";
 
 /* constants */
 const QString catalog_prefix       = "cat_";
-constexpr int current_db_version   = 3;
+constexpr int current_db_version   = 4;
 constexpr int default_htmesh_level = 3;
 constexpr int user_catalog_id      = 0;
 const QString user_catalog_name    = "user";
@@ -453,6 +453,20 @@ const QString _remove_dso{ "DELETE FROM cat_%1 WHERE oid = :oid" };
 inline const QString remove_dso(const int id)
 {
     return _remove_dso.arg(id);
+}
+
+inline const QString clear_legacy_resolved_radio_flux(const QString &table)
+{
+    return QString(
+               "UPDATE %1 SET flux = NULL "
+               "WHERE type = :type "
+               "AND flux IS NOT NULL "
+               "AND magnitude IS NOT NULL "
+               "AND (long_name = name OR long_name IS NULL) "
+               "AND major_axis IS NULL "
+               "AND minor_axis IS NULL "
+               "AND position_angle IS NULL")
+           .arg(table);
 }
 
 } // namespace SqlStatements
