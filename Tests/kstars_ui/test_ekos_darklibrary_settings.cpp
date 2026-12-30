@@ -4,13 +4,20 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include "auxiliary/ksuserdb.h"
+#include "auxiliary/profileinfo.h"
 #include "ekos/auxiliary/darklibrary.h"
+#include "ekos/auxiliary/opticaltrainmanager.h"
+#include "ekos/auxiliary/opticaltrainsettings.h"
+#include "ekos/auxiliary/profilesettings.h"
 #include "indi/clientmanager.h"
 #include "indi/deviceinfo.h"
 #include "indi/driverinfo.h"
 #include "indi/indicamera.h"
+#include "indi/indilistener.h"
 #include "indi/indistd.h"
 #include "kstars.h"
+#include "kstarsdata.h"
 #include "Options.h"
 
 #include "../testhelpers.h"
@@ -18,6 +25,7 @@
 #include <parentdevice.h>
 
 #include <QPointer>
+#include <QSignalSpy>
 #include <QTest>
 
 /**
@@ -39,13 +47,19 @@ class TestEkosDarkLibrarySettings : public QObject
         void testNoTemperatureWithoutCooler();
         void testNoTargetTemperature_data();
         void testNoTargetTemperature();
+        void testTrainSwitch_data();
+        void testTrainSwitch();
 
     private:
+        QSharedPointer<INDI::ParentDevice> createBaseDevice(const QString &name, bool cooler, double temperatureStep = 0,
+                double gainValue = 90);
         QSharedPointer<ISD::GenericDevice> createCamera(const QString &name, bool cooler, double temperatureStep = 0);
+        void createTrains();
         QDoubleSpinBox *spinBox(Ekos::DarkLibrary &library, const QString &key);
 
         ClientManager m_ClientManager;
         QList<QSharedPointer<INDI::ParentDevice>> m_BaseDevices;
+        QSharedPointer<ProfileInfo> m_Profile;
 };
 
 void TestEkosDarkLibrarySettings::initTestCase()
@@ -69,10 +83,11 @@ void TestEkosDarkLibrarySettings::cleanupTestCase()
     KTEST_END();
 }
 
-// Create an INDI camera, not connected to any server, with a gain of 90 between 0 and 300 and, if asked, a cooler
-// that regulates between -15 and 25°C, as the CCD Simulator has them. The simulator reports a temperature step of 0.
-QSharedPointer<ISD::GenericDevice> TestEkosDarkLibrarySettings::createCamera(const QString &name, bool cooler,
-        double temperatureStep)
+// Create the INDI properties of a camera, not connected to any server, with a gain of 90 between 0 and 300 and, if
+// asked, a cooler that regulates between -15 and 25°C, as the CCD Simulator has them. The simulator reports a
+// temperature step of 0.
+QSharedPointer<INDI::ParentDevice> TestEkosDarkLibrarySettings::createBaseDevice(const QString &name, bool cooler,
+        double temperatureStep, double gainValue)
 {
     const auto deviceName = name.toLatin1();
     QSharedPointer<INDI::ParentDevice> baseDevice(new INDI::ParentDevice(INDI::ParentDevice::Valid));
@@ -84,7 +99,7 @@ QSharedPointer<ISD::GenericDevice> TestEkosDarkLibrarySettings::createCamera(con
     baseDevice->registerProperty(exposure);
 
     INDI::PropertyNumber gain(1);
-    gain[0].fill("GAIN", "Gain", "%.f", 0, 300, 1, 90);
+    gain[0].fill("GAIN", "Gain", "%.f", 0, 300, 1, gainValue);
     gain.fill(deviceName.constData(), "CCD_GAIN", "Gain", "Main Control", IP_RW, 60, IPS_IDLE);
     baseDevice->registerProperty(gain);
 
@@ -104,6 +119,13 @@ QSharedPointer<ISD::GenericDevice> TestEkosDarkLibrarySettings::createCamera(con
 
     // The device info only keeps a copy of the base device, which shares the properties
     m_BaseDevices.append(baseDevice);
+    return baseDevice;
+}
+
+QSharedPointer<ISD::GenericDevice> TestEkosDarkLibrarySettings::createCamera(const QString &name, bool cooler,
+        double temperatureStep)
+{
+    auto baseDevice = createBaseDevice(name, cooler, temperatureStep);
     QSharedPointer<DriverInfo> driver(new DriverInfo(name));
     QSharedPointer<DeviceInfo> deviceInfo(new DeviceInfo(driver, *baseDevice));
     return QSharedPointer<ISD::GenericDevice>(new ISD::GenericDevice(deviceInfo, &m_ClientManager));
@@ -229,6 +251,132 @@ void TestEkosDarkLibrarySettings::testNoTargetTemperature()
             QVERIFY(box->value() != library.TemperatureSpinSpecialValue);
         }
     }
+}
+
+// Four optical trains: three share a camera with a gain of 90, one has its own camera with a gain of 70. The cameras
+// arrive as if an INDI server had sent them, so that the Dark Library finds them through the trains.
+void TestEkosDarkLibrarySettings::createTrains()
+{
+    INDIListener::Instance()->addClient(&m_ClientManager);
+    const QList<QPair<QString, double>> cameras = {{"Train Camera", 90}, {"Other Train Camera", 70}};
+    for (const auto &[name, gain] : cameras)
+    {
+        const auto deviceName = name.toLatin1();
+        auto baseDevice = createBaseDevice(name, true, 0, gain);
+        INDI::PropertyText driverInfo(1);
+        driverInfo[0].fill("DRIVER_INTERFACE", "Interface",
+                           QByteArray::number(INDI::BaseDevice::CCD_INTERFACE).constData());
+        driverInfo.fill(deviceName.constData(), "DRIVER_INFO", "Driver Info", "General Info", IP_RO, 60, IPS_IDLE);
+        baseDevice->registerProperty(driverInfo);
+
+        QSharedPointer<DriverInfo> driver(new DriverInfo(name));
+        QSharedPointer<DeviceInfo> deviceInfo(new DeviceInfo(driver, *baseDevice));
+        Q_EMIT m_ClientManager.newINDIDevice(deviceInfo);
+
+        QSharedPointer<ISD::GenericDevice> device;
+        QTRY_VERIFY(INDIListener::findDevice(name, device));
+        QTRY_VERIFY(device->getCamera() != nullptr);
+        QVERIFY(device->getCamera()->hasGain());
+        QVERIFY(device->getCamera()->hasCoolerControl());
+    }
+
+    m_Profile.reset(new ProfileInfo(4711, "Dark Library trains"));
+    const QList<QPair<QString, QString>> trains =
+    {
+        {"Saved", "Train Camera"}, {"Same camera", "Train Camera"}, {"Other camera", "Other Train Camera"},
+        {"Only exposure saved", "Train Camera"}
+    };
+    for (const auto &[name, camera] : trains)
+        QVERIFY(KStarsData::Instance()->userdb()->AddOpticalTrain(
+    {
+        {"profile", m_Profile->id}, {"name", name}, {"camera", camera}, {"mount", "--"}, {"dustcap", "--"},
+        {"lightbox", "--"}, {"scope", "--"}, {"reducer", 1.0}, {"rotator", "--"}, {"focuser", "--"},
+        {"filterwheel", "--"}, {"guider", "--"}
+    }));
+
+    Ekos::ProfileSettings::Instance()->setProfile(m_Profile);
+    auto manager = Ekos::OpticalTrainManager::Instance();
+    manager->setProfile(m_Profile);
+    QCOMPARE(manager->getTrainNames().size(), trains.size());
+    for (const auto &[name, camera] : trains)
+    {
+        QVERIFY(manager->getCamera(name) != nullptr);
+        QCOMPARE(manager->getCamera(name)->getDeviceName(), camera);
+    }
+
+    auto trainSettings = Ekos::OpticalTrainSettings::Instance();
+    trainSettings->setOpticalTrainID(manager->id("Only exposure saved"));
+    trainSettings->setOneSetting(Ekos::OpticalTrainSettings::DarkLibrary, QVariantMap({{"maxExposureSpin", 7.0}}));
+}
+
+void TestEkosDarkLibrarySettings::testTrainSwitch_data()
+{
+    QTest::addColumn<QString>("train");
+    QTest::addColumn<double>("cameraGain");
+
+    QTest::newRow("nothing saved, same camera") << "Same camera" << 90.0;
+    QTest::newRow("nothing saved, other camera") << "Other camera" << 70.0;
+    QTest::newRow("no gain or temperatures saved, same camera") << "Only exposure saved" << 90.0;
+}
+
+// The gain and temperatures saved for one optical train must not reach another one. A train that has none starts
+// with the gain of its camera and without a target temperature.
+void TestEkosDarkLibrarySettings::testTrainSwitch()
+{
+    QFETCH(QString, train);
+    QFETCH(double, cameraGain);
+
+    if (m_Profile.isNull())
+        createTrains();
+    if (QTest::currentTestFailed())
+        return;
+
+    auto manager = Ekos::OpticalTrainManager::Instance();
+    Ekos::ProfileSettings::Instance()->setOneSetting(Ekos::ProfileSettings::DarkLibraryOpticalTrain,
+            manager->id("Saved"));
+    Ekos::DarkLibrary library(nullptr);
+    library.refreshOpticalTrain();
+    QCOMPARE(library.opticalTrainCombo->currentText(), QString("Saved"));
+
+    auto compareBoxes = [&](double gain, const QString & minTemperature, const QString & maxTemperature)
+    {
+        QCOMPARE(library.captureGainN->value(), gain);
+        QCOMPARE(library.minTemperatureSpin->text(), minTemperature);
+        QCOMPARE(library.maxTemperatureSpin->text(), maxTemperature);
+    };
+
+    library.setAllSettings({{"captureGainN", 50.0}, {"minTemperatureSpin", -10.0}, {"maxTemperatureSpin", 0.0}});
+    const QString lowest = library.minTemperatureSpin->text(), highest = library.maxTemperatureSpin->text();
+    QVERIFY(lowest != "--");
+    QVERIFY(highest != "--");
+    compareBoxes(50, lowest, highest);
+
+    // as the user does in the dialog
+    QSignalSpy settingsUpdated(&library, &Ekos::DarkLibrary::settingsUpdated);
+    library.opticalTrainCombo->setCurrentText(train);
+    compareBoxes(cameraGain, "--", "--");
+    if (QTest::currentTestFailed())
+        return;
+    QCOMPARE(library.minTemperatureSpin->value(), library.TemperatureSpinSpecialValue);
+    QCOMPARE(library.maxTemperatureSpin->value(), library.TemperatureSpinSpecialValue);
+    // EkosLive shows the values it is sent
+    QVERIFY(!settingsUpdated.isEmpty());
+    QCOMPARE(settingsUpdated.last().first().toMap()["captureGainN"].toDouble(), cameraGain);
+
+    // as Capture does when it sets up the camera
+    library.checkCamera();
+    compareBoxes(cameraGain, "--", "--");
+    // as any change of the optical trains does
+    library.refreshOpticalTrain();
+    compareBoxes(cameraGain, "--", "--");
+    if (QTest::currentTestFailed())
+        return;
+
+    // The first train still has its own
+    library.opticalTrainCombo->setCurrentText("Saved");
+    compareBoxes(50, lowest, highest);
+    library.checkCamera();
+    compareBoxes(50, lowest, highest);
 }
 
 QTEST_MAIN(TestEkosDarkLibrarySettings)

@@ -1918,22 +1918,39 @@ void DarkLibrary::refreshOpticalTrain()
             auto scope = OpticalTrainManager::Instance()->getScope(name);
             opticalTrainCombo->setToolTip(QString("%1 @ %2").arg(camera->getDeviceName(), scope["name"].toString()));
         }
-        setCamera(camera);
 
-        // Load train settings
+        // Load the train settings before the camera is checked: checkCamera() applies the gain and temperatures in
+        // m_Settings, which must not be the ones of the previous train.
         OpticalTrainSettings::Instance()->setOpticalTrainID(id);
-        auto settings = OpticalTrainSettings::Instance()->getOneSetting(OpticalTrainSettings::DarkLibrary);
-        if (settings.isValid())
-        {
-            auto map = settings.toJsonObject().toVariantMap();
-            if (map != m_Settings)
-            {
-                m_Settings.clear();
-                setAllSettings(map);
-            }
-        }
+        const auto savedSettings = OpticalTrainSettings::Instance()->getOneSetting(OpticalTrainSettings::DarkLibrary);
+        const bool hasSavedSettings = savedSettings.isValid();
+        QVariantMap settings;
+        if (hasSavedSettings)
+            settings = savedSettings.toJsonObject().toVariantMap();
         else
-            m_Settings = m_GlobalSettings;
+        {
+            // Start from the values last used for any train, except those that depend on the camera: they may come
+            // from another camera, and its target temperatures must not cool this one.
+            settings = m_GlobalSettings;
+            const QList<QWidget *> cameraWidgets = {captureGainN, captureISOS, minTemperatureSpin, maxTemperatureSpin};
+            for (const auto widget : cameraWidgets)
+                settings.remove(widget->objectName());
+        }
+
+        const bool settingsChanged = settings != m_Settings;
+        m_Settings = settings;
+
+        // The boxes still show the values of the previous train if both trains use the same camera
+        if (!setCamera(camera) && settingsChanged)
+            checkCamera();
+
+        if (settingsChanged)
+        {
+            if (hasSavedSettings)
+                setAllSettings(settings);
+            else
+                Q_EMIT settingsUpdated(getAllSettings());
+        }
     }
 
     opticalTrainCombo->blockSignals(false);
