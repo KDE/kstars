@@ -9,7 +9,7 @@ KStars finds its downloadable data through kstars/data/kstars.knsrc, whose provi
 lists point to must be hosted on the KDE CDN under https://cdn.kde.org/edu/kstars/.
 
 Like releaseme's tarme.rb does for the source tarball, this script does not publish anything
-itself: it checks and signs the files, then prints the upload commands and a prefilled
+itself: it checks and signs the files, then prints the upload command and a prefilled
 sysadmin ticket asking to place them on the CDN.
 
   fetch    Download the live main.xml and dso.xml into the release folder, to be edited there
@@ -25,7 +25,7 @@ sysadmin ticket asking to place them on the CDN.
              either in the folder (to upload) or already on the CDN;
            - the md5 checksum and size given in the XML match the local payloads;
            then sign each file to upload with gpg2 (as releaseme does) and print the kdecp
-           commands and the sysadmin ticket link (SHA-256 and SHA-1 of every file).
+           command and the sysadmin ticket link (SHA-256 and SHA-1 of every file).
 
 Typical use:
     kstars/data/tools/release-kns-data.py fetch   /tmp/kns
@@ -38,8 +38,10 @@ import argparse
 import hashlib
 import os
 import re
+import shlex
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -82,6 +84,11 @@ def download(url, path):
     return len(data)
 
 
+def uncached(url):
+    """The CDN caches the lists for a week. A query it has not seen yet gets the current file."""
+    return '%s?nocache=%d' % (url, time.time_ns())
+
+
 def exists_on_cdn(url):
     request = urllib.request.Request(url, method='HEAD', headers={'User-Agent': USER_AGENT})
     try:
@@ -110,7 +117,7 @@ def cmd_fetch(args):
         path = os.path.join(args.folder, name)
         if os.path.exists(path) and not args.force:
             sys.exit('%s exists, pass --force to overwrite it' % path)
-        print('%s: %d bytes' % (path, download(CDN + name, path)))
+        print('%s: %d bytes' % (path, download(uncached(CDN + name), path)))
 
 
 def cmd_mirror(args):
@@ -200,7 +207,7 @@ def cmd_prepare(args):
         if not args.offline:
             live = os.path.join(folder, '.live-' + name)
             try:
-                download(CDN + name, live)
+                download(uncached(CDN + name), live)
                 with open(live, 'rb') as a, open(path, 'rb') as b:
                     unchanged = a.read() == b.read()
             finally:
@@ -259,8 +266,8 @@ def cmd_prepare(args):
     print()
     print('Read readme: ftp://upload.kde.org/README')
     print('Upload: %s/' % UPLOAD.rsplit('/', 1)[0])
-    for path in files:
-        print('    kdecp %s %s' % (path, UPLOAD))
+    # One command for all files, in the order of the ticket (the lists last)
+    print('    kdecp ' + ' \\\n        '.join([shlex.quote(path) for path in files] + [UPLOAD]))
     print()
     print('File a sysadmin ticket: https://go.kde.org/u/systickets')
     print()

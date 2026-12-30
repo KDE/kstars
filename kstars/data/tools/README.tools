@@ -59,7 +59,7 @@ release-kns-data.py  Prepares a release of the downloadable data (KNewStuff:
                      https://cdn.kde.org/edu/kstars/, where all of it must be
                      hosted. Like releaseme's tarme.rb it publishes nothing itself:
                      it checks the URLs, checksums and sizes, signs the files with
-                     gpg2, then prints the kdecp upload commands and a prefilled
+                     gpg2, then prints the kdecp upload command and a prefilled
                      sysadmin ticket. "mirror" moves files hosted elsewhere to the
                      CDN. Run any version change of a payload as a new file name
                      (e.g. tycho2_mag_12.5-1.2.tar.gz), never replace a published one.
