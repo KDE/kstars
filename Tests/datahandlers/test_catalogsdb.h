@@ -751,10 +751,11 @@ class TestCatalogsDB_DBManager : public QObject
             const int customCatId  = 1000;
 
             auto addEntry = [](DBManager & mgr, int catId, const QString & name, float mag,
-                               const QString & lname, float major, float flux)
+                               const QString & lname, float major, float flux,
+                               const QString & cid = QStringLiteral("ID"))
             {
                 return mgr.add_object(catId, SkyObject::RADIO_SOURCE, dms{ 15.0 }, dms{ 25.0 },
-                                      name, mag, lname, QStringLiteral("ID"), major, 0.0f, 0.0, flux);
+                                      name, mag, lname, cid, major, 0.0f, 0.0, flux);
             };
 
             {
@@ -767,6 +768,7 @@ class TestCatalogsDB_DBManager : public QObject
                 // Legitimate user radio entries that must keep their flux
                 QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("Manual Custom Pulsar"), qQNaN(), QStringLiteral("PSR Custom"), 0.0f, 42.5f).first);
                 QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("Manual Radio With Mag"), 14.0f, QStringLiteral("Custom 3C"), 2.0f, 25.0f).first);
+                QVERIFY(addEntry(mgr, user_catalog_id, QStringLiteral("CSV Radio With Mag"), 13.5f, QStringLiteral("CSV Radio With Mag"), 0.0f, 67.0f, QString()).first);
 
                 // Custom catalog entries (non-cat_0) must never be modified by cat_0 cleanup
                 QVERIFY(mgr.register_catalog(customCatId, QStringLiteral("Custom Radio"), true, true, 0.5).first);
@@ -821,6 +823,7 @@ class TestCatalogsDB_DBManager : public QObject
                 checkObj(user_catalog_id, QStringLiteral("Old Resolver Radio"), 0.0f, 15.1f);
                 checkObj(user_catalog_id, QStringLiteral("Manual Custom Pulsar"), 42.5f, qQNaN());
                 checkObj(user_catalog_id, QStringLiteral("Manual Radio With Mag"), 25.0f, 14.0f);
+                checkObj(user_catalog_id, QStringLiteral("CSV Radio With Mag"), 67.0f, 13.5f);
                 checkObj(customCatId, QStringLiteral("Cat1000 Radio"), 9.5f, 11.0f);
 
                 // Post-migration manual user entries in cat_0 must not be cleared on subsequent restarts

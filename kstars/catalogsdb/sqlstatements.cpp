@@ -462,6 +462,7 @@ inline const QString clear_legacy_resolved_radio_flux(const QString &table)
                "WHERE type = :type "
                "AND flux IS NOT NULL "
                "AND magnitude IS NOT NULL "
+               "AND COALESCE(catalog_identifier, '') <> '' "
                "AND (long_name = name OR long_name IS NULL) "
                "AND major_axis IS NULL "
                "AND minor_axis IS NULL "
