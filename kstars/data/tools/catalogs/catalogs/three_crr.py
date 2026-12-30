@@ -31,6 +31,7 @@ class ThreeCRR(Factory):
         name="3CRR Radio Sources",
         author="Laing, R. A., Riley, J. M., & Longair, M. S. (1983)",
         maintainer="KStars Developers <kstars-devel@kde.org>",
+        # Confirmed CC-BY-4.0 by 3CRR maintainer Martin Hardcastle via email on 2026-12-29.
         license="CC-BY-4.0",
         description="""The Revised Third Cambridge Catalogue of Radio Sources (3CRR)
 contains all 173 extragalactic radio sources in the northern sky
@@ -46,6 +47,7 @@ angular size (LAS) in arcminutes.""",
             "default": "#ff9e44",
             "night.colors": "#ff8c42",
         },
+        image="3crr.jpg",
     )
 
     def __post_init__(self):
