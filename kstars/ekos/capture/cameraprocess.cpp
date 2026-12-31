@@ -3270,13 +3270,16 @@ void CameraProcess::updateFITSViewer(const QSharedPointer<FITSData> data, const 
 
                     success = getFITSViewer()->loadData(data, fileURL, &tabIndex, captureMode, captureFilter, tabTitle);
 
-                    //Setup any necessary connections
-                    auto tabs = getFITSViewer()->tabs();
-                    if (tabIndex < tabs.size() && captureMode == FITS_NORMAL)
+                    // Report the images of this tab from now on, even if a flat calibration frame opened it,
+                    // since the following images reuse the tab. The new tab is the last one: tabIndex is its
+                    // UID, which is not its position once a tab was closed.
+                    const auto tabs = getFITSViewer()->tabs();
+                    if (success && !tabs.isEmpty())
                     {
-                        Q_EMIT newView(tabs[tabIndex]->getView());
-                        tabs[tabIndex]->disconnect(this);
-                        connect(tabs[tabIndex], &FITSTab::updated, this, [this]
+                        auto newTab = tabs.last();
+                        Q_EMIT newView(newTab->getView());
+                        newTab->disconnect(this);
+                        connect(newTab, &FITSTab::updated, this, [this]
                         {
                             auto tab = qobject_cast<FITSTab *>(sender());
                             Q_EMIT newView(tab->getView());

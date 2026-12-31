@@ -28,6 +28,11 @@
 #include "indi/indilistener.h"
 #include "indi/indilightbox.h"
 #include "fitsviewer/fitsdata.h"
+#include "fitsviewer/fitstab.h"
+#include "fitsviewer/fitsview.h"
+#include "fitsviewer/fitsviewer.h"
+#include "ekos/capture/cameraprocess.h"
+#include "kstars.h"
 
 #include <QRegularExpression>
 #include <QScopeGuard>
@@ -1548,6 +1553,83 @@ void TestEkosCaptureWorkflow::testFlatADUPreview()
     QVERIFY2(otherBrightness.isEmpty(), qPrintable(QString("light box brightness changed to %1")
              .arg(otherBrightness.isEmpty() ? 0 : otherBrightness.first())));
     QCOMPARE(static_cast<int>(lightBox->brightness()), 100);
+}
+
+void TestEkosCaptureWorkflow::testLightsReported_data()
+{
+    QTest::addColumn<bool>("flatFirst");
+    QTest::addColumn<bool>("closeTab");
+
+    QTest::newRow("calibrated flat first") << true << false;
+    QTest::newRow("tab closed") << false << true;
+}
+
+void TestEkosCaptureWorkflow::testLightsReported()
+{
+    QFETCH(bool, flatFirst);
+    QFETCH(bool, closeTab);
+
+    const bool useFITSViewer = Options::useFITSViewer();
+    Options::setUseFITSViewer(true);
+    auto restoreViewer = qScopeGuard([useFITSViewer]()
+    {
+        Options::setUseFITSViewer(useFITSViewer);
+    });
+
+    KTRY_PREPARE_FLAT_ADU_TEST(capture, lightBox);
+    KTRY_LIGHTBOX_ON_AT(lightBox, 100);
+
+    CaptureLogRecorder log(capture);
+    const QString imagepath = getImageLocation()->path() + "/test";
+    if (flatFirst)
+    {
+        KTRY_SET_COMBO(capture, captureTypeS, "Flat");
+        KTRY_SELECT_FLAT_ADU(capture, 0, 1000, false);
+        KTRY_CAPTURE_ADD_FRAME("Flat", 1.0, 1, 0.0, "Luminance", "flat", imagepath);
+    }
+    else
+    {
+        KTRY_CAPTURE_ADD_FRAME("Light", 1.0, 1, 0.0, "Luminance", "first", imagepath);
+    }
+
+    // Images are counted by their ID, since an image is reported again if its view changes.
+    QSet<QString> reported;
+    bool completed = false;
+    QObject context;
+    connect(capture->process().get(), &Ekos::CameraProcess::newView, &context, [&reported](const QSharedPointer<FITSView> &view)
+    {
+        reported.insert(view->imageData()->objectName());
+    });
+    connect(capture, &Ekos::Capture::newStatus, &context, [&completed](Ekos::CaptureState status)
+    {
+        if (status == Ekos::CAPTURE_COMPLETE)
+            completed = true;
+    });
+    KTRY_CLICK(capture, startB);
+    QTRY_VERIFY2_WITH_TIMEOUT(completed, log.message(), 120000);
+    // let the first image arrive, so that it is not counted below
+    const bool firstReported = QTest::qWaitFor([&reported]()
+    {
+        return reported.size() > 0;
+    }, 5000);
+    QVERIFY2(firstReported || flatFirst, "first light not reported");
+
+    if (closeTab)
+    {
+        int closed = 0;
+        for (const auto &viewer : KStars::Instance()->getFITSViewers())
+            for (; viewer->tabs().size() > 0; closed++)
+                viewer->closeTab(0);
+        QVERIFY(closed > 0);
+    }
+
+    capture->clearSequenceQueue();
+    KTRY_CAPTURE_ADD_FRAME("Light", 1.0, 2, 0.0, "Luminance", "second", imagepath);
+    reported.clear();
+    completed = false;
+    KTRY_CLICK(capture, startB);
+    QTRY_VERIFY2_WITH_TIMEOUT(completed, log.message(), 60000);
+    QTRY_COMPARE_WITH_TIMEOUT(static_cast<int>(reported.size()), 2, 5000);
 }
 
 void TestEkosCaptureWorkflow::testFlatADUNoLightStops()

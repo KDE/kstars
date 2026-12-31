@@ -418,6 +418,13 @@ class TestEkosCaptureWorkflow : public QObject
         void testFlatADUPreview();
 
         /**
+         * @brief Every light captured with the FITS Viewer must be reported with newView(), which sends it
+         * to EkosLive: also if a flat calibration frame opened the tab, or if the tab was closed.
+         */
+        void testLightsReported_data();
+        void testLightsReported();
+
+        /**
          * @brief A flat job that starts high and is too dark at the maximum brightness takes a frame
          * at the search minimum, and stops instead of lengthening the exposure when the light box
          * gives no light.
