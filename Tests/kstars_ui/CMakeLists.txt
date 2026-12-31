@@ -331,7 +331,7 @@ TARGET_LINK_LIBRARIES(test_ekos_align_timers ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosAlignTimers COMMAND test_ekos_align_timers)
 SET_TESTS_PROPERTIES( TestEkosAlignTimers PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
-# The options sent to the INDI Astrometry driver.
+# The options sent to the INDI Astrometry driver, and failed solves with it.
 # Creates its own KStars instance; no INDI server is used.
 ADD_EXECUTABLE(test_ekos_align_remote ${KSTARS_UI_TESTS_SRC} test_ekos_align_remote.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_align_remote ${KSTARS_UI_EKOS_LIBS})

@@ -28,6 +28,8 @@
  * - The solver options KStars generates must reach the driver. They were set on a copy of the text element, so
  *   the driver got its own options back with every solve.
  * - The detected parity must be sent the way solve-field accepts it: pos or neg.
+ * - A failed remote solve must fail Align. With the dynamic threshold on, Align asked the internal solver for its
+ *   star count, but the internal solver does not exist when only the remote one was used, and KStars crashed.
  *
  * Align needs the KStars main window, so the test creates its own KStars instance. No INDI server is used: the
  * Astrometry driver is a device that no server sends, and commands to it are dropped.
@@ -44,6 +46,8 @@ class TestEkosAlignRemote : public QObject
         void testOptionsReachDriver();
         void testParityOption_data();
         void testParityOption();
+        void testFailedSolve_data();
+        void testFailedSolve();
 
     private:
         QString driverText(const char *element) const;
@@ -166,6 +170,32 @@ void TestEkosAlignRemote::testParityOption()
 
     QVERIFY(parser.sendArgs(args));
     QCOMPARE(driverText("ASTROMETRY_SETTINGS_OPTIONS"), expected);
+}
+
+void TestEkosAlignRemote::testFailedSolve_data()
+{
+    QTest::addColumn<bool>("dynamicThreshold");
+
+    QTest::newRow("fixed threshold") << false;
+    QTest::newRow("dynamic threshold") << true;
+}
+
+void TestEkosAlignRemote::testFailedSolve()
+{
+    QFETCH(bool, dynamicThreshold);
+    Options::setAstrometryDynamicThreshold(dynamicThreshold);
+    // Without these constraints there is nothing to retry without
+    Options::setAstrometryUseImageScale(false);
+    Options::setAstrometryUsePosition(false);
+
+    Ekos::Align align(m_Profile);
+    align.setSolverMode(Ekos::Align::SOLVER_REMOTE);
+
+    // KStars crashed here
+    align.solverFailed();
+    QCOMPARE(align.status(), Ekos::ALIGN_FAILED);
+    // The threshold belongs to the internal solver
+    QVERIFY2(!align.logText().join("\n").contains("Dynamic threshold"), qPrintable(align.logText().join("\n")));
 }
 
 QTEST_MAIN(TestEkosAlignRemote)

@@ -1056,9 +1056,10 @@ void Align::solverFinished(double orientation, double ra, double dec, double pix
     };
     Q_EMIT newSolution(solution.toVariantMap());
 
-    if (Options::astrometryDynamicThreshold())
+    // Only the internal solver uses the threshold and counts stars
+    if (Options::astrometryDynamicThreshold() && m_Solver && solverModeButtonGroup->checkedId() == SOLVER_LOCAL)
     {
-        int numStarsFound = m_Solver.get() ? m_Solver->getNumStarsFound() : 0;
+        int numStarsFound = m_Solver->getNumStarsFound();
         auto newThreshold = std::min(std::max(1.0,
                                               numStarsFound < DYNAMIC_THRESHOLD_STARS ? m_dynamicThreshold / 2.0 : m_dynamicThreshold * 2.0),
                                      64.0);
@@ -1185,7 +1186,9 @@ void Align::solverFailed()
         }
     }
 
-    if (Options::astrometryDynamicThreshold())
+    // Only the internal solver uses the threshold. With the remote solver there is no m_Solver, or one left from an
+    // earlier local solve.
+    if (Options::astrometryDynamicThreshold() && m_Solver && solverModeButtonGroup->checkedId() == SOLVER_LOCAL)
     {
         int numStarsFound = m_Solver->getNumStarsFound();
         auto newThreshold = std::min(std::max(1.0,
