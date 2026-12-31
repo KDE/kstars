@@ -503,6 +503,12 @@ class TestEkosCaptureWorkflow : public QObject
         void testDarksLibraryAfterAbortedRun();
 
         /**
+         * @brief If the camera is lost during a Dark Library run, e.g. because its driver crashed, stopping the run
+         *        and starting another one must neither crash nor leave jobs behind.
+         */
+        void testDarksLibraryCameraLost();
+
+        /**
          * @brief A defect map generated in the Dark Library from a master dark of a sensor with hot and cold
          *        pixels (simulated by the CCD simulator) must remove all of them.
          */

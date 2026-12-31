@@ -25,6 +25,7 @@
 #include "ekos/auxiliary/filtermanager.h"
 #include "ekos/auxiliary/opticaltrainmanager.h"
 #include "indi/indifilterwheel.h"
+#include "indi/indilistener.h"
 #include "indi/indilightbox.h"
 #include "fitsviewer/fitsdata.h"
 
@@ -2215,6 +2216,42 @@ void TestEkosCaptureWorkflow::testDarksLibraryAfterAbortedRun()
     QVERIFY2(std::abs(median - expected) <= std::max(3.0, 0.03 * expected),
              qPrintable(QString("The master dark median is %1 ADU, but a single dark frame has %2 ADU: frames of the "
                        "stopped run were averaged into the next master dark.").arg(median).arg(expected)));
+}
+
+void TestEkosCaptureWorkflow::testDarksLibraryCameraLost()
+{
+    // only capture is needed
+    QVERIFY(prepareTestCase(true));
+    m_CaptureHelper->ensureCCDShutter(true);
+
+    Ekos::Capture *capture = Ekos::Manager::Instance()->captureModule();
+    KTRY_SWITCH_TO_MODULE_WITH_TIMEOUT(capture, 1000);
+
+    QWidget *darkLibraryDialog = nullptr;
+    QVERIFY(openDarkLibrary(10, darkLibraryDialog));
+    KTRY_GADGET(darkLibraryDialog, QPushButton, startB);
+    KTRY_GADGET(darkLibraryDialog, QPushButton, stopB);
+
+    m_CaptureHelper->expectedCaptureStates.clear();
+    m_CaptureHelper->expectedCaptureStates.append(Ekos::CAPTURE_IMAGE_RECEIVED);
+    KTRY_CLICK(darkLibraryDialog, startB);
+    QTRY_VERIFY_WITH_TIMEOUT(m_CaptureHelper->expectedCaptureStates.isEmpty(), 30000);
+
+    // This is what happens when the driver is gone
+    INDIListener::Instance()->removeDevice(m_CaptureHelper->m_CCDDevice);
+    QVERIFY(capture->mainCamera()->activeCamera() == nullptr);
+
+    // Capture waits for the camera to come back, until the user stops the run
+    QVERIFY(stopB->isEnabled());
+    stopB->click();
+    QTRY_VERIFY_WITH_TIMEOUT(startB->isEnabled(), 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(capture->mainCamera()->state()->allJobs().isEmpty(), 5000);
+
+    // There is nothing to capture darks with
+    startB->click();
+    QVERIFY(startB->isEnabled());
+    QVERIFY(stopB->isEnabled() == false);
+    QVERIFY(capture->mainCamera()->state()->allJobs().isEmpty());
 }
 
 void TestEkosCaptureWorkflow::testDarksLibraryDefectMap()

@@ -7,6 +7,7 @@
 #include "auxiliary/ksuserdb.h"
 #include "auxiliary/profileinfo.h"
 #include "ekos/auxiliary/darklibrary.h"
+#include "ekos/auxiliary/defectmap.h"
 #include "ekos/auxiliary/opticaltrainmanager.h"
 #include "ekos/auxiliary/opticaltrainsettings.h"
 #include "ekos/auxiliary/profilesettings.h"
@@ -49,6 +50,8 @@ class TestEkosDarkLibrarySettings : public QObject
         void testNoTemperatureWithoutCooler();
         void testNoTargetTemperature_data();
         void testNoTargetTemperature();
+        void testWithoutCamera_data();
+        void testWithoutCamera();
         void testTrainSwitch_data();
         void testTrainSwitch();
 
@@ -353,6 +356,45 @@ void TestEkosDarkLibrarySettings::createTrains()
     auto trainSettings = Ekos::OpticalTrainSettings::Instance();
     trainSettings->setOpticalTrainID(manager->id("Only exposure saved"));
     trainSettings->setOneSetting(Ekos::OpticalTrainSettings::DarkLibrary, QVariantMap({{"maxExposureSpin", 7.0}}));
+}
+
+void TestEkosDarkLibrarySettings::testWithoutCamera_data()
+{
+    QTest::addColumn<QString>("action");
+
+    for (const auto &action :
+            {"start", "list masters", "clear all", "clear expired", "save defect map"
+            })
+        QTest::newRow(action) << action;
+}
+
+// Buttons and remote clients can still ask for all of this when there is no camera, e.g. after its driver crashed
+void TestEkosDarkLibrarySettings::testWithoutCamera()
+{
+    QFETCH(QString, action);
+
+    Ekos::DarkLibrary library(nullptr);
+    QVERIFY(library.m_Camera == nullptr);
+
+    if (action == "start")
+    {
+        library.start();
+        QVERIFY(library.startB->isEnabled());
+        QVERIFY(library.m_JobsGenerated == false);
+        QVERIFY(library.m_StatusLabel->text().contains("camera"));
+    }
+    else if (action == "list masters")
+        QVERIFY(library.getViewMasters().isEmpty());
+    else if (action == "clear all")
+        library.clearAll();
+    else if (action == "clear expired")
+        library.clearExpired();
+    else if (action == "save defect map")
+    {
+        library.m_CurrentDefectMap.reset(new DefectMap());
+        library.saveDefectMap();
+        QVERIFY(library.m_CurrentDefectMap->filename().isEmpty());
+    }
 }
 
 void TestEkosDarkLibrarySettings::testTrainSwitch_data()

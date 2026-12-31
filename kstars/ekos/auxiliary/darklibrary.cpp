@@ -238,6 +238,9 @@ DarkLibrary::DarkLibrary(QWidget *parent) : QDialog(parent)
     m_RememberSummaryView = Options::useSummaryPreview();
     initView();
 
+    // Empty until there is a camera, see reloadDarksFromDatabase()
+    darkFramesModel = new QSqlTableModel(this, QSqlDatabase::database(KStarsData::Instance()->userdb()->connectionName()));
+
     loadGlobalSettings();
 
     connectSettings();
@@ -800,7 +803,9 @@ void DarkLibrary::setCompleted()
         cam->setAllSettings(m_CaptureModuleSettings);
     }
 
-    m_Camera->disconnect(this);
+    // The camera may be gone, e.g. if its driver crashed during the run
+    if (m_Camera)
+        m_Camera->disconnect(this);
     m_CaptureModule->disconnect(this);
 }
 
@@ -809,7 +814,7 @@ void DarkLibrary::setCompleted()
 ///////////////////////////////////////////////////////////////////////////////////////
 void DarkLibrary::clearExpired()
 {
-    if (darkFramesModel->rowCount() == 0)
+    if (!m_Camera || darkFramesModel->rowCount() == 0)
         return;
 
     // Anything before this must go
@@ -1700,6 +1705,13 @@ void DarkLibrary::saveDefectMap()
     if (!m_CurrentDarkFrame || !m_CurrentDefectMap)
         return;
 
+    // The map is saved together with the name of its camera
+    if (!m_Camera)
+    {
+        m_FileLabel->setText(i18n("Cannot save the defect map: the camera is not available."));
+        return;
+    }
+
     QString filename = m_CurrentDefectMap->filename();
     bool newFile = false;
     if (filename.isEmpty())
@@ -1741,6 +1753,13 @@ void DarkLibrary::saveDefectMap()
 ///////////////////////////////////////////////////////////////////////////////////////
 void DarkLibrary::start()
 {
+    if (!m_Camera || !m_CaptureModule)
+    {
+        qCWarning(KSTARS_EKOS) << "Cannot capture dark frames for train" << opticalTrain() << "without a camera.";
+        m_StatusLabel->setText(i18n("Cannot capture dark frames: the camera is not available."));
+        return;
+    }
+
     generateDarkJobs();
     execute();
 }
