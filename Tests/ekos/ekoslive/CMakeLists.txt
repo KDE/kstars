@@ -15,3 +15,8 @@ ADD_EXECUTABLE(testekoslivereconnect testekoslivereconnect.cpp)
 TARGET_LINK_LIBRARIES(testekoslivereconnect ${TEST_LIBRARIES} ${EKOSLIVE_WEBSOCKETS_LIB})
 ADD_TEST(NAME TestEkosLiveReconnect COMMAND testekoslivereconnect)
 SET_TESTS_PROPERTIES(TestEkosLiveReconnect PROPERTIES LABELS "stable")
+
+ADD_EXECUTABLE(testekoslivedevicename testekoslivedevicename.cpp)
+TARGET_LINK_LIBRARIES(testekoslivedevicename ${TEST_LIBRARIES} ${EKOSLIVE_WEBSOCKETS_LIB})
+ADD_TEST(NAME TestEkosLiveDeviceName COMMAND testekoslivedevicename)
+SET_TESTS_PROPERTIES(TestEkosLiveDeviceName PROPERTIES LABELS "stable")

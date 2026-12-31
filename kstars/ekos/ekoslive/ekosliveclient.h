@@ -80,6 +80,14 @@ class Client : public QDialog, public Ui::EkosLiveDialog
         void syncURLs();
         void setConfig(bool rememberCredentials, bool autoConnect);
         void setUser(const QString &user, const QString &pass);
+
+        /**
+         * @brief saveUsername Save the account name. When the account changes, the device name can be edited again until
+         * the server tells whether the device is linked to an observatory of the new account.
+         * @param user account name
+         */
+        static void saveUsername(const QString &user);
+
         void trainSession(const QJsonObject &sysidData);
 
         // Re-read the device_secret / enrollment_token files from disk and re-authenticate

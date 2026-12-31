@@ -54,7 +54,7 @@ Client::Client(Ekos::Manager *manager) : QDialog(manager), m_Manager(manager)
     username->setText(Options::ekosLiveUsername());
     connect(username, &QLineEdit::editingFinished, this, [this]()
     {
-        Options::setEkosLiveUsername(username->text());
+        saveUsername(username->text());
     });
 
     // Initialize node managers
@@ -645,9 +645,17 @@ void Client::setConfig(bool rememberCredentials, bool autoConnect)
 void Client::setUser(const QString &user, const QString &pass)
 {
     username->setText(user);
-    Options::setEkosLiveUsername(user);
+    saveUsername(user);
 
     password->setText(pass);
+}
+
+void Client::saveUsername(const QString &user)
+{
+    // The link to an observatory is the previous account's. The server tells us of this one's when we connect.
+    if (user != Options::ekosLiveUsername())
+        Options::setEkosLiveObservatoryLinked(false);
+    Options::setEkosLiveUsername(user);
 }
 
 void Client::trainSession(const QJsonObject &sysidData)
@@ -676,31 +684,42 @@ void Client::showSelectServersDialog()
     dialog.setMinimumWidth(300);
     dialog.setWindowTitle(i18nc("@title:window", "Select EkosLive Servers"));
 
-    QLabel observatory(i18n("Observatory:"));
+    QLabel deviceName(i18n("Device name:"));
     QLabel offline(i18n("Offline:"));
     QLabel online(i18n("Online:"));
     QLabel id(i18n("Machine ID:"));
 
-    QLineEdit observatoryEdit(&dialog);
+    QLineEdit deviceNameEdit(&dialog);
     QLineEdit offlineEdit(&dialog);
     QLineEdit onlineEdit(&dialog);
     QLineEdit machineID(&dialog);
     machineID.setReadOnly(true);
     machineID.setText(KSUtils::getMachineID());
 
-    observatoryEdit.setText(Options::ekosLiveObservatory());
+    deviceNameEdit.setText(Options::ekosLiveObservatory());
+    // EkosLive would replace anything typed here on the next connection
+    const bool linked = Options::ekosLiveObservatoryLinked();
+    deviceNameEdit.setReadOnly(linked);
+    deviceNameEdit.setToolTip(linked ?
+                              i18n("This device is linked to an observatory in EkosLive. Rename the observatory there.")
+                              : i18n("How this device is listed in EkosLive until it is linked to an observatory there."));
     offlineEdit.setText(Options::ekosLiveOfflineServer());
     onlineEdit.setText(Options::ekosLiveOnlineServer());
 
     QFormLayout * layout = new QFormLayout;
-    layout->addRow(&observatory, &observatoryEdit);
+    layout->addRow(&deviceName, &deviceNameEdit);
+    QLabel linkedNote(i18n("Managed in EkosLive"));
+    if (linked)
+        layout->addRow(QString(), &linkedNote);
     layout->addRow(&offline, &offlineEdit);
     layout->addRow(&online, &onlineEdit);
     layout->addRow(&id, &machineID);
     dialog.setLayout(layout);
     dialog.exec();
 
-    Options::setEkosLiveObservatory(observatoryEdit.text());
+    // It may have been linked while the dialog was open
+    if (!linked && !Options::ekosLiveObservatoryLinked())
+        Options::setEkosLiveObservatory(deviceNameEdit.text());
     Options::setEkosLiveOfflineServer(offlineEdit.text());
     Options::setEkosLiveOnlineServer(onlineEdit.text());
 

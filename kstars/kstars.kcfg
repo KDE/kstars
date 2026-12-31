@@ -3,6 +3,7 @@
                           http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
    <include>ksutils.h</include>
    <include>qdir.h</include>
+   <include>qsysinfo.h</include>
    <kcfgfile name="kstarsrc" />
 
    <group name="GUI">
@@ -2066,8 +2067,12 @@
           <label>EkosLive username</label>
        </entry>
        <entry name="EkosLiveObservatory" type="String">
-          <label>EkosLive Observatory Name</label>
-          <default>Home Observatory</default>
+          <label>Name of this device in EkosLive. EkosLive replaces it with the observatory's name while the device is linked to one.</label>
+          <default code="true">QSysInfo::machineHostName()</default>
+       </entry>
+       <entry name="EkosLiveObservatoryLinked" type="Bool">
+          <label>Set by EkosLive: this device is linked to an observatory there, whose name it takes.</label>
+          <default>false</default>
        </entry>
        <entry name="EkosLiveOfflineServer" type="String">
           <label>EkosLive Offline Server</label>
