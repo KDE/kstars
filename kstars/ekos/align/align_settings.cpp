@@ -400,7 +400,7 @@ void Align::syncSettings()
     else if ( (cbox = qobject_cast<QComboBox * >(sender())))
     {
         key = cbox->objectName();
-        value = cbox->currentText();
+        value = KSUtils::comboSettingName(cbox);
     }
     else if ( (cradio = qobject_cast<QRadioButton * >(sender())))
     {
@@ -446,7 +446,7 @@ void Align::loadGlobalSettings()
         value = Options::self()->property(key.toLatin1());
         if (value.isValid() && oneWidget->count() > 0)
         {
-            oneWidget->setCurrentText(value.toString());
+            KSUtils::setComboSetting(oneWidget, value.toString());
             settings[key] = value;
         }
     }
@@ -557,7 +557,7 @@ QVariantMap Align::getAllSettings() const
 
     // All Combo Boxes
     for (auto &oneWidget : findChildren<QComboBox * >())
-        settings.insert(oneWidget->objectName(), oneWidget->currentText());
+        settings.insert(oneWidget->objectName(), KSUtils::comboSettingName(oneWidget));
 
     // All Double Spin Boxes
     for (auto &oneWidget : findChildren<QDoubleSpinBox * >())
@@ -650,11 +650,12 @@ void Align::setAllSettings(const QVariantMap &settings)
     }
     KSUtils::setGlobalSettings(optionValues);
 
-    // m_Settings and m_GlobalSettings keep the original string values
+    // m_Settings and m_GlobalSettings keep the original string values, untranslated
     for (auto &key : settings.keys())
     {
-        m_Settings[key] = settings[key];
-        m_GlobalSettings[key] = settings[key];
+        const auto value = KSUtils::comboSettingValue(key, settings[key]);
+        m_Settings[key] = value;
+        m_GlobalSettings[key] = value;
     }
 
     Q_EMIT settingsUpdated(getAllSettings());
@@ -705,7 +706,7 @@ bool Align::syncControl(const QVariantMap &settings, const QString &key, QWidget
     else if ((pComboBox = qobject_cast<QComboBox *>(widget)))
     {
         const QString value = settings[key].toString();
-        pComboBox->setCurrentText(value);
+        KSUtils::setComboSetting(pComboBox, value);
         return true;
     }
     else if ((pRadioButton = qobject_cast<QRadioButton *>(widget)))

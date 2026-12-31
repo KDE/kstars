@@ -13,6 +13,7 @@ library link is required.
 3. [`testhelpers.h` — Environment isolation](#3-testhelpershy)
 4. [Ekos integration helpers (in `kstars_ui/`)](#4-ekos-integration-helpers)
 5. [Migration guide](#5-migration-guide)
+6. [`testtranslation.h` — Translated KStars](#6-testtranslationh)
 
 ---
 
@@ -337,3 +338,22 @@ the local definitions with `#include "kstars_test_macros.h"`.
 `test_ekos_helper.h` still defines all these macros locally for backward
 compatibility.  A future refactoring should update it to include
 `kstars_test_macros.h` and remove the duplicate definitions.
+
+---
+
+## 6. `testtranslation.h`
+
+Runs a test with a translated KStars, to find code that compares or saves translated text. It writes a small
+catalog in which every given text is "translated" to French as `fr:<text>`, so it needs neither `po/` nor an
+installed KStars. Install it before creating any widgets:
+
+```cpp
+#include "testtranslation.h"
+
+const auto combos = TestTranslation::comboEntries(uiFile);   // combo box entries of a .ui file, by object name
+if (!TestTranslation::install(m_TemporaryDir.path(), {"West", "East"}))
+    QSKIP("This system cannot show translations");           // only the C locale is available
+QCOMPARE(i18n("West"), TestTranslation::translated("West"));
+```
+
+Examples: `auxiliary/testcombosettings.cpp`, `kstars_ui/test_ekos_combo_settings.cpp`.

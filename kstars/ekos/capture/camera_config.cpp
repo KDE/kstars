@@ -16,6 +16,7 @@
 #include <auxiliary/ksnotification.h>
 #include "ekos/auxiliary/rotatorutils.h"
 #include "exposurecalculator/exposurecalculatordialog.h"
+#include "ksutils.h"
 #include "scriptsmanager.h"
 #include "oal/observeradd.h"
 #include "placeholderpath.h"
@@ -89,7 +90,7 @@ void Camera::loadGlobalSettings()
         value = Options::self()->property(key.toLatin1());
         if (value.isValid() && oneWidget->count() > 0)
         {
-            oneWidget->setCurrentText(value.toString());
+            KSUtils::setComboSetting(oneWidget, value.toString());
             settings[key] = value;
         }
         else
@@ -262,7 +263,7 @@ void Camera::syncSettings()
     else if ( (cbox = qobject_cast<QComboBox * >(sender())))
     {
         key = cbox->objectName();
-        value = cbox->currentText();
+        value = KSUtils::comboSettingName(cbox);
     }
     else if ( (le = qobject_cast<QLineEdit * >(sender())))
     {
@@ -372,7 +373,7 @@ QVariantMap Camera::getAllSettings() const
 
     // All Combo Boxes
     for (auto &oneWidget : findChildren<QComboBox * >())
-        settings.insert(oneWidget->objectName(), oneWidget->currentText());
+        settings.insert(oneWidget->objectName(), KSUtils::comboSettingName(oneWidget));
 
     // All Double Spin Boxes
     for (auto &oneWidget : findChildren<QDoubleSpinBox * >())
@@ -466,7 +467,7 @@ void Camera::setAllSettings(const QVariantMap &settings, const QVariantMap * sta
     // Sync to options
     for (auto &key : settings.keys())
     {
-        auto value = settings[key];
+        const auto value = KSUtils::comboSettingValue(key, settings[key]);
         // Save immediately
         Options::self()->setProperty(key.toLatin1(), value);
 
@@ -571,7 +572,7 @@ bool Camera::syncControl(const QVariantMap &settings, const QString &key, QWidge
     else if ((pComboBox = qobject_cast<QComboBox *>(widget)))
     {
         const QString value = settings[key].toString();
-        pComboBox->setCurrentText(value);
+        KSUtils::setComboSetting(pComboBox, value);
         return true;
     }
     else if ((pSplitter = qobject_cast<QSplitter *>(widget)))

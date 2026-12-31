@@ -37,7 +37,7 @@ void Scheduler::loadGlobalSettings()
         value = Options::self()->property(key.toLatin1());
         if (value.isValid() && oneWidget->count() > 0)
         {
-            oneWidget->setCurrentText(value.toString());
+            KSUtils::setComboSetting(oneWidget, value.toString());
             settings[key] = value;
         }
         else
@@ -190,7 +190,7 @@ void Scheduler::syncSettings()
     else if ( (cbox = qobject_cast<QComboBox * >(sender())))
     {
         key = cbox->objectName();
-        value = cbox->currentText();
+        value = KSUtils::comboSettingName(cbox);
     }
     else if ( (lineedit = qobject_cast<QLineEdit * >(sender())))
     {
@@ -245,7 +245,7 @@ QVariantMap Scheduler::getAllSettings() const
 
     // All Combo Boxes
     for (auto &oneWidget : findChildren<QComboBox * >())
-        settings.insert(oneWidget->objectName(), oneWidget->currentText());
+        settings.insert(oneWidget->objectName(), KSUtils::comboSettingName(oneWidget));
 
     // All Double Spin Boxes
     for (auto &oneWidget : findChildren<QDoubleSpinBox * >())
@@ -449,7 +449,7 @@ bool Scheduler::syncControl(const QVariantMap &settings, const QString &key, QWi
     else if ((pComboBox = qobject_cast<QComboBox *>(widget)))
     {
         const QString value = settings[key].toString();
-        pComboBox->setCurrentText(value);
+        KSUtils::setComboSetting(pComboBox, value);
         return true;
     }
     else if ((pLineEdit = qobject_cast<QLineEdit *>(widget)))

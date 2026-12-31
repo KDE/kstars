@@ -100,3 +100,8 @@ target_include_directories( testcdsmirrors PRIVATE ${kstars_SOURCE_DIR}/kstars )
 TARGET_LINK_LIBRARIES( testcdsmirrors ${TEST_LIBRARIES} )
 ADD_TEST( NAME TestCDSMirrors COMMAND testcdsmirrors )
 SET_TESTS_PROPERTIES( TestCDSMirrors PROPERTIES LABELS "stable" )
+
+ADD_EXECUTABLE( testcombosettings testcombosettings.cpp )
+TARGET_LINK_LIBRARIES( testcombosettings ${TEST_LIBRARIES} )
+ADD_TEST( NAME TestComboSettings COMMAND testcombosettings )
+SET_TESTS_PROPERTIES( TestComboSettings PROPERTIES LABELS "stable" )

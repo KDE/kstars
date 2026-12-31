@@ -7,6 +7,7 @@
 #pragma once
 
 #include "focus.h"
+#include "ksutils.h"
 #include "ui_focusadvisor.h"
 #include "ui_focusadvisorhelp.h"
 
@@ -234,7 +235,7 @@ class FocusAdvisor : public QDialog, public Ui::focusAdvisorDialog
             else if constexpr(std::is_same_v<T, bool>)
                 newText = QString("%1").arg(boolText(defaultValue));
             else if constexpr(std::is_same_v<T, QString>)
-                newText = defaultValue;
+                newText = cb ? KSUtils::comboSettingLabel(cb->objectName(), defaultValue) : defaultValue;
             else
             {
                 qCDebug(KSTARS_EKOS_FOCUS) << "Bad template parameter" << defaultValue << "passed to" << __FUNCTION__;

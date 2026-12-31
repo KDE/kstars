@@ -428,15 +428,59 @@ void setGlobalSettings(const QVariantMap &settings);
  *
  *        The kcfg entry matching the combo's objectName decides the value: integer-backed
  *        entries (Int/UInt/enum/Bool) store the combo index, while every other entry
- *        (String/Double/...) stores the displayed text. This is required because entries
+ *        (String/Double/...) stores the text, see comboSettingName(). This is required because entries
  *        such as timeSource/locationSource/focusBinning/guideBinning are Strings whose
- *        persisted value is the displayed text, so writing currentIndex() would corrupt
+ *        persisted value is the text, so writing currentIndex() would corrupt
  *        the option to a bare digit.
  *
  * @param combo the combo box to read (may be nullptr).
  * @return the value to store, or an invalid QVariant when the combo is null/unpopulated.
  */
 QVariant comboValueForGlobalSettings(const QComboBox *combo);
+
+/**
+ * @brief comboSettingName Get the untranslated (English) name of an entry of an Ekos settings combo box.
+ *
+ *        The Ekos modules save and exchange (e.g. with EkosLive) the combo box settings by their text. For the
+ *        combo boxes with a fixed list of translated entries, this must be the untranslated text, as with
+ *        Ekos::getGuideStatusString(status, false), or it only works while KStars runs in English.
+ *
+ * @param combo object name of the combo box
+ * @param text translated or untranslated text of one of its entries
+ * @return the untranslated text. The text is returned as is for all other combo boxes and for unknown entries.
+ */
+QString comboSettingName(const QString &combo, const QString &text);
+
+/**
+ * @brief comboSettingName Get the untranslated (English) name of the current entry of an Ekos settings combo box.
+ * @param combo the combo box to read
+ */
+QString comboSettingName(const QComboBox *combo);
+
+/**
+ * @brief comboSettingLabel Get the text an entry of an Ekos settings combo box is shown with, the opposite of
+ *        comboSettingName().
+ * @param combo object name of the combo box
+ * @param text translated or untranslated text of one of its entries
+ * @return the translated text. The text is returned as is for all other combo boxes and for unknown entries.
+ */
+QString comboSettingLabel(const QString &combo, const QString &text);
+
+/**
+ * @brief comboSettingValue Get the value to save for a setting: comboSettingName() for the text of a combo box with
+ *        translated entries, and the unchanged value for all other settings.
+ * @param name name of the setting, i.e. the object name of its widget
+ * @param value value of the setting
+ */
+QVariant comboSettingValue(const QString &name, const QVariant &value);
+
+/**
+ * @brief setComboSetting Select the entry of an Ekos settings combo box by its translated or untranslated text.
+ *        As with QComboBox::setCurrentText(), nothing changes if there is no such entry.
+ * @param combo the combo box to change
+ * @param text translated or untranslated text of the entry
+ */
+void setComboSetting(QComboBox *combo, const QString &text);
 
 /**
  * @brief sanitize Remove all illegal characters and spaces that can be problematic in file paths across all OSes.

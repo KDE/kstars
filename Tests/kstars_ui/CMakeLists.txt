@@ -345,6 +345,13 @@ TARGET_LINK_LIBRARIES(test_ekos_darklibrary_settings ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosDarkLibrarySettings COMMAND test_ekos_darklibrary_settings)
 SET_TESTS_PROPERTIES( TestEkosDarkLibrarySettings PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# The combo box settings of the Ekos modules, as EkosLive clients set them, in a translated KStars.
+# Creates its own KStars instance; no INDI server is used.
+ADD_EXECUTABLE(test_ekos_combo_settings ${KSTARS_UI_TESTS_SRC} test_ekos_combo_settings.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_combo_settings ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestEkosComboSettings COMMAND test_ekos_combo_settings)
+SET_TESTS_PROPERTIES( TestEkosComboSettings PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # The sky objects the FITS Viewer finds in mono and color plate-solved images
 ADD_EXECUTABLE(test_fits_sky_objects ${KSTARS_UI_EKOS_SRC} test_fits_sky_objects.cpp)
 TARGET_LINK_LIBRARIES(test_fits_sky_objects ${KSTARS_UI_EKOS_LIBS})

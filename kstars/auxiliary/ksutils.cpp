@@ -40,6 +40,7 @@
 #include <QProcess>
 #endif
 
+#include <KLazyLocalizedString>
 #include <QComboBox>
 #include <QMetaProperty>
 #include <QMetaType>
@@ -2242,8 +2243,112 @@ QVariant comboValueForGlobalSettings(const QComboBox *combo)
         }
     }
 
-    // String/Double (and any other non-integer type) persist the displayed text.
-    return combo->currentText();
+    // String/Double (and any other non-integer type) persist the (untranslated) text.
+    return comboSettingName(combo);
+}
+
+/**
+ * The entries of the Ekos settings combo boxes that have a fixed list of translated entries, by the object name of the
+ * combo box. The texts must be the same as in the .ui files, which TestComboSettings checks.
+ */
+static const QList<KLazyLocalizedString> &comboSettingEntries(const QString &combo)
+{
+    static const QList<KLazyLocalizedString> guidePulseAlgorithms =
+    {
+        kli18n("Standard"), kli18n("Hysteresis"), kli18n("Linear"), kli18n("GPG"), kli18n("AI Guider")
+    };
+    static const QHash<QString, QList<KLazyLocalizedString>> entries =
+    {
+        // Align
+        {"pAHDirection", {kli18n("West"), kli18n("East")}},
+        {"pAHRefreshAlgorithm", {kli18n("Plate Solve"), kli18n("Move Star"), kli18n("Move Star & Calc Error")}},
+        {
+            "kcfg_SolveSextractorType",
+            {kli18n("Internal SEP"), kli18n("External SExtractor"), kli18n("BuiltIn method for solver")}
+        },
+        {
+            "kcfg_SolverType",
+            {
+                kli18n("Internal Solver"), kli18n("Local Astrometry"), kli18n("Local ASTAP"), kli18n("Local Watney"),
+                kli18n("Online Astrometry")
+            }
+        },
+        // Capture
+        {"hFRCheckAlgorithm", {kli18n("Last Autofocus"), kli18n("Fixed"), kli18n("Median Measure")}},
+        // Focus
+        {"focusUnits", {kli18n("Pixels"), kli18n("Arc Seconds")}},
+        {
+            "focusDetection",
+            {kli18n("Gradient"), kli18n("Centroid"), kli18n("Threshold"), kli18n("SEP"), kli18n("Bahtinov")}
+        },
+        {"focusAlgorithm", {kli18n("Iterative"), kli18n("Polynomial"), kli18n("Linear"), kli18n("Linear 1 Pass")}},
+        {"focusCurveFit", {kli18n("Quadratic"), kli18n("Hyperbola"), kli18n("Parabola"), kli18n("Gaussian")}},
+        {
+            "focusStarMeasure",
+            {
+                kli18n("HFR"), kli18n("HFR Adj"), kli18n("FWHM"), kli18n("# Stars"), kli18n("Fourier"), kli18n("StdDev"),
+                kli18n("Sobel"), kli18n("Laplassian"), kli18n("Canny")
+            }
+        },
+        {"focusStarPSF", {kli18n("Gaussian")}},
+        {"focusWalk", {kli18n("Classic"), kli18n("Fixed Steps"), kli18n("CFZ Shuffle")}},
+        {"focusCFZAlgorithm", {kli18n("Classic"), kli18n("Wavefront"), kli18n("Gold")}},
+        // Guide
+        {"guideStreamMode", {kli18n("Stream OFF"), kli18n("Stream 16-bit"), kli18n("Stream 8-bit")}},
+        {"kcfg_RAGuidePulseAlgorithm", guidePulseAlgorithms},
+        {"kcfg_DECGuidePulseAlgorithm", guidePulseAlgorithms},
+        {
+            "kcfg_GuideAlgorithm",
+            {
+                kli18n("Smart"), kli18n("SEP"), kli18n("Fast"), kli18n("Auto Threshold"), kli18n("No Threshold"),
+                kli18n("SEP Multi Star (recommended)")
+            }
+        },
+        // Scheduler: the first profile, all others have the name the user gave them
+        {"schedulerProfileCombo", {kli18n("Default")}},
+    };
+    static const QList<KLazyLocalizedString> none;
+
+    const auto it = entries.constFind(combo);
+    return it != entries.constEnd() ? it.value() : none;
+}
+
+QString comboSettingName(const QString &combo, const QString &text)
+{
+    const auto &entries = comboSettingEntries(combo);
+    // The untranslated text goes first: it is what we save and what clients send.
+    for (const auto &entry : entries)
+        if (text == QString::fromUtf8(entry.untranslatedText()))
+            return text;
+    for (const auto &entry : entries)
+        if (text == entry.toString())
+            return QString::fromUtf8(entry.untranslatedText());
+    return text;
+}
+
+QString comboSettingName(const QComboBox *combo)
+{
+    return comboSettingName(combo->objectName(), combo->currentText());
+}
+
+QString comboSettingLabel(const QString &combo, const QString &text)
+{
+    for (const auto &entry : comboSettingEntries(combo))
+        if (text == QString::fromUtf8(entry.untranslatedText()))
+            return entry.toString();
+    return text;
+}
+
+QVariant comboSettingValue(const QString &name, const QVariant &value)
+{
+    if (comboSettingEntries(name).isEmpty())
+        return value;
+    return comboSettingName(name, value.toString());
+}
+
+void setComboSetting(QComboBox *combo, const QString &text)
+{
+    combo->setCurrentText(comboSettingLabel(combo->objectName(), text));
 }
 
 QString sanitize(const QString &text)

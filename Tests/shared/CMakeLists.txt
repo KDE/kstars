@@ -11,5 +11,6 @@
 #
 # Headers provided:
 #   kstars_test_macros.h  — Generic Qt Test macros (KVERIFY_SUB, KTRY_CLICK, …)
+#   testtranslation.h     — Runs a test with a translated KStars
 #
 # See README.md for full documentation.
