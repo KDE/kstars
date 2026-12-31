@@ -2336,6 +2336,45 @@ void TestEkosCaptureWorkflow::testDarksLibraryCameraLost()
     QVERIFY(capture->mainCamera()->state()->allJobs().isEmpty());
 }
 
+void TestEkosCaptureWorkflow::testDarksLibraryKeepsViewerSettings()
+{
+    const bool useFITSViewer = Options::useFITSViewer();
+    const bool useSummaryPreview = Options::useSummaryPreview();
+    Options::setUseFITSViewer(true);
+    Options::setUseSummaryPreview(false);
+    auto restoreOptions = qScopeGuard([useFITSViewer, useSummaryPreview]()
+    {
+        Options::setUseFITSViewer(useFITSViewer);
+        Options::setUseSummaryPreview(useSummaryPreview);
+    });
+
+    // only capture is needed
+    QVERIFY(prepareTestCase(true));
+    m_CaptureHelper->ensureCCDShutter(true);
+
+    Ekos::Capture *capture = Ekos::Manager::Instance()->captureModule();
+    KTRY_SWITCH_TO_MODULE_WITH_TIMEOUT(capture, 1000);
+
+    QWidget *darkLibraryDialog = nullptr;
+    QVERIFY(openDarkLibrary(3, darkLibraryDialog));
+    KTRY_GADGET(darkLibraryDialog, QPushButton, startB);
+
+    // The user changes both while the Dark Library exists, then closes it without a run
+    Options::setUseFITSViewer(false);
+    Options::setUseSummaryPreview(true);
+    darkLibraryDialog->close();
+    QCOMPARE(Options::useFITSViewer(), false);
+    QCOMPARE(Options::useSummaryPreview(), true);
+
+    QVERIFY(openDarkLibrary(3, darkLibraryDialog));
+    KTRY_CLICK(darkLibraryDialog, startB);
+    QTRY_VERIFY_WITH_TIMEOUT(startB->isEnabled() == false, 5000);
+    QCOMPARE(Options::useSummaryPreview(), false);
+    QTRY_VERIFY_WITH_TIMEOUT(startB->isEnabled(), 60000);
+    QCOMPARE(Options::useFITSViewer(), false);
+    QCOMPARE(Options::useSummaryPreview(), true);
+}
+
 void TestEkosCaptureWorkflow::testDarksLibraryDefectMap()
 {
     // only capture is needed

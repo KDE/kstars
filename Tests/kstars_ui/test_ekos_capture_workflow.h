@@ -516,6 +516,13 @@ class TestEkosCaptureWorkflow : public QObject
         void testDarksLibraryCameraLost();
 
         /**
+         * @brief The Dark Library turns the FITS Viewer and the summary preview off for a run. Afterwards both must
+         *        be as they were before the run, also if they were changed after the Dark Library was created, and
+         *        closing the Dark Library without a run must not change them.
+         */
+        void testDarksLibraryKeepsViewerSettings();
+
+        /**
          * @brief A defect map generated in the Dark Library from a master dark of a sensor with hot and cold
          *        pixels (simulated by the CCD simulator) must remove all of them.
          */

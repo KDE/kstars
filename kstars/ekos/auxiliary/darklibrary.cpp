@@ -234,8 +234,6 @@ DarkLibrary::DarkLibrary(QWidget *parent) : QDialog(parent)
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Settings & Initialization
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    m_RememberFITSViewer = Options::useFITSViewer();
-    m_RememberSummaryView = Options::useSummaryPreview();
     initView();
 
     // Empty until there is a camera, see reloadDarksFromDatabase()
@@ -774,10 +772,10 @@ void DarkLibrary::Release()
 void DarkLibrary::closeEvent(QCloseEvent *ev)
 {
     Q_UNUSED(ev)
-    Options::setUseFITSViewer(m_RememberFITSViewer);
-    Options::setUseSummaryPreview(m_RememberSummaryView);
     if (m_JobsGenerated)
     {
+        Options::setUseFITSViewer(m_RememberFITSViewer);
+        Options::setUseSummaryPreview(m_RememberSummaryView);
         QSharedPointer<Camera> cam = m_CaptureModule->findCamera(opticalTrain());
         m_JobsGenerated = false;
         cam->clearSequenceQueue();
@@ -793,10 +791,10 @@ void DarkLibrary::setCompleted()
     startB->setEnabled(true);
     stopB->setEnabled(false);
 
-    Options::setUseFITSViewer(m_RememberFITSViewer);
-    Options::setUseSummaryPreview(m_RememberSummaryView);
     if (m_JobsGenerated)
     {
+        Options::setUseFITSViewer(m_RememberFITSViewer);
+        Options::setUseSummaryPreview(m_RememberSummaryView);
         QSharedPointer<Camera> cam = m_CaptureModule->findCamera(opticalTrain());
         m_JobsGenerated = false;
         cam->clearSequenceQueue();
@@ -1385,6 +1383,9 @@ void DarkLibrary::generateDarkJobs()
     {
         m_JobsGenerated = true;
         m_CaptureModuleSettings = cam->getAllSettings();
+        // execute() turns both off for the run
+        m_RememberFITSViewer = Options::useFITSViewer();
+        m_RememberSummaryView = Options::useSummaryPreview();
     }
 
     QList<double> temperatures;
