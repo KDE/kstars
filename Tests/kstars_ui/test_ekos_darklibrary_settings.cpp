@@ -44,6 +44,8 @@ class TestEkosDarkLibrarySettings : public QObject
 
         void testSavedSettingsAfterCameraCheck_data();
         void testSavedSettingsAfterCameraCheck();
+        void testSavedISOAfterCameraCheck_data();
+        void testSavedISOAfterCameraCheck();
         void testNoTemperatureWithoutCooler();
         void testNoTargetTemperature_data();
         void testNoTargetTemperature();
@@ -177,6 +179,50 @@ void TestEkosDarkLibrarySettings::testSavedSettingsAfterCameraCheck()
     QCOMPARE(spinBox(library, key)->value(), saved);
 
     QVERIFY(library.setCamera(nullptr) == false);
+}
+
+void TestEkosDarkLibrarySettings::testSavedISOAfterCameraCheck_data()
+{
+    QTest::addColumn<QString>("saved");
+    QTest::addColumn<QString>("expected");
+
+    QTest::newRow("ISO 800") << "800" << "800";
+    // the camera's own ISO stays selected
+    QTest::newRow("ISO the camera does not have") << "1600" << "100";
+}
+
+// The same for the ISO of a DSLR: checking the camera fills the list again and selects the camera's current ISO.
+void TestEkosDarkLibrarySettings::testSavedISOAfterCameraCheck()
+{
+    QFETCH(QString, saved);
+    QFETCH(QString, expected);
+
+    Ekos::DarkLibrary library(nullptr);
+    auto device = createCamera("DSLR", false);
+    const QStringList isoValues = {"100", "200", "400", "800"};
+    INDI::PropertySwitch iso(isoValues.size());
+    for (int i = 0; i < isoValues.size(); i++)
+        iso[i].fill(QString("ISO%1").arg(i).toLatin1().constData(), isoValues[i].toLatin1().constData(),
+                    i == 0 ? ISS_ON : ISS_OFF);
+    iso.fill("DSLR", "CCD_ISO", "ISO", "Image Settings", IP_RW, ISR_1OFMANY, 60, IPS_IDLE);
+    m_BaseDevices.last()->registerProperty(iso);
+
+    ISD::Camera camera(device.get());
+    for (const auto &name :
+            {"CCD_EXPOSURE", "CCD_ISO"
+            })
+        if (auto property = m_BaseDevices.last()->getProperty(name))
+            camera.registerProperty(property);
+
+    QVERIFY(library.setCamera(&camera));
+    QCOMPARE(library.captureISOS->count(), isoValues.size());
+    QCOMPARE(library.captureISOS->currentText(), QString("100"));
+    library.setAllSettings({{"captureISOS", saved}});
+    QCOMPARE(library.captureISOS->currentText(), expected);
+
+    // as Capture does when it sets up the camera
+    library.checkCamera();
+    QCOMPARE(library.captureISOS->currentText(), expected);
 }
 
 // A camera that cannot regulate its temperature gets no target temperature, whatever was saved

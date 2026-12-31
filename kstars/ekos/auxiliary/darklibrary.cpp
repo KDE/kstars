@@ -1324,6 +1324,9 @@ void DarkLibrary::checkCamera()
         if (m_Settings.contains(spinBox->objectName()))
             syncControl(m_Settings, spinBox->objectName(), spinBox);
     }
+    // An ISO that the camera does not offer leaves the camera's own selected.
+    if (captureISOS->isEnabled() && m_Settings.contains(captureISOS->objectName()))
+        syncControl(m_Settings, captureISOS->objectName(), captureISOS);
 
     countDarkTotalTime();
 
