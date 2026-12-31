@@ -331,6 +331,13 @@ TARGET_LINK_LIBRARIES(test_ekos_align_timers ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosAlignTimers COMMAND test_ekos_align_timers)
 SET_TESTS_PROPERTIES( TestEkosAlignTimers PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
+# The options sent to the INDI Astrometry driver.
+# Creates its own KStars instance; no INDI server is used.
+ADD_EXECUTABLE(test_ekos_align_remote ${KSTARS_UI_TESTS_SRC} test_ekos_align_remote.cpp)
+TARGET_LINK_LIBRARIES(test_ekos_align_remote ${KSTARS_UI_EKOS_LIBS})
+ADD_TEST(NAME TestEkosAlignRemote COMMAND test_ekos_align_remote)
+SET_TESTS_PROPERTIES( TestEkosAlignRemote PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
+
 # The gain and temperatures the Dark Library takes its frames with, after Capture has checked the camera again.
 # Creates its own KStars instance and uses a camera that no INDI server sends.
 ADD_EXECUTABLE(test_ekos_darklibrary_settings ${KSTARS_UI_TESTS_SRC} test_ekos_darklibrary_settings.cpp)

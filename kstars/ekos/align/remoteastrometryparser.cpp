@@ -128,13 +128,14 @@ bool RemoteAstrometryParser::sendArgs(const QStringList &args)
 
     QStringList solverArgs = args;
     // Add parity option if none is give and we already know parity before
-    // and is NOT a blind solve
-    if (Options::astrometryDetectParity() && args.contains("parity") == false &&
+    // and is NOT a blind solve. The custom options are a single argument, so search the text of all of them.
+    if (Options::astrometryDetectParity() && parity != FITSImage::BOTH && !solverArgs.join(" ").contains("--parity") &&
             (args.contains("-3") || args.contains("-L")))
-        solverArgs << "--parity" << QString::number(parity);
+        solverArgs << "--parity" << FITSImage::getShortParityText(parity);
 
     //for (int i = 0; i < solverSettings->ntp; i++)
-    for (auto it : solverSettings)
+    // By reference: setText() on a copy of the element does not change the property that is sent
+    for (auto &it : solverSettings)
     {
         // 2016-10-20: Disable setting this automatically since remote device might have different
         // settings
