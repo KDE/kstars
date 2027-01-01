@@ -303,13 +303,13 @@ void TestEkosMount::testMountCtrlCoordConversion()
 
         // backward chain RA/Dec -> HA/Dec -> Az/Alt -> RA/Dec
 
-        // RA/Dec -> HA/Dec
+        // RA/Dec -> HA/Dec, which keeps the declination
         RAText = raText->property("text");
-        DEText = deText->property("text");
         clickControl(coordHaDe);
         QTest::qWait(20);
         QTRY_VERIFY_WITH_TIMEOUT(RAText != raText->property("text"), 1000);
-        QTRY_VERIFY_WITH_TIMEOUT(DEText != deText->property("text"), 1000);
+        QTRY_VERIFY_WITH_TIMEOUT(std::abs(Dec.Degrees() -  dms::fromString(deText->property("text").toString(),
+                                          true).Degrees()) < degreePrecision, 1000);
 
         // HA/Dec -> Az/Alt
         RAText = raText->property("text");

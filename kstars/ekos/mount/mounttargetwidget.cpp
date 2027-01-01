@@ -276,7 +276,7 @@ void MountTargetWidget::updateTargetDisplay(int id, SkyPoint *target)
                 }
 
                 targetRATextObject->setProperty("text", QString("%1%2").arg(sgn).arg(HA.toHMSString()));
-                targetDETextObject->setProperty("text", dms(90 - target->altRefracted().Degrees()).toDMSString());
+                targetDETextObject->setProperty("text", target->dec().toDMSString());
             }
             break;
         case EQ_BUTTON_ID:
