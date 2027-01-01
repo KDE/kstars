@@ -371,14 +371,20 @@ void Camera::initCamera()
     loadGlobalSettings();
     connectSyncSettings();
 
-    connect(m_LimitsUI->hFRThresholdPercentage, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [this]()
+    connect(m_LimitsUI->hFRThresholdPercentage, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [this](double value)
     {
+        // The HFR threshold is computed with the values in the options, and syncSettings() may run after this
+        if (!m_standAlone)
+            Options::setHFRThresholdPercentage(value);
         updateHFRCheckAlgo();
     });
 
     updateHFRCheckAlgo();
-    connect(m_LimitsUI->hFRCheckAlgorithm, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int)
+    connect(m_LimitsUI->hFRCheckAlgorithm, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int index)
     {
+        // As above: syncSettings() always runs after this
+        if (!m_standAlone)
+            Options::setHFRCheckAlgorithm(index);
         updateHFRCheckAlgo();
     });
 

@@ -18,8 +18,11 @@
 #include "testtranslation.h"
 
 #include <QComboBox>
+#include <QDoubleSpinBox>
+#include <QFile>
 #include <QPointer>
 #include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QTest>
 
 /**
@@ -50,6 +53,11 @@ class TestEkosComboSettings : public QObject
 
         void testSelectedByUser();
         void testHFRCheckAlgorithmOption();
+        void testHFRCheckAlgorithmSavedIndex();
+        void testHFRCheckAlgorithmLoaded();
+        void testHFRCheckAlgorithmThreshold();
+        void testHFRThresholdPercentage();
+        void testHFRCheckAlgorithmFromSequence();
 
     private:
         void addRows(const QString &uiFile, const QStringList &combos);
@@ -235,22 +243,151 @@ void TestEkosComboSettings::testSelectedByUser()
     }
 }
 
-// The refocus limits read the algorithm from the option, which has the index of the entry. Capture does not set it, in
-// any language: Camera::setAllSettings() and Camera::syncSettings() write the text to the option, which is a number.
+// The refocus limits read the algorithm from the option, which holds the index of the entry and not its text
 void TestEkosComboSettings::testHFRCheckAlgorithmOption()
 {
     Ekos::Camera camera(0, false);
-    Options::setHFRCheckAlgorithm(0);
-    camera.setAllSettings({{"hFRCheckAlgorithm", "Fixed"}});
-    QEXPECT_FAIL("", "Capture writes the text of the entry to a number option", Continue);
-    QCOMPARE(Options::hFRCheckAlgorithm(), 1);
-
     auto combo = camera.findChild<QComboBox *>("hFRCheckAlgorithm");
     QVERIFY(combo != nullptr);
-    combo->setCurrentIndex(2);
-    Q_EMIT combo->activated(2);
-    QEXPECT_FAIL("", "Capture writes the text of the entry to a number option", Continue);
+
+    const QStringList names {"Last Autofocus", "Fixed", "Median Measure"};
+    for (int i :
+            {
+                1, 2, 0
+            })
+    {
+        // A client or the optical train
+        camera.setAllSettings({{"hFRCheckAlgorithm", names[i]}});
+        QCOMPARE(combo->currentIndex(), i);
+        QCOMPARE(Options::hFRCheckAlgorithm(), i);
+    }
+    for (int i :
+            {
+                1, 2, 0
+            })
+    {
+        // The user
+        combo->setCurrentIndex(i);
+        Q_EMIT combo->activated(i);
+        QCOMPARE(Options::hFRCheckAlgorithm(), i);
+        QCOMPARE(camera.settings()["hFRCheckAlgorithm"].toString(), names[i]);
+    }
+}
+
+// Previous versions saved the index in the train settings, as a number or as a text
+void TestEkosComboSettings::testHFRCheckAlgorithmSavedIndex()
+{
+    Ekos::Camera camera(0, false);
+    auto combo = camera.findChild<QComboBox *>("hFRCheckAlgorithm");
+    QVERIFY(combo != nullptr);
+
+    for (const QVariant &saved :
+            {
+                QVariant(1), QVariant(1.0), QVariant("1")
+            })
+    {
+        camera.setAllSettings({{"hFRCheckAlgorithm", "Median Measure"}});
+        camera.setAllSettings({{"hFRCheckAlgorithm", saved}});
+        QCOMPARE(combo->currentIndex(), 1);
+        QCOMPARE(Options::hFRCheckAlgorithm(), 1);
+        QCOMPARE(camera.settings()["hFRCheckAlgorithm"].toString(), QString("Fixed"));
+    }
+
+    // Unknown entries change nothing
+    for (const QVariant &saved :
+            {
+                QVariant(3), QVariant(-1), QVariant("Unknown")
+            })
+    {
+        camera.setAllSettings({{"hFRCheckAlgorithm", saved}});
+        QCOMPARE(combo->currentIndex(), 1);
+        QCOMPARE(Options::hFRCheckAlgorithm(), 1);
+    }
+}
+
+// Without train settings, Capture starts with the options
+void TestEkosComboSettings::testHFRCheckAlgorithmLoaded()
+{
+    Options::setHFRCheckAlgorithm(2);
+    Ekos::Camera camera(0, false);
+    auto combo = camera.findChild<QComboBox *>("hFRCheckAlgorithm");
+    QVERIFY(combo != nullptr);
+    QCOMPARE(combo->currentIndex(), 2);
     QCOMPARE(Options::hFRCheckAlgorithm(), 2);
+    QCOMPARE(camera.settings()["hFRCheckAlgorithm"].toString(), QString("Median Measure"));
+}
+
+// The threshold must follow the algorithm that was just selected, not the previous one
+void TestEkosComboSettings::testHFRCheckAlgorithmThreshold()
+{
+    Ekos::Camera camera(0, false);
+    auto combo = camera.findChild<QComboBox *>("hFRCheckAlgorithm");
+    auto deviation = camera.findChild<QDoubleSpinBox *>("hFRDeviation");
+    QVERIFY(combo != nullptr);
+    QVERIFY(deviation != nullptr);
+
+    camera.setAllSettings({{"hFRCheckAlgorithm", "Fixed"}, {"hFRThresholdPercentage", 10.0}, {"hFRDeviation", 5.0}});
+    camera.state()->getRefocusState()->setHFRMap({{camera.state()->getFocusFilterName(), {1.0, 2.0, 4.0}}});
+
+    const auto select = [combo](int index)
+    {
+        combo->setCurrentIndex(index);
+        Q_EMIT combo->activated(index);
+    };
+    select(2);
+    QCOMPARE(deviation->value(), 2.2);
+    QCOMPARE(Options::hFRDeviation(), 2.2);
+    select(0);
+    QCOMPARE(deviation->value(), 4.4);
+    QCOMPARE(Options::hFRDeviation(), 4.4);
+    // The fixed algorithm keeps the threshold
+    select(1);
+    QCOMPARE(deviation->value(), 4.4);
+    deviation->setValue(3.0);
+    camera.state()->updateHFRThreshold();
+    QCOMPARE(Options::hFRDeviation(), 3.0);
+}
+
+// The threshold must follow the new percentage, not the previous one, also after settings were applied
+void TestEkosComboSettings::testHFRThresholdPercentage()
+{
+    Ekos::Camera camera(0, false);
+    auto percentage = camera.findChild<QDoubleSpinBox *>("hFRThresholdPercentage");
+    auto deviation = camera.findChild<QDoubleSpinBox *>("hFRDeviation");
+    QVERIFY(percentage != nullptr);
+    QVERIFY(deviation != nullptr);
+
+    camera.setAllSettings({{"hFRCheckAlgorithm", "Last Autofocus"}, {"hFRThresholdPercentage", 10.0}});
+    camera.state()->getRefocusState()->setHFRMap({{camera.state()->getFocusFilterName(), {4.0}}});
+    percentage->setValue(50);
+    QCOMPARE(deviation->value(), 6.0);
+    QCOMPARE(Options::hFRDeviation(), 6.0);
+    QCOMPARE(Options::hFRThresholdPercentage(), 50.0);
+    percentage->setValue(25);
+    QCOMPARE(deviation->value(), 5.0);
+    QCOMPARE(Options::hFRDeviation(), 5.0);
+}
+
+// A sequence file brings its own algorithm, which is then also the one of the train
+void TestEkosComboSettings::testHFRCheckAlgorithmFromSequence()
+{
+    QFile source(QString("%1/Tests/ekos/capture/decimal_values.esq").arg(KSTARS_TEST_SOURCEDIR));
+    QVERIFY(source.open(QIODevice::ReadOnly));
+    auto sequence = source.readAll();
+    sequence.replace("</CCD>", "</CCD><HFRCheck enabled='true'><HFRDeviation>2.5</HFRDeviation>"
+                     "<HFRCheckAlgorithm>1</HFRCheckAlgorithm></HFRCheck>");
+    QTemporaryFile file;
+    QVERIFY(file.open());
+    file.write(sequence);
+    file.close();
+
+    Ekos::Camera camera(0, false);
+    camera.setAllSettings({{"hFRCheckAlgorithm", "Last Autofocus"}});
+    QVERIFY(camera.loadSequenceQueue(file.fileName()));
+    QCOMPARE(camera.findChild<QComboBox *>("hFRCheckAlgorithm")->currentIndex(), 1);
+    QCOMPARE(Options::hFRCheckAlgorithm(), 1);
+    QCOMPARE(Options::hFRDeviation(), 2.5);
+    QCOMPARE(camera.settings()["hFRCheckAlgorithm"].toString(), QString("Fixed"));
 }
 
 QTEST_MAIN(TestEkosComboSettings)

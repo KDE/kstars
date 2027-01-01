@@ -68,6 +68,23 @@ QVariantMap copyStandAloneSettings(const QVariantMap &settings)
     }
     return foundSettings;
 }
+
+// Whether the option with the name of the combo box holds the index of the entry instead of its text
+bool isIndexOption(const QComboBox *combo)
+{
+    return KSUtils::comboValueForGlobalSettings(combo).userType() == QMetaType::Int;
+}
+
+// Get the value to save for a combo box setting. Options that hold an index give the index of the entry, which previous
+// versions also saved in the train settings. All others give its text.
+QVariant comboValue(const QComboBox *combo, const QVariant &value)
+{
+    bool ok = false;
+    const int index = value.toInt(&ok);
+    if (ok && index >= 0 && index < combo->count() && isIndexOption(combo))
+        return KSUtils::comboSettingName(combo->objectName(), combo->itemText(index));
+    return KSUtils::comboSettingValue(combo->objectName(), value);
+}
 }  // namespace
 
 
@@ -90,6 +107,7 @@ void Camera::loadGlobalSettings()
         value = Options::self()->property(key.toLatin1());
         if (value.isValid() && oneWidget->count() > 0)
         {
+            value = comboValue(oneWidget, value);
             KSUtils::setComboSetting(oneWidget, value.toString());
             settings[key] = value;
         }
@@ -196,7 +214,13 @@ void Camera::syncLimitSettings()
     m_LimitsUI->hFRThresholdPercentage->setValue(Options::hFRThresholdPercentage());
     m_LimitsUI->hFRDeviation->setValue(Options::hFRDeviation());
     m_LimitsUI->inSequenceCheckFrames->setValue(Options::inSequenceCheckFrames());
-    m_LimitsUI->hFRCheckAlgorithm->setCurrentIndex(Options::hFRCheckAlgorithm());
+    if (m_LimitsUI->hFRCheckAlgorithm->currentIndex() != Options::hFRCheckAlgorithm())
+    {
+        m_LimitsUI->hFRCheckAlgorithm->setCurrentIndex(Options::hFRCheckAlgorithm());
+        // Unlike the other limits, combo boxes only call syncSettings() when the user changes them
+        if (!m_standAlone)
+            storeTrainKeyString("hFRCheckAlgorithm", KSUtils::comboSettingName(m_LimitsUI->hFRCheckAlgorithm));
+    }
     m_LimitsUI->enforceAutofocusOnTemperature->setChecked(Options::enforceAutofocusOnTemperature());
     m_LimitsUI->maxFocusTemperatureDelta->setValue(Options::maxFocusTemperatureDelta());
     m_LimitsUI->enforceRefocusEveryN->setChecked(Options::enforceRefocusEveryN());
@@ -277,7 +301,10 @@ void Camera::syncSettings()
         settings()[key] = value;
         m_GlobalSettings[key] = value;
         // Save immediately
-        Options::self()->setProperty(key.toLatin1(), value);
+        if (cbox && isIndexOption(cbox))
+            Options::self()->setProperty(key.toLatin1(), cbox->currentIndex());
+        else
+            Options::self()->setProperty(key.toLatin1(), value);
         m_DebounceTimer.start();
     }
 }
@@ -467,9 +494,13 @@ void Camera::setAllSettings(const QVariantMap &settings, const QVariantMap * sta
     // Sync to options
     for (auto &key : settings.keys())
     {
-        const auto value = KSUtils::comboSettingValue(key, settings[key]);
+        const auto combo = findChild<QComboBox*>(key);
+        const auto value = combo ? comboValue(combo, settings[key]) : settings[key];
         // Save immediately
-        Options::self()->setProperty(key.toLatin1(), value);
+        if (combo && isIndexOption(combo))
+            Options::self()->setProperty(key.toLatin1(), combo->currentIndex());
+        else
+            Options::self()->setProperty(key.toLatin1(), value);
 
         m_settings[key] = value;
         m_GlobalSettings[key] = value;
@@ -571,8 +602,7 @@ bool Camera::syncControl(const QVariantMap &settings, const QString &key, QWidge
     // ONLY FOR STRINGS, not INDEX
     else if ((pComboBox = qobject_cast<QComboBox *>(widget)))
     {
-        const QString value = settings[key].toString();
-        KSUtils::setComboSetting(pComboBox, value);
+        KSUtils::setComboSetting(pComboBox, comboValue(pComboBox, settings[key]).toString());
         return true;
     }
     else if ((pSplitter = qobject_cast<QSplitter *>(widget)))
