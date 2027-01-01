@@ -9,6 +9,7 @@
 #include "ui_mountmotionwidget.h"
 #include "indipropertyswitch.h"
 
+#include <QSet>
 #include <QWidget>
 
 namespace Ekos
@@ -36,6 +37,9 @@ class MountMotionWidget  : public QWidget, public Ui::MountMotionWidget
         void updownReversed(bool enable);
         void leftrightReversed(bool enable);
 
+    private:
+        // Keys pressed here and not released yet
+        QSet<int> m_PressedKeys;
 };
 
 } // namespace

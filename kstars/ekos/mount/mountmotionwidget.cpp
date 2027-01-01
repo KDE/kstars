@@ -208,9 +208,13 @@ void MountMotionWidget::keyPressEvent(QKeyEvent *event)
         {
             break;
         }
+        default:
+            event->ignore();
+            return;
     }
 
-    event->ignore();
+    // Do not ignore the event, otherwise the mount control window forwards it to this widget again
+    m_PressedKeys.insert(event->key());
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////
@@ -220,6 +224,13 @@ void MountMotionWidget::keyReleaseEvent(QKeyEvent *event)
 {
     if (event->isAutoRepeat())
         return;
+
+    // The key was pressed somewhere else, e.g. in a text box
+    if (!m_PressedKeys.remove(event->key()))
+    {
+        event->ignore();
+        return;
+    }
 
     switch (event->key())
     {
@@ -253,8 +264,6 @@ void MountMotionWidget::keyReleaseEvent(QKeyEvent *event)
             break;
         }
     }
-
-    event->ignore();
 }
 
 } // namespace

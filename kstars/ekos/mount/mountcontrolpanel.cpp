@@ -12,6 +12,8 @@
 #include "ekos/manager.h"
 #include "dialogs/finddialog.h"
 
+#include <QLineEdit>
+
 #define EQ_BUTTON_ID  0
 #define HOR_BUTTON_ID 1
 #define HA_BUTTON_ID  2
@@ -61,6 +63,13 @@ void MountControlPanel::setJ2000Enabled(bool enabled)
 /////////////////////////////////////////////////////////////////////////////////////////
 void MountControlPanel::keyPressEvent(QKeyEvent *event)
 {
+    // Typing a target must not move the mount
+    if (qobject_cast<QLineEdit *>(focusWidget()))
+    {
+        event->ignore();
+        return;
+    }
+
     // forward to sub widget
     mountMotion->keyPressEvent(event);
 }
