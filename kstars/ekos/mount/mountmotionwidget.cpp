@@ -8,6 +8,7 @@
 #include "mountmotionwidget.h"
 #include "klocalizedstring.h"
 
+#include <QApplication>
 #include <QKeyEvent>
 
 extern const char *libindi_strings_context;
@@ -128,6 +129,20 @@ MountMotionWidget::MountMotionWidget(QWidget *parent)
 
     // Left/Right Reverse
     connect(leftRightCheckObject, &QCheckBox::toggled, this, &MountMotionWidget::leftrightReversed);
+
+    // Without the focus, the release of a key may never arrive here and the mount would keep moving.
+    // Stop it later, because the focus also changes while the window around this widget is being deleted.
+    connect(qApp, &QApplication::focusChanged, this, [this]()
+    {
+        if (!m_PressedKeys.isEmpty())
+            QMetaObject::invokeMethod(this, &MountMotionWidget::releaseAllKeys, Qt::QueuedConnection);
+    });
+}
+
+MountMotionWidget::~MountMotionWidget()
+{
+    // The focus changes once more when the base class is deleted
+    disconnect(qApp, nullptr, this, nullptr);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////
@@ -232,7 +247,31 @@ void MountMotionWidget::keyReleaseEvent(QKeyEvent *event)
         return;
     }
 
-    switch (event->key())
+    releaseKey(event->key());
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////
+///
+/////////////////////////////////////////////////////////////////////////////////////////
+void MountMotionWidget::releaseAllKeys()
+{
+    const auto keys = m_PressedKeys;
+    m_PressedKeys.clear();
+
+    for (const auto key : keys)
+    {
+        // The space bar moves nothing, and acts only when it is released here
+        if (key != Qt::Key_Space)
+            releaseKey(key);
+    }
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////
+///
+/////////////////////////////////////////////////////////////////////////////////////////
+void MountMotionWidget::releaseKey(int key)
+{
+    switch (key)
     {
         case Qt::Key_Up:
         {

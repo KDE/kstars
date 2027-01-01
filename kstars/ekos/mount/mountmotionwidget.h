@@ -22,6 +22,7 @@ class MountMotionWidget  : public QWidget, public Ui::MountMotionWidget
 
     public:
         explicit MountMotionWidget(QWidget *parent = nullptr);
+        ~MountMotionWidget() override;
 
         void syncSpeedInfo(INDI::PropertySwitch svp);
         void updateSpeedInfo(INDI::PropertySwitch svp);
@@ -38,6 +39,11 @@ class MountMotionWidget  : public QWidget, public Ui::MountMotionWidget
         void leftrightReversed(bool enable);
 
     private:
+        // Act on the release of a key
+        void releaseKey(int key);
+        // Stop the motion of all keys that are still pressed
+        void releaseAllKeys();
+
         // Keys pressed here and not released yet
         QSet<int> m_PressedKeys;
 };
