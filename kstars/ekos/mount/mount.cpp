@@ -123,6 +123,16 @@ Mount::Mount()
         setAltitudeLimits(enableAltitudeLimits->isChecked());
     });
 
+    // Slews to targets outside the limits are refused by the mount, so it has to know changed limits.
+    // The boxes are disabled while the limits are off or suspended.
+    auto updateLimits = [this]()
+    {
+        if (minimumAltLimit->isEnabledTo(this))
+            saveLimits();
+    };
+    connect(minimumAltLimit, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, updateLimits);
+    connect(maximumAltLimit, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, updateLimits);
+
     m_AltitudeLimitEnabled = enableAltitudeLimits->isChecked();
     connect(enableHaLimit, &QCheckBox::toggled, this, &Mount::enableHourAngleLimits);
 
@@ -291,10 +301,7 @@ bool Mount::setMount(ISD::Mount *device)
 
         setupParkUI();
 
-        // If mount is unparked AND every day auto-paro check is ON
-        // AND auto park timer is not yet started, we try to initiate it.
-        if (status == ISD::PARK_UNPARKED && parkEveryDay->isChecked() && autoParkTimer.isActive() == false)
-            startTimerB->animateClick();
+        startDailyParkTimer();
     });
 
     // If mount is ready then let's set it up.
@@ -313,6 +320,7 @@ bool Mount::setMount(ISD::Mount *device)
 
         m_ParkStatus = m_Mount->parkStatus();
         Q_EMIT newParkStatus(m_ParkStatus);
+        startDailyParkTimer();
         Q_EMIT ready();
     }
     // Otherwise, let's wait for mount to be ready
@@ -333,6 +341,7 @@ bool Mount::setMount(ISD::Mount *device)
 
             m_ParkStatus = m_Mount->parkStatus();
             Q_EMIT newParkStatus(m_ParkStatus);
+            startDailyParkTimer();
             Q_EMIT ready();
         });
     }
@@ -613,10 +622,14 @@ void Mount::updateTelescopeCoords(const SkyPoint &position, ISD::Mount::PierSide
                                       " haLimitReached " << (haLimitReached ? "true" : "false") <<
                                       " lastHa " << m_LastHourAngle;
 
+        // The limit applies while the mount tracks or slews. It is ready again once the mount has stopped, or is back
+        // within the limit.
+        if (!haLimitReached || !(m_Mount->isTracking() || m_Mount->isInMotion()))
+            m_AbortHADispatch = -1;
         // compare with last ha to avoid multiple calls
-        if (haLimitReached && (rangeHA(haHours - m_LastHourAngle) >= 0 ) &&
-                (m_AbortHADispatch == -1 ||
-                 m_Mount->isInMotion()))
+        else if ((rangeHA(haHours - m_LastHourAngle) >= 0 ) &&
+                 (m_AbortHADispatch == -1 ||
+                  m_Mount->isInMotion()))
         {
             // moved past the limit, so stop
             appendLogText(i18n("Telescope hour angle is more than the maximum hour angle of %1. Aborting motion...",
@@ -654,7 +667,8 @@ void Mount::updateTelescopeCoords(const SkyPoint &position, ISD::Mount::PierSide
         m_ControlPanel->parkButtonObject->setEnabled(!m_Mount->isParked());
         m_ControlPanel->unparkButtonObject->setEnabled(m_Mount->isParked());
 
-        QAction *a = KStars::Instance()->actionCollection()->action("telescope_track");
+        // There is no main window in the unit tests
+        QAction *a = KStars::Instance() ? KStars::Instance()->actionCollection()->action("telescope_track") : nullptr;
         if (a != nullptr)
             a->setChecked(currentStatus == ISD::Mount::MOUNT_TRACKING);
     }
@@ -1304,7 +1318,22 @@ void Mount::stopTimers()
         m_Mount->stopTimers();
 }
 
+void Mount::startDailyParkTimer()
+{
+    // The settings of the optical train, with the parking time, are loaded right after the mount is set
+    QTimer::singleShot(0, this, [this]()
+    {
+        if (m_ParkStatus == ISD::PARK_UNPARKED && parkEveryDay->isChecked() && autoParkTimer.isActive() == false)
+            startParkTimer();
+    });
+}
+
 void Mount::startParkTimer()
+{
+    scheduleParkTimer(false);
+}
+
+void Mount::scheduleParkTimer(bool parkedNow)
 {
     if (m_Mount == nullptr || m_ParkStatus == ISD::PARK_UNKNOWN)
         return;
@@ -1325,7 +1354,9 @@ void Mount::startParkTimer()
     qint64 parkMilliSeconds = parkDateTime.msecsTo(currentDateTime);
     qCDebug(KSTARS_EKOS_MOUNT) << "Until parking time:" << parkMilliSeconds << "ms or" << parkMilliSeconds / (60 * 60 * 1000)
                                << "hours";
-    if (parkMilliSeconds > 0)
+    // The timer may end slightly before the parking time. Without the extra minute, it would then park a second time
+    // right away, and INDI mounts take a second park command as a request to abort parking.
+    if (parkMilliSeconds > 0 || (parkedNow && parkMilliSeconds > -60 * 1000))
     {
         qCDebug(KSTARS_EKOS_MOUNT) << "Added a day to parking time...";
         parkDateTime = parkDateTime.addDays(1);
@@ -1343,7 +1374,7 @@ void Mount::startParkTimer()
 
     parkMilliSeconds = std::abs(parkMilliSeconds);
 
-    if (parkMilliSeconds > 24 * 60 * 60 * 1000)
+    if (!parkedNow && parkMilliSeconds > 24 * 60 * 60 * 1000)
     {
         appendLogText(i18n("Parking time must be within 24 hours of current time."));
         return;
@@ -1381,7 +1412,8 @@ void Mount::startAutoPark()
     Q_EMIT autoParkCountdownUpdated("00:00:00");
     if (m_Mount)
     {
-        if (m_Mount->isParked() == false)
+        // INDI mounts take a second park command, while they park, as a request to abort parking
+        if (m_Mount->isParked() == false && m_Mount->parkStatus() != ISD::PARK_PARKING)
         {
             appendLogText(i18n("Starting auto park..."));
             park();
@@ -1389,7 +1421,7 @@ void Mount::startAutoPark()
     }
     // If "Park Every Day" is enabled, re-schedule the timer for the next day
     if (parkEveryDay->isChecked())
-        startParkTimer();
+        scheduleParkTimer(true);
 }
 
 void Mount::syncAxisReversed(INDI_EQ_AXIS axis, bool reversed)

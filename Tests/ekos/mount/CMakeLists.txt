@@ -1,4 +1,11 @@
+# Tests for kstars/ekos/mount/
+
 IF (INDI_FOUND)
 INCLUDE_DIRECTORIES(${INDI_INCLUDE_DIR})
+
+ADD_EXECUTABLE( test_mount test_mount.cpp )
+TARGET_LINK_LIBRARIES( test_mount ${TEST_LIBRARIES} )
+ADD_TEST( NAME TestMount COMMAND test_mount )
+SET_TESTS_PROPERTIES( TestMount PROPERTIES LABELS "stable" TIMEOUT 300 )
 
 ENDIF ()

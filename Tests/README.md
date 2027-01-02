@@ -283,7 +283,7 @@ These are set automatically by `Tests/testhelpers.h` via the `KTest::setupTestEn
 | [`ekos/capture/`](ekos/capture/README.md) | `kstars/ekos/capture/` | ⚠️ | ✅ |
 | [`ekos/focus/`](ekos/focus/README.md) | `kstars/ekos/focus/` algorithms | ✅ | ✅ |
 | [`ekos/guide/`](ekos/guide/README.md) | `kstars/ekos/guide/internalguide/` | ✅ | ✅ |
-| [`ekos/mount/`](ekos/mount/README.md) | `kstars/ekos/mount/` meridian flip state | ✅ | ✅ |
+| [`ekos/mount/`](ekos/mount/README.md) | `kstars/ekos/mount/` limits, parking and auto park | ✅ | ✅ |
 | [`ekos/observatory/`](ekos/observatory/README.md) | `kstars/ekos/observatory/` | ✅ | ✅ |
 | [`ekos/scheduler/`](ekos/scheduler/README.md) | `kstars/ekos/scheduler/` (unit) | ✅ | ✅ |
 | [`kstars_ui/`](kstars_ui/README.md) | Full Ekos UI integration (scheduler, capture, focus, guide, align, mount, meridian flip) | ✅ | ✅ |

@@ -1,54 +1,33 @@
 # Mount Unit Tests
 
-This document describes the unit tests in `Tests/mount/`.  These tests cover
-the **meridian flip state machine** in `kstars/ekos/mount/` —
-`MeridianFlipState` and its interactions with the mount, capture, and guider
-subsystems.  No running KStars window and no physical mount are required.
+These tests cover the Ekos mount module (`kstars/ekos/mount/`): what stops the mount at its limits, and parking.
+They need no INDI server, no display and no KStars main window. A fake INDI mount reports positions and park states,
+and the tests read back the commands that KStars sends to it.
 
-> **Note:** This directory tests the *state machine logic* in isolation.
-> End-to-end meridian flip tests that run a full simulated observation
-> (with mount slewing, guiding, and capture) live in
-> [`Tests/kstars_ui/`](../kstars_ui/README.md) —
-> see `test_ekos_meridianflip.cpp`, `test_ekos_meridianflip_specials.cpp`,
-> and `test_ekos_meridianflipstate.cpp`.
-
----
-
-## Prerequisites
-
-- `INDI_FOUND` (parent CMakeLists guard)
-- CTest label: `unstable` (the test is currently marked unstable)
-
----
+Tests of the meridian flip and of the mount control panel run the whole of KStars and live in
+[`Tests/kstars_ui/`](../../kstars_ui/README.md): see `test_ekos_meridianflip.cpp`,
+`test_ekos_meridianflip_specials.cpp`, `test_ekos_meridianflipstate.cpp` and `test_ekos_mount.cpp`.
 
 ## Running the tests
 
 ```bash
-./build/Tests/mount/test_meridianflipstate -v2
+cd build-testing/Tests/ekos/mount && QT_QPA_PLATFORM=offscreen ./test_mount
 ```
 
----
+They need INDI at build time, and carry the CTest label `stable`.
 
-## Test inventory
+## `test_mount.cpp`
 
-### `test_meridianflipstate.cpp` — MeridianFlipState
-
-Tests the `MeridianFlipState` class which coordinates the decision to flip,
-the flip execution, and the post-flip recovery sequence.
-
-Key scenarios:
-
-- **Flip decision** — `checkMeridianFlip()` returns the correct action
-  (no action / prepare / execute) based on current HA, configured flip offset,
-  and whether the mount is already past the meridian.
-- **State transitions** — stepping through `MERIDIAN_FLIP_NONE →
-  MERIDIAN_FLIP_PLANNED → MERIDIAN_FLIP_WAITING → MERIDIAN_FLIP_FLIPPING →
-  MERIDIAN_FLIP_COMPLETED`.
-- **Capture and guide interaction** — the state machine correctly signals
-  capture to suspend and guiding to stop before the flip, and signals them
-  to resume once the flip is confirmed.
-- **Abort** — the state machine resets cleanly if the flip is aborted
-  mid-sequence.
-- **Re-alignment after flip** — when plate-solving is required after a flip,
-  the state machine waits for the align result before allowing capture to
-  resume.
+| Area | What is tested |
+|---|---|
+| Altitude limits | Stop tracking and slews that leave the limits, but not motion back into them; "Tracking only"; the limits work again after a stop; suspended during a meridian flip; slews to targets outside the limits are refused |
+| Hour angle limit | Both pier sides, and an unknown pier side; the limit works again after a stop, and after the mount stood still past it; suspending and resuming it, which nothing in KStars does yet, so the limit stays active during a meridian flip |
+| Connection | A mount that is ready, or ready later, gets the limits and its status is sent; a disconnected or removed mount; commands without a mount |
+| Movement | Slew, sync, targets by name, abort, arrow buttons, slew rate, guide pulses, reversed axes |
+| Tracking | Commands and status; the question before tracking is turned off |
+| Parking | Buttons and status, commands, mounts that cannot park, a mount that is removed |
+| Auto park | Countdown, stopping it, a mount that is parked or already parking, "Every day", warnings |
+| Meridian flip | Countdown, start and log; waits for the Capture module; off during a polar alignment |
+| Mount data | Clearing the alignment model; the warning before the configuration is purged |
+| Time and location | The list of sources; the chosen device is asked for new values |
+| Settings and display | Settings from outside, by the user, and saved ones; position, pier side and target in the module and the control window; log |

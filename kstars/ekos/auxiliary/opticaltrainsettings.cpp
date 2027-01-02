@@ -75,10 +75,10 @@ void OpticalTrainSettings::setOpticalTrainID(uint32_t id)
 {
     m_TrainID = id;
     // If not in database yet, create an empty entry.
-    if (KStars::Instance()->data()->userdb()->GetOpticalTrainSettings(m_TrainID, m_Settings) == false)
+    if (KStarsData::Instance()->userdb()->GetOpticalTrainSettings(m_TrainID, m_Settings) == false)
     {
         initSettings();
-        KStars::Instance()->data()->userdb()->GetOpticalTrainSettings(m_TrainID, m_Settings);
+        KStarsData::Instance()->userdb()->GetOpticalTrainSettings(m_TrainID, m_Settings);
     }
 }
 
@@ -88,7 +88,7 @@ void OpticalTrainSettings::setOpticalTrainID(uint32_t id)
 void OpticalTrainSettings::initSettings()
 {
     auto object = QJsonObject::fromVariantMap(QVariantMap());
-    KStars::Instance()->data()->userdb()->AddOpticalTrainSettings(m_TrainID,
+    KStarsData::Instance()->userdb()->AddOpticalTrainSettings(m_TrainID,
             QJsonDocument(object).toJson(QJsonDocument::Compact));
 }
 
@@ -189,7 +189,7 @@ QVariant OpticalTrainSettings::withMetadata(const QVariant &value, const QVarian
 void OpticalTrainSettings::save()
 {
     auto object = QJsonObject::fromVariantMap(m_Settings);
-    KStars::Instance()->data()->userdb()->UpdateOpticalTrainSettings(m_TrainID,
+    KStarsData::Instance()->userdb()->UpdateOpticalTrainSettings(m_TrainID,
             QJsonDocument(object).toJson(QJsonDocument::Compact));
 }
 }

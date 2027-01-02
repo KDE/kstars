@@ -124,8 +124,8 @@ bool MountTargetWidget::azAltToRaDec(QString qsAz, QString qsAlt)
     targetCoord.setAz(Az);
     targetCoord.setAlt(Alt);
 
-    targetCoord.HorizontalToEquatorial(KStars::Instance()->data()->lst(),
-                                       KStars::Instance()->data()->geo()->lat());
+    targetCoord.HorizontalToEquatorial(KStarsData::Instance()->lst(),
+                                       KStarsData::Instance()->geo()->lat());
 
     targetRATextObject->setProperty("text", targetCoord.ra().toHMSString());
     targetDETextObject->setProperty("text", targetCoord.dec().toDMSString());
@@ -146,7 +146,7 @@ bool MountTargetWidget::azAltToHaDec(QString qsAz, QString qsAlt)
 
     dms lst = KStarsData::Instance()->geo()->GSTtoLST(KStarsData::Instance()->clock()->utc().gst());
 
-    targetCoord.HorizontalToEquatorial(&lst, KStars::Instance()->data()->geo()->lat());
+    targetCoord.HorizontalToEquatorial(&lst, KStarsData::Instance()->geo()->lat());
 
     dms HA = (lst - targetCoord.ra() + dms(360.0)).reduce();
 
@@ -192,7 +192,7 @@ bool MountTargetWidget::haDecToAzAlt(QString qsHA, QString qsDec)
     targetCoord.setRA(RA);
     targetCoord.setDec(Dec);
 
-    targetCoord.EquatorialToHorizontal(&lst, KStars::Instance()->data()->geo()->lat());
+    targetCoord.EquatorialToHorizontal(&lst, KStarsData::Instance()->geo()->lat());
 
     targetRATextObject->setProperty("text", targetCoord.alt().toDMSString());
     targetDETextObject->setProperty("text", targetCoord.az().toDMSString());
@@ -317,7 +317,7 @@ bool MountTargetWidget::updateTarget()
         currentCoords = new SkyPoint();
         currentCoords->setAz(az);
         currentCoords->setAlt(at);
-        currentCoords->HorizontalToEquatorial(KStars::Instance()->data()->lst(), KStars::Instance()->data()->geo()->lat());
+        currentCoords->HorizontalToEquatorial(KStarsData::Instance()->lst(), KStarsData::Instance()->geo()->lat());
         // calculate J2000 coordinates
         updateJ2000Coordinates(currentCoords, true, false);
     }
@@ -349,7 +349,7 @@ bool MountTargetWidget::updateTarget()
             currentCoords->setRA0(ra);
             currentCoords->setDec0(de);
             // update JNow coordinates
-            currentCoords->apparentCoord(static_cast<long double>(J2000), KStars::Instance()->data()->ut().djd());
+            currentCoords->apparentCoord(static_cast<long double>(J2000), KStarsData::Instance()->ut().djd());
         }
         else
         {
@@ -375,7 +375,7 @@ void MountTargetWidget::updateJ2000Coordinates(SkyPoint * coords, bool updateJ20
     if (updateJ2000)
     {
         SkyPoint J2000Coord(coords->ra(), coords->dec());
-        J2000Coord.catalogueCoord(KStars::Instance()->data()->ut().djd());
+        J2000Coord.catalogueCoord(KStarsData::Instance()->ut().djd());
         coords->setRA0(J2000Coord.ra());
         coords->setDec0(J2000Coord.dec());
     }

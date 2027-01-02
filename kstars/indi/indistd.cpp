@@ -833,6 +833,10 @@ bool GenericDevice::setConfig(INDIConfig tConfig)
 
 void GenericDevice::createDeviceInit()
 {
+    // There is no main window in the unit tests
+    if (KStars::Instance() == nullptr)
+        return;
+
     if (Options::showINDIMessages())
         KStars::Instance()->statusBar()->showMessage(i18n("%1 is online.", m_Name), 0);
 

@@ -5,6 +5,7 @@
 */
 
 #include "pushtoassistant.h"
+#include "kstars.h"
 #include "kstarsdata.h"
 #include "ekos/manager.h"
 #include "skymapcomposite.h"
@@ -55,7 +56,8 @@ PushToAssistant::PushToAssistant(QWidget *parent) : QDialog(parent)
 PushToAssistant *PushToAssistant::Instance()
 {
     if (_PushToAssistant == nullptr)
-        _PushToAssistant = new PushToAssistant(Manager::Instance());
+        // Manager::Instance() creates Ekos, which needs the main window. The unit tests have none.
+        _PushToAssistant = new PushToAssistant(KStars::Instance() ? Manager::Instance() : nullptr);
 
     return _PushToAssistant;
 }
@@ -191,10 +193,13 @@ void PushToAssistant::initStatusLine()
     mountStatusLed = new KLed(Qt::gray, KLed::On, KLed::Flat, KLed::Circular, this);
     statusLayout->insertWidget(3, alignStatusLed, 0, Qt::AlignVCenter);
     statusLayout->insertWidget(5, mountStatusLed, 0, Qt::AlignVCenter);
-    // listen to Ekos status changes
-    connect(Ekos::Manager::Instance(), &Manager::ekosStatusChanged, this, &PushToAssistant::handleEkosStatus);
-    // handle start/stop of EKOS from the status line
-    connect(processEkosB, &QPushButton::clicked, Manager::Instance(), &Manager::processINDI);
+    if (KStars::Instance() != nullptr)
+    {
+        // listen to Ekos status changes
+        connect(Ekos::Manager::Instance(), &Manager::ekosStatusChanged, this, &PushToAssistant::handleEkosStatus);
+        // handle start/stop of EKOS from the status line
+        connect(processEkosB, &QPushButton::clicked, Manager::Instance(), &Manager::processINDI);
+    }
     // enable starting EKOS
     handleEkosStatus(Ekos::Idle);
 }

@@ -606,6 +606,16 @@ class Mount : public QWidget, public Ui::Mount
         void settleSettings();
 
         void setScopeStatus(ISD::Mount::Status status);
+
+        /** @brief Starts the countdown of "Every day" if the mount is unparked and no countdown is running. */
+        void startDailyParkTimer();
+
+        /**
+         * @brief Starts the countdown to the parking time.
+         * @param parkedNow the last countdown has just ended, so the next parking time is on the next day
+         */
+        void scheduleParkTimer(bool parkedNow);
+
         /* Meridian flip state handling */
         QSharedPointer<MeridianFlipState> mf_state;
         void setupParkUI();

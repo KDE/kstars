@@ -182,6 +182,8 @@ struct RecordingServer
     // How many commands for each property arrived since the last call
     QMap<QString, int> commands()
     {
+        // What arrived while the test ran the event loop is not announced again
+        received += socket->readAll();
         while (socket->waitForReadyRead(200))
             received += socket->readAll();
         QMap<QString, int> counts;

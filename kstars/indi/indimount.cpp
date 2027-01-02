@@ -27,6 +27,23 @@
 namespace ISD
 {
 
+namespace
+{
+// The unit tests use mounts without the main window and its sky map
+void updateSkyMap()
+{
+    if (SkyMap::Instance() != nullptr)
+        SkyMap::Instance()->update();
+}
+
+void setActionEnabled(const QString &name, bool enabled)
+{
+    auto action = KStars::Instance() ? KStars::Instance()->actionCollection()->action(name) : nullptr;
+    if (action)
+        action->setEnabled(enabled);
+}
+}
+
 const QList<KLocalizedString> Mount::mountStates = { ki18n("Idle"),  ki18n("Moving"), ki18n("Slewing"),
     ki18n("Tracking"), ki18n("Parking"), ki18n("Parked"),
     ki18n("Error")
@@ -195,7 +212,7 @@ void Mount::registerProperty(INDI::Property prop)
 void Mount::updateJ2000Coordinates(SkyPoint *coords)
 {
     SkyPoint J2000Coord(coords->ra(), coords->dec());
-    J2000Coord.catalogueCoord(KStars::Instance()->data()->ut().djd());
+    J2000Coord.catalogueCoord(KStarsData::Instance()->ut().djd());
     coords->setRA0(J2000Coord.ra());
     coords->setDec0(J2000Coord.dec());
 }
@@ -229,7 +246,7 @@ void Mount::processNumber(INDI::Property prop)
         {
             currentCoords.setRA0(RA->value);
             currentCoords.setDec0(DEC->value);
-            currentCoords.apparentCoord(static_cast<long double>(J2000), KStars::Instance()->data()->ut().djd());
+            currentCoords.apparentCoord(static_cast<long double>(J2000), KStarsData::Instance()->ut().djd());
         }
         else
         {
@@ -240,8 +257,7 @@ void Mount::processNumber(INDI::Property prop)
         }
 
         // calculate horizontal coordinates
-        currentCoords.EquatorialToHorizontal(KStars::Instance()->data()->lst(),
-                                             KStars::Instance()->data()->geo()->lat());
+        currentCoords.EquatorialToHorizontal(KStarsData::Instance()->lst(), KStarsData::Instance()->geo()->lat());
         // ensure that coordinates are regularly updated
         if (! updateCoordinatesTimer.isActive())
             updateCoordinatesTimer.start();
@@ -273,7 +289,7 @@ void Mount::processNumber(INDI::Property prop)
 
         EqCoordPreviousState = nvp->getState();
 
-        KStars::Instance()->map()->update();
+        updateSkyMap();
     }
     // JM 2022.03.11 Only process HORIZONTAL_COORD if it was the ONLY source of information
     // When a driver both sends EQUATORIAL_COORD and HORIZONTAL_COORD, we should prioritize EQUATORIAL_COORD
@@ -289,8 +305,7 @@ void Mount::processNumber(INDI::Property prop)
 
         currentCoords.setAz(Az->value);
         currentCoords.setAlt(Alt->value);
-        currentCoords.HorizontalToEquatorial(KStars::Instance()->data()->lst(),
-                                             KStars::Instance()->data()->geo()->lat());
+        currentCoords.HorizontalToEquatorial(KStarsData::Instance()->lst(), KStarsData::Instance()->geo()->lat());
 
         // calculate J2000 coordinates
         updateJ2000Coordinates(&currentCoords);
@@ -299,7 +314,7 @@ void Mount::processNumber(INDI::Property prop)
         if (! updateCoordinatesTimer.isActive())
             updateCoordinatesTimer.start();
 
-        KStars::Instance()->map()->update();
+        updateSkyMap();
     }
     else if (nvp->isNameMatch("POLLING_PERIOD"))
     {
@@ -324,13 +339,11 @@ void Mount::processSwitch(INDI::Property prop)
             // TODO We must allow for multiple mount drivers to be online, not just one
             // For the actions taken, the user should be able to specify which mounts shall receive the commands. It could be one
             // or more. For now, we enable/disable telescope group on the assumption there is only one mount present.
-            if (conSP->getState() == ISS_ON)
-                KStars::Instance()->slotSetTelescopeEnabled(true);
-            else
-            {
-                KStars::Instance()->slotSetTelescopeEnabled(false);
+            const bool connected = conSP->getState() == ISS_ON;
+            if (KStars::Instance() != nullptr)
+                KStars::Instance()->slotSetTelescopeEnabled(connected);
+            if (!connected)
                 centerLockTimer.stop();
-            }
         }
     }
     else if (svp->isNameMatch("TELESCOPE_PARK"))
@@ -551,12 +564,8 @@ void Mount::updateParkStatus()
 
             Q_EMIT newParkStatus(m_ParkStatus);
 
-            QAction *parkAction = KStars::Instance()->actionCollection()->action("telescope_park");
-            if (parkAction)
-                parkAction->setEnabled(false);
-            QAction *unParkAction = KStars::Instance()->actionCollection()->action("telescope_unpark");
-            if (unParkAction)
-                unParkAction->setEnabled(true);
+            setActionEnabled("telescope_park", false);
+            setActionEnabled("telescope_unpark", true);
 
             Q_EMIT newTarget(currentCoords);
             Q_EMIT newTargetName(QString());
@@ -569,12 +578,8 @@ void Mount::updateParkStatus()
 
             Q_EMIT newParkStatus(m_ParkStatus);
 
-            QAction *parkAction = KStars::Instance()->actionCollection()->action("telescope_park");
-            if (parkAction)
-                parkAction->setEnabled(true);
-            QAction *unParkAction = KStars::Instance()->actionCollection()->action("telescope_unpark");
-            if (unParkAction)
-                unParkAction->setEnabled(false);
+            setActionEnabled("telescope_park", true);
+            setActionEnabled("telescope_unpark", false);
         }
     }
 }
