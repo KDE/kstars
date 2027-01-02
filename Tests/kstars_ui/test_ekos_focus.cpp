@@ -31,6 +31,19 @@
 #include <QRegularExpression>
 #include <QScopeGuard>
 
+// Skip a test that needs stars from the CCD Simulator when the GSC star catalog is missing, or fail it when the
+// environment variable KSTARS_TEST_REQUIRE_GSC is set
+#define KSKIP_WITHOUT_GSC() do { \
+    if (!m_GscAvailable) { \
+        const QString gscMessage = QString("The CCD Simulator draws no stars without the GSC star catalog: %1.") \
+                                   .arg(m_GscMissingReason); \
+        if (TestEkosHelper::gscCatalogRequired()) \
+            QFAIL(qPrintable(gscMessage + " KSTARS_TEST_REQUIRE_GSC is set.")); \
+        QSKIP(qPrintable(gscMessage)); } } while (false)
+
+// The failure message of a test that found no stars although the GSC star catalog is installed
+#define NO_STARS_WITH_GSC "The CCD Simulator drew no stars although the GSC star catalog is installed."
+
 namespace
 {
 int focusDetectedStars()
@@ -168,6 +181,12 @@ void TestEkosFocus::initTestCase()
     KVERIFY_EKOS_IS_OPENED();
     KTRY_EKOS_START_SIMULATORS();
 
+    // Without the GSC catalog the CCD Simulator draws no stars, and the tests that need stars skip
+    m_GscAvailable = TestEkosHelper::gscCatalogAvailable(&m_GscMissingReason);
+    if (!m_GscAvailable)
+        qInfo().noquote() << QString("The GSC star catalog is missing (%1): the tests that need stars will %2.")
+                          .arg(m_GscMissingReason, TestEkosHelper::gscCatalogRequired() ? "fail" : "skip");
+
     TestEkosHelper *helper = new TestEkosHelper();
     helper->init();
     // set the focuser device for correct preparation of optical trains
@@ -266,6 +285,7 @@ static bool focuserSimulatorIdle()
 
 void TestEkosFocus::testCaptureStates()
 {
+    KSKIP_WITHOUT_GSC();
     KTELL("Sync high on meridian to avoid jitter in CCD Simulator.");
     KTRY_MOUNT_SYNC(60.0, true, -1);
 
@@ -277,8 +297,7 @@ void TestEkosFocus::testCaptureStates()
     KTRY_FOCUS_MOVETO(40000);
     KTRY_FOCUS_CONFIGURE("SEP", "Iterative", 0.0, 100.0, 3.0);
     KTRY_FOCUS_DETECT(2, 1, 99);
-    if (focusDetectedStars() <= 0)
-        QSKIP("CCD simulator reported no stars; star-dependent focus state assertions require detectable stars.");
+    QVERIFY2(focusDetectedStars() > 0, NO_STARS_WITH_GSC);
     QTRY_COMPARE_WITH_TIMEOUT(state_list.count(), 2, 5000);
     QCOMPARE(state_list[0], Ekos::FocusState::FOCUS_PROGRESS);
     QCOMPARE(state_list[1], Ekos::FocusState::FOCUS_IDLE);
@@ -404,6 +423,7 @@ void TestEkosFocus::testDuplicateFocusRequest()
 
 void TestEkosFocus::testAutofocusSignalEmission()
 {
+    KSKIP_WITHOUT_GSC();
     KTELL("Sync high on meridian to avoid jitter in CCD Simulator.\nConfigure fast autofocus.");
     KTRY_FOCUS_SHOW();
     KTRY_MOUNT_SYNC(60.0, true, -1);
@@ -412,8 +432,7 @@ void TestEkosFocus::testAutofocusSignalEmission()
     KTRY_FOCUS_CONFIGURE("SEP", "Iterative", 0.0, 100.0, 30);
     KTRY_FOCUS_EXPOSURE(3, 99);
     KTRY_FOCUS_DETECT(3, 1, 99);
-    if (focusDetectedStars() <= 0)
-        QSKIP("CCD simulator reported no stars; autofocus completion assertions require detectable stars.");
+    QVERIFY2(focusDetectedStars() > 0, NO_STARS_WITH_GSC);
 
     KTRY_FOCUS_GADGET(QPushButton, startFocusB);
     KTRY_FOCUS_GADGET(QPushButton, stopFocusB);
@@ -445,6 +464,7 @@ void TestEkosFocus::testAutofocusSignalEmission()
 
 void TestEkosFocus::testFocusAbort()
 {
+    KSKIP_WITHOUT_GSC();
     KTELL("Sync high on meridian to avoid jitter in CCD Simulator.\nConfigure fast autofocus.");
     KTRY_FOCUS_SHOW();
     KTRY_MOUNT_SYNC(60.0, true, -1);
@@ -452,8 +472,7 @@ void TestEkosFocus::testFocusAbort()
     KTRY_FOCUS_CONFIGURE("SEP", "Iterative", 0.0, 100.0, 30);
     KTRY_FOCUS_EXPOSURE(3, 99);
     KTRY_FOCUS_DETECT(3, 1, 99);
-    if (focusDetectedStars() <= 0)
-        QSKIP("CCD simulator reported no stars; autofocus abort assertions require detectable stars.");
+    QVERIFY2(focusDetectedStars() > 0, NO_STARS_WITH_GSC);
 
     KTRY_FOCUS_GADGET(QPushButton, startFocusB);
     KTRY_FOCUS_GADGET(QPushButton, stopFocusB);
@@ -487,6 +506,7 @@ void TestEkosFocus::testFocusAbort()
 
 void TestEkosFocus::testFocusAbortWhileFocuserMoves()
 {
+    KSKIP_WITHOUT_GSC();
     // Regression test: when autofocus was aborted while the focuser was still moving, the arrival of that move was
     // taken for the first leg of the overscan move back to the initial position. The overscan correction was
     // computed from the wrong position, and the focuser ended up near the aborted move's target.
@@ -539,6 +559,7 @@ void TestEkosFocus::testFocusAbortWhileFocuserMoves()
 
 void TestEkosFocus::testGuidingSuspendWhileFocusing()
 {
+    KSKIP_WITHOUT_GSC();
     KTELL("Sync high on meridian to avoid jitter in CCD Simulator\nConfigure a fast autofocus.");
     KTRY_FOCUS_SHOW();
     KTRY_MOUNT_SYNC(60.0, true, -1);
@@ -546,8 +567,7 @@ void TestEkosFocus::testGuidingSuspendWhileFocusing()
     KTRY_FOCUS_CONFIGURE("SEP", "Iterative", 0.0, 100.0, 30);
     KTRY_FOCUS_EXPOSURE(3, 99);
     KTRY_FOCUS_DETECT(3, 1, 99);
-    if (focusDetectedStars() <= 0)
-        QSKIP("CCD simulator reported no stars; guiding-suspend focus assertions require detectable stars.");
+    QVERIFY2(focusDetectedStars() > 0, NO_STARS_WITH_GSC);
 
     KTRY_FOCUS_GADGET(QPushButton, startFocusB);
     KTRY_FOCUS_GADGET(QPushButton, stopFocusB);
@@ -608,6 +628,7 @@ void TestEkosFocus::testGuidingSuspendWhileFocusing()
 
 void TestEkosFocus::testFocusWhenMountFlips()
 {
+    KSKIP_WITHOUT_GSC();
     KTELL("Slew high, east of the meridian.\nConfigure a fast autofocus.");
     KTRY_FOCUS_SHOW();
     // far enough east that the slew and the focus configuration complete before the meridian
@@ -616,8 +637,7 @@ void TestEkosFocus::testFocusWhenMountFlips()
     KTRY_FOCUS_CONFIGURE("SEP", "Iterative", 0.0, 100.0, 5);
     KTRY_FOCUS_EXPOSURE(3, 99);
     KTRY_FOCUS_DETECT(3, 1, 99);
-    if (focusDetectedStars() <= 0)
-        QSKIP("CCD simulator reported no stars; meridian-flip focus assertions require detectable stars.");
+    QVERIFY2(focusDetectedStars() > 0, NO_STARS_WITH_GSC);
 
     KTRY_FOCUS_GADGET(QPushButton, startFocusB);
     KTRY_FOCUS_GADGET(QPushButton, stopFocusB);
@@ -657,11 +677,14 @@ void TestEkosFocus::testFocusWhenMountFlips()
     autofocus.aborted = false;
     autofocus.complete = false;
     KTRY_FOCUS_CLICK(startFocusB);
-    QTRY_VERIFY_WITH_TIMEOUT(autofocus.complete, 60000);
+    // This autofocus usually completes in about 40 s, but the number of steps depends on the CCD Simulator's
+    // noise: one run in five needed 67 s
+    QTRY_VERIFY_WITH_TIMEOUT(autofocus.complete, 120000);
 }
 
 void TestEkosFocus::testFocusWhenHFRChecking()
 {
+    KSKIP_WITHOUT_GSC();
     KTELL("Sync high on meridian to avoid jitter in CCD Simulator.\nConfigure a fast autofocus.");
     KTRY_FOCUS_SHOW();
     KTRY_MOUNT_SYNC(60.0, true, -1);
@@ -670,8 +693,7 @@ void TestEkosFocus::testFocusWhenHFRChecking()
     KTRY_FOCUS_CONFIGURE("SEP", "Iterative", 0.0, 100.0, 50);
     KTRY_FOCUS_EXPOSURE(3, 99);
     KTRY_FOCUS_DETECT(3, 1, 99);
-    if (focusDetectedStars() <= 0)
-        QSKIP("CCD simulator reported no stars; HFR-triggered autofocus assertions require detectable stars.");
+    QVERIFY2(focusDetectedStars() > 0, NO_STARS_WITH_GSC);
 
     KTRY_FOCUS_GADGET(QPushButton, startFocusB);
     KTRY_FOCUS_GADGET(QPushButton, stopFocusB);
@@ -863,6 +885,7 @@ void TestEkosFocus::testFocusDiagnosis()
 
 void TestEkosFocus::testAutofocusNeverReachesFocus()
 {
+    KSKIP_WITHOUT_GSC();
     Ekos::DiagnosisManager *diagnosis = Ekos::Manager::Instance()->diagnosisManager();
     QVERIFY(diagnosis);
     diagnosis->clear();
@@ -1269,6 +1292,7 @@ void TestEkosFocus::testStarDetection_data()
 
 void TestEkosFocus::testStarDetection()
 {
+    KSKIP_WITHOUT_GSC();
     Ekos::Manager * const ekos = Ekos::Manager::Instance();
     QVERIFY(ekos);
 
@@ -1300,8 +1324,7 @@ void TestEkosFocus::testStarDetection()
     KTELL(NAME + "\nRun the detection with SEP.");
     KTRY_FOCUS_CONFIGURE("SEP", "Iterative", 0.0, 100.0, 3.0);
     KTRY_FOCUS_DETECT(1, 3, 99);
-    if (focusDetectedStars() <= 0)
-        QSKIP("CCD simulator reported no stars; fixture-based star-detection assertions require detectable stars.");
+    QVERIFY2(focusDetectedStars() > 0, NO_STARS_WITH_GSC);
     QTRY_VERIFY_WITH_TIMEOUT(starsOut->text().toInt() >= 1, 5000);
 
     KTELL(NAME + "\nRun the detection with Centroid.");

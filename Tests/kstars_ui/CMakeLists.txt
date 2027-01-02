@@ -62,8 +62,12 @@ TARGET_LINK_LIBRARIES(test_ekos_focus ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosFocus COMMAND test_ekos_focus)
 # A full run takes about 24 minutes. testAutofocusNeverReachesFocus alone takes about 9 minutes and
 # waits up to 25 minutes before failing, longer than QTest's default 5 minute limit for one function.
-# Unstable: it needs the GSC star catalog, and without it the run crashed.
-SET_TESTS_PROPERTIES( TestEkosFocus PROPERTIES LABELS "unstable;ui" TIMEOUT 3600 ENVIRONMENT "QTEST_FUNCTION_TIMEOUT=1800000" )
+# Stable: five runs in a row with the catalog passed (December 2026).
+# Without the GSC star catalog the CCD Simulator draws no stars, and the 9 test functions that need stars skip
+# (8 passed, 14 skipped, counting the 5 rows of testStarDetection and testFocusFailure, which always skips).
+# CTest counts a run with skips as passed, so on a machine without the catalog this test checks little.
+# Set KSTARS_TEST_REQUIRE_GSC=1 to make those functions fail instead, e.g. where the catalog should be installed.
+SET_TESTS_PROPERTIES( TestEkosFocus PROPERTIES LABELS "stable;ui" TIMEOUT 3600 ENVIRONMENT "QTEST_FUNCTION_TIMEOUT=1800000" )
 
 ADD_EXECUTABLE(test_ekos_capture ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_capture_helper.cpp test_ekos_capture.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_capture ${KSTARS_UI_EKOS_LIBS})

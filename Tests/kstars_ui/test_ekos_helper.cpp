@@ -25,6 +25,8 @@
 #include "../testhelpers.h"
 
 #include <QDir>
+#include <QFileInfo>
+#include <QStandardPaths>
 #include <cmath>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -890,6 +892,34 @@ bool TestEkosHelper::startAligning(double expTime)
     return true;
 }
 
+
+bool TestEkosHelper::gscCatalogAvailable(QString *reason)
+{
+    auto fail = [reason](const QString & text)
+    {
+        if (reason != nullptr)
+            *reason = text;
+        return false;
+    };
+
+    if (QStandardPaths::findExecutable("gsc").isEmpty())
+        return fail("the gsc program is not on the PATH");
+
+    const QString envDir = qEnvironmentVariable("GSCDAT");
+    const QString catalogDir = envDir.isEmpty() ? QStringLiteral("/usr/share/GSC") : envDir;
+    // gsc reads its region index from bin/regions.bin below the catalog folder
+    if (!QFileInfo::exists(QDir(catalogDir).filePath("bin/regions.bin")))
+        return fail(QString("no GSC catalog in %1%2").arg(catalogDir, envDir.isEmpty() ? " (GSCDAT is unset)" : ""));
+
+    return true;
+}
+
+bool TestEkosHelper::gscCatalogRequired()
+{
+    bool ok = false;
+    const int value = qEnvironmentVariableIntValue("KSTARS_TEST_REQUIRE_GSC", &ok);
+    return ok && value != 0;
+}
 
 bool TestEkosHelper::checkAstrometryFiles()
 {

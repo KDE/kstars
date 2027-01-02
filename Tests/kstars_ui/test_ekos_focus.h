@@ -206,6 +206,12 @@ class TestEkosFocus : public QObject
 
         void testStarDetection_data();
         void testStarDetection();
+
+    private:
+        /// Whether the GSC star catalog was found, without which the CCD Simulator draws no stars
+        bool m_GscAvailable { false };
+        /// Why the GSC star catalog is not usable, when it is not
+        QString m_GscMissingReason;
 };
 
 #endif // HAVE_INDI

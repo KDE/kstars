@@ -257,6 +257,7 @@ These are set automatically by `Tests/testhelpers.h` via the `KTest::setupTestEn
 | `KSTARS_TEST_DEEPSTARS` | Path to the downloadable Tycho-2 `deepstars.dat`; `test_starcatalogs` then checks it for duplicate and ghost stars (skipped otherwise). |
 | `KSTARS_TEST_NO_NETWORK=1` | Block all outbound network connections (loopback is always allowed).  Useful in sandboxed environments. |
 | `KSTARS_TEST_ENABLE_NETWORK=1` | Explicitly allow outbound connections even when `KSTARS_TEST_NO_NETWORK` would otherwise be set by CI. |
+| `KSTARS_TEST_REQUIRE_GSC=1` | Make the UI tests that need stars from the CCD Simulator fail, rather than skip, when the GSC star catalog is missing.  Without the catalog (the `gsc` program and its data in `$GSCDAT`, or `/usr/share/GSC`) the simulator draws no stars; `test_ekos_focus` checks for it. |
 | `HOME` / `XDG_DATA_HOME` / `XDG_CONFIG_HOME` | Redirected to a per-test-run temp dir (`/tmp/kstars-tests-<pid>/`) so tests never touch the real user profile. |
 
 ---

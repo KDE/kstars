@@ -640,6 +640,23 @@ class TestEkosHelper : public QObject
                                         int timeoutMs = 10000);
 
         /**
+         * @brief Check if the CCD Simulator can draw stars, which needs the GSC star catalog.
+         *
+         * Without the catalog the simulator draws noise only, and it reports nothing about it. This checks what the
+         * simulator's gsc program uses: the program on the PATH and the catalog in $GSCDAT, or /usr/share/GSC when
+         * GSCDAT is unset. The check assumes the INDI server runs on this machine, as the test profiles do.
+         * @param reason if not null, receives why the catalog is not usable
+         * @return true iff the gsc program and its catalog were found
+         */
+        static bool gscCatalogAvailable(QString *reason = nullptr);
+
+        /**
+         * @brief Check if the tests must fail rather than skip when the GSC catalog is missing.
+         * @return true iff the environment variable KSTARS_TEST_REQUIRE_GSC is set to a non-zero value
+         */
+        static bool gscCatalogRequired();
+
+        /**
          * @brief Check if astrometry files exist.
          * @return true iff astrometry files found
          */
