@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 02:37+0000\n"
-"PO-Revision-Date: 2026-12-26 07:48+0200\n"
+"POT-Creation-Date: 2027-01-02 02:28+0000\n"
+"PO-Revision-Date: 2027-01-01 07:51+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -2929,10 +2929,9 @@ msgstr "Поток:"
 
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, flux)
 #: dialogs/addcatalogobject.ui:209
-#, fuzzy, kde-format
-#| msgid "0 y"
+#, kde-format
 msgid " Jy"
-msgstr "0 л"
+msgstr " Ян"
 
 #. i18n: ectx: property (text), widget (QLabel, label_10)
 #: dialogs/addcatalogobject.ui:222
@@ -4037,8 +4036,7 @@ msgid "Red Shift:"
 msgstr "Красное смещение:"
 
 #: dialogs/detaildialog.cpp:371 printing/detailstable.cpp:250
-#, fuzzy, kde-format
-#| msgid "Flux:"
+#, kde-format
 msgctxt "integrated radio flux"
 msgid "Flux:"
 msgstr "Поток:"
@@ -4311,7 +4309,7 @@ msgstr "0.0 пк"
 #: ekos/auxiliary/darklibrary.ui:693 ekos/auxiliary/darklibrary.ui:713
 #: ekos/auxiliary/darklibrary.ui:733 ekos/auxiliary/darklibrary.ui:753
 #: ekos/auxiliary/darklibrary.ui:773 ekos/auxiliary/darklibrary.ui:793
-#: ekos/capture/camera_config.cpp:1317 ekos/capture/camera_device.cpp:813
+#: ekos/capture/camera_config.cpp:1347 ekos/capture/camera_device.cpp:813
 #: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:969
 #: ekos/capture/capturehistorynavigation.ui:128
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
@@ -4840,49 +4838,41 @@ msgid "Planetary Nebulae"
 msgstr "Планетарные туманности"
 
 #: dialogs/finddialog.cpp:43
-#, fuzzy, kde-format
-#| msgid "Supernova Remnant"
+#, kde-format
 msgid "Supernova Remnants"
-msgstr "Остаток сверхновой"
+msgstr "Остатки сверхновых"
 
 #: dialogs/finddialog.cpp:45
-#, fuzzy, kde-format
-#| msgid "Galaxy Cluster"
+#, kde-format
 msgid "Galaxy Clusters"
-msgstr "скопление галактик"
+msgstr "Скопления галактик"
 
 #: dialogs/finddialog.cpp:46
-#, fuzzy, kde-format
-#| msgid "Dark Nebula"
+#, kde-format
 msgid "Dark Nebulae"
-msgstr "Тёмная туманность"
+msgstr "Тёмные туманности"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: dialogs/finddialog.cpp:47 tools/obslistwizard.ui:165
-#, fuzzy, kde-format
-#| msgctxt "Sky Culture"
-#| msgid "Asterisms"
+#, kde-format
 msgid "Asterisms"
 msgstr "Астеризмы"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: dialogs/finddialog.cpp:48 tools/obslistwizard.ui:170
-#, fuzzy, kde-format
-#| msgid "Quasar"
+#, kde-format
 msgid "Quasars"
-msgstr "Квазар"
+msgstr "Квазары"
 
 #: dialogs/finddialog.cpp:49
-#, fuzzy, kde-format
-#| msgid "Multiple Star"
+#, kde-format
 msgid "Multiple Stars"
-msgstr "кратная звезда"
+msgstr "Кратные звёзды"
 
 #: dialogs/finddialog.cpp:50
-#, fuzzy, kde-format
-#| msgid "Radio Source"
+#, kde-format
 msgid "Radio Sources"
-msgstr "Радиоисточник"
+msgstr "Радиоисточники"
 
 #: dialogs/finddialog.cpp:56 skyobjects/skyobject.cpp:385
 #, kde-format
@@ -7715,24 +7705,24 @@ msgstr "dRA (угл. сек.)"
 msgid "dDE (arcsec)"
 msgstr "dDE (угл. сек)"
 
-#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:745
+#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:775
 #: ekos/focus/focus.cpp:6130
 #, kde-format
 msgid "Filter operation failed."
 msgstr "Ошибка операции с фильтром."
 
-#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:587
+#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:593
 #, kde-format
 msgid "Changing focus offset by %1 steps..."
 msgstr "Изменение смещения фокуса на %1 шаг…"
 
 #: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:638
-#: ekos/capture/camera.cpp:592
+#: ekos/capture/camera.cpp:598
 #, kde-format
 msgid "Changing filter to %1..."
 msgstr "Изменение фильтра для %1..."
 
-#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:597
+#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:603
 #, kde-format
 msgid "Auto focus on filter change..."
 msgstr "Автофокус при смене фильтра…"
@@ -14665,10 +14655,9 @@ msgid "Capture completed."
 msgstr "Захват завершён."
 
 #: ekos/auxiliary/darklibrary.cpp:1712
-#, fuzzy, kde-format
-#| msgid "The index file manager is not available."
+#, kde-format
 msgid "Cannot save the defect map: the camera is not available."
-msgstr "Менеджер индексных файлов недоступен."
+msgstr "Не удалось сохранить карту дефектов: камера недоступна."
 
 #: ekos/auxiliary/darklibrary.cpp:1728
 #, kde-format
@@ -14683,7 +14672,7 @@ msgstr "Не удалось сохранить карту дефектов в %1
 #: ekos/auxiliary/darklibrary.cpp:1760
 #, kde-format
 msgid "Cannot capture dark frames: the camera is not available."
-msgstr ""
+msgstr "Не удалось снять темновые кадры: камера недоступна."
 
 #: ekos/auxiliary/darklibrary.cpp:1930
 #, kde-format
@@ -14786,7 +14775,7 @@ msgstr "4×4"
 #. i18n: ectx: property (text), widget (QLabel, exposureOptionsLabel)
 #. i18n: ectx: property (text), widget (QLabel, countLabel)
 #: ekos/auxiliary/darklibrary.ui:339 ekos/capture/camera.ui:1687
-#: ekos/capture/camera_config.cpp:978 indi/collimationOptions.ui:440
+#: ekos/capture/camera_config.cpp:1008 indi/collimationOptions.ui:440
 #, kde-format
 msgid "Count:"
 msgstr "Количество:"
@@ -17528,17 +17517,17 @@ msgstr "Добавить задание в очередь последовате
 msgid "Remove job from sequence queue"
 msgstr "Удалить задание из очереди последовательности"
 
-#: ekos/capture/camera.cpp:507
+#: ekos/capture/camera.cpp:513
 #, kde-format
 msgid "Downloading..."
 msgstr "Загрузка с сервера..."
 
-#: ekos/capture/camera.cpp:604
+#: ekos/capture/camera.cpp:610
 #, kde-format
 msgid "Filter set to %1."
 msgstr "Фильтр установлен на %1."
 
-#: ekos/capture/camera.cpp:629
+#: ekos/capture/camera.cpp:635
 #, kde-format
 msgid ""
 "Warning: in-sequence focusing is selected but autofocus process was not "
@@ -17547,7 +17536,7 @@ msgstr ""
 "Внимание: выбран последовательный автофокус, но процесс автофокусировки не "
 "запущен."
 
-#: ekos/capture/camera.cpp:632
+#: ekos/capture/camera.cpp:638
 #, kde-format
 msgid ""
 "Warning: temperature delta check is selected but autofocus process was not "
@@ -18531,7 +18520,7 @@ msgstr "Установка камеры в положение %1° к восто
 msgid "Set Camera to %1 deg..."
 msgstr "Установить камеру на %1°…"
 
-#: ekos/capture/camera_config.cpp:977
+#: ekos/capture/camera_config.cpp:1007
 #, kde-format
 msgid "Duration of the video sequence"
 msgstr "Продолжительность видеопоследовательности"
@@ -18539,59 +18528,59 @@ msgstr "Продолжительность видеопоследователь�
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_4)
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_5)
 #. i18n: ectx: property (toolTip), widget (QLabel, FilterPosLabel)
-#: ekos/capture/camera_config.cpp:977 ekos/capture/limits.ui:108
+#: ekos/capture/camera_config.cpp:1007 ekos/capture/limits.ui:108
 #: ekos/capture/limits.ui:378 ekos/focus/focus.ui:713
 #, kde-format
 msgid "Number of images to capture"
 msgstr "Количество получаемых изображений"
 
 #. i18n: ectx: property (text), widget (QRadioButton, recordDurationR)
-#: ekos/capture/camera_config.cpp:978 indi/recordingoptions.ui:189
+#: ekos/capture/camera_config.cpp:1008 indi/recordingoptions.ui:189
 #, kde-format
 msgid "Duration:"
 msgstr "Продолжительность:"
 
-#: ekos/capture/camera_config.cpp:979
+#: ekos/capture/camera_config.cpp:1009
 #, kde-format
 msgid "Exposure time in seconds of a single video frame"
 msgstr "Время экспозиции отдельного видеокадра в секундах."
 
-#: ekos/capture/camera_config.cpp:980
+#: ekos/capture/camera_config.cpp:1010
 #, kde-format
 msgid "Exposure time in seconds for individual images"
 msgstr "Время экспозиции в секундах для отдельных изображений"
 
-#: ekos/capture/camera_config.cpp:1042
+#: ekos/capture/camera_config.cpp:1072
 #, kde-format
 msgctxt "@title:window"
 msgid "FITS Save Directory"
 msgstr "Каталог сохранения FITS"
 
-#: ekos/capture/camera_config.cpp:1098
+#: ekos/capture/camera_config.cpp:1128
 #, kde-format
 msgid "You must set local or remote directory for Remotely & Both modes."
 msgstr ""
 "Для режимов «Удалённый» и «Оба» необходимо задать локальный и удалённый "
 "каталог."
 
-#: ekos/capture/camera_config.cpp:1104
+#: ekos/capture/camera_config.cpp:1134
 #, kde-format
 msgid "You must set local directory for Locally & Both modes."
 msgstr "Для режимов «Локально» и «Оба» требуется задать локальный каталог."
 
-#: ekos/capture/camera_config.cpp:1230
+#: ekos/capture/camera_config.cpp:1260
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Current Observer"
 msgstr "Выбор текущего наблюдателя"
 
-#: ekos/capture/camera_config.cpp:1232
+#: ekos/capture/camera_config.cpp:1262
 #, kde-format
 msgid "Current Observer:"
 msgstr "Наблюдатель:"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ObserverAdd)
-#: ekos/capture/camera_config.cpp:1243 oal/execute.cpp:38 oal/observeradd.ui:26
+#: ekos/capture/camera_config.cpp:1273 oal/execute.cpp:38 oal/observeradd.ui:26
 #, kde-format
 msgid "Manage Observers"
 msgstr "Управление наблюдателями"
@@ -18858,10 +18847,9 @@ msgid "Job requires %1 x %2-second %3 video and will be processed."
 msgstr "Для задания требуется видео размером %1 x %2 секунд %3."
 
 #: ekos/capture/cameraprocess.cpp:926
-#, fuzzy, kde-format
-#| msgid "meridian flip failed, retrying in 4 minutes"
+#, kde-format
 msgid "The meridian flip failed, capturing stopped."
-msgstr "Не удалось выполнить перекладывание меридиана, повтор через 4 минуты"
+msgstr "Не удалось выполнить перекладывание меридиана, съёмка остановлена."
 
 #: ekos/capture/cameraprocess.cpp:969
 #, kde-format
@@ -21769,10 +21757,9 @@ msgid "Select EkosLive Servers"
 msgstr "Выбор серверов EkosLive"
 
 #: ekos/ekoslive/ekosliveclient.cpp:687
-#, fuzzy, kde-format
-#| msgid "Device Manager"
+#, kde-format
 msgid "Device name:"
-msgstr "Управление устройствами"
+msgstr "Имя устройства:"
 
 #: ekos/ekoslive/ekosliveclient.cpp:688
 #, kde-format
@@ -21795,6 +21782,8 @@ msgid ""
 "This device is linked to an observatory in EkosLive. Rename the observatory "
 "there."
 msgstr ""
+"Это устройство привязано к обсерватории в EkosLive. Переименовать "
+"обсерваторию можно там же."
 
 #: ekos/ekoslive/ekosliveclient.cpp:705
 #, kde-format
@@ -21802,12 +21791,13 @@ msgid ""
 "How this device is listed in EkosLive until it is linked to an observatory "
 "there."
 msgstr ""
+"Имя, под которым это устройство показывается в EkosLive, пока оно не "
+"привязано там к обсерватории."
 
 #: ekos/ekoslive/ekosliveclient.cpp:711
-#, fuzzy, kde-format
-#| msgid "Train in EkosLive"
+#, kde-format
 msgid "Managed in EkosLive"
-msgstr "Обучить в EkosLive"
+msgstr "Управляется из EkosLive"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, EkosLiveDialog)
 #: ekos/ekoslive/ekoslivedialog.ui:14
@@ -21874,10 +21864,9 @@ msgid "Mosaic import failed."
 msgstr "Ошибка импорта мозаики."
 
 #: ekos/ekoslive/nodemanager.cpp:49
-#, fuzzy, kde-format
-#| msgid "The rotator did not finish turning in time."
+#, kde-format
 msgid "EkosLive server did not answer in time."
-msgstr "Поворотное устройство не успело завершить поворот."
+msgstr "Сервер EkosLive не ответил вовремя."
 
 #: ekos/ekoslive/nodemanager.cpp:287 ekos/ekoslive/nodemanager.cpp:313
 #, kde-format
@@ -31814,16 +31803,18 @@ msgid "Meridian flip completed OK."
 msgstr "Перекладывание меридиана успешно завершено."
 
 #: ekos/manager/meridianflipstate.cpp:361
-#, fuzzy, kde-format
-#| msgid "meridian flip failed, retrying in 4 minutes"
+#, kde-format
 msgid "Meridian flip failed, the mount did not complete it in time."
-msgstr "Не удалось выполнить перекладывание меридиана, повтор через 4 минуты"
+msgstr ""
+"Не удалось выполнить перекладывание меридиана: монтировка не завершила его "
+"вовремя."
 
 #: ekos/manager/meridianflipstate.cpp:367
-#, fuzzy, kde-format
-#| msgid "Slewing failed: the mount stopped without tracking."
+#, kde-format
 msgid "Meridian flip failed, the mount stopped before completing it."
-msgstr "Ошибка наведения: монтировка остановилась без ведения."
+msgstr ""
+"Не удалось выполнить перекладывание меридиана: монтировка остановилась, не "
+"завершив его."
 
 #: ekos/manager/meridianflipstate.cpp:383
 #, kde-format
@@ -31869,10 +31860,9 @@ msgid "Meridian flip completed."
 msgstr "Перекладывание меридиана завершено."
 
 #: ekos/manager/meridianflipstate.cpp:504
-#, fuzzy, kde-format
-#| msgid "Meridian Flip..."
+#, kde-format
 msgid "Meridian flip failed."
-msgstr "Перекладывание меридиана"
+msgstr "Не удалось выполнить перекладывание меридиана."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, statusText)
 #: ekos/mount/meridianflipstatuswidget.ui:32
@@ -36850,29 +36840,27 @@ msgstr ""
 "Не удалось загрузить очередь, запускаемую после завершения работы, из %1"
 
 #: ekos/scheduler/schedulerprocess.cpp:1983
-#, fuzzy, kde-format
-#| msgctxt "name of the failed task, then its error message"
-#| msgid "%1: %2"
+#, kde-format
 msgctxt "what failed, then the reason"
 msgid "%1: %2"
 msgstr "%1: %2"
 
 #: ekos/scheduler/schedulerprocess.cpp:1993
-#, fuzzy, kde-format
-#| msgid "Executing post-shutdown tasks from %1..."
+#, kde-format
 msgid "Running the other shutdown tasks."
-msgstr "Выполняются задачи после завершения работы из %1…"
+msgstr "Выполняются остальные задачи завершения работы."
 
 #: ekos/scheduler/schedulerprocess.cpp:2015
-#, fuzzy, kde-format
-#| msgid "FITS image failed to load, aborting..."
+#, kde-format
 msgid "Warning: shutdown queue %1 cannot be loaded."
-msgstr "Не удалось загрузить изображение FITS, прерывание..."
+msgstr "Предупреждение: не удалось загрузить очередь завершения работы %1."
 
 #: ekos/scheduler/schedulerprocess.cpp:2017
 #, kde-format
 msgid "Warning: shutdown queue %1 has tasks that cannot run: %2"
 msgstr ""
+"Предупреждение: в очереди завершения работы %1 есть задачи, которые нельзя "
+"выполнить: %2"
 
 #: ekos/scheduler/schedulerprocess.cpp:2027
 #, kde-format
@@ -37687,23 +37675,20 @@ msgid "Skipping %1: %2 does not support %3"
 msgstr "Пропуск %1: %2 не поддерживает %3"
 
 #: ekos/scheduler/taskqueue/queue/queuemanager.cpp:273
-#, fuzzy, kde-format
-#| msgid "Cannot load to memory: %1"
+#, kde-format
 msgid "Cannot load task %1"
-msgstr "Не удалось загрузить в память: %1"
+msgstr "Не удалось загрузить задачу %1"
 
 #: ekos/scheduler/taskqueue/queue/queuemanager.cpp:475
-#, fuzzy, kde-format
-#| msgid "Unknown bayer pattern %1"
+#, kde-format
 msgid "Unknown task template %1"
-msgstr "Неизвестный шаблон Байера %1"
+msgstr "Неизвестный шаблон задачи %1"
 
 #: ekos/scheduler/taskqueue/queue/queuemanager.cpp:502
-#, fuzzy, kde-format
-#| msgid "Cannot write %s %1: %2"
+#, kde-format
 msgctxt "task name, then the reason"
 msgid "Cannot create task %1: %2"
-msgstr "Не удалось записать %s «%1»: %2"
+msgstr "Не удалось создать задачу %1: %2"
 
 #: ekos/scheduler/taskqueue/ui/collectionsdialog.cpp:26
 #, kde-format
@@ -44343,10 +44328,9 @@ msgid "%1<sup>m</sup>, %2"
 msgstr "%1<sup>m</sup>, %2"
 
 #: kspopupmenu.cpp:241 kspopupmenu.cpp:242
-#, fuzzy, kde-format
-#| msgid "Catalog:"
+#, kde-format
 msgid "Catalog: %1"
-msgstr "Каталог:"
+msgstr "Каталог: %1"
 
 #: kspopupmenu.cpp:258
 #, kde-format
@@ -46746,10 +46730,9 @@ msgstr ""
 
 #. i18n: ectx: label, entry (DeepSkyNebulaDensity), group (View)
 #: kstars.kcfg:924
-#, fuzzy, kde-format
-#| msgid "Relative density for star name labels and/or magnitudes"
+#, kde-format
 msgid "Relative density of the nebulae of add-on catalogs"
-msgstr "Относительная плотность названий звёзд и/или их звёздных величин"
+msgstr "Относительная плотность туманностей из дополнительных каталогов"
 
 #. i18n: ectx: whatsthis, entry (DeepSkyNebulaDensity), group (View)
 #: kstars.kcfg:925
@@ -46760,6 +46743,11 @@ msgid ""
 "nebulae next to larger ones until you zoom in. All nebulae are drawn at the "
 "maximum value."
 msgstr ""
+"Относительная плотность показываемых тёмных и газовых туманностей из "
+"дополнительных каталогов объектов глубокого космоса, например Линдса или "
+"Шарплесса. Чем меньше значение, тем больше туманностей рядом с более "
+"крупными скрывается, пока не увеличен масштаб. При максимальном значении "
+"показываются все туманности."
 
 #. i18n: ectx: label, entry (DeepSkyLongLabels), group (View)
 #: kstars.kcfg:931
@@ -49148,6 +49136,8 @@ msgid ""
 "Name of this device in EkosLive. EkosLive replaces it with the observatory's "
 "name while the device is linked to one."
 msgstr ""
+"Имя этого устройства в EkosLive. Пока устройство привязано к обсерватории, "
+"EkosLive заменяет его названием обсерватории."
 
 #. i18n: ectx: label, entry (EkosLiveObservatoryLinked), group (EkosLive)
 #: kstars.kcfg:2074
@@ -49156,6 +49146,8 @@ msgid ""
 "Set by EkosLive: this device is linked to an observatory there, whose name "
 "it takes."
 msgstr ""
+"Устанавливается EkosLive: это устройство привязано там к обсерватории и "
+"получает её название."
 
 #. i18n: ectx: label, entry (EkosLiveOfflineServer), group (EkosLive)
 #: kstars.kcfg:2078
@@ -93602,13 +93594,17 @@ msgid ""
 "Lower values hide more of the nebulae next to larger ones until you zoom in. "
 "All nebulae are drawn at the maximum value."
 msgstr ""
+"Плотность тёмных и газовых туманностей из дополнительных каталогов, например "
+"Линдса или Шарплесса.\n"
+"Чем меньше значение, тем больше туманностей рядом с более крупными "
+"скрывается, пока не увеличен масштаб. При максимальном значении показываются "
+"все туманности."
 
 #. i18n: ectx: property (text), widget (QLabel, DeepSkyNebulaDensityLabel)
 #: options/opscatalog.ui:610
-#, fuzzy, kde-format
-#| msgid "Label density:"
+#, kde-format
 msgid "Nebula density:"
-msgstr "Плотность названий:"
+msgstr "Плотность туманностей:"
 
 #. i18n: ectx: property (text), widget (QPushButton, manageButton)
 #: options/opscatalog.ui:667
@@ -95996,10 +95992,9 @@ msgid "Downloading comets updates..."
 msgstr "Загрузка обновлений данных о кометах..."
 
 #: skycomponents/cometscomponent.cpp:453
-#, fuzzy, kde-format
-#| msgid "Error reading image: %1"
+#, kde-format
 msgid "Error downloading comets data: %1"
-msgstr "Ошибка чтения изображения: %1"
+msgstr "Ошибка загрузки данных о кометах: %1"
 
 #: skycomponents/constellationboundarylines.cpp:27
 #, kde-format
@@ -100305,10 +100300,9 @@ msgstr "Интерактивный режим"
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: tools/modcalcaltaz.ui:123 tools/modcalceclipticcoords.ui:44
 #: tools/modcalcjd.ui:36 tools/modcalcplanets.ui:95 tools/modcalcvlsr.ui:54
-#, fuzzy, kde-format
-#| msgid "Date and time:"
+#, kde-format
 msgid "Date and time (UT):"
-msgstr "Дата и время:"
+msgstr "Дата и время (UT):"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
@@ -101172,7 +101166,7 @@ msgstr "Конечное положение:"
 #: tools/modcalcvlsr.ui:278
 #, kde-format
 msgid "Radial velocities:"
-msgstr "Угловые скорости:"
+msgstr "Лучевые скорости:"
 
 #. i18n: ectx: property (text), widget (QLabel, azLabel)
 #: tools/modcalcvlsr.ui:298
@@ -102011,45 +102005,39 @@ msgstr "Планетарные туманности"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:145
-#, fuzzy, kde-format
-#| msgid "supernova remnant"
+#, kde-format
 msgid "Supernova remnants"
-msgstr "остаток сверхновой"
+msgstr "Остатки сверхновых"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:155
-#, fuzzy, kde-format
-#| msgid "Galaxy Cluster"
+#, kde-format
 msgid "Galaxy clusters"
-msgstr "скопление галактик"
+msgstr "Скопления галактик"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:160
-#, fuzzy, kde-format
-#| msgid "dark nebula"
+#, kde-format
 msgid "Dark nebulae"
-msgstr "тёмная туманность"
+msgstr "Тёмные туманности"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:175
-#, fuzzy, kde-format
-#| msgid "Multiple Star"
+#, kde-format
 msgid "Multiple stars"
-msgstr "кратная звезда"
+msgstr "Кратные звёзды"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:180
-#, fuzzy, kde-format
-#| msgid "radio source"
+#, kde-format
 msgid "Radio sources"
-msgstr "радиоисточник"
+msgstr "Радиоисточники"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:190
-#, fuzzy, kde-format
-#| msgid "Unknown Type"
+#, kde-format
 msgid "Unknown type"
-msgstr "неизв. тип"
+msgstr "Неизвестный тип"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, AllButton)
 #: tools/obslistwizard.ui:215

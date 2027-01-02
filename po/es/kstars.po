@@ -1,16 +1,16 @@
 # Spanish translations for kstars.po package.
-# Copyright (C) 2002-2026 This file is copyright:
+# Copyright (C) 2002-2027 This file is copyright:
 # This file is distributed under the same license as the kstars package.
 #
 # SPDX-FileCopyrightText: 2002-2004 Miguel Revilla Rodríguez <yo@miguelrevilla.com>
 # SPDX-FileCopyrightText: 2002-2008 Pablo de Vicente <p.devicente@wanadoo.es>
-# SPDX-FileCopyrightText: 2007-2026 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2007-2027 Eloy Cuadra <ecuadra@eloihr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 02:37+0000\n"
-"PO-Revision-Date: 2026-12-27 11:58+0100\n"
+"POT-Creation-Date: 2027-01-02 02:28+0000\n"
+"PO-Revision-Date: 2027-01-02 00:41+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -2924,10 +2924,9 @@ msgstr "Flujo:"
 
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, flux)
 #: dialogs/addcatalogobject.ui:209
-#, fuzzy, kde-format
-#| msgid "0 y"
+#, kde-format
 msgid " Jy"
-msgstr "0 a"
+msgstr " Jy"
 
 #. i18n: ectx: property (text), widget (QLabel, label_10)
 #: dialogs/addcatalogobject.ui:222
@@ -4032,8 +4031,7 @@ msgid "Red Shift:"
 msgstr "Corrimiento al rojo:"
 
 #: dialogs/detaildialog.cpp:371 printing/detailstable.cpp:250
-#, fuzzy, kde-format
-#| msgid "Flux:"
+#, kde-format
 msgctxt "integrated radio flux"
 msgid "Flux:"
 msgstr "Flujo:"
@@ -4306,7 +4304,7 @@ msgstr "0,0 pc"
 #: ekos/auxiliary/darklibrary.ui:693 ekos/auxiliary/darklibrary.ui:713
 #: ekos/auxiliary/darklibrary.ui:733 ekos/auxiliary/darklibrary.ui:753
 #: ekos/auxiliary/darklibrary.ui:773 ekos/auxiliary/darklibrary.ui:793
-#: ekos/capture/camera_config.cpp:1317 ekos/capture/camera_device.cpp:813
+#: ekos/capture/camera_config.cpp:1347 ekos/capture/camera_device.cpp:813
 #: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:969
 #: ekos/capture/capturehistorynavigation.ui:128
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
@@ -4835,37 +4833,31 @@ msgid "Planetary Nebulae"
 msgstr "Nebulosas planetarias"
 
 #: dialogs/finddialog.cpp:43
-#, fuzzy, kde-format
-#| msgid "Supernova Remnant"
+#, kde-format
 msgid "Supernova Remnants"
-msgstr "Resto de supernova"
+msgstr "Restos de supernova"
 
 #: dialogs/finddialog.cpp:45
-#, fuzzy, kde-format
-#| msgid "Galaxy Cluster"
+#, kde-format
 msgid "Galaxy Clusters"
-msgstr "Agrupación de galaxias"
+msgstr "Cúmulos de galaxias"
 
 #: dialogs/finddialog.cpp:46
-#, fuzzy, kde-format
-#| msgid "Dark Nebula"
+#, kde-format
 msgid "Dark Nebulae"
-msgstr "Nebulosa oscura"
+msgstr "Nebulosas oscuras"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: dialogs/finddialog.cpp:47 tools/obslistwizard.ui:165
-#, fuzzy, kde-format
-#| msgctxt "Sky Culture"
-#| msgid "Asterisms"
+#, kde-format
 msgid "Asterisms"
 msgstr "Asterismos"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: dialogs/finddialog.cpp:48 tools/obslistwizard.ui:170
-#, fuzzy, kde-format
-#| msgid "Quasar"
+#, kde-format
 msgid "Quasars"
-msgstr "Quásar"
+msgstr "Cuásares"
 
 #: dialogs/finddialog.cpp:49
 #, fuzzy, kde-format
@@ -7738,24 +7730,24 @@ msgstr "dAR (segundos de arco)"
 msgid "dDE (arcsec)"
 msgstr "dDE (segundos de arco)"
 
-#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:745
+#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:775
 #: ekos/focus/focus.cpp:6130
 #, kde-format
 msgid "Filter operation failed."
 msgstr "La operación de filtrado ha fallado."
 
-#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:587
+#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:593
 #, kde-format
 msgid "Changing focus offset by %1 steps..."
 msgstr "Cambiando el desplazamiento de enfoque en %1 pasos…"
 
 #: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:638
-#: ekos/capture/camera.cpp:592
+#: ekos/capture/camera.cpp:598
 #, kde-format
 msgid "Changing filter to %1..."
 msgstr "Cambiando el filtro a %1…"
 
-#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:597
+#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:603
 #, kde-format
 msgid "Auto focus on filter change..."
 msgstr "Enfoque automático al cambiar filtros…"
@@ -14890,7 +14882,7 @@ msgstr "4×4"
 #. i18n: ectx: property (text), widget (QLabel, exposureOptionsLabel)
 #. i18n: ectx: property (text), widget (QLabel, countLabel)
 #: ekos/auxiliary/darklibrary.ui:339 ekos/capture/camera.ui:1687
-#: ekos/capture/camera_config.cpp:978 indi/collimationOptions.ui:440
+#: ekos/capture/camera_config.cpp:1008 indi/collimationOptions.ui:440
 #, kde-format
 msgid "Count:"
 msgstr "Cuenta:"
@@ -17654,17 +17646,17 @@ msgstr "Añadir trabajo a la cola de secuencias"
 msgid "Remove job from sequence queue"
 msgstr "Eliminar trabajo de la cola de secuencias"
 
-#: ekos/capture/camera.cpp:507
+#: ekos/capture/camera.cpp:513
 #, kde-format
 msgid "Downloading..."
 msgstr "Descargando…"
 
-#: ekos/capture/camera.cpp:604
+#: ekos/capture/camera.cpp:610
 #, kde-format
 msgid "Filter set to %1."
 msgstr "Filtro asignado a %1."
 
-#: ekos/capture/camera.cpp:629
+#: ekos/capture/camera.cpp:635
 #, kde-format
 msgid ""
 "Warning: in-sequence focusing is selected but autofocus process was not "
@@ -17673,7 +17665,7 @@ msgstr ""
 "Advertencia: se ha seleccionado un enfoque en la secuencia, pero no se ha "
 "iniciado el proceso de enfoque automático."
 
-#: ekos/capture/camera.cpp:632
+#: ekos/capture/camera.cpp:638
 #, kde-format
 msgid ""
 "Warning: temperature delta check is selected but autofocus process was not "
@@ -18664,7 +18656,7 @@ msgstr "Fijando la cámara a %1 grados al E del N…"
 msgid "Set Camera to %1 deg..."
 msgstr "Ajustar la cámara a %1 grados…"
 
-#: ekos/capture/camera_config.cpp:977
+#: ekos/capture/camera_config.cpp:1007
 #, kde-format
 msgid "Duration of the video sequence"
 msgstr "Duración de la secuencia de vídeo"
@@ -18672,58 +18664,58 @@ msgstr "Duración de la secuencia de vídeo"
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_4)
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_5)
 #. i18n: ectx: property (toolTip), widget (QLabel, FilterPosLabel)
-#: ekos/capture/camera_config.cpp:977 ekos/capture/limits.ui:108
+#: ekos/capture/camera_config.cpp:1007 ekos/capture/limits.ui:108
 #: ekos/capture/limits.ui:378 ekos/focus/focus.ui:713
 #, kde-format
 msgid "Number of images to capture"
 msgstr "Número de imágenes que se deben capturar"
 
 #. i18n: ectx: property (text), widget (QRadioButton, recordDurationR)
-#: ekos/capture/camera_config.cpp:978 indi/recordingoptions.ui:189
+#: ekos/capture/camera_config.cpp:1008 indi/recordingoptions.ui:189
 #, kde-format
 msgid "Duration:"
 msgstr "Duración:"
 
-#: ekos/capture/camera_config.cpp:979
+#: ekos/capture/camera_config.cpp:1009
 #, kde-format
 msgid "Exposure time in seconds of a single video frame"
 msgstr "Tiempo de exposición de un fotograma de vídeo en segundos"
 
-#: ekos/capture/camera_config.cpp:980
+#: ekos/capture/camera_config.cpp:1010
 #, kde-format
 msgid "Exposure time in seconds for individual images"
 msgstr "Tiempo de exposición en segundos para imágenes individuales"
 
-#: ekos/capture/camera_config.cpp:1042
+#: ekos/capture/camera_config.cpp:1072
 #, kde-format
 msgctxt "@title:window"
 msgid "FITS Save Directory"
 msgstr "Directorio para guardar FITS"
 
-#: ekos/capture/camera_config.cpp:1098
+#: ekos/capture/camera_config.cpp:1128
 #, kde-format
 msgid "You must set local or remote directory for Remotely & Both modes."
 msgstr ""
 "Debe definir un directorio local o remoto para los modos «Remoto» y «Ambos»."
 
-#: ekos/capture/camera_config.cpp:1104
+#: ekos/capture/camera_config.cpp:1134
 #, kde-format
 msgid "You must set local directory for Locally & Both modes."
 msgstr "Debe definir un directorio local para los modos «Local» y «Ambos»."
 
-#: ekos/capture/camera_config.cpp:1230
+#: ekos/capture/camera_config.cpp:1260
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Current Observer"
 msgstr "Seleccionar el observador actual"
 
-#: ekos/capture/camera_config.cpp:1232
+#: ekos/capture/camera_config.cpp:1262
 #, kde-format
 msgid "Current Observer:"
 msgstr "Observador actual:"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ObserverAdd)
-#: ekos/capture/camera_config.cpp:1243 oal/execute.cpp:38 oal/observeradd.ui:26
+#: ekos/capture/camera_config.cpp:1273 oal/execute.cpp:38 oal/observeradd.ui:26
 #, kde-format
 msgid "Manage Observers"
 msgstr "Gestionar observadores"
@@ -32031,10 +32023,9 @@ msgid "Meridian flip completed."
 msgstr "Inversión de meridiano completada."
 
 #: ekos/manager/meridianflipstate.cpp:504
-#, fuzzy, kde-format
-#| msgid "Meridian flip started"
+#, kde-format
 msgid "Meridian flip failed."
-msgstr "Inversión de meridiano iniciada"
+msgstr "La inversión de meridiano ha fallado."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, statusText)
 #: ekos/mount/meridianflipstatuswidget.ui:32
@@ -32589,8 +32580,7 @@ msgid "Closed"
 msgstr "Cerrado"
 
 #: ekos/observatory/observatory.cpp:370
-#, fuzzy, kde-format
-#| msgid "Unknown"
+#, kde-format
 msgctxt "Rolloff roof state"
 msgid "Unknown"
 msgstr "Desconocido"
@@ -36990,9 +36980,7 @@ msgid "Failed to load post-shutdown queue from %1"
 msgstr "No se ha podido cargar la cola de postapagado de %1"
 
 #: ekos/scheduler/schedulerprocess.cpp:1983
-#, fuzzy, kde-format
-#| msgctxt "name of the failed task, then its error message"
-#| msgid "%1: %2"
+#, kde-format
 msgctxt "what failed, then the reason"
 msgid "%1: %2"
 msgstr "%1: %2"
@@ -37816,10 +37804,9 @@ msgid "Skipping %1: %2 does not support %3"
 msgstr "Omitiendo %1: %2 no es compatible con %3"
 
 #: ekos/scheduler/taskqueue/queue/queuemanager.cpp:273
-#, fuzzy, kde-format
-#| msgid "Cannot load to memory: %1"
+#, kde-format
 msgid "Cannot load task %1"
-msgstr "No se ha podido cargar en memoria: %1"
+msgstr "No se puede cargar la tarea %1"
 
 #: ekos/scheduler/taskqueue/queue/queuemanager.cpp:475
 #, fuzzy, kde-format
@@ -37828,11 +37815,10 @@ msgid "Unknown task template %1"
 msgstr "Patrón de Bayer %1 desconocido"
 
 #: ekos/scheduler/taskqueue/queue/queuemanager.cpp:502
-#, fuzzy, kde-format
-#| msgid "Cannot write %s %1: %2"
+#, kde-format
 msgctxt "task name, then the reason"
 msgid "Cannot create task %1: %2"
-msgstr "No se puede escribir %s %1: %2"
+msgstr "No se puede crear la tarea %1: %2"
 
 #: ekos/scheduler/taskqueue/ui/collectionsdialog.cpp:26
 #, kde-format
@@ -40405,10 +40391,9 @@ msgid "Live Stacker..."
 msgstr "Apilador en vivo…"
 
 #: fitsviewer/fitsviewer.cpp:180
-#, fuzzy, kde-format
-#| msgid "Mount Configuration"
+#, kde-format
 msgid "Move to Trash Without Confirmation"
-msgstr "Configuración de la montura"
+msgstr "Mover a la papelera sin confirmación"
 
 #: fitsviewer/fitsviewer.cpp:195
 #, kde-format
@@ -40578,33 +40563,26 @@ msgid "Blink Top Directory"
 msgstr "Directorio superior de instantáneas"
 
 #: fitsviewer/fitsviewer.cpp:1328
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgid "Move %1 to the trash?"
-msgstr "Mover al ritmo"
+msgstr "¿Mover %1 a la papelera?"
 
 #: fitsviewer/fitsviewer.cpp:1329
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@title:window"
 msgid "Move to Trash"
-msgstr "Mover al ritmo"
+msgstr "Mover a la papelera"
 
 #: fitsviewer/fitsviewer.cpp:1330
-#, fuzzy, kde-format
-#| msgctxt "string from libindi, used in the config dialog"
-#| msgid "Move to rate"
+#, kde-format
 msgctxt "@action:button"
 msgid "Move to Trash"
-msgstr "Mover al ritmo"
+msgstr "Mover a la papelera"
 
 #: fitsviewer/fitsviewer.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Could not edit the entry."
+#, kde-format
 msgid "Could not move %1 to the trash."
-msgstr "No se puede editar la entrada."
+msgstr "No se ha podido mover %1 a la papelera."
 
 #: fitsviewer/fitsviewer.cpp:1362
 #, kde-format
@@ -44511,10 +44489,9 @@ msgid "%1<sup>m</sup>, %2"
 msgstr "%1<sup>m</sup>, %2"
 
 #: kspopupmenu.cpp:241 kspopupmenu.cpp:242
-#, fuzzy, kde-format
-#| msgid "Catalog:"
+#, kde-format
 msgid "Catalog: %1"
-msgstr "Catálogo:"
+msgstr "Catálogo: %1"
 
 #: kspopupmenu.cpp:258
 #, kde-format
@@ -46986,10 +46963,9 @@ msgstr ""
 
 #. i18n: ectx: label, entry (DeepSkyNebulaDensity), group (View)
 #: kstars.kcfg:924
-#, fuzzy, kde-format
-#| msgid "Relative density for star name labels and/or magnitudes"
+#, kde-format
 msgid "Relative density of the nebulae of add-on catalogs"
-msgstr "Densidad relativa de nombres/magnitudes de estrellas"
+msgstr "Densidad relativa de las nebulosas de los catálogos adicionales"
 
 #. i18n: ectx: whatsthis, entry (DeepSkyNebulaDensity), group (View)
 #: kstars.kcfg:925
@@ -47000,6 +46976,10 @@ msgid ""
 "nebulae next to larger ones until you zoom in. All nebulae are drawn at the "
 "maximum value."
 msgstr ""
+"La densidad relativa para dibujar nebulosas oscuras y gaseosas de los "
+"catálogos de espacio profundo adicionales, como Lynds o Sharpless. Los "
+"valores más bajos ocultan más nebulosas cercanas a las más grandes hasta que "
+"amplíe. Todas las nebulosas se dibujan con el valor máximo."
 
 #. i18n: ectx: label, entry (DeepSkyLongLabels), group (View)
 #: kstars.kcfg:931
@@ -47124,7 +47104,7 @@ msgstr ""
 msgid "Should the imaging Planner tool process galaxy clusters."
 msgstr ""
 "Indica si la herramienta del planificador de obtención de imágenes debe "
-"procesar agrupaciones de galaxias."
+"procesar cúmulos de galaxias."
 
 #. i18n: ectx: label, entry (ImagingPlannerAcceptDarkNebula), group (ImagingPlanner)
 #: kstars.kcfg:986
@@ -93994,13 +93974,16 @@ msgid ""
 "Lower values hide more of the nebulae next to larger ones until you zoom in. "
 "All nebulae are drawn at the maximum value."
 msgstr ""
+"Densidad de nebulosas oscuras y gaseosas de los catálogos adicionales, como "
+"Lynds o Sharpless.\n"
+"Los valores más bajos ocultan más nebulosas cercanas a las más grandes hasta "
+"que amplíe. Todas las nebulosas se dibujan con el valor máximo."
 
 #. i18n: ectx: property (text), widget (QLabel, DeepSkyNebulaDensityLabel)
 #: options/opscatalog.ui:610
-#, fuzzy, kde-format
-#| msgid "Label density:"
+#, kde-format
 msgid "Nebula density:"
-msgstr "Densidad de etiquetas:"
+msgstr "Densidad de nebulosas:"
 
 #. i18n: ectx: property (text), widget (QPushButton, manageButton)
 #: options/opscatalog.ui:667
@@ -95808,7 +95791,7 @@ msgstr "Galaxia"
 #: skyobjects/skyobject.cpp:431
 #, kde-format
 msgid "Quasar"
-msgstr "Quásar"
+msgstr "Cuásar"
 
 #: printing/legend.cpp:373 printing/legend.cpp:412
 #, kde-format
@@ -96426,10 +96409,9 @@ msgid "Downloading comets updates..."
 msgstr "Descargando actualizaciones de cometas…"
 
 #: skycomponents/cometscomponent.cpp:453
-#, fuzzy, kde-format
-#| msgid "Error downloading asteroids data: %1"
+#, kde-format
 msgid "Error downloading comets data: %1"
-msgstr "Ha ocurrido un error al descargar datos de asteroides: %1"
+msgstr "Ha ocurrido un error al descargar datos de cometas: %1"
 
 #: skycomponents/constellationboundarylines.cpp:27
 #, kde-format
@@ -97067,7 +97049,7 @@ msgstr "Constelación"
 #: skyobjects/skyobject.cpp:369
 #, kde-format
 msgid "Galaxy Cluster"
-msgstr "Agrupación de galaxias"
+msgstr "Cúmulo de galaxias"
 
 #: skyobjects/skyobject.cpp:371 skyobjects/skyobject.cpp:421
 #, kde-format
@@ -97110,7 +97092,7 @@ msgstr "Remanente"
 #: skyobjects/skyobject.cpp:419
 #, kde-format
 msgid "Galaxy Clr"
-msgstr "Agr. galaxias"
+msgstr "Cúm. galaxias"
 
 #: skyobjects/skyobject.cpp:429
 #, kde-format
@@ -100597,14 +100579,14 @@ msgstr ""
 msgid ""
 "<html><head/><body><p>Hide galaxy clusters if unchecked.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Ocultar las agrupaciones de galaxias si no se marca.</"
-"p></body></html>"
+"<html><head/><body><p>Ocultar los cúmulos de galaxias si no se marca.</p></"
+"body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, GalaxyClusterCB)
 #: tools/imagingplanner.ui:1902
 #, kde-format
 msgid "Galaxy Cl"
-msgstr "Ag. galaxias"
+msgstr "Cúm. galaxias"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, DarkNebulaCB)
 #: tools/imagingplanner.ui:1914
@@ -100930,10 +100912,9 @@ msgstr "Modo interactivo"
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: tools/modcalcaltaz.ui:123 tools/modcalceclipticcoords.ui:44
 #: tools/modcalcjd.ui:36 tools/modcalcplanets.ui:95 tools/modcalcvlsr.ui:54
-#, fuzzy, kde-format
-#| msgid "Date and time:"
+#, kde-format
 msgid "Date and time (UT):"
-msgstr "Fecha y hora:"
+msgstr "Fecha y hora (UT):"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
@@ -102628,43 +102609,37 @@ msgstr "Nebulosas planetarias"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:145
-#, fuzzy, kde-format
-#| msgid "Supernova Remnant"
+#, kde-format
 msgid "Supernova remnants"
-msgstr "Resto de supernova"
+msgstr "Restos de supernovas"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:155
-#, fuzzy, kde-format
-#| msgid "Galaxy Cluster"
+#, kde-format
 msgid "Galaxy clusters"
-msgstr "Agrupación de galaxias"
+msgstr "Cúmulos de galaxias"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:160
-#, fuzzy, kde-format
-#| msgid "Dark Nebula"
+#, kde-format
 msgid "Dark nebulae"
-msgstr "Nebulosa oscura"
+msgstr "Nebulosas oscuras"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:175
-#, fuzzy, kde-format
-#| msgid "Multiple Star"
+#, kde-format
 msgid "Multiple stars"
-msgstr "Estrella múltiple"
+msgstr "Estrellas múltiples"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:180
-#, fuzzy, kde-format
-#| msgid "Radio Source"
+#, kde-format
 msgid "Radio sources"
-msgstr "Fuente de radio"
+msgstr "Fuentes de radio"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, TypeList)
 #: tools/obslistwizard.ui:190
-#, fuzzy, kde-format
-#| msgid "Unknown Type"
+#, kde-format
 msgid "Unknown type"
 msgstr "Tipo desconocido"
 
@@ -105510,13 +105485,3 @@ msgstr "Color del fondo:"
 #, kde-format
 msgid "Set the color for the background."
 msgstr "Establecer el color para el fondo."
-
-#~ msgid "Observatory:"
-#~ msgstr "Observatorio:"
-
-#~ msgid "EkosLive Observatory Name"
-#~ msgstr "Nombre de observatorio de EkosLive"
-
-#~ msgctxt "integrated flux at a frequency"
-#~ msgid "Flux(%1):"
-#~ msgstr "Flujo(%1):"

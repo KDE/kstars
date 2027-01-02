@@ -38,8 +38,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 02:37+0000\n"
-"PO-Revision-Date: 2026-12-31 10:03+0100\n"
+"POT-Creation-Date: 2027-01-02 02:28+0000\n"
+"PO-Revision-Date: 2027-01-01 09:34+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -4316,7 +4316,7 @@ msgstr "0,0 pc"
 #: ekos/auxiliary/darklibrary.ui:693 ekos/auxiliary/darklibrary.ui:713
 #: ekos/auxiliary/darklibrary.ui:733 ekos/auxiliary/darklibrary.ui:753
 #: ekos/auxiliary/darklibrary.ui:773 ekos/auxiliary/darklibrary.ui:793
-#: ekos/capture/camera_config.cpp:1317 ekos/capture/camera_device.cpp:813
+#: ekos/capture/camera_config.cpp:1347 ekos/capture/camera_device.cpp:813
 #: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:969
 #: ekos/capture/capturehistorynavigation.ui:128
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
@@ -7700,24 +7700,24 @@ msgstr "dRA (ločne sek)"
 msgid "dDE (arcsec)"
 msgstr "dDE (ločne sek)"
 
-#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:745
+#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:775
 #: ekos/focus/focus.cpp:6130
 #, kde-format
 msgid "Filter operation failed."
 msgstr "Operacija filtra ni uspela."
 
-#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:587
+#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:593
 #, kde-format
 msgid "Changing focus offset by %1 steps..."
 msgstr "Spreminjanje izostritve za %1 s…"
 
 #: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:638
-#: ekos/capture/camera.cpp:592
+#: ekos/capture/camera.cpp:598
 #, kde-format
 msgid "Changing filter to %1..."
 msgstr "Spreminjanje filtra v %1…"
 
-#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:597
+#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:603
 #, kde-format
 msgid "Auto focus on filter change..."
 msgstr "Samodejno ostrenje ob spremembi filtra…"
@@ -14590,10 +14590,9 @@ msgid "Capture completed."
 msgstr "Zajem zaključen."
 
 #: ekos/auxiliary/darklibrary.cpp:1712
-#, fuzzy, kde-format
-#| msgid "The index file manager is not available."
+#, kde-format
 msgid "Cannot save the defect map: the camera is not available."
-msgstr "Upravljalnik datotek kazala ni na voljo."
+msgstr "Karte napak ni mogoče shraniti: kamera ni na voljo."
 
 #: ekos/auxiliary/darklibrary.cpp:1728
 #, kde-format
@@ -14608,7 +14607,7 @@ msgstr "Shranjevanje karte z okvarami v %1 ni uspelo"
 #: ekos/auxiliary/darklibrary.cpp:1760
 #, kde-format
 msgid "Cannot capture dark frames: the camera is not available."
-msgstr ""
+msgstr "Ni mogoče zajeti temnih okvirjev: kamera ni na voljo."
 
 #: ekos/auxiliary/darklibrary.cpp:1930
 #, kde-format
@@ -14711,7 +14710,7 @@ msgstr "4×4"
 #. i18n: ectx: property (text), widget (QLabel, exposureOptionsLabel)
 #. i18n: ectx: property (text), widget (QLabel, countLabel)
 #: ekos/auxiliary/darklibrary.ui:339 ekos/capture/camera.ui:1687
-#: ekos/capture/camera_config.cpp:978 indi/collimationOptions.ui:440
+#: ekos/capture/camera_config.cpp:1008 indi/collimationOptions.ui:440
 #, kde-format
 msgid "Count:"
 msgstr "Število:"
@@ -17427,17 +17426,17 @@ msgstr "Dodaj posel v čakalno vrsto zaporedja"
 msgid "Remove job from sequence queue"
 msgstr "Odstrani posel iz čakalne vrste zaporedja"
 
-#: ekos/capture/camera.cpp:507
+#: ekos/capture/camera.cpp:513
 #, kde-format
 msgid "Downloading..."
 msgstr "Prejemanje …"
 
-#: ekos/capture/camera.cpp:604
+#: ekos/capture/camera.cpp:610
 #, kde-format
 msgid "Filter set to %1."
 msgstr "Filter nastavljen na %1."
 
-#: ekos/capture/camera.cpp:629
+#: ekos/capture/camera.cpp:635
 #, kde-format
 msgid ""
 "Warning: in-sequence focusing is selected but autofocus process was not "
@@ -17446,7 +17445,7 @@ msgstr ""
 "Opozorilo: izostritev v zaporedju je izbrana, vendar proces samodejnega "
 "ostrenja ni bil zagnan."
 
-#: ekos/capture/camera.cpp:632
+#: ekos/capture/camera.cpp:638
 #, kde-format
 msgid ""
 "Warning: temperature delta check is selected but autofocus process was not "
@@ -18425,7 +18424,7 @@ msgstr "Nastavljanje kamere na %1 stopinj V od S …"
 msgid "Set Camera to %1 deg..."
 msgstr "Nastavi kamero na %1 stopinj …"
 
-#: ekos/capture/camera_config.cpp:977
+#: ekos/capture/camera_config.cpp:1007
 #, kde-format
 msgid "Duration of the video sequence"
 msgstr "Trajanje videozaporedja"
@@ -18433,58 +18432,58 @@ msgstr "Trajanje videozaporedja"
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_4)
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_5)
 #. i18n: ectx: property (toolTip), widget (QLabel, FilterPosLabel)
-#: ekos/capture/camera_config.cpp:977 ekos/capture/limits.ui:108
+#: ekos/capture/camera_config.cpp:1007 ekos/capture/limits.ui:108
 #: ekos/capture/limits.ui:378 ekos/focus/focus.ui:713
 #, kde-format
 msgid "Number of images to capture"
 msgstr "Število zajetih slik"
 
 #. i18n: ectx: property (text), widget (QRadioButton, recordDurationR)
-#: ekos/capture/camera_config.cpp:978 indi/recordingoptions.ui:189
+#: ekos/capture/camera_config.cpp:1008 indi/recordingoptions.ui:189
 #, kde-format
 msgid "Duration:"
 msgstr "Trajanje:"
 
-#: ekos/capture/camera_config.cpp:979
+#: ekos/capture/camera_config.cpp:1009
 #, kde-format
 msgid "Exposure time in seconds of a single video frame"
 msgstr "Čas osvetlitve v sekundah posamezne video sličice"
 
-#: ekos/capture/camera_config.cpp:980
+#: ekos/capture/camera_config.cpp:1010
 #, kde-format
 msgid "Exposure time in seconds for individual images"
 msgstr "Čas osvetlitve v sekundah za posamezne slike"
 
-#: ekos/capture/camera_config.cpp:1042
+#: ekos/capture/camera_config.cpp:1072
 #, kde-format
 msgctxt "@title:window"
 msgid "FITS Save Directory"
 msgstr "Mapa za shranjevanje FITS"
 
-#: ekos/capture/camera_config.cpp:1098
+#: ekos/capture/camera_config.cpp:1128
 #, kde-format
 msgid "You must set local or remote directory for Remotely & Both modes."
 msgstr ""
 "Nastaviti morate lokalni ali oddaljeni imenik za načina Oddaljeno in Oboje."
 
-#: ekos/capture/camera_config.cpp:1104
+#: ekos/capture/camera_config.cpp:1134
 #, kde-format
 msgid "You must set local directory for Locally & Both modes."
 msgstr "Nastaviti morate lokalni imenik za načina Lokalno in Oba."
 
-#: ekos/capture/camera_config.cpp:1230
+#: ekos/capture/camera_config.cpp:1260
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Current Observer"
 msgstr "Izberi trenutnega opazovalca"
 
-#: ekos/capture/camera_config.cpp:1232
+#: ekos/capture/camera_config.cpp:1262
 #, kde-format
 msgid "Current Observer:"
 msgstr "Trenutni opazovalec:"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ObserverAdd)
-#: ekos/capture/camera_config.cpp:1243 oal/execute.cpp:38 oal/observeradd.ui:26
+#: ekos/capture/camera_config.cpp:1273 oal/execute.cpp:38 oal/observeradd.ui:26
 #, kde-format
 msgid "Manage Observers"
 msgstr "Upravljanje z opazovalci"
@@ -21601,10 +21600,9 @@ msgid "Select EkosLive Servers"
 msgstr "Izberi strežnike EkosLive"
 
 #: ekos/ekoslive/ekosliveclient.cpp:687
-#, fuzzy, kde-format
-#| msgid "Device Manager"
+#, kde-format
 msgid "Device name:"
-msgstr "Upravljalnik naprav"
+msgstr "Ime naprave:"
 
 #: ekos/ekoslive/ekosliveclient.cpp:688
 #, kde-format
@@ -21627,6 +21625,8 @@ msgid ""
 "This device is linked to an observatory in EkosLive. Rename the observatory "
 "there."
 msgstr ""
+"Ta naprava je v sistemu EkosLive povezana z observatorijem. Observatorij "
+"preimenujte tam."
 
 #: ekos/ekoslive/ekosliveclient.cpp:705
 #, kde-format
@@ -21634,12 +21634,13 @@ msgid ""
 "How this device is listed in EkosLive until it is linked to an observatory "
 "there."
 msgstr ""
+"Kako je ta naprava navedena v EkosLive, dokler ni povezana s tamkajšnjim "
+"observatorijem."
 
 #: ekos/ekoslive/ekosliveclient.cpp:711
-#, fuzzy, kde-format
-#| msgid "Train in EkosLive"
+#, kde-format
 msgid "Managed in EkosLive"
-msgstr "Učenje v EkosLive"
+msgstr "Upralvjano v EkosLive"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, EkosLiveDialog)
 #: ekos/ekoslive/ekoslivedialog.ui:14
@@ -48789,6 +48790,8 @@ msgid ""
 "Name of this device in EkosLive. EkosLive replaces it with the observatory's "
 "name while the device is linked to one."
 msgstr ""
+"Ime te naprave v sistemu EkosLive. Ko je naprava povezana z observatorijem, "
+"jo ​​EkosLive nadomesti z imenom tega observatorija."
 
 #. i18n: ectx: label, entry (EkosLiveObservatoryLinked), group (EkosLive)
 #: kstars.kcfg:2074
@@ -48797,6 +48800,8 @@ msgid ""
 "Set by EkosLive: this device is linked to an observatory there, whose name "
 "it takes."
 msgstr ""
+"Nastavitev v sistemu EkosLive: ta naprava je povezana z tamkajšnjim "
+"observatorijem in prevzema njegovo ime."
 
 #. i18n: ectx: label, entry (EkosLiveOfflineServer), group (EkosLive)
 #: kstars.kcfg:2078

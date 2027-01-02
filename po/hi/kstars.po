@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kstars\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 02:37+0000\n"
+"POT-Creation-Date: 2027-01-02 02:28+0000\n"
 "PO-Revision-Date: 2022-02-26 11:47+0530\n"
 "Last-Translator: Raghavendra Kamath <raghu@raghukamath.com>\n"
 "Language-Team: Hindi <kde-l10n-hi@kde.org>\n"
@@ -4582,7 +4582,7 @@ msgstr "0.0 पीसी"
 #: ekos/auxiliary/darklibrary.ui:693 ekos/auxiliary/darklibrary.ui:713
 #: ekos/auxiliary/darklibrary.ui:733 ekos/auxiliary/darklibrary.ui:753
 #: ekos/auxiliary/darklibrary.ui:773 ekos/auxiliary/darklibrary.ui:793
-#: ekos/capture/camera_config.cpp:1317 ekos/capture/camera_device.cpp:813
+#: ekos/capture/camera_config.cpp:1347 ekos/capture/camera_device.cpp:813
 #: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:969
 #: ekos/capture/capturehistorynavigation.ui:128
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
@@ -8042,7 +8042,7 @@ msgstr "आर्कमिन"
 msgid "dDE (arcsec)"
 msgstr "पार्सन्स"
 
-#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:745
+#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:775
 #: ekos/focus/focus.cpp:6130
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
@@ -8050,18 +8050,18 @@ msgstr "पार्सन्स"
 msgid "Filter operation failed."
 msgstr "केलिएन्टे"
 
-#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:587
+#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:593
 #, kde-format
 msgid "Changing focus offset by %1 steps..."
 msgstr ""
 
 #: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:638
-#: ekos/capture/camera.cpp:592
+#: ekos/capture/camera.cpp:598
 #, kde-format
 msgid "Changing filter to %1..."
 msgstr ""
 
-#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:597
+#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:603
 #, fuzzy, kde-format
 #| msgid "completed"
 msgid "Auto focus on filter change..."
@@ -14885,7 +14885,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, exposureOptionsLabel)
 #. i18n: ectx: property (text), widget (QLabel, countLabel)
 #: ekos/auxiliary/darklibrary.ui:339 ekos/capture/camera.ui:1687
-#: ekos/capture/camera_config.cpp:978 indi/collimationOptions.ui:440
+#: ekos/capture/camera_config.cpp:1008 indi/collimationOptions.ui:440
 #, kde-format
 msgid "Count:"
 msgstr "गणनाः"
@@ -17639,26 +17639,26 @@ msgstr "छवि अनुक्रम कैप्चर करें..."
 msgid "Remove job from sequence queue"
 msgstr "छवि अनुक्रम कैप्चर करें..."
 
-#: ekos/capture/camera.cpp:507
+#: ekos/capture/camera.cpp:513
 #, fuzzy, kde-format
 #| msgid "Download Extra Data..."
 msgid "Downloading..."
 msgstr "अतिरिक्त डाटा डाउनलोड करें..."
 
-#: ekos/capture/camera.cpp:604
+#: ekos/capture/camera.cpp:610
 #, fuzzy, kde-format
 #| msgid "FITS file saved to %1"
 msgid "Filter set to %1."
 msgstr "एफ़आईटीएस फ़ाइल को %1 में सहेजा"
 
-#: ekos/capture/camera.cpp:629
+#: ekos/capture/camera.cpp:635
 #, kde-format
 msgid ""
 "Warning: in-sequence focusing is selected but autofocus process was not "
 "started."
 msgstr ""
 
-#: ekos/capture/camera.cpp:632
+#: ekos/capture/camera.cpp:638
 #, kde-format
 msgid ""
 "Warning: temperature delta check is selected but autofocus process was not "
@@ -18593,7 +18593,7 @@ msgstr "लक्ष्य सीसीडी चिप तापक्रम �
 msgid "Set Camera to %1 deg..."
 msgstr "स्थान नियत करें..."
 
-#: ekos/capture/camera_config.cpp:977
+#: ekos/capture/camera_config.cpp:1007
 #, fuzzy, kde-format
 #| msgid "Duration of night for selected date"
 msgid "Duration of the video sequence"
@@ -18602,63 +18602,63 @@ msgstr "चुने गए तारीख़ के लिए रात्र�
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_4)
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_5)
 #. i18n: ectx: property (toolTip), widget (QLabel, FilterPosLabel)
-#: ekos/capture/camera_config.cpp:977 ekos/capture/limits.ui:108
+#: ekos/capture/camera_config.cpp:1007 ekos/capture/limits.ui:108
 #: ekos/capture/limits.ui:378 ekos/focus/focus.ui:713
 #, kde-format
 msgid "Number of images to capture"
 msgstr "कैप्चर की जाने वाली छवियों की संख्या"
 
 #. i18n: ectx: property (text), widget (QRadioButton, recordDurationR)
-#: ekos/capture/camera_config.cpp:978 indi/recordingoptions.ui:189
+#: ekos/capture/camera_config.cpp:1008 indi/recordingoptions.ui:189
 #, fuzzy, kde-format
 #| msgid "Duration:"
 msgid "Duration:"
 msgstr "अवधिः"
 
-#: ekos/capture/camera_config.cpp:979
+#: ekos/capture/camera_config.cpp:1009
 #, fuzzy, kde-format
 #| msgid "Start Camera/CCD exposure. The duration is in seconds."
 msgid "Exposure time in seconds of a single video frame"
 msgstr "कैमरा सीसीडी एक्सपोजर प्रारंभ करें. अवधि सेकंड में है."
 
-#: ekos/capture/camera_config.cpp:980
+#: ekos/capture/camera_config.cpp:1010
 #, fuzzy, kde-format
 #| msgid "Start Camera/CCD exposure. The duration is in seconds."
 msgid "Exposure time in seconds for individual images"
 msgstr "कैमरा सीसीडी एक्सपोजर प्रारंभ करें. अवधि सेकंड में है."
 
-#: ekos/capture/camera_config.cpp:1042
+#: ekos/capture/camera_config.cpp:1072
 #, fuzzy, kde-format
 #| msgid "FITS Default directory"
 msgctxt "@title:window"
 msgid "FITS Save Directory"
 msgstr "डिफ़ॉल्ट एफआईटीएस डिरेक्ट्री"
 
-#: ekos/capture/camera_config.cpp:1098
+#: ekos/capture/camera_config.cpp:1128
 #, kde-format
 msgid "You must set local or remote directory for Remotely & Both modes."
 msgstr ""
 
-#: ekos/capture/camera_config.cpp:1104
+#: ekos/capture/camera_config.cpp:1134
 #, kde-format
 msgid "You must set local directory for Locally & Both modes."
 msgstr ""
 
-#: ekos/capture/camera_config.cpp:1230
+#: ekos/capture/camera_config.cpp:1260
 #, fuzzy, kde-format
 #| msgid "Server"
 msgctxt "@title:window"
 msgid "Select Current Observer"
 msgstr "सर्वर"
 
-#: ekos/capture/camera_config.cpp:1232
+#: ekos/capture/camera_config.cpp:1262
 #, fuzzy, kde-format
 #| msgid "Server"
 msgid "Current Observer:"
 msgstr "सर्वर"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ObserverAdd)
-#: ekos/capture/camera_config.cpp:1243 oal/execute.cpp:38 oal/observeradd.ui:26
+#: ekos/capture/camera_config.cpp:1273 oal/execute.cpp:38 oal/observeradd.ui:26
 #, fuzzy, kde-format
 #| msgid "Server"
 msgid "Manage Observers"

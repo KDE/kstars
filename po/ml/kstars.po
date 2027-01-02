@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmkonq trunk\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 02:37+0000\n"
+"POT-Creation-Date: 2027-01-02 02:28+0000\n"
 "PO-Revision-Date: 2008-12-25 22:33-0500\n"
 "Last-Translator: Manu S Madhav <manusmad@gmail.com>\n"
 "Language-Team: Swathanthra|സ്വതന്ത്ര Malayalam|മലയാളം Computing|കമ്പ്യൂട്ടിങ്ങ് <smc-"
@@ -4411,7 +4411,7 @@ msgstr "0.0 pc"
 #: ekos/auxiliary/darklibrary.ui:693 ekos/auxiliary/darklibrary.ui:713
 #: ekos/auxiliary/darklibrary.ui:733 ekos/auxiliary/darklibrary.ui:753
 #: ekos/auxiliary/darklibrary.ui:773 ekos/auxiliary/darklibrary.ui:793
-#: ekos/capture/camera_config.cpp:1317 ekos/capture/camera_device.cpp:813
+#: ekos/capture/camera_config.cpp:1347 ekos/capture/camera_device.cpp:813
 #: ekos/capture/camera_device.cpp:920 ekos/capture/camera_device.cpp:969
 #: ekos/capture/capturehistorynavigation.ui:128
 #: ekos/capture/exposurecalculator/exposurecalculatordialog.ui:898
@@ -7734,7 +7734,7 @@ msgstr "arcmin"
 msgid "dDE (arcsec)"
 msgstr "സെക്കന്റുകള്‍"
 
-#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:745
+#: ekos/align/align_settings.cpp:224 ekos/capture/camera_config.cpp:775
 #: ekos/focus/focus.cpp:6130
 #, fuzzy, kde-format
 #| msgctxt "City name (optional, probably does not need a translation)"
@@ -7742,18 +7742,18 @@ msgstr "സെക്കന്റുകള്‍"
 msgid "Filter operation failed."
 msgstr "കാലിയെന്റെ"
 
-#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:587
+#: ekos/align/align_settings.cpp:236 ekos/capture/camera.cpp:593
 #, kde-format
 msgid "Changing focus offset by %1 steps..."
 msgstr ""
 
 #: ekos/align/align_settings.cpp:243 ekos/auxiliary/buildfilteroffsets.cpp:638
-#: ekos/capture/camera.cpp:592
+#: ekos/capture/camera.cpp:598
 #, kde-format
 msgid "Changing filter to %1..."
 msgstr ""
 
-#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:597
+#: ekos/align/align_settings.cpp:248 ekos/capture/camera.cpp:603
 #, fuzzy, kde-format
 msgid "Auto focus on filter change..."
 msgstr "പ്രാദേശികം(കണ്ട്രി)"
@@ -14231,7 +14231,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, exposureOptionsLabel)
 #. i18n: ectx: property (text), widget (QLabel, countLabel)
 #: ekos/auxiliary/darklibrary.ui:339 ekos/capture/camera.ui:1687
-#: ekos/capture/camera_config.cpp:978 indi/collimationOptions.ui:440
+#: ekos/capture/camera_config.cpp:1008 indi/collimationOptions.ui:440
 #, fuzzy, kde-format
 msgid "Count:"
 msgstr "എണ്ണം"
@@ -16859,24 +16859,24 @@ msgstr "അവ്യക്ത ചിത്രം"
 msgid "Remove job from sequence queue"
 msgstr "അവ്യക്ത ചിത്രം"
 
-#: ekos/capture/camera.cpp:507
+#: ekos/capture/camera.cpp:513
 #, fuzzy, kde-format
 msgid "Downloading..."
 msgstr "_ഡേറ്റാ സിഡി നിര്‍മ്മിക്കുക"
 
-#: ekos/capture/camera.cpp:604
+#: ekos/capture/camera.cpp:610
 #, fuzzy, kde-format
 msgid "Filter set to %1."
 msgstr "നിര്‍ദ്ദേശങ്ങള്‍ ഈ സ്ക്രിപ്റ്റ് പ്രമാണത്തിലേയ്ക്ക് റെക്കാര്‍ഡുചെയ്യുന്നു:\n"
 
-#: ekos/capture/camera.cpp:629
+#: ekos/capture/camera.cpp:635
 #, kde-format
 msgid ""
 "Warning: in-sequence focusing is selected but autofocus process was not "
 "started."
 msgstr ""
 
-#: ekos/capture/camera.cpp:632
+#: ekos/capture/camera.cpp:638
 #, kde-format
 msgid ""
 "Warning: temperature delta check is selected but autofocus process was not "
@@ -17759,7 +17759,7 @@ msgstr "ഇന്‍പുട്ട് ഡിവൈസുകള്‍"
 msgid "Set Camera to %1 deg..."
 msgstr "സ്ഥാനം ഉറപ്പിക്കുക "
 
-#: ekos/capture/camera_config.cpp:977
+#: ekos/capture/camera_config.cpp:1007
 #, kde-format
 msgid "Duration of the video sequence"
 msgstr ""
@@ -17767,57 +17767,57 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_4)
 #. i18n: ectx: property (toolTip), widget (QLabel, textLabel1_2_5)
 #. i18n: ectx: property (toolTip), widget (QLabel, FilterPosLabel)
-#: ekos/capture/camera_config.cpp:977 ekos/capture/limits.ui:108
+#: ekos/capture/camera_config.cpp:1007 ekos/capture/limits.ui:108
 #: ekos/capture/limits.ui:378 ekos/focus/focus.ui:713
 #, kde-format
 msgid "Number of images to capture"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, recordDurationR)
-#: ekos/capture/camera_config.cpp:978 indi/recordingoptions.ui:189
+#: ekos/capture/camera_config.cpp:1008 indi/recordingoptions.ui:189
 #, fuzzy, kde-format
 msgid "Duration:"
 msgstr "<b>സമയം:</b>"
 
-#: ekos/capture/camera_config.cpp:979
+#: ekos/capture/camera_config.cpp:1009
 #, fuzzy, kde-format
 msgid "Exposure time in seconds of a single video frame"
 msgstr "നിലവിലുള്ള സ്റ്റ്രീമിലെ സമയവലിപ്പം സെക്കന്റുകളില്‍"
 
-#: ekos/capture/camera_config.cpp:980
+#: ekos/capture/camera_config.cpp:1010
 #, fuzzy, kde-format
 msgid "Exposure time in seconds for individual images"
 msgstr "നിലവിലുള്ള സ്റ്റ്രീമിലെ സമയവലിപ്പം സെക്കന്റുകളില്‍"
 
-#: ekos/capture/camera_config.cpp:1042
+#: ekos/capture/camera_config.cpp:1072
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "FITS Save Directory"
 msgstr "തനത് ക്രമീകരണം ലോഡ് ചെയ്യുക: "
 
-#: ekos/capture/camera_config.cpp:1098
+#: ekos/capture/camera_config.cpp:1128
 #, kde-format
 msgid "You must set local or remote directory for Remotely & Both modes."
 msgstr ""
 
-#: ekos/capture/camera_config.cpp:1104
+#: ekos/capture/camera_config.cpp:1134
 #, kde-format
 msgid "You must set local directory for Locally & Both modes."
 msgstr ""
 
-#: ekos/capture/camera_config.cpp:1230
+#: ekos/capture/camera_config.cpp:1260
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Select Current Observer"
 msgstr "നക്ഷത്രനിരീക്ഷണാലയത്തിന്റെ പേര് ടൈപ്പ് ചെയ്യുക"
 
-#: ekos/capture/camera_config.cpp:1232
+#: ekos/capture/camera_config.cpp:1262
 #, fuzzy, kde-format
 msgid "Current Observer:"
 msgstr "നക്ഷത്രനിരീക്ഷണാലയത്തിന്റെ പേര് ടൈപ്പ് ചെയ്യുക"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ObserverAdd)
-#: ekos/capture/camera_config.cpp:1243 oal/execute.cpp:38 oal/observeradd.ui:26
+#: ekos/capture/camera_config.cpp:1273 oal/execute.cpp:38 oal/observeradd.ui:26
 #, fuzzy, kde-format
 msgid "Manage Observers"
 msgstr "നക്ഷത്രനിരീക്ഷണാലയത്തിന്റെ പേര് ടൈപ്പ് ചെയ്യുക"
