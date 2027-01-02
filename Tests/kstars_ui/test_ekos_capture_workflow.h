@@ -346,11 +346,6 @@ class TestEkosCaptureWorkflow : public QObject
         void testCaptureWaitingForTemperature_data();
 
         /**
-         * @brief Wait with start of capturing until the target rotator position has been reached
-         */
-        void testCaptureWaitingForRotator();
-
-        /**
          * @brief Test capturing flats with manual flat light
          */
         void testFlatManualSource();

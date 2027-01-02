@@ -882,55 +882,6 @@ void TestEkosCaptureWorkflow::testCaptureWaitingForTemperature()
                  QString("Temperature %1°C not at the expected level of %2°C").arg(currentTemp).arg(targetTemp).toLocal8Bit());
 }
 
-void TestEkosCaptureWorkflow::testCaptureWaitingForRotator()
-{
-    // use the rotator simulator
-    m_CaptureHelper->m_RotatorDevice = "Rotator Simulator";
-
-    // default initialization
-    QVERIFY(prepareTestCase());
-    QSKIP("Skipping test after UI rework");
-
-    // switch to capture module
-    Ekos::Capture *capture = Ekos::Manager::Instance()->captureModule();
-    KTRY_SWITCH_TO_MODULE_WITH_TIMEOUT(capture, 1000);
-
-    // open the rotator dialog
-    KTRY_CLICK(capture, rotatorB);
-
-    // ensure that the rotator dialog appears
-    QWidget *rotatorDialog = nullptr;
-    QTRY_VERIFY_WITH_TIMEOUT((rotatorDialog = Ekos::Manager::Instance()->findChild<QWidget *>("RotatorDialog")) != nullptr,
-                             10000);
-
-    // target angle rotation
-    double targetAngle = 90.0;
-    // set the target rotation angle
-    KTRY_SET_DOUBLESPINBOX(rotatorDialog, CameraPA, targetAngle);
-    // save it to the sequence job
-    KTRY_SET_CHECKBOX(rotatorDialog, enforceJobPA, true);
-
-    // build a simple 1xL sequence
-    KTRY_CAPTURE_ADD_LIGHT(30.0, 1, 5.0, "Luminance", "test", getImageLocation()->path() + "/test");
-    // expect capturing state
-    m_CaptureHelper->expectedCaptureStates.append(Ekos::CAPTURE_CAPTURING);
-
-    // set the rotation angle back
-    CameraPA->setValue(0);
-    // let the rotator rotate back for at least 3sec
-    QTest::qWait(3000);
-
-    // start capturing
-    KTRY_CLICK(capture, startB);
-    // check if capturing has started
-    KVERIFY_EMPTY_QUEUE_WITH_TIMEOUT(m_CaptureHelper->expectedCaptureStates, 60000);
-
-    // KTRY_GADGET(rotatorDialog, QLineEdit, rawAngleOut);
-    // QTRY_VERIFY2(std::abs(rawAngleOut->text().toDouble() - targetAngle) * 60 <= Options::astrometryRotatorThreshold(),
-    //              QString("Rotator angle %1° not at the expected value of %2°").arg(rawAngleOut->text()).arg(targetAngle).toLocal8Bit());
-    QWARN("Since the rotator interface has changed, the correct rotator angle cannot be checked from the test case.");
-}
-
 void TestEkosCaptureWorkflow::testFlatManualSource()
 {
     // default initialization
@@ -3261,17 +3212,11 @@ bool TestEkosCaptureWorkflow::prepareCapture(int refocusLimitTime, double refocu
 
 void TestEkosCaptureWorkflow::prepareTestData(double exptime, QList<QString> sequenceList)
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(exptime)
-    Q_UNUSED(sequence)
-#else
     QTest::addColumn<double>("exptime");             /*!< exposure time */
     QTest::addColumn<QString>("sequence");           /*!< list of filters */
 
     for (QString sequence : sequenceList)
         QTest::newRow(QString("seq=%2, exp=%1").arg(exptime).arg(sequence).toStdString().c_str()) << exptime << sequence;
-#endif
 }
 
 QDir *TestEkosCaptureWorkflow::getImageLocation()

@@ -1228,9 +1228,6 @@ void TestEkosFocus::testCanAutoFocusWithoutFocuser()
 
 void TestEkosFocus::testStarDetection_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::addColumn<QString>("RA");
     QTest::addColumn<QString>("DEC");
@@ -1268,14 +1265,10 @@ void TestEkosFocus::testStarDetection_data()
 
     if (!count)
         QSKIP("No usable fixture objects, bypassing test.");
-#endif
 }
 
 void TestEkosFocus::testStarDetection()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     Ekos::Manager * const ekos = Ekos::Manager::Instance();
     QVERIFY(ekos);
 
@@ -1349,7 +1342,6 @@ void TestEkosFocus::testStarDetection()
         KTRY_FOCUS_CONFIGURE("Threshold", "Iterative", 0, 0.0, 3.0);
         KTRY_FOCUS_DETECT(1, 1, 99);
     }
-#endif
 }
 
 QTEST_KSTARS_MAIN(TestEkosFocus)

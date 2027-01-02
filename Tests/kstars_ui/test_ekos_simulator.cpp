@@ -95,9 +95,6 @@ void TestEkosSimulator::cleanup()
 
 void TestEkosSimulator::testMountSlew_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::addColumn<QString>("RA");
     QTest::addColumn<QString>("DEC");
@@ -131,14 +128,10 @@ void TestEkosSimulator::testMountSlew_data()
             }
         }
     }
-#endif
 }
 
 void TestEkosSimulator::testMountSlew()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     Ekos::Manager * const ekos = Ekos::Manager::Instance();
 
     QFETCH(QString, NAME);
@@ -267,14 +260,10 @@ void TestEkosSimulator::testMountSlew()
               .arg(std::abs(targetDE - currentDE)).toStdString().c_str());
 
     QVERIFY(Ekos::Manager::Instance()->mountModule()->abort());
-#endif
 }
 
 void TestEkosSimulator::testColorSchemes_data()
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::addColumn<QString>("FILENAME");
 
@@ -292,14 +281,10 @@ void TestEkosSimulator::testColorSchemes_data()
     QTest::addRow("Chart, full name") << "chart.colors" << "chart.colors",
                                       QTest::addRow("Night, full name") << "night.colors" << "night.colors",
                                       QTest::addRow("Moonless, full name") << "moonless-night.colors" << "moonless-night.colors";
-#endif
 }
 
 void TestEkosSimulator::testColorSchemes()
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
     QFETCH(QString, FILENAME);
 
@@ -315,7 +300,6 @@ void TestEkosSimulator::testColorSchemes()
                               KStars::Instance()->data()->colorScheme()->colorNamed("RAGuideError"), 1000);
     QTRY_COMPARE_WITH_TIMEOUT(Ekos::Manager::Instance()->guideModule()->driftGraph->graph(3)->pen().color(),
                               KStars::Instance()->data()->colorScheme()->colorNamed("DEGuideError"), 1000);
-#endif
 }
 
 void TestEkosSimulator::testProfileStopClearsDriverManager()

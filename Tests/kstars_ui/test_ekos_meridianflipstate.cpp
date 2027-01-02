@@ -88,13 +88,6 @@ void TestEkosMeridianFlipState::testMeridianFlip()
 
 void TestEkosMeridianFlipState::testMeridianFlip_data()
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(enabled)
-    Q_UNUSED(captureInterface)
-    Q_UNUSED(culmination)
-    Q_UNUSED(offset)
-#else
     QTest::addColumn<QString>("location");      /*!< geographical location? */
     QTest::addColumn<bool>("enabled");          /*!< meridian flip enabled? */
     QTest::addColumn<bool>("captureInterface"); /*!< capture interface present? */
@@ -117,7 +110,6 @@ void TestEkosMeridianFlipState::testMeridianFlip_data()
                 false << 0.25;
     }
 
-#endif
 }
 
 void TestEkosMeridianFlipState::testNoFlipWhileParking()

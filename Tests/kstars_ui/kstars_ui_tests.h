@@ -158,7 +158,6 @@ class KStarsUiTests : public QObject
         };
 
         /** @brief Tests that require fixtures can define those in "test<a-particular-feature>_data" as a record list.
-         * Condition your test with QT_VERSION >= 0x050900 as this is the minimal version that supports this.
          * Add data columns to your fixture with QTest::addColum<column-type>("column-name").
          * In the same order, add data rows to your fixture with QTest::addRow("<arbitrary-row-identifier>") << column1 << column2 << ...
          * Afterwards, in your test, use QFETCH(<column-type>, <column-name>) to obtain values for one row of your fixture.
@@ -167,27 +166,19 @@ class KStarsUiTests : public QObject
         /** @{ */
         void testAnotherThingThatWorks_data()
         {
-#if QT_VERSION < 0x050900
-            QSKIP("Skipping fixture-based test on old QT version.");
-#else
             QTest::addColumn <int> ("A");
             QTest::addColumn <int> ("B");
             QTest::addColumn <int> ("C");
             QTest::addRow("1+1=2") << 1 << 1 << 2;
             QTest::addRow("1+4=5") << 1 << 4 << 5;
-#endif
         };
 
         void testAnotherThingThatWorks()
         {
-#if QT_VERSION < 0x050900
-            QSKIP("Skipping fixture-based test on old QT version.");
-#else
             QFETCH(int, A);
             QFETCH(int, B);
             QFETCH(int, C);
             QVERIFY(A + B == C);
-#endif
         };
         /** @} */
 

@@ -14,6 +14,18 @@
 #include "test_ekos_simulator.h"
 #include "ekos/scheduler/scheduler.h"
 
+/** @brief Verify that raBox and decBox show the coordinates of sky object o.
+ * The boxes show hundredths of a second, so rounding both sides to whole seconds can differ by one near a half
+ * second, depending on the local sidereal time of the run: compare the values, within one second of time and
+ * one arcsecond.
+ */
+#define KVERIFY_COORDS_DISPLAYED(o) do { \
+    QVERIFY2(std::abs(raBox->createDms().Hours() - (o).ra().Hours()) <= 1.0 / 3600.0, \
+             qPrintable(QString("RA %1, expected %2").arg(raBox->text(), (o).ra().toHMSString()))); \
+    QVERIFY2(std::abs(decBox->createDms().Degrees() - (o).dec().Degrees()) <= 1.0 / 3600.0, \
+             qPrintable(QString("DEC %1, expected %2").arg(decBox->text(), (o).dec().toDMSString()))); \
+} while (false)
+
 TestEkosScheduler::TestEkosScheduler(QObject *parent) : QObject(parent)
 {
 }
@@ -47,9 +59,6 @@ void TestEkosScheduler::cleanupTestCase()
 void TestEkosScheduler::testScheduleManipulation_data()
 {
 #if 0
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::addColumn<QString>("RA");
     QTest::addColumn<QString>("DEC");
@@ -86,7 +95,6 @@ void TestEkosScheduler::testScheduleManipulation_data()
 
     if (!count)
         QSKIP("No usable fixture objects, bypassing test.");
-#endif
 #endif
 }
 
@@ -154,8 +162,7 @@ void TestEkosScheduler::testScheduleManipulation()
         QCOMPARE(qPrintable(nameEdit->text()), qPrintable(QString("Object-%1").arg(i)));
         QCOMPARE(qPrintable(sequenceEdit->text()), qPrintable(seqs[i % seqs.count()]));
         SkyObject o(SkyObject::TYPE_UNKNOWN, LST.radians() - (double)i / 10 + (double)count / 2, 45.0);
-        QCOMPARE(qPrintable(dms::fromString(raBox->text(), false).toHMSString()), qPrintable(o.ra().toHMSString()));
-        QCOMPARE(qPrintable(dms::fromString(decBox->text(), true).toDMSString()), qPrintable(o.dec().toDMSString()));
+        KVERIFY_COORDS_DISPLAYED(o);
     }
 
     // Select a job, remove it and press the add button. the old one should be added below
@@ -171,8 +178,7 @@ void TestEkosScheduler::testScheduleManipulation()
         QCOMPARE(qPrintable(nameEdit->text()), qPrintable(QString("Object-%1").arg(i)));
         QCOMPARE(qPrintable(sequenceEdit->text()), qPrintable(seqs[i % seqs.count()]));
         SkyObject o(SkyObject::TYPE_UNKNOWN, LST.radians() - (double)i / 10 + (double)count / 2, 45.0);
-        QCOMPARE(qPrintable(dms::fromString(raBox->text(), false).toHMSString()), qPrintable(o.ra().toHMSString()));
-        QCOMPARE(qPrintable(dms::fromString(decBox->text(), true).toDMSString()), qPrintable(o.dec().toDMSString()));
+        KVERIFY_COORDS_DISPLAYED(o);
     }
 
     // Remove objects from the schedule

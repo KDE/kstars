@@ -205,9 +205,6 @@ void TestFitsData::cleanup()
 
 void TestFitsData::testComputeHFR_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::addColumn<FITSMode>("MODE");
     QTest::addColumn<int>("NSTARS");
@@ -227,14 +224,10 @@ void TestFitsData::testComputeHFR_data()
     QTest::newRow("NGC4535-1-NORMAL") << "ngc4535-autofocus1.fits" << FITS_NORMAL << 3 << 3.17;
     QTest::newRow("NGC4535-2-NORMAL") << "ngc4535-autofocus2.fits" << FITS_NORMAL << 4 << 1.99;
     QTest::newRow("NGC4535-3-NORMAL") << "ngc4535-autofocus3.fits" << FITS_NORMAL << 30 << 1.22;
-#endif
 }
 
 void TestFitsData::testComputeHFR()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
     QFETCH(FITSMode, MODE);
     QFETCH(int, NSTARS);
@@ -262,28 +255,20 @@ void TestFitsData::testComputeHFR()
              qPrintable(QString("Star centers %1 outside expected %2±2").arg(starCenters).arg(NSTARS)));
     QVERIFY2(std::abs(d->getHFR() - HFR) <= 0.1,
              qPrintable(QString("HFR expected(measured): %1(%2)").arg(HFR).arg(d->getHFR())));
-#endif
 }
 
 void TestFitsData::testBahtinovFocusHFR_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::addColumn<FITSMode>("MODE");
     QTest::addColumn<int>("NSTARS");
     QTest::addColumn<double>("HFR");
 
     QTest::newRow("BAHTINOV-1-NORMAL") << "bahtinov-focus.fits" << FITS_NORMAL << 1 << 1.544;
-#endif
 }
 
 void TestFitsData::testBahtinovFocusHFR()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
     QFETCH(FITSMode, MODE);
     QFETCH(int, NSTARS);
@@ -306,14 +291,10 @@ void TestFitsData::testBahtinovFocusHFR()
     QCOMPARE(d->getDetectedStars(), NSTARS);
     QCOMPARE(d->getStarCenters().count(), 1);
     QVERIFY(std::abs(d->getHFR() - HFR) < 0.01);
-#endif
 }
 
 void TestFitsData::initGenericDataFixture()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::addColumn<FITSMode>("MODE");
 
@@ -356,23 +337,15 @@ void TestFitsData::initGenericDataFixture()
             << 21L      // Min
             << 31.0     // Median
             << QRect(591 - 16 / 2, 482 - 16 / 2, 16, 16);
-#endif
 }
 
 void TestFitsData::testLoadFits_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     initGenericDataFixture();
-#endif
 }
 
 void TestFitsData::testLoadFits()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
     QFETCH(FITSMode, MODE);
     QFETCH(int, NSTARS_CENTROID);
@@ -462,24 +435,16 @@ void TestFitsData::testLoadFits()
     // QWARN(QString("TB Center %1,%2").arg(TRACKING_BOX.center().x()).arg(TRACKING_BOX.center().y()).toStdString().c_str());
     QVERIFY(std::abs(centers[0]->x - TRACKING_BOX.center().x()) <= 5);
     QVERIFY(std::abs(centers[0]->y - TRACKING_BOX.center().y()) <= 5);
-#endif
 }
 
 void TestFitsData::testLoadCompressedFits_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("NAME");
     QTest::newRow("M47-1-COMPRESSED") << "m47_sim_stars.fits";
-#endif
 }
 
 void TestFitsData::testLoadCompressedFits()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
 
     if (!QFile::exists(NAME))
@@ -521,7 +486,6 @@ void TestFitsData::testLoadCompressedFits()
     QCOMPARE(compressed->channels(), uncompressed->channels());
     QVERIFY(std::abs(compressed->getMean() - uncompressed->getMean()) < 0.01);
     QVERIFY(std::abs(compressed->getStdDev() - uncompressed->getStdDev()) < 0.01);
-#endif
 }
 
 void TestFitsData::testHeaderWithSlashes()
@@ -576,18 +540,11 @@ void TestFitsData::testHeaderWithSlashes()
 
 void TestFitsData::testCentroidAlgorithmBenchmark_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     initGenericDataFixture();
-#endif
 }
 
 void TestFitsData::testCentroidAlgorithmBenchmark()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
 
     if(!QFile::exists(NAME))
@@ -601,23 +558,15 @@ void TestFitsData::testCentroidAlgorithmBenchmark()
     QVERIFY(worker.result());
 
     QBENCHMARK { d->findStars(ALGORITHM_CENTROID).waitForFinished(); }
-#endif
 }
 
 void TestFitsData::testGradientAlgorithmBenchmark_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     initGenericDataFixture();
-#endif
 }
 
 void TestFitsData::testGradientAlgorithmBenchmark()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
 
     if(!QFile::exists(NAME))
@@ -631,23 +580,15 @@ void TestFitsData::testGradientAlgorithmBenchmark()
     QVERIFY(worker.result());
 
     QBENCHMARK { d->findStars(ALGORITHM_GRADIENT).waitForFinished(); }
-#endif
 }
 
 void TestFitsData::testThresholdAlgorithmBenchmark_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     initGenericDataFixture();
-#endif
 }
 
 void TestFitsData::testThresholdAlgorithmBenchmark()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QSKIP("Skipping benchmark of Threshold Algorithm, which requires fiddling with a global option");
 
     QFETCH(QString, NAME);
@@ -663,23 +604,15 @@ void TestFitsData::testThresholdAlgorithmBenchmark()
     QVERIFY(worker.result());
 
     QBENCHMARK { d->findStars(ALGORITHM_THRESHOLD).waitForFinished(); }
-#endif
 }
 
 void TestFitsData::testSEPAlgorithmBenchmark_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     initGenericDataFixture();
-#endif
 }
 
 void TestFitsData::testSEPAlgorithmBenchmark()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, NAME);
 
     if(!QFile::exists(NAME))
@@ -693,7 +626,6 @@ void TestFitsData::testSEPAlgorithmBenchmark()
     QVERIFY(worker.result());
 
     QBENCHMARK { d->findStars(ALGORITHM_SEP).waitForFinished(); }
-#endif
 }
 
 QString SolverLoop::status() const

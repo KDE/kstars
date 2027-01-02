@@ -204,9 +204,6 @@ void TestEkosMount::cleanup()
 
 void TestEkosMount::testMountCtrlCoordLabels()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     SKIP_IF_MOUNT_TEST_DISABLED();
     // Test proper setting of input coord label widget according to
     // type radio button selection
@@ -553,7 +550,6 @@ void TestEkosMount::testMountCtrlSync()
 
     // close Mount Control
     KTRY_MOUNT_CLICK(mountToolBoxB);
-#endif
 }
 
 QTEST_KSTARS_MAIN(TestEkosMount)

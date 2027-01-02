@@ -22,9 +22,6 @@ TestRectangleOverlap::TestRectangleOverlap(QObject * parent): QObject(parent)
 
 void TestRectangleOverlap::testBasic_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<double>("refCenterX");
     QTest::addColumn<double>("refCenterY");
     QTest::addColumn<int>("refWidth");
@@ -56,14 +53,10 @@ void TestRectangleOverlap::testBasic_data()
     QTest::newRow("") << 6.0 << 4.0 << 2 << 2 <<   0.0 << 4.0 << 6.0 << 4 << 2 <<  45.0 << false;
     QTest::newRow("") << 6.0 << 4.0 << 2 << 2 <<   0.0 << 2.0 << 6.0 << 4 << 2 <<  45.0 << false;
     QTest::newRow("") << 2.0 << 0.6 << 2 << 2 <<   0.0 << 2.0 << 6.0 << 4 << 2 <<  45.0 << false;
-#endif
 }
 
 void TestRectangleOverlap::testBasic()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(double, refCenterX);
     QFETCH(double, refCenterY);
     QFETCH(int, refWidth);
@@ -82,7 +75,6 @@ void TestRectangleOverlap::testBasic()
     const bool result = overlap.intersects(QPointF(testCenterX, testCenterY), testWidth, testHeight, testRotation);
 
     QVERIFY(result == isOverlapped);
-#endif
 }
 
 QTEST_GUILESS_MAIN(TestRectangleOverlap)

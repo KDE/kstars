@@ -28,9 +28,6 @@ void TestKSPaths::cleanup()
 
 void TestKSPaths::testStandardPaths_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QStandardPaths::StandardLocation>("TYPE");
 
     QTest::addColumn<bool>("ISALTERED");
@@ -67,14 +64,10 @@ void TestKSPaths::testStandardPaths_data()
     QTest::addRow("AppDataLocation")        << QStandardPaths::AppDataLocation          << isStandard   << isWritable;
     QTest::addRow("AppLocalDataLocation")   << QStandardPaths::AppLocalDataLocation     << isStandard   << isWritable;
     QTest::addRow("AppConfigLocation")      << QStandardPaths::AppConfigLocation        << isStandard   << isWritable;
-#endif
 }
 
 void TestKSPaths::testStandardPaths()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QStandardPaths::StandardLocation, TYPE);
     QFETCH(bool, ISALTERED);
     QFETCH(bool, ISWRITABLE);
@@ -118,14 +111,10 @@ void TestKSPaths::testStandardPaths()
 
         QVERIFY(test_file.remove());
     }
-#endif
 }
 
 void TestKSPaths::testKStarsInstallation_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QStandardPaths::StandardLocation>("TYPE");
     QTest::addColumn<QString>("FILE");
 
@@ -141,14 +130,10 @@ void TestKSPaths::testKStarsInstallation_data()
 
     for (auto pair : fixtures)
         QTest::addRow("%s", qPrintable(pair.second)) << pair.first << pair.second;
-#endif
 }
 
 void TestKSPaths::testKStarsInstallation()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     // We can only verify the installation path of 'kstars', there is no install for the test
     // We don't execute kstars, so no user configuration is available
 
@@ -157,7 +142,6 @@ void TestKSPaths::testKStarsInstallation()
 
     QVERIFY(!KSPaths::locate(TYPE, FILE).isEmpty());
     QVERIFY(!KSPaths::locateAll(TYPE, FILE).isEmpty());
-#endif
 }
 
 QTEST_GUILESS_MAIN(TestKSPaths)

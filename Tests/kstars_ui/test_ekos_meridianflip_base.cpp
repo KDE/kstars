@@ -165,16 +165,6 @@ void TestEkosMeridianFlipBase::cleanup()
 void TestEkosMeridianFlipBase::prepareTestData(double exptime, QList<QString> locationList, QList<bool> culminationList,
         QList<std::pair<QString, int> > filterList, QList<int> focusList, QList<bool> guideList, QList<bool> ditherList)
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(exptime)
-    Q_UNUSED(locationList)
-    Q_UNUSED(culminationList)
-    Q_UNUSED(filterList)
-    Q_UNUSED(focusList)
-    Q_UNUSED(guideList)
-    Q_UNUSED(ditherList)
-#else
     QTest::addColumn<QString>("location"); /*!< locations the KStars test is running for */
     QTest::addColumn<bool>("culmination"); /*!< upper culmination? */
     QTest::addColumn<int>("count");        /*!< frame counts to capture */
@@ -203,7 +193,6 @@ void TestEkosMeridianFlipBase::prepareTestData(double exptime, QList<QString> lo
                                               .arg(culmination ? "up" : "low").toLocal8Bit())
                                         << location << culmination << count << exptime << filter.first << focus << guide << dither;
                         }
-#endif
 }
 
 /* *********************************************************************************
@@ -214,11 +203,6 @@ void TestEkosMeridianFlipBase::prepareTestData(double exptime, QList<QString> lo
 
 bool TestEkosMeridianFlipBase::positionMountForMF(int secsToMF, bool fast)
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(secsToMF)
-    Q_UNUSED(fast)
-#else
     Ekos::Mount *mount = Ekos::Manager::Instance()->mountModule();
 
     findMFTestTarget(secsToMF, fast);
@@ -234,18 +218,12 @@ bool TestEkosMeridianFlipBase::positionMountForMF(int secsToMF, bool fast)
     const int prefixlength = QString("Meridian flip in").length();
     KWRAP_SUB(QTRY_VERIFY_WITH_TIMEOUT(flipmsg.length() >= prefixlength
                                        && flipmsg.left(prefixlength).compare("Meridian flip in") == 0, 20000));
-#endif
     // all checks succeeded
     return true;
 }
 
 bool TestEkosMeridianFlipBase::prepareMFTestcase(bool guideDeviation, bool initialGuideDeviation)
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(guideDeviation)
-    Q_UNUSED(initialGuideDeviation)
-#else
     // switch to capture module
     KWRAP_SUB(KTRY_SWITCH_TO_MODULE_WITH_TIMEOUT(Ekos::Manager::Instance()->captureModule(), 1000));
 
@@ -299,18 +277,10 @@ bool TestEkosMeridianFlipBase::prepareMFTestcase(bool guideDeviation, bool initi
 
     // all steps succeeded
     return true;
-#endif
 }
 
 bool TestEkosMeridianFlipBase::prepareCaptureTestcase(int secsToMF, bool guideDeviation, bool initialGuideDeviation)
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(secsToMF)
-    Q_UNUSED(initialFocus)
-    Q_UNUSED(guideDeviation)
-    Q_UNUSED(initialGuideDeviation)
-#else
     // execute preparation steps
     KWRAP_SUB(QVERIFY(prepareMFTestcase(guideDeviation, initialGuideDeviation)));
 
@@ -318,7 +288,6 @@ bool TestEkosMeridianFlipBase::prepareCaptureTestcase(int secsToMF, bool guideDe
     QFETCH(bool, guide);
     KWRAP_SUB(QVERIFY(positionMountForMF(secsToMF, !guide)));
     qCInfo(KSTARS_EKOS_TEST) << "Slewed close to the meridian.";
-#endif
     // all checks succeeded
     return true;
 }
@@ -326,13 +295,6 @@ bool TestEkosMeridianFlipBase::prepareCaptureTestcase(int secsToMF, bool guideDe
 bool TestEkosMeridianFlipBase::prepareSchedulerTestcase(int secsToMF, bool useAlign,
         Ekos::CompletionCondition completionCondition, int iterations)
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(secsToMF)
-    Q_UNUSED(algorithm)
-    Q_UNUSED(completionCondition)
-    Q_UNUSED(iterations)
-#else
     // execute all similar preparation steps for a capture test case except for target slew
     KVERIFY_SUB(prepareMFTestcase(false, false));
 
@@ -384,7 +346,6 @@ bool TestEkosMeridianFlipBase::prepareSchedulerTestcase(int secsToMF, bool useAl
     }
     // add scheduler job
     KTRY_CLICK_SUB(scheduler, addToQueueB);
-#endif
     // preparation successful
     return true;
 }
@@ -464,9 +425,6 @@ bool TestEkosMeridianFlipBase::stopAligning()
 
 bool TestEkosMeridianFlipBase::startCapturing()
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-#else
     QFETCH(double, exptime);
     // Now we can estimate how many captures will happen before the meridian flip.
     int t2mf = std::max(secondsToMF(), 0);
@@ -490,7 +448,6 @@ bool TestEkosMeridianFlipBase::startCapturing()
 
     // check if capturing has started
     KVERIFY_EMPTY_QUEUE_WITH_TIMEOUT_SUB(m_CaptureHelper->expectedCaptureStates, 15000);
-#endif
     // all checks succeeded
     return true;
 }

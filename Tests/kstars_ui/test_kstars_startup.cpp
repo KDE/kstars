@@ -175,7 +175,6 @@ void TestKStarsStartup::testInitialConditions()
     QCOMPARE(KStars::Instance()->data()->clock()->utc().toLocalTime(), m_InitialConditions.dateTime);
     */
 
-#if QT_VERSION >= 0x050800
     // However comparison down to nearest second is expected to be OK
     QCOMPARE(llround(KStars::Instance()->data()->clock()->utc().toLocalTime().toMSecsSinceEpoch() / 1000.0),
              m_InitialConditions.dateTime.toSecsSinceEpoch());
@@ -184,5 +183,4 @@ void TestKStarsStartup::testInitialConditions()
     KStars::Instance()->data()->clock()->setUTC(KStarsDateTime(m_InitialConditions.dateTime));
     QCOMPARE(llround(KStars::Instance()->data()->clock()->utc().toLocalTime().toMSecsSinceEpoch() / 1000.0),
              m_InitialConditions.dateTime.toSecsSinceEpoch());
-#endif
 }

@@ -6498,17 +6498,12 @@ void TestEkosSchedulerOps::testGreedyMessier()
 
 void TestEkosSchedulerOps::prepareTestData(QList<QString> locationList, QList<QString> targetList)
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-    Q_UNUSED(locationList)
-#else
     QTest::addColumn<QString>("location"); /*!< location the KStars test is running */
     QTest::addColumn<QString>("target");   /*!< scheduled target */
     for (QString location : locationList)
         for (QString target : targetList)
             QTest::newRow(QString("loc= \"%1\", target=\"%2\"").arg(location).arg(target).toLocal8Bit())
                     << location << target;
-#endif
 }
 
 /* *********************************************************************************
@@ -6523,9 +6518,6 @@ void TestEkosSchedulerOps::testCulminationStartup_data()
 
 void TestEkosSchedulerOps::testRememberJobProgress_data()
 {
-#if QT_VERSION < QT_VERSION_CHECK(5,9,0)
-    QSKIP("Bypassing fixture test on old Qt");
-#else
     QTest::addColumn<QString>("jobs"); /*!< Capture sequences */
     QTest::addColumn<QString>("frames"); /*!< Existing frames */
     QTest::addColumn<int>("iterations"); /*!< Existing frames */
@@ -6538,7 +6530,6 @@ void TestEkosSchedulerOps::testRememberJobProgress_data()
     QTest::newRow("{Red:3, Green:1, Red:2}, 3x, scheduled=true") << "Red:3, Green:1, Red:2" << "Red:14, Green:3" << 3 << true;
     QTest::newRow("{Red:3, Green:1, Red:2}, 3x, scheduled=false") << "Red:3, Green:1, Red:2" << "Red:15, Green:3" << 3 << false;
 
-#endif
 }
 
 QTEST_KSTARS_MAIN(TestEkosSchedulerOps)

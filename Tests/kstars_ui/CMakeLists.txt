@@ -55,12 +55,15 @@ ENDIF()
 ADD_EXECUTABLE(test_ekos_simulator ${KSTARS_UI_EKOS_SRC} test_ekos_simulator.cpp test_ekos_helper.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_simulator ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosSimulator COMMAND test_ekos_simulator)
-# SET_TESTS_PROPERTIES( TestEkosSimulator PROPERTIES LABELS "stable;ui")
+SET_TESTS_PROPERTIES( TestEkosSimulator PROPERTIES LABELS "stable;ui")
 
 ADD_EXECUTABLE(test_ekos_focus ${KSTARS_UI_EKOS_SRC} test_ekos_focus.cpp  test_ekos_helper.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_focus ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosFocus COMMAND test_ekos_focus)
-# SET_TESTS_PROPERTIES( TestEkosFocus PROPERTIES LABELS "stable;ui")
+# A full run takes about 24 minutes. testAutofocusNeverReachesFocus alone takes about 9 minutes and
+# waits up to 25 minutes before failing, longer than QTest's default 5 minute limit for one function.
+# Unstable: it needs the GSC star catalog, and without it the run crashed.
+SET_TESTS_PROPERTIES( TestEkosFocus PROPERTIES LABELS "unstable;ui" TIMEOUT 3600 ENVIRONMENT "QTEST_FUNCTION_TIMEOUT=1800000" )
 
 ADD_EXECUTABLE(test_ekos_capture ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_capture_helper.cpp test_ekos_capture.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_capture ${KSTARS_UI_EKOS_LIBS})
@@ -76,6 +79,7 @@ SET_TESTS_PROPERTIES( TestEkosCaptureVideo PROPERTIES LABELS "stable;ui" TIMEOUT
 ADD_EXECUTABLE(test_ekos_filterwheel ${KSTARS_UI_EKOS_SRC} test_ekos_filterwheel.cpp test_ekos_helper.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_filterwheel ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosFilterWheel COMMAND test_ekos_filterwheel)
+SET_TESTS_PROPERTIES( TestEkosFilterWheel PROPERTIES LABELS "stable;ui")
 
 ADD_EXECUTABLE(test_ekos_buildfilteroffsets ${KSTARS_UI_EKOS_SRC} test_ekos_buildfilteroffsets.cpp test_ekos_helper.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_buildfilteroffsets ${KSTARS_UI_EKOS_LIBS})
@@ -91,7 +95,8 @@ TARGET_LINK_LIBRARIES(test_ekos_capture_count ${KSTARS_UI_EKOS_LIBS})
 ADD_EXECUTABLE(test_ekos_capture_workflow ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_capture_helper.cpp test_ekos_capture_workflow.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_capture_workflow ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosCaptureWorkflow COMMAND test_ekos_capture_workflow)
-SET_TESTS_PROPERTIES(TestEkosCaptureWorkflow PROPERTIES LABELS "stable;ui" TIMEOUT 600 RESOURCE_LOCK "kstars-ui")
+# A full run takes about 37 minutes
+SET_TESTS_PROPERTIES(TestEkosCaptureWorkflow PROPERTIES LABELS "stable;ui" TIMEOUT 3600 RESOURCE_LOCK "kstars-ui")
 
 ADD_EXECUTABLE(test_ekos_align ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_capture_helper.cpp test_ekos_scheduler_helper.cpp test_ekos_align.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_align ${KSTARS_UI_EKOS_LIBS})
@@ -194,7 +199,8 @@ ADD_CUSTOM_COMMAND( TARGET test_ekos_scheduler_ops POST_BUILD
             ${CMAKE_CURRENT_BINARY_DIR})
 
 ADD_TEST(NAME TestEkosSchedulerOps COMMAND test_ekos_scheduler_ops)
-SET_TESTS_PROPERTIES( TestEkosSchedulerOps PROPERTIES LABELS "stable;ui" TIMEOUT 200 )
+# A full run takes about 210 s
+SET_TESTS_PROPERTIES( TestEkosSchedulerOps PROPERTIES LABELS "stable;ui" TIMEOUT 600 )
 
 # Weather tests with the INDI simulators. Each test function must run in a process of its own.
 ADD_EXECUTABLE(test_ekos_scheduler_weather ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_scheduler_helper.cpp test_ekos_scheduler_weather.cpp)

@@ -175,9 +175,6 @@ XMLEle* buildXML(
 
 void TestPlaceholderPath::testSchedulerProcessJobInfo_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     const QList<const char*> columns =
     {
         "Exposure",
@@ -199,14 +196,10 @@ void TestPlaceholderPath::testSchedulerProcessJobInfo_data()
     }
     parseCSV(QFINDTESTDATA("testSchedulerProcessJobInfo_data.csv"), columns);
 
-#endif
 }
 
 void TestPlaceholderPath::testSchedulerProcessJobInfo()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, Exposure);
     QFETCH(QString, Filter);
     QFETCH(QString, Type);
@@ -239,7 +232,6 @@ void TestPlaceholderPath::testSchedulerProcessJobInfo()
     QCOMPARE(job.getSignature(), signature);
 
     delXMLEle(root);
-#endif
 }
 
 //void TestPlaceholderPath::testCCDGenerateFilename_data()
@@ -463,9 +455,6 @@ void TestPlaceholderPath::testSchedulerProcessJobInfo()
 
 void TestPlaceholderPath::testFlexibleNaming_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     const QList<const char*> columns =
     {
         "Exposure",
@@ -542,14 +531,10 @@ void TestPlaceholderPath::testFlexibleNaming_data()
 
     parseCSV(QFINDTESTDATA("testFlexibleNaming_data_small.csv"), columns);
 
-#endif
 }
 
 void TestPlaceholderPath::testFlexibleNaming()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, Exposure);
     QFETCH(QString, Filter);
     QFETCH(QString, Type);
@@ -593,14 +578,10 @@ void TestPlaceholderPath::testFlexibleNaming()
     filename = placeholderPath.generateOutputFilename(true, bm, i, ".fits", "");
     QVERIFY2(QRegularExpression(result).match(filename).hasMatch(),
              QString("\nExpected: %1\nObtained: %2\n").arg(result, filename).toStdString().c_str());
-#endif
 }
 
 void TestPlaceholderPath::testFlexibleNamingGlob_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     const QList<const char*> columns =
     {
         "TimeStampEnabled",
@@ -620,14 +601,10 @@ void TestPlaceholderPath::testFlexibleNamingGlob_data()
     QTest::addRow("s2") << "0"  << "1" << "" << "" << "2" << "/tmp/kstars/_(?<id>\\d+).fits";
     QTest::addRow("s3") << "0"  << "1" << "" << "" << "3" << "/tmp/kstars/_(?<id>\\d+).fits";
     QTest::addRow("s4") << "0"  << "1" << "" << "" << "4" << "/tmp/kstars/_(?<id>\\d+).fits";
-#endif
 }
 
 void TestPlaceholderPath::testFlexibleNamingGlob()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, TimeStampEnabled);
     QFETCH(QString, nextSequenceID);
     QFETCH(QString, FITSDirectory);
@@ -659,40 +636,28 @@ void TestPlaceholderPath::testFlexibleNamingGlob()
     placeholderPath.setGenerateFilenameSettings(job);
     filename = placeholderPath.generateOutputFilename(true, bm, i, ".fits", "", true);
     QCOMPARE(filename, result);
-#endif
 }
 
 void TestPlaceholderPath::testRemainingPlaceholders_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QTest::addColumn<QString>("Filename");
     QTest::addColumn<QStringList>("Result");
     QTest::addRow("0")  << "test.fits" << QStringList();
     QTest::addRow("1")  << "%f_test.fits" << QStringList({"%f"});
     QTest::addRow("2")  << "%p/%f_test.fits" << QStringList({"%p", "%f"});
-#endif
 }
 
 void TestPlaceholderPath::testRemainingPlaceholders()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, Filename);
     QFETCH(QStringList, Result);
 
     auto remainingPlaceholders = Ekos::PlaceholderPath::remainingPlaceholders(Filename);
     QCOMPARE(remainingPlaceholders, Result);
-#endif
 }
 
 void TestPlaceholderPath::testGetCompletedFileIds_data()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     const QList<const char*> columns =
     {
         "Exposure",
@@ -726,14 +691,10 @@ void TestPlaceholderPath::testGetCompletedFileIds_data()
                   "/tmp/kstars/NGC7635/100x30s_RGB.esq" << "M42" << "/tmp/kstars/%t/%T/%F/%D_%t_%T_%F_%e" << "3";
     QTest::addRow("f3") << "0.001" << "H_Alpha" << "Light" << "prefix" << "" << "1" << "1" << "1" <<
                   "/tmp/kstars/NGC7635/100x30s_RGB.esq" << "M42" << "/tmp/kstars/%t/%T/%F/%t_%T_%e_%F" << "3";
-#endif
 }
 
 void TestPlaceholderPath::testGetCompletedFileIds()
 {
-#if QT_VERSION < 0x050900
-    QSKIP("Skipping fixture-based test on old QT version.");
-#else
     QFETCH(QString, Exposure);
     QFETCH(QString, Filter);
     QFETCH(QString, Type);
@@ -778,7 +739,6 @@ void TestPlaceholderPath::testGetCompletedFileIds()
         (void)file.open(QIODevice::WriteOnly);
     }
 
-#endif
 }
 
 void TestPlaceholderPath::testGetCompletedFilesWithDottedTargetName()

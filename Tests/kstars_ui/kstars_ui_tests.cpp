@@ -106,11 +106,20 @@ int run_wizards(int argc, char *argv[])
 {
     int failure = 0;
 
+    // The wizards don't get the test arguments, as a test function selection would not match their test
+    // functions. Only the message limit is handed over: after a QTest::qExec() without -maxwarnings,
+    // Qt 6.12 keeps the default limit of 2000 messages in the later run of the tests and ignores the option
+    // there.
+    QStringList wizardArgs { argc > 0 ? QString::fromLocal8Bit(argv[0]) : QString("kstars_ui_test") };
+    for (int i = 1; i + 1 < argc; i++)
+        if (!strcmp(argv[i], "-maxwarnings"))
+            wizardArgs << QString::fromLocal8Bit(argv[i]) << QString::fromLocal8Bit(argv[i + 1]);
+
     // This cleans the test user settings, creates our instance and manages the startup wizard
     if (!failure)
     {
         TestKStarsStartup * ti = new TestKStarsStartup();
-        failure |= QTest::qExec(ti);//, argc, argv);
+        failure |= QTest::qExec(ti, wizardArgs);
         delete ti;
     }
 
@@ -119,13 +128,10 @@ int run_wizards(int argc, char *argv[])
     if (!failure)
     {
         TestEkosWizard * ew = new TestEkosWizard();
-        failure |= QTest::qExec(ew);//, argc, argv);
+        failure |= QTest::qExec(ew, wizardArgs);
         delete ew;
     }
 #endif
-
-    Q_UNUSED(argc);
-    Q_UNUSED(argv);
 
     return failure;
 }
