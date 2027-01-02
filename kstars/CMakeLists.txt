@@ -1420,10 +1420,27 @@ IF (NOT ANDROID)
         #skycomponents/notifyupdatesui.ui
     )
 
-    add_library(KStarsLib STATIC ${kstars_SRCS}
+    if (KSTARS_SHARED_LIB)
+        set(KSTARSLIB_TYPE SHARED)
+    else ()
+        set(KSTARSLIB_TYPE STATIC)
+    endif ()
+
+    add_library(KStarsLib ${KSTARSLIB_TYPE} ${kstars_SRCS}
         indi/collimationOptions.ui
         fitsviewer/fitsstackwebcast.h
     )
+
+    if (KSTARS_SHARED_LIB)
+        # KDECompilerSettings hides symbols by default, and KStarsLib marks none for export: export them all,
+        # including those of its C sources (fpack)
+        set_target_properties(KStarsLib PROPERTIES
+            C_VISIBILITY_PRESET default
+            CXX_VISIBILITY_PRESET default
+            VISIBILITY_INLINES_HIDDEN OFF)
+        # Not installed: the shared library is for running the tests from the build tree, and an unversioned
+        # private library has no place in the system library directory
+    endif ()
 
     if (BUILD_PYKSTARS)
       set_target_properties(KStarsLib PROPERTIES POSITION_INDEPENDENT_CODE ON)

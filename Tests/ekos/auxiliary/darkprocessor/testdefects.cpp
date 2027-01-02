@@ -316,7 +316,7 @@ void TestDefects::candidateLimitTest()
 
 void TestDefects::basicTest()
 {
-    const QString filename = "../Tests/ekos/auxiliary/darkprocessor/hotpixels.fits";
+    const QString filename = QFINDTESTDATA("hotpixels.fits");
     if (!QFileInfo::exists(filename))
         QSKIP(QString("Failed to locate file %1, skipping test.").arg(filename).toLatin1());
 

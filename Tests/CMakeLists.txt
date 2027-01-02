@@ -110,7 +110,11 @@ add_subdirectory(ekos)
 ENDIF(INDI_FOUND)
 ENDIF(CFITSIO_FOUND)
 
-IF (UNIX AND NOT APPLE AND CFITSIO_FOUND)
+# The UI tests start the whole KStars application and need a display, a D-Bus session and the INDI simulators.
+# Turn this off to build only the unit tests, for example in CI.
+option(KSTARS_BUILD_UI_TESTS "Build the UI tests in Tests/kstars_ui and Tests/kstars_lite_ui" ON)
+
+IF (UNIX AND NOT APPLE AND CFITSIO_FOUND AND KSTARS_BUILD_UI_TESTS)
     IF (BUILD_KSTARS_LITE)
         add_subdirectory(kstars_lite_ui)
     ENDIF ()

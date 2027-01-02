@@ -30,7 +30,14 @@ Options:
   in-source-build: False
   core-usage-limit: 8
   allow-failing-tests-on: ['@all']
+  # Leave out the tests labelled unstable and the benchmarks. CTest labels are regular expressions, so
+  # anchor them: "-L stable" would also select "unstable".
+  ctest-arguments: "-LE '^(unstable|benchmark)$'"
   setup-dbus-session: True
   setup-x-environment: True
   use-ccache: True
   force-inject-asan: True
+  # Coverage counters are not atomic, so code run on several threads at once (QtConcurrent in the FITS
+  # stacker) can end up with a negative count, and gcovr then writes no report at all (GCC bug 68080).
+  # Warn about such counts instead.
+  gcovr-arguments: "--gcov-ignore-parse-errors=negative_hits.warn_once_per_file"

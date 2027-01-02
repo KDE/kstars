@@ -51,8 +51,8 @@ The top-level `Tests/CMakeLists.txt` enables subdirectories conditionally:
 | `ekos/mount`, `ekos/capture` | Always built (self-guarded with `INDI_FOUND`) |
 | `ekos/scheduler`, `ekos/focus`, `ekos/align` | `INDI_FOUND` + `CFITSIO_FOUND` |
 | `ekos/guide` | `INDI_FOUND` + `CFITSIO_FOUND` + not Windows |
-| `kstars_ui` | `UNIX && NOT APPLE && CFITSIO_FOUND` |
-| `kstars_lite_ui` | `UNIX && NOT APPLE && CFITSIO_FOUND && BUILD_KSTARS_LITE` |
+| `kstars_ui` | `UNIX && NOT APPLE && CFITSIO_FOUND && KSTARS_BUILD_UI_TESTS` |
+| `kstars_lite_ui` | `UNIX && NOT APPLE && CFITSIO_FOUND && KSTARS_BUILD_UI_TESTS && BUILD_KSTARS_LITE` |
 | `skyobjects/test_skypoint` | `NOVA_FOUND` |
 | `fitsviewer/testfitsdata` | `StellarSolver_FOUND` (within CFITSIO block) |
 
@@ -73,6 +73,9 @@ cmake -B build -DBUILD_TESTING=ON
 cmake --build build --target all -j$(nproc)
 ```
 
+`KSTARS_BUILD_UI_TESTS` (default `ON`) controls the UI tests in `kstars_ui` and `kstars_lite_ui`. Configure with
+`-DKSTARS_BUILD_UI_TESTS=OFF` to build and register only the unit tests, for example on a machine without a display.
+
 Test binaries are placed under `build/Tests/<subdirectory>/`.
 
 ---
@@ -86,8 +89,9 @@ ctest --test-dir build/Tests --output-on-failure
 
 ### Run only stable tests (suitable for CI)
 ```bash
-ctest --test-dir build/Tests -L stable --output-on-failure
+ctest --test-dir build/Tests -L '^stable$' --output-on-failure
 ```
+CTest label filters are regular expressions, so anchor them: `-L stable` also selects the tests labelled `unstable`.
 
 ### Run only unit tests (exclude UI tests)
 ```bash

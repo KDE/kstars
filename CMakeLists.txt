@@ -32,6 +32,19 @@ option(BUILD_KSTARS_LITE "Build KStars Lite" OFF)
 # Build the Python bindings for the SkyMesh indexation
 option(BUILD_PYKSTARS "Build SkyMesh Python Bindings" OFF)
 
+# Build KStarsLib as a shared library instead of a static one. The kstars executable and every test binary then
+# share one copy of it, instead of each binary carrying its own, which makes a test build tens of gigabytes smaller.
+# KStarsLib marks no symbols for export, so this only works where all symbols can be exported: Linux and FreeBSD.
+# The library is not installed, so a kstars built this way runs only from the build tree: not for packages.
+option(KSTARS_SHARED_LIB "Build KStarsLib as a shared library (Linux and FreeBSD only)" OFF)
+if (KSTARS_SHARED_LIB)
+    if (NOT UNIX OR APPLE OR ANDROID)
+        message(FATAL_ERROR "KSTARS_SHARED_LIB is only supported on Linux and FreeBSD")
+    endif ()
+    # The static libraries linked into KStarsLib (htmesh, LibKSDataHandlers) must be position independent too
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+endif ()
+
 # Enable Sentry crash reporting (desktop only)
 if(NOT ANDROID AND NOT BUILD_KSTARS_LITE)
     option(ENABLE_SENTRY "Enable Sentry crash reporting" OFF)
@@ -400,7 +413,12 @@ endif ()
 
 # Add security (hardening flags)
 IF (UNIX OR APPLE OR ANDROID)
-    SET(SEC_COMP_FLAGS "${SEC_COMP_FLAGS} -fstack-protector-all -Wcast-align -fPIE")
+    IF (KSTARS_SHARED_LIB)
+        # Code linked into a shared library must be compiled with -fPIC, -fPIE is only valid in executables
+        SET(SEC_COMP_FLAGS "${SEC_COMP_FLAGS} -fstack-protector-all -Wcast-align -fPIC")
+    ELSE ()
+        SET(SEC_COMP_FLAGS "${SEC_COMP_FLAGS} -fstack-protector-all -Wcast-align -fPIE")
+    ENDIF ()
     # This is ill-defined, but I searched for a solution for quite a long time to no avail
     # - FORTIFY_SOURCE generates a warning when there is no code optimization, and warnings will become errors at some point
     # - Checking the build type in CMakeLists.txt is a bad practice, it is better to use generator expressions when importing targets
@@ -423,11 +441,12 @@ IF (UNIX OR APPLE OR ANDROID)
     IF (NOT APPLE)
         SET(SEC_LINK_FLAGS "${SEC_LINK_FLAGS} ${NODUMP_FLAGS} -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now")
     ENDIF ()
+    SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${SEC_LINK_FLAGS}")
+    # -pie links a position independent executable, so it must not be used when linking a shared library
     IF (NOT ANDROID AND NOT APPLE)
         SET(SEC_LINK_FLAGS "${SEC_LINK_FLAGS} -pie")
     ENDIF ()
     SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${SEC_LINK_FLAGS}")
-    SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${SEC_LINK_FLAGS}")
 ENDIF ()
 
 SET(FIX_WARNINGS OFF CACHE BOOL "Enable strict compilation mode to turn compiler warnings to errors")

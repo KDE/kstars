@@ -11,7 +11,8 @@ SET_TESTS_PROPERTIES( TestPoleAxis PROPERTIES LABELS "stable")
 ADD_EXECUTABLE( test_polaralign test_polaralign.cpp )
 TARGET_LINK_LIBRARIES( test_polaralign ${TEST_LIBRARIES})
 ADD_TEST( NAME TestPolarAlign COMMAND test_polaralign )
-SET_TESTS_PROPERTIES( TestPolarAlign PROPERTIES LABELS "stable")
+# Takes about 40 s with AddressSanitizer, close to the 60 s default limit in KDE CI
+SET_TESTS_PROPERTIES( TestPolarAlign PROPERTIES LABELS "stable" TIMEOUT 300 )
 ADD_CUSTOM_COMMAND( TARGET test_polaralign POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy
             ${CMAKE_CURRENT_SOURCE_DIR}/../../fitsviewer/ngc4535-autofocus1.fits

@@ -52,7 +52,8 @@ SET_TESTS_PROPERTIES( TestFlatBrightnessWait PROPERTIES LABELS "stable" )
 ADD_EXECUTABLE( test_sequencejobstate test_sequencejobstate.cpp)
 TARGET_LINK_LIBRARIES( test_sequencejobstate ${TEST_LIBRARIES})
 ADD_TEST( NAME TestSequenceJobState COMMAND test_sequencejobstate )
-SET_TESTS_PROPERTIES( TestSequenceJobState PROPERTIES LABELS "unstable" )
+# Takes about 50 s with AddressSanitizer, close to the 60 s default limit in KDE CI
+SET_TESTS_PROPERTIES( TestSequenceJobState PROPERTIES LABELS "stable" TIMEOUT 300 )
 
 ADD_EXECUTABLE( test_cameraprocess test_cameraprocess.cpp)
 TARGET_LINK_LIBRARIES( test_cameraprocess ${TEST_LIBRARIES})

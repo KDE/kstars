@@ -1,4 +1,4 @@
-# This YAML recipe builds KStars with INDI support, then runs all tests
+# This YAML recipe builds KStars with INDI support, then runs the unit tests (not the UI tests)
 # It uses the KDE CI images (SUSE Tumbleweed) and Craft for Windows/macOS packaging.
 
 include:
@@ -27,8 +27,10 @@ include:
     - !reference [.always-on-merge-requests, rules]
     - !reference [.manual-skipped-recipe, rules]
 
-# Override the script for Suse Tumbleweed to avoid building with tests,
-# since ci-utilities/run-ci-build.py turns it on
+# Override the script for Suse Tumbleweed to run only the unit tests: the UI tests need a
+# full desktop session and the INDI simulators (KSTARS_BUILD_UI_TESTS=OFF). KStarsLib is built
+# as a shared library so the test binaries do not each carry a copy of it, which would take
+# tens of gigabytes with the sanitizer and coverage instrumentation (KSTARS_SHARED_LIB=ON).
 
 suse_tumbleweed_qt612:
   allow_failure: true # Necessary since INDI interface changed
@@ -39,7 +41,8 @@ suse_tumbleweed_qt612:
       --branch $CI_COMMIT_REF_NAME --platform Linux/Qt6/Shared
       --extra-cmake-args=-DBUILD_WITH_QT6=ON
       --extra-cmake-args=-DQT_MAJOR_VERSION=6
-      --extra-cmake-args=-DBUILD_TESTING=OFF
+      --extra-cmake-args=-DKSTARS_BUILD_UI_TESTS=OFF
+      --extra-cmake-args=-DKSTARS_SHARED_LIB=ON
     - |
       if [ -d "$INSTALLED_DOC_PATH" ]; then
         git clone https://invent.kde.org/websites/docs-kde-org.git --depth=1

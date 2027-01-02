@@ -30,20 +30,40 @@ The details of the configuration are implemented in `.gitlab-ci.yml`.
 Check the (KStars | Build | Pipeline editor | Visualize)[https://invent.kde.org/education/kstars/-/ci/editor?branch_name=master&tab=1]
 for a high-level visualisation of jobs.
 
-Merge requests are built and tested for several platforms. The same build sequence is applied to the default branch when merging.
+Merge requests are built on Linux, and the same build runs on the default branch when merging. In forks of the repository,
+and for draft merge requests, the jobs are manual: start them from the pipeline page.
+
+Two validation jobs run first: `json-validation` checks the JSON files, and `astyle-check` checks the formatting of the
+changed files with the astyle version pinned in `.astyle-version`.
 
 ### Linux build
 
-The Linux regular KDE Invent pipeline runs on an image of OpenSUSE Tumbleweed with Qt6.
+The Linux regular KDE Invent pipeline runs on an image of OpenSUSE Tumbleweed with Qt6, which includes INDI,
+StellarSolver and the other KStars dependencies.
 
-This is the `suse_tumbleweed_qt610` job.
-The legacy `suse_tumbleweed_qt515` job is present but currently disabled (`when: never`).
+This is the `suse_tumbleweed_qt612` job. It runs `ci-utilities/run-ci-build.py`, which builds KStars in Debug with
+AddressSanitizer and coverage, runs the tests and reports their coverage.
+
+The job builds and runs the unit tests only:
+- `-DKSTARS_BUILD_UI_TESTS=OFF` leaves out the UI tests in `Tests/kstars_ui`, which need a desktop session and the INDI simulators.
+- `-DKSTARS_SHARED_LIB=ON` builds `KStarsLib` as a shared library, so the test binaries do not each carry a copy of it.
+  The released packages link `KStarsLib` statically; the library is not installed, so this build is for testing only.
+- `ctest-arguments` in `.kde-ci.yml` leaves out the tests labelled `unstable` and the benchmarks.
+- A test without a `TIMEOUT` of its own may take 60 seconds, the CI default.
+
+Test failures do not fail the job yet (`allow-failing-tests-on` in `.kde-ci.yml`), and the job itself is allowed to fail
+(`allow_failure` in `.gitlab-ci.yml`).
+
+To reproduce the job locally, run `run-ci-build.py` from a clone of `ci-utilities` (with `repo-metadata` cloned inside it)
+in the `invent-registry.kde.org/sysadmin/ci-images/suse-qt612` image, with the `KDECI_*` variables of
+`gitlab-templates/blocks/ci-linux-base.yml`. The KF6 packages it downloads are built against the Qt of KDE's VM image,
+which can be newer than the Qt of the published Docker image: if the link fails on `Qt_6.x.y_PRIVATE_API` symbols,
+update the Qt packages in the container first.
 
 ### Windows build
 
-The Windows regular KDE Invent pipeline runs with the Qt6 Windows templates.
-
-The job is named `windows_qt610` in `.gitlab-ci.yml`.
+There is no Windows check build: the KDE CI Windows image does not provide the KStars dependencies.
+Windows binaries are built by Craft, see "Windows deployment" below.
 
 ### Android build
 
@@ -57,18 +77,15 @@ A custom build image is built from `docker/Dockerfile`, currently based on Ubunt
 dependencies *at the time of the build*. While inherently unstable due to the lack of versioning of those dependencies,
 this allowed testing against nightly builds, mainly INDI nightly builds.
 
-The active jobs are named `ubuntu_qt5` and `build-and-test-stable` in `.gitlab-ci.yml`. They are separate builds but use caching
-to speed up the second build. Although this separation is unnecessary, this allows contributors to retrieve build artifacts
-while the tests, quite lengthy, run in the background.
-
-A `ubuntu_qt6` custom recipe is also present but currently disabled (`when: never`).
+The jobs that used this image (`ubuntu_qt5`, `build-and-test-stable`) were removed from `.gitlab-ci.yml` in August 2026.
+The `docker/` folder is still in the repository, but no pipeline job uses it.
 
 ### CppCheck
 
 Tool `cppcheck` runs and provides insight on code quality as a test report.
 Its [documentation](https://cppcheck.sourceforge.io) lists the multiple situations that are detected.
 
-There is currently no `cppcheck` job in `.gitlab-ci.yml`.
+There is no separate `cppcheck` job: `run-ci-build.py` runs it in the Linux job, and its findings do not fail the job.
 
 ## Continuous Deployment
 
