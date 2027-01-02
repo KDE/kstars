@@ -11,6 +11,7 @@
 #include "Options.h"
 #include "ekos/profileeditor.h"
 #include "ekos/guide/internalguide/gmath.h"
+#include "ekos/guide/internalguide/internalguider.h"
 #include "ekos/auxiliary/opticaltrainmanager.h"
 #include "ekos/align/align.h"
 #include "ekos/capture/capture.h"
@@ -616,10 +617,6 @@ void TestEkosHelper::prepareGuidingModule()
     // preserve guiding calibration as good as possible
     Options::setReuseGuideCalibration(true);
     Options::setResetGuideCalibration(false);
-    // guide calibration captured with the CCD and telescope simulators (west pier side). The restored calibration
-    // keeps its own pixel size and angle, so it must come from the simulator, not from a real guiding setup.
-    // KTRY_CLICK(Ekos::Manager::Instance()->guideModule(), clearCalibrationB);
-    Options::setSerializedCalibration("Cal v1.1,bx=1,by=1,pw=0.0098,ph=0.0126,fl=450,ang=359.836,angR=359.828,angD=89.8434,ramspas=174.026,decmspas=133.393,swap=0,ra= 308:58:03,dec=02:40:00,side=0,when=2026-11-12 18:10:00,calEnd");
     // The telescope simulator keeps GUIDE_NORTH pointing to sky north on both pier sides, so a
     // calibration reused after a pier side change must keep its DEC direction.
     Options::setReverseDecOnPierSideChange(true);
@@ -648,6 +645,8 @@ void TestEkosHelper::prepareGuidingModule()
     {
         // select the secondary train for guiding
         KTRY_SET_COMBO(Ekos::Manager::Instance()->guideModule(), opticalTrainCombo, m_guidingTrain);
+        // reuse a calibration instead of calibrating before each test
+        QVERIFY(seedGuideCalibration());
         // select multi-star
         Options::setGuideAlgorithm(SEP_MULTISTAR);
         // select small star profile
@@ -662,6 +661,44 @@ void TestEkosHelper::prepareGuidingModule()
         // use simulator's guide head
         Options::setUseGuideHead(true);
     }
+}
+
+bool TestEkosHelper::seedGuideCalibration()
+{
+    auto *guider = dynamic_cast<Ekos::InternalGuider *>(Ekos::Manager::Instance()->guideModule()->getGuiderInstance());
+    KVERIFY2_SUB(guider != nullptr, "The internal guider is not selected.");
+
+    // Ekos reuses a saved calibration only with the camera and optics it was made with. Take them from the guider,
+    // once it knows them all, so the seed fits whatever the simulator and the guiding train report.
+    KTRY_VERIFY_WITH_TIMEOUT_SUB(!guider->currentOptics().camera.isEmpty() && guider->currentOptics().chipWidth > 0 &&
+                                 guider->currentOptics().chipHeight > 0 && guider->currentOptics().pixelWidthMm > 0 &&
+                                 guider->currentOptics().pixelHeightMm > 0 && guider->currentOptics().focalLengthMm > 0,
+                                 30000);
+    const Calibration::Optics optics = guider->currentOptics();
+
+    // The calibration results, measured with the telescope simulator on the west pier side: the angles and the
+    // pulse lengths per arcsecond. They depend on the mount simulator and the camera's orientation, not on the
+    // optics. One set for each simulator camera.
+    const QString results = (optics.camera == "Guide Simulator") ?
+                            "ang=358.955,angR=358.791,angD=89.1195,ramspas=125.351,decmspas=134.464,swap=0,"
+                            "ra= 121:12:14,dec=23:44:07,side=0,when=2026-12-17 07:06:27," :
+                            "ang=359.836,angR=359.828,angD=89.8434,ramspas=174.026,decmspas=133.393,swap=0,"
+                            "ra= 308:58:03,dec=02:40:00,side=0,when=2026-11-12 18:10:00,";
+    // the format of Calibration::serialize(), which percent-encodes the camera name
+    const QString calibration = QString("Cal v1.2,bx=1,by=1,pw=%1,ph=%2,fl=%3,")
+                                .arg(optics.pixelWidthMm).arg(optics.pixelHeightMm).arg(optics.focalLengthMm) +
+                                results + "cam=" + QString::fromLatin1(optics.camera.toUtf8().toPercentEncoding()) +
+                                QString(",cw=%1,ch=%2,calEnd").arg(optics.chipWidth).arg(optics.chipHeight);
+    // Ekos must be able to read the seed and reuse it with these optics. Otherwise it calibrates again before each
+    // test, which takes about a minute and fails nothing.
+    QString mismatch;
+    KVERIFY2_SUB(Calibration().restore(calibration, ISD::Mount::PIER_WEST, true, 1, 1, nullptr, &optics, &mismatch),
+                 qPrintable(QString("Ekos would not reuse the seeded guide calibration %1 %2").arg(calibration, mismatch)));
+    Options::setSerializedCalibration(calibration);
+    mismatch = guider->savedCalibrationOpticsMismatch();
+    KVERIFY2_SUB(mismatch.isEmpty(), qPrintable("The seeded guide calibration does not fit the guider: " + mismatch));
+    qCInfo(KSTARS_EKOS_TEST) << "Seeded guide calibration:" << calibration;
+    return true;
 }
 
 Scope *TestEkosHelper::createScopeIfNecessary(QString model, QString vendor, QString type, double aperture,

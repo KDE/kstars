@@ -12,6 +12,7 @@
 #if defined(HAVE_INDI)
 
 #include <qdir.h>
+#include <QScopeGuard>
 
 #include "kstars_ui_tests.h"
 #include "test_ekos.h"
@@ -135,6 +136,13 @@ void TestEkosMeridianFlipBase::init()
 
 void TestEkosMeridianFlipBase::cleanup()
 {
+    // Shut the profile down even when a step below fails: while its devices are still connected,
+    // the next test cannot start its profile and fails as well.
+    auto shutdown = qScopeGuard([this]()
+    {
+        shutdownEkosProfile();
+    });
+
     // ensure that capturing, focusing and guiding is stopped
     QVERIFY(stopScheduler());
     QVERIFY(m_CaptureHelper->stopFocusing());
@@ -151,6 +159,7 @@ void TestEkosMeridianFlipBase::cleanup()
     m_CaptureHelper->cleanupScheduler();
 
     // shutdown profile and local INDI server
+    shutdown.dismiss();
     QVERIFY(shutdownEkosProfile());
 }
 
@@ -205,7 +214,7 @@ bool TestEkosMeridianFlipBase::positionMountForMF(int secsToMF, bool fast)
 {
     Ekos::Mount *mount = Ekos::Manager::Instance()->mountModule();
 
-    findMFTestTarget(secsToMF, fast);
+    KVERIFY_SUB(findMFTestTarget(secsToMF, fast));
 
     // now slew very close before the meridian
     mount->slew(target->ra().Hours(), target->dec().Degrees());
@@ -298,8 +307,8 @@ bool TestEkosMeridianFlipBase::prepareSchedulerTestcase(int secsToMF, bool useAl
     // execute all similar preparation steps for a capture test case except for target slew
     KVERIFY_SUB(prepareMFTestcase(false, false));
 
-    // determine the target and sync close to it
-    findMFTestTarget(secsToMF, true);
+    // determine the target and move the mount close to it
+    KVERIFY_SUB(findMFTestTarget(secsToMF, true));
 
     // save current capture sequence to Ekos sequence file
     QString sequenceFile = m_CaptureHelper->destination->filePath("test.esq");
@@ -413,9 +422,11 @@ bool TestEkosMeridianFlipBase::stopAligning()
     // switch to alignment module
     KWRAP_SUB(KTRY_SWITCH_TO_MODULE_WITH_TIMEOUT(Ekos::Manager::Instance()->alignModule(), 1000));
 
-    // stop alignment
-    KTRY_GADGET_SUB(Ekos::Manager::Instance()->alignModule(), QPushButton, stopB);
-    KTRY_CLICK_SUB(Ekos::Manager::Instance()->alignModule(), stopB);
+    // Stop alignment as the stop button does. The button cannot be used here: after a failed post-flip
+    // alignment capture schedules a retry, and align reports it in progress with the button disabled
+    // until the retry begins to capture (KDE bug 530600, recorded with QEXPECT_FAIL in
+    // TestEkosMeridianFlipSpecials::testCapturePostRealignmentFailedHandling).
+    Ekos::Manager::Instance()->alignModule()->abort();
     KTRY_VERIFY_WITH_TIMEOUT_SUB(m_CaptureHelper->getAlignStatus() == Ekos::ALIGN_IDLE
                                  || m_CaptureHelper->getAlignStatus() == Ekos::ALIGN_ABORTED ||
                                  m_CaptureHelper->getAlignStatus() == Ekos::ALIGN_FAILED || m_CaptureHelper->getAlignStatus() == Ekos::ALIGN_COMPLETE, 5000);
@@ -509,9 +520,14 @@ bool TestEkosMeridianFlipBase::stopScheduler()
     Ekos::Scheduler *scheduler = Ekos::Manager::Instance()->schedulerModule();
     // switch to the capture module
     KWRAP_SUB(KTRY_SWITCH_TO_MODULE_WITH_TIMEOUT(scheduler, 1000));
-    if (m_CaptureHelper->getSchedulerStatus() == Ekos::SCHEDULER_RUNNING
-            || m_CaptureHelper->getSchedulerStatus() == Ekos::SCHEDULER_PAUSED)
+    const bool running = m_CaptureHelper->getSchedulerStatus() == Ekos::SCHEDULER_RUNNING;
+    if (running || m_CaptureHelper->getSchedulerStatus() == Ekos::SCHEDULER_PAUSED)
         KTRY_CLICK_SUB(scheduler, startB);
+    // The click arrives later and stopping the scheduler also stops the capture and guiding of its job.
+    // Wait for it, or the cleanup presses the stop buttons of those modules while they are being disabled.
+    if (running)
+        KTRY_VERIFY_WITH_TIMEOUT_SUB(m_CaptureHelper->getSchedulerStatus() == Ekos::SCHEDULER_IDLE
+                                     || m_CaptureHelper->getSchedulerStatus() == Ekos::SCHEDULER_ABORTED, 30000);
     // all checks succeeded
     return true;
 }
@@ -590,31 +606,39 @@ int TestEkosMeridianFlipBase::secondsToMF()
     return m_CaptureHelper->secondsToMF(flipmsg);
 }
 
-void TestEkosMeridianFlipBase::findMFTestTarget(int secsToMF, bool fast)
+bool TestEkosMeridianFlipBase::findMFTestTarget(int secsToMF, bool fast)
 {
-    Ekos::Mount *mount = Ekos::Manager::Instance()->mountModule();
-
     // translate seconds into fractions of hours
     double delta = static_cast<double>(secsToMF) / 3600.0;
-
-    dms lst = KStarsData::Instance()->geo()->GSTtoLST(KStarsData::Instance()->clock()->utc().gst());
-
     // upper or lower culmination?
     QFETCH(bool, culmination);
-    double meridianRA = lst.Hours() + (culmination ? 0.0 : 12.0);
-
     // calculate a feasible declination depending to the location's latitude
     // for the upper culmination, we use an azimuth of 45 deg, for the lower culmination half way between pole and horizont
     double lat = KStarsData::Instance()->geo()->lat()->Degrees();
-    target = new SkyPoint(range24(meridianRA + delta), culmination ? (lat - 45) : (90 - lat / 2));
-    m_CaptureHelper->updateJ2000Coordinates(target);
+
+    // the target lies secsToMF seconds before the meridian, counted from now
+    auto setTarget = [&]()
+    {
+        dms lst = KStarsData::Instance()->geo()->GSTtoLST(KStarsData::Instance()->clock()->utc().gst());
+        double meridianRA = lst.Hours() + (culmination ? 0.0 : 12.0);
+        delete target;
+        target = new SkyPoint(range24(meridianRA + delta), culmination ? (lat - 45) : (90 - lat / 2));
+        m_CaptureHelper->updateJ2000Coordinates(target);
+    };
+
+    setTarget();
     if (fast)
     {
-        // reset mount model
-        mount->resetModel();
-        // sync to a point close before the meridian to speed up slewing
-        mount->sync(range24(target->ra().Hours() + 0.002), target->dec().Degrees());
+        // Pre-position the mount close before the meridian, so that the slew to the target
+        // itself is short. A sync cannot do this: since INDI 2.2.2 the telescope simulator
+        // stores a sync as an alignment point instead of moving its axes, and the following
+        // goto ends up somewhere else entirely (often at the pole).
+        // slewTo() resets the model and waits until the mount tracks at the position, not only until it tracks
+        KVERIFY_SUB(m_CaptureHelper->slewTo(range24(target->ra().Hours() + 0.002), target->dec().Degrees(), true));
+        // the slew took time, so determine the target again
+        setTarget();
     }
+    return true;
 }
 
 

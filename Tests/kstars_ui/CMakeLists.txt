@@ -109,9 +109,11 @@ ADD_EXECUTABLE(test_ekos_align_slew ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp t
 TARGET_LINK_LIBRARIES(test_ekos_align_slew ${KSTARS_UI_EKOS_LIBS})
 ADD_TEST(NAME TestEkosAlignSlew COMMAND test_ekos_align_slew)
 SET_TESTS_PROPERTIES( TestEkosAlignSlew PROPERTIES LABELS "ui" TIMEOUT 600 )
-# excluded to avoid CI timelimit failure
-# ADD_TEST(NAME TestEkosAlign COMMAND test_ekos_align)
-# SET_TESTS_PROPERTIES( TestEkosAlign PROPERTIES LABELS "unstable;ui" TIMEOUT 600 )
+# needs astrometry index files covering the simulator FOV, including the 5206 series: the mount model points
+# change with the time of day and some sparse fields solve only with it. Unstable until it has passed
+# repeatedly: a full run takes about 5 minutes (December 2026)
+ADD_TEST(NAME TestEkosAlign COMMAND test_ekos_align)
+SET_TESTS_PROPERTIES( TestEkosAlign PROPERTIES LABELS "unstable;astrometry;ui" TIMEOUT 1200 RESOURCE_LOCK "kstars-ui" )
 
 # needs a CCD simulator with SIM_POINTING_OFFSET and astrometry index files covering the simulator FOV
 ADD_EXECUTABLE(test_ekos_align_blind ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_capture_helper.cpp test_ekos_align_blind.cpp)
@@ -147,9 +149,11 @@ TARGET_LINK_LIBRARIES(test_ekos_pac_sim ${KSTARS_UI_EKOS_LIBS})
 
 ADD_EXECUTABLE(test_ekos_meridianflip ${KSTARS_UI_EKOS_SRC} test_ekos_helper.cpp test_ekos_capture_helper.cpp test_ekos_meridianflip_base.cpp test_ekos_meridianflip.cpp)
 TARGET_LINK_LIBRARIES(test_ekos_meridianflip ${KSTARS_UI_EKOS_LIBS})
-# excluded to avoid CI timelimit failure
-# ADD_TEST(NAME TestEkosMeridianFlip COMMAND test_ekos_meridianflip)
-# SET_TESTS_PROPERTIES( TestEkosMeridianFlip PROPERTIES LABELS "astrometry;ui" )
+# needs astrometry index files covering the simulator FOV. Unstable until it has passed repeatedly:
+# a full run takes about 47 minutes (December 2026), the longest test function about 10 minutes
+ADD_TEST(NAME TestEkosMeridianFlip COMMAND test_ekos_meridianflip)
+SET_TESTS_PROPERTIES( TestEkosMeridianFlip PROPERTIES LABELS "unstable;astrometry;ui" TIMEOUT 6000
+    ENVIRONMENT "QTEST_FUNCTION_TIMEOUT=1200000" RESOURCE_LOCK "kstars-ui" )
 ADD_CUSTOM_COMMAND( TARGET test_ekos_meridianflip POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy
             ${CMAKE_CURRENT_SOURCE_DIR}/phd2_Simulators_mf.PHDGuidingV2
@@ -161,9 +165,11 @@ ADD_CUSTOM_COMMAND( TARGET test_ekos_meridianflip_specials POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy
             ${CMAKE_CURRENT_SOURCE_DIR}/phd2_Simulators_mf.PHDGuidingV2
             ${CMAKE_CURRENT_BINARY_DIR}/.PHDGuidingV2_mf)
-# excluded to avoid CI timelimit failure
-# ADD_TEST(NAME TestEkosMeridianFlipSpecials COMMAND test_ekos_meridianflip_specials)
-# SET_TESTS_PROPERTIES( TestEkosMeridianFlipSpecials PROPERTIES LABELS "unstable;ui" TIMEOUT 600 )
+# needs astrometry index files covering the simulator FOV. Unstable until it has passed repeatedly:
+# a full run takes about 44 minutes (December 2026), the longest test function about 6 minutes
+ADD_TEST(NAME TestEkosMeridianFlipSpecials COMMAND test_ekos_meridianflip_specials)
+SET_TESTS_PROPERTIES( TestEkosMeridianFlipSpecials PROPERTIES LABELS "unstable;astrometry;ui" TIMEOUT 5400
+    ENVIRONMENT "QTEST_FUNCTION_TIMEOUT=1200000" RESOURCE_LOCK "kstars-ui" )
 
 ADD_EXECUTABLE( test_ekos_meridianflipstate ${KSTARS_UI_EKOS_SRC}  test_ekos_helper.cpp test_ekos_meridianflipstate.cpp)
 TARGET_LINK_LIBRARIES( test_ekos_meridianflipstate ${TEST_LIBRARIES})

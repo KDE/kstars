@@ -17,6 +17,8 @@
 #include "Options.h"
 #include "indi/guimanager.h"
 #include "ekos/align/align.h"
+#include "ekos/auxiliary/opticaltrainmanager.h"
+#include "indi/indicamera.h"
 
 #include "skymapcomposite.h"
 
@@ -76,11 +78,11 @@ void TestEkosAlign::testFitsAlign()
     SkyObject targetObject(SkyObject::STAR, 14.844809110652733, 74.1587773591246, 1.8f, "Kocab");
     targetObject.apparentCoord(static_cast<long double>(J2000), KStars::Instance()->data()->ut().djd());
 
-    // slew somewhere close to the target
-    SkyObject *close_to_target = findTargetByName("Pherkab");
-    QVERIFY(m_CaptureHelper->slewTo(close_to_target->ra().Hours(), close_to_target->dec().Degrees(), true));
-    // wait until the slew has finished
-    QTRY_VERIFY_WITH_TIMEOUT(m_TelescopeStatus == ISD::Mount::MOUNT_TRACKING, 60000);
+    // Slew close to the target, at the same right ascension so on the same side of the meridian. A start on the other
+    // side (Pherkab, 30 minutes of RA east of Kocab, at some times of day) makes the goto to the solution a pier flip,
+    // which takes longer than the alignment may.
+    // slewTo() returns once the mount tracks at that position
+    QVERIFY(m_CaptureHelper->slewTo(targetObject.ra().Hours(), targetObject.dec().Degrees() - 2.5, true));
 
     // ensure that we wait until alignment completion
     expectedAlignStates.append(Ekos::ALIGN_PROGRESS);
@@ -147,13 +149,8 @@ void TestEkosAlign::testAlignRecoverFromSlewing()
     expectedAlignStates.append(Ekos::ALIGN_COMPLETE);
     // start alignment
     QVERIFY(m_CaptureHelper->startAligning(5));
-    // ensure that capturing has started
-    QTest::qWait(2000);
-    // move the mount to interrupt alignment
-    qCInfo(KSTARS_EKOS_TEST) << "Moving the mount to interrupt alignment...";
-    Ekos::Mount *mount = Ekos::Manager::Instance()->mountModule();
-    mount->slew(14.86, 74.106);
-    mount->slew(14.845, 74.106);
+    // move the mount during the first exposure to interrupt alignment
+    QVERIFY(interruptAlignmentBySlewing(1));
     // check if event sequence has been completed
     KVERIFY_EMPTY_QUEUE_WITH_TIMEOUT(expectedAlignStates, 30000);
     // check the number of images and plate solves
@@ -259,13 +256,21 @@ void TestEkosAlign::prepareTestCase()
     // connect to the align process to count solving results
     connect(ekos->alignModule(), &Ekos::Align::newSolverResults, this, &TestEkosAlign::solverResultReceived,
             Qt::UniqueConnection);
+
+    // connect to the camera of the primary train to count exposures
+    ISD::Camera *camera = Ekos::OpticalTrainManager::Instance()->getCamera(m_CaptureHelper->m_primaryTrain);
+    QVERIFY(camera != nullptr);
+    connect(camera, &ISD::Camera::newExposureValue, this, &TestEkosAlign::exposureValueChanged, Qt::UniqueConnection);
 }
 
 void TestEkosAlign::init()
 {
     // reset counters
-    solver_count = 0;
-    image_count  = 0;
+    solver_count   = 0;
+    image_count    = 0;
+    exposure_count = 0;
+    expectedAlignStates.clear();
+    expectedTelescopeStates.clear();
 }
 
 void TestEkosAlign::cleanup()
@@ -329,7 +334,7 @@ bool TestEkosAlign::runMountModelTool(int points, bool moveMount)
     // check alignment
     for (int i = 1; i <= points; i++)
     {
-        KVERIFY_SUB(trackSingleAlignment(i == points, moveMount));
+        KVERIFY_SUB(trackSingleAlignment(i, i == points, moveMount));
         KWRAP_SUB(KTRY_CHECK_ALIGNMENTS(i));
     }
 
@@ -338,18 +343,14 @@ bool TestEkosAlign::runMountModelTool(int points, bool moveMount)
 }
 
 
-bool TestEkosAlign::trackSingleAlignment(bool lastPoint, bool moveMount)
+bool TestEkosAlign::trackSingleAlignment(int point, bool lastPoint, bool moveMount)
 {
-    expectedTelescopeStates.append(ISD::Mount::MOUNT_TRACKING);
-    KVERIFY_EMPTY_QUEUE_WITH_TIMEOUT_SUB(expectedTelescopeStates, 60000);
+    // An interrupted point takes two exposures: the aborted one and the one after the move
+    const int exposure = moveMount ? 2 * point - 1 : point;
+    // Wait until the exposure of this point has started. Waiting for the mount to track instead returns at once
+    // when it already tracks, and then the expected states below miss the events of the point.
+    KTRY_VERIFY_WITH_TIMEOUT_SUB(exposure_count >= exposure, 180000);
 
-    // wait one second ensuring that capturing starts
-    QTest::qWait(1000);
-    // determine current target position
-    Ekos::Mount *mount = Ekos::Manager::Instance()->mountModule();
-    SkyPoint target = mount->currentTarget();
-    double ra = target.ra().Hours();
-    double dec = target.dec().Degrees();
     // expect a suspend event if mount is moved
     if (moveMount)
         expectedAlignStates.append(Ekos::ALIGN_SUSPENDED);
@@ -360,13 +361,9 @@ bool TestEkosAlign::trackSingleAlignment(bool lastPoint, bool moveMount)
         expectedAlignStates.append(Ekos::ALIGN_COMPLETE);
     else
         expectedAlignStates.append(Ekos::ALIGN_SLEWING);
+    // move the mount to interrupt alignment
     if (moveMount)
-    {
-        // move the mount to interrupt alignment
-        qCInfo(KSTARS_EKOS_TEST) << "Moving the mount to interrupt alignment...";
-        mount->slew(ra + 0.05, dec + 0.1);
-        mount->slew(ra, dec);
-    }
+        KVERIFY_SUB(interruptAlignmentBySlewing(exposure));
     // check if event sequence has been completed
     KVERIFY_EMPTY_QUEUE_WITH_TIMEOUT_SUB(expectedAlignStates, 180000);
 
@@ -374,12 +371,36 @@ bool TestEkosAlign::trackSingleAlignment(bool lastPoint, bool moveMount)
     return true;
 }
 
+bool TestEkosAlign::interruptAlignmentBySlewing(int exposure)
+{
+    // a move before the exposure has started interrupts nothing
+    KTRY_VERIFY_WITH_TIMEOUT_SUB(exposure_count >= exposure && m_ExposureBusy, 180000);
+
+    Ekos::Mount *mount = Ekos::Manager::Instance()->mountModule();
+    // JNow position of the mount, where the alignment has to continue
+    const QList<double> position = mount->equatorialCoords();
+    KVERIFY_SUB(position.size() == 2);
+
+    qCInfo(KSTARS_EKOS_TEST) << "Moving the mount to interrupt alignment...";
+    const int suspensions = m_AlignSuspendedCount;
+    KVERIFY_SUB(mount->slew(position[0] + 0.05, position[1] + 0.5));
+    // Move back only after alignment has suspended for this slew. The mount module's status is no signal for
+    // that: it samples the mount state only when new coordinates arrive and can miss a short slew completely.
+    KTRY_VERIFY_WITH_TIMEOUT_SUB(m_AlignSuspendedCount > suspensions, 30000);
+    KVERIFY_SUB(mount->slew(position[0], position[1]));
+
+    return true;
+}
+
 bool TestEkosAlign::executeAlignment(SkyObject *targetObject)
 {
+    // Wait for the completion of this alignment. Polling the align status instead returns at once when the
+    // previous alignment has left it complete, and this one then runs on into the next test.
+    expectedAlignStates.append(Ekos::ALIGN_COMPLETE);
     // start alignment
     KVERIFY_SUB(m_CaptureHelper->startAligning(5.0));
     // verify if alignment completes
-    KTRY_VERIFY_WITH_TIMEOUT_SUB(m_CaptureHelper->getAlignStatus() == Ekos::ALIGN_COMPLETE, 60000);
+    KVERIFY_EMPTY_QUEUE_WITH_TIMEOUT_SUB(expectedAlignStates, 60000);
     // check if the alignment target matches
     KVERIFY_SUB(verifyAlignmentTarget(targetObject));
     // success
@@ -470,6 +491,8 @@ void TestEkosAlign::updateJ2000Coordinates(SkyPoint *target)
 void TestEkosAlign::alignStatusChanged(Ekos::AlignState status)
 {
     m_AlignStatus = status;
+    if (status == Ekos::ALIGN_SUSPENDED)
+        m_AlignSuspendedCount++;
     // check if the new state is the next one expected, then remove it from the stack
     if (!expectedAlignStates.isEmpty() && expectedAlignStates.head() == status)
         expectedAlignStates.dequeue();
@@ -496,6 +519,17 @@ void TestEkosAlign::imageReceived(const QSharedPointer<FITSView> &view)
     Q_UNUSED(view);
     captureStatusChanged(Ekos::CAPTURE_COMPLETE);
     image_count++;
+}
+
+void TestEkosAlign::exposureValueChanged(ISD::CameraChip *chip, double value, IPState state)
+{
+    Q_UNUSED(value);
+    if (chip == nullptr || chip->getType() != ISD::CameraChip::PRIMARY_CCD)
+        return;
+    // count each exposure once, when it starts
+    if (state == IPS_BUSY && !m_ExposureBusy)
+        exposure_count++;
+    m_ExposureBusy = (state == IPS_BUSY);
 }
 
 void TestEkosAlign::solverResultReceived(double orientation, double ra, double dec, double pixscale)

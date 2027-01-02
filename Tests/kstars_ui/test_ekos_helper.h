@@ -538,6 +538,12 @@ class TestEkosHelper : public QObject
         void prepareGuidingModule();
 
         /**
+         * @brief Seed a guide calibration for the internal guider, with the camera and optics the guider uses now
+         * @return true if Ekos will reuse it
+         */
+        bool seedGuideCalibration();
+
+        /**
          * @brief Prepare the mount module with the given mount parameters
          */
         void prepareMountModule(ScopeType primary = SCOPE_FSQ85, ScopeType guiding = SCOPE_TAKFINDER10x50);

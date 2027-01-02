@@ -15,6 +15,7 @@
 #if defined(HAVE_INDI)
 
 #include <QObject>
+#include "indi/indicamerachip.h"
 
 #define KTRY_CHECK_ALIGNMENTS(i) \
     qCInfo(KSTARS_EKOS_TEST) << "Alignment finished," << image_count << "captures," \
@@ -38,12 +39,23 @@ class TestEkosAlign : public QObject
         QQueue<Ekos::CaptureState> expectedCaptureStates;
 
         /**
-         * @brief Track a single alignment
+         * @brief Track a single alignment point of the mount model tool
+         * @param point number of the alignment point, counted from 1
          * @param lastPoint true iff last alignment point
          * @param moveMount if true, an intermediate mount move is issued
          * @return true iff the alignment succeeded
          */
-        bool trackSingleAlignment(bool lastPoint, bool moveMount);
+        bool trackSingleAlignment(int point, bool lastPoint, bool moveMount);
+
+        /**
+         * @brief Interrupt the running alignment exposure with a short mount move and return to the position
+         *        the mount had. Waits until the given exposure has started and until alignment has suspended
+         *        before moving back: two gotos sent back to back may end before the simulator reports any
+         *        slew, and then nothing is interrupted.
+         * @param exposure number of the align exposure to interrupt, counted from 1 since init()
+         * @return true iff alignment suspended for the move
+         */
+        bool interruptAlignmentBySlewing(int exposure);
 
     protected Q_SLOTS:
         void initTestCase();
@@ -107,6 +119,8 @@ class TestEkosAlign : public QObject
 
         // current alignment status
         Ekos::AlignState m_AlignStatus { Ekos::ALIGN_IDLE };
+        // number of times alignment has been suspended, a state too short-lived to be polled
+        int m_AlignSuspendedCount { 0 };
 
         // current scope status
         ISD::Mount::Status m_TelescopeStatus { ISD::Mount::MOUNT_IDLE };
@@ -140,6 +154,19 @@ class TestEkosAlign : public QObject
 
         // counter for images taken in a single test run
         int image_count;
+
+        /**
+         * @brief slot to track the exposures of the primary camera chip
+         * @param chip camera chip reporting the exposure
+         * @param value remaining exposure time
+         * @param state exposure state, busy while exposing
+         */
+        void exposureValueChanged(ISD::CameraChip *chip, double value, IPState state);
+
+        // counter for exposures started on the primary chip in a single test run
+        int exposure_count { 0 };
+        // true while the primary chip is exposing
+        bool m_ExposureBusy { false };
 
         /**
          * @brief slot to track solver results from the align process

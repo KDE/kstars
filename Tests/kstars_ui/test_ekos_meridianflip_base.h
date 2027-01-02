@@ -89,9 +89,11 @@ class TestEkosMeridianFlipBase : public QObject
         /**
          * @brief Determine the target close to the meridian
          * @param secsToMF seconds to meridian flip
-         * @param set to true if a sync close to the target should be executed
+         * @param fast set to true to pre-position the mount close before the target, so that the
+         *        slew to the target is short
+         * @return false if the mount did not reach the pre-position
          */
-        void findMFTestTarget(int secsToMF, bool fast);
+        bool findMFTestTarget(int secsToMF, bool fast);
 
         /**
          * @brief General preparations used both for pure capturing test cases as well as those with the scheduler.
@@ -182,7 +184,7 @@ class TestEkosMeridianFlipBase : public QObject
         TestEkosCaptureHelper *m_CaptureHelper = nullptr;
 
         // target position
-        SkyPoint *target;
+        SkyPoint *target { nullptr };
 
         // initial focuser position
         int initialFocusPosition = -1;

@@ -536,12 +536,37 @@ void TestEkosMeridianFlipSpecials::testCapturePostRealignmentFailedHandling()
     ccd_settings->processSetButton();
     // set the alignment exposure so low that alignment fails
     KTRY_SET_DOUBLESPINBOX(Ekos::Manager::Instance()->alignModule(), alignExposure, 0.1);
+    // Each time align is in progress again after a failed alignment, record whether its stop button can cancel it
+    Ekos::Align *align = Ekos::Manager::Instance()->alignModule();
+    QList<bool> stopEnabledAfterFailure;
+    Ekos::AlignState lastAlignState = Ekos::ALIGN_IDLE;
+    const QMetaObject::Connection alignStateConnection = connect(align, &Ekos::Align::newStatus, this,
+        [&](Ekos::AlignState state)
+    {
+        if (lastAlignState == Ekos::ALIGN_FAILED && state == Ekos::ALIGN_PROGRESS)
+            stopEnabledAfterFailure.append(align->stopB->isEnabled());
+        lastAlignState = state;
+    });
+    auto disconnectAlignState = qScopeGuard([&]()
+    {
+        QObject::disconnect(alignStateConnection);
+    });
     // check if meridian flip has been completed
     QVERIFY(checkMFExecuted(120));
     // expect 4 failed alignments (normal, blind solve + 2x retrying)
     for (int i = 0; i < 4; i++)
         m_CaptureHelper->expectedAlignStates.enqueue(Ekos::ALIGN_FAILED);
     QTRY_VERIFY_WITH_TIMEOUT(m_CaptureHelper->expectedAlignStates.isEmpty(), 30000);
+
+    // capture retried the alignment after at least one of the failures
+    QVERIFY(!stopEnabledAfterFailure.isEmpty());
+    QStringList stopStates;
+    for (bool enabled : stopEnabledAfterFailure)
+        stopStates << (enabled ? "enabled" : "disabled");
+    QEXPECT_FAIL("", "Bug 530600: Align reports a post-flip alignment retry in progress, but keeps its stop button "
+                 "disabled until the retry captures, so the user cannot cancel it.", Continue);
+    QVERIFY2(!stopEnabledAfterFailure.contains(false),
+             qPrintable("Stop button after each failed alignment: " + stopStates.join(", ")));
 }
 
 
